@@ -120,8 +120,8 @@
       "type": "place",
       "prompt": "Fill the bottom row the same way as the two full rows. Pocket 1 is on the left.",
       "notes": [
-        "Top row, left to right — Leek (sow January), Radish (sow March), Beet (sow April), Kale (sow June).",
-        "Middle row, left to right — Pepper (sow February), Carrot (sow March), Marrow (sow May), Turnip (sow July).",
+        "Top row (sowing months): Leek January, Radish March, Beet April, Kale June.",
+        "Middle row: Pepper February, Carrot March, Marrow May, Turnip July.",
         "Squash · sow May · star stamp",
         "Pea · sow March · sun stamp",
         "Onion · sow February · moon stamp",
@@ -160,7 +160,7 @@
         {
           "id": "pocket2",
           "label": "2",
-          "x": 38,
+          "x": 36,
           "y": 51,
           "answer": "pea",
           "accepts": []
@@ -168,7 +168,7 @@
         {
           "id": "pocket3",
           "label": "3",
-          "x": 62,
+          "x": 58,
           "y": 51,
           "answer": "chard",
           "accepts": []
@@ -176,7 +176,7 @@
         {
           "id": "pocket4",
           "label": "4",
-          "x": 86,
+          "x": 80,
           "y": 51,
           "answer": "squash",
           "accepts": []
