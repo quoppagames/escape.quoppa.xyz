@@ -114,7 +114,7 @@
         },
         {
           "type": "showDialogue",
-          "text": "The tool tin is clear. The packets now sit in four numbered pockets.\n\n1 Onion · 2 Pea · 3 Chard · 4 Squash\n\nThe lid has a key to the stamps."
+          "text": "The tool tin is clear. The packets now sit in four numbered pockets.\n\n1 Onion · 2 Pea · 3 Chard · 4 Squash\n\nThe return rack notes the stamp for each packet."
         }
       ],
       "type": "place",
