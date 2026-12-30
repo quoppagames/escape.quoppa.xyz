@@ -459,7 +459,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Bottom row in wheel order\n\n1 Onion · 2 Pea · 3 Chard · 4 Squash\n\nThe tool tin lid lists the stamp for each crop."
+                  "text": "Bottom row in wheel order\n\n1 Onion · 2 Pea · 3 Chard · 4 Squash\n\nThe stamps in order are moon, sun, feather (leaf-shaped), star."
                 }
               ]
             },
@@ -1343,7 +1343,7 @@
           "value": true
         }
       ],
-      "nudgeText": "The rack gives the order. The tool tin lid tells you which stamp goes with each crop.",
+      "nudgeText": "The rack gives the order. Revisit the return rack to see the stamps in order.",
       "explicitSolutionText": "Open the Tool tin at the potting bench. Select the Dial lock and set wheels 1 to 4 to moon, sun, feather, star."
     },
     {
