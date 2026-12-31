@@ -23,6 +23,8 @@ interface GameStore {
   showTimer: boolean;
   hintsUsed: Record<string, 1 | 2>;
   hintOpen: boolean;
+  /** The checklist is unfolded. */
+  tasksOpen: boolean;
   won: boolean;
   introOpen: boolean;
   // Transient UI
@@ -39,6 +41,8 @@ interface GameStore {
   lantern: boolean;
   /** What a sudden scare is showing. */
   scare: Effects['scare'];
+  /** Somebody is there. The edges of the picture close in while this is set. */
+  dread: Effects['dread'];
   /** Slow fades in place of sudden scares. */
   calm: boolean;
   zoom: { x: number; y: number; dir: 'in' | 'out' | 'pan-left' | 'pan-right' | 'turn' };
@@ -69,17 +73,19 @@ interface GameStore {
   closeJournal: () => void;
   readClue: (clueId: string) => void;
   toggleHint: () => void;
+  toggleTasks: () => void;
   revealHint: () => void;
   tick: (ms: number) => void;
   toggleTimer: () => void;
   toggleLantern: () => void;
   toggleCalm: () => void;
   endScare: () => void;
+  endDread: () => void;
 }
 
 const readCalm = () => { try { const v = localStorage.getItem('quoppa-calm'); return v ? v === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 const session = {
-  elapsed: 0, scare: null, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
+  elapsed: 0, scare: null, dread: null, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
   dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
 const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null, visited: [] };
@@ -87,7 +93,7 @@ let toastId = 0;
 let winTimer = 0;
 
 export const useGameStore = create<GameStore>((set, get) => ({
-  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, calm: readCalm(), introOpen: false, ...session,
+  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, tasksOpen: false, lantern: false, calm: readCalm(), introOpen: false, ...session,
 
   loadLevel: (level, assets, mode = 'play', roomId = null, resume) => {
     clearTimeout(winTimer);
@@ -124,6 +130,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state, effects } = applyActions(actions, play, level);
     effects.sounds.forEach((s) => void audio.play(assets.resolve(s.src), s.volume));
     if (effects.scare?.sound && !get().calm) void audio.play(assets.resolve(effects.scare.sound), 0.9);
+    if (effects.dread) { audio.hush(effects.dread.seconds); if (effects.dread.sound) void audio.play(assets.resolve(effects.dread.sound), get().calm ? 0.3 : 0.9); }
     if (effects.gained.length) audio.ui('pickup');
     const told = effects.clues.filter((c) => !c.quiet);
     if (told.length || effects.doors.length) audio.ui('page', 0.35);
@@ -135,6 +142,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       toasts: [...g.toasts, ...effects.gained.map((of) => ({ id: ++toastId, kind: 'item' as const, of })), ...told.map((c) => ({ id: ++toastId, kind: 'clue' as const, of: c.id })), ...effects.doors.map((of) => ({ id: ++toastId, kind: 'door' as const, of }))],
       unread: [...g.unread, ...effects.clues.map((c) => c.id)],
       scare: effects.scare ?? g.scare,
+      dread: effects.dread ?? g.dread,
       chapterOpen: effects.chapter ?? g.chapterOpen,
       activePuzzle: effects.openPuzzle ?? g.activePuzzle,
       zoom: moved ? { ...(origin ?? { x: 50, y: 50 }), dir: target?.kind === 'closeup' ? 'in' : 'turn' } : g.zoom,
@@ -202,6 +210,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const h = currentHint(level, play);
     set({ hintOpen: !hintOpen, hintsUsed: !hintOpen && h && !hintsUsed[h.id] ? { ...hintsUsed, [h.id]: 1 } : hintsUsed });
   },
+  toggleTasks: () => { audio.ui('page', 0.3); set((g) => ({ tasksOpen: !g.tasksOpen })); },
   revealHint: () => {
     const { level, play, hintsUsed } = get();
     const h = level && currentHint(level, play);
@@ -215,5 +224,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
   toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
   toggleCalm: () => set((g) => { try { localStorage.setItem('quoppa-calm', g.calm ? '0' : '1'); } catch { /* only forgets */ } return { calm: !g.calm }; }),
   endScare: () => set({ scare: null }),
+  endDread: () => set({ dread: null }),
   toggleLantern: () => { audio.ui('click'); set((g) => ({ lantern: !g.lantern })); },
 }));

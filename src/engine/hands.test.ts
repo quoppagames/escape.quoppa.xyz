@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
+import { applyActions, initialPlay, scareWord, storySoFar, taskList, wayTo } from './logic';
+import { allFlags } from './edit';
 import { mapAssets } from './refs';
 import { clearness, startTurns } from './solve';
 
+const on = (flag: string) => ({ type: 'flagEquals', flag, value: true });
 const view = (id: string, extra = {}) => ({ id, name: id, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'a.svg' }], ...extra });
 const spot = { id: 'a', x: 20, y: 20, rx: 5, ry: 5 }, step = { id: 's', text: 'Who?', image: 't.webp', choices: [{ text: 'A', right: true }, { text: 'B', reply: 'No.' }] }, knob = { id: 'k', label: 'Speed', start: 10, answer: 60 };
 const puzzles = {
@@ -30,5 +33,25 @@ describe('puzzles played with the hands', () => {
   it('get clearer the closer the controls are', () => {
     const p = { knobs: [knob, { ...knob, id: 'l' }] };
     expect(clearness(p, [60, 60])).toBe(1); expect(clearness(p, [50, 60])).toBeGreaterThan(clearness(p, [30, 60])); expect(clearness(p, [0, 60])).toBe(0);
+  });
+});
+describe('knowing where you are', () => {
+  const go = (viewId: string) => [{ id: 'r', then: [{ type: 'navigateToView', viewId }] }], box = [{ x: 1, y: 1 }, { x: 9, y: 1 }, { x: 9, y: 9 }];
+  const level = ok(room([], {
+    flags: { open: false },
+    views: [view('hall', { nav: { right: 'stairs' } }), view('stairs', { nav: { back: 'hall' }, hotspots: [{ id: 'door', label: 'Door', signpost: 'Attic', polygon: box, visibleWhen: [on('open')], rules: go('attic') }] }), view('attic', { nav: { back: 'stairs' }, onEnter: [{ id: 'm', then: [{ type: 'dread', sound: 'd.mp3' }] }] })],
+    tasks: [{ id: 't', text: 'Look up', viewIds: ['attic'], done: [on('seen')] }],
+    journal: { clues: [], story: [{ id: 'one', text: 'She left.' }, { id: 'two', when: [on('open')], text: 'She came back.' }] },
+  }));
+  const p = initialPlay(level), open = { ...p, flags: { ...p.flags, open: true } };
+  it('finds the first turn, through ways that are open', () => {
+    expect(wayTo(level, p, 'attic')).toBeUndefined(); expect(wayTo(level, open, 'attic')).toEqual({ arrow: 'right' });
+    expect(wayTo(level, { ...open, viewId: 'stairs' }, 'attic')).toEqual({ hotspotId: 'door' }); expect(wayTo(level, { ...open, viewId: 'attic' }, 'hall')).toEqual({ arrow: 'back' });
+    expect(taskList(level, open).nextTask?.text).toBe('Look up');
+  });
+  it('writes the story down as it is found out', () => { expect([p, open].map((s) => storySoFar(level, s).length)).toEqual([1, 2]); expect(allFlags(level)).toContain('open'); });
+  it('lets somebody be there', () => {
+    expect(applyActions([{ type: 'navigateToView', viewId: 'attic' }], open, level).effects.dread).toEqual({ sound: 'd.mp3', seconds: 6 });
+    expect(scareWord(level)).toBe('frightening moments'); expect(parseLevel(room([], { journal: { story: [{ id: 'x', when: [{ type: 'hasItem', itemId: 'gone' }], text: 'x' }] } })).ok).toBe(false);
   });
 });

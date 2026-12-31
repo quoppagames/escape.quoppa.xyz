@@ -19,13 +19,18 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
   const rules = (list: Rule[]) => list.filter((r) => r.when.every(alive)).map((r) => ({ ...r, then: r.then.filter(alive) }));
   if (!views.has(level.startView)) level.startView = level.views[0].id;
   level.journal.clues.forEach((c) => { if (c.personId && !people.has(c.personId)) { delete c.personId; c.said = false; } });
-  level.map?.rooms.forEach((r) => (r.viewIds = r.viewIds.filter((v) => views.has(v))));
+  for (const a of [level.audio.music, ...level.audio.ambience]) if (a?.notIn) a.notIn = a.notIn.filter((v) => views.has(v));
+  level.map?.rooms.forEach((r) => { r.viewIds = r.viewIds.filter((v) => views.has(v)); r.when = r.when.filter(alive); });
   level.combinations = level.combinations.filter((c) => [...c.ingredients, c.result].every((i) => items.has(i)));
   level.combinations.forEach((c) => (c.actions = c.actions.filter(alive)));
   level.puzzles.forEach((p) => (p.onSolve = p.onSolve.filter(alive)));
-  level.hints.forEach((h) => (h.when = h.when.filter(alive)));
+  level.hints.forEach((h) => { h.when = h.when.filter(alive); h.viewIds = h.viewIds.filter((v) => views.has(v)); });
+  level.tasks.forEach((t) => (t.viewIds = t.viewIds.filter((v) => views.has(v))));
+  level.journal.story = level.journal.story.filter((x) => x.when.every(alive));
+  level.tasks = level.tasks.filter((t) => t.viewIds.length && [...t.when, ...t.done].every(alive));
   level.journal.people.forEach((p) => (p.later = p.later.filter((x) => x.when.every(alive))));
   level.victory.endings = level.victory.endings.filter((e) => e.when.every(alive));
+  level.victory.report?.pages.forEach((p) => (p.when = p.when.filter(alive)));
   level.views.forEach((v) => {
     if (v.parentId && !views.has(v.parentId)) delete v.parentId;
     for (const d of ['left', 'right', 'back'] as const) { const t = v.nav[d]; if (t && !views.has(t)) delete v.nav[d]; }
@@ -48,6 +53,10 @@ export function allFlags(level: LevelDefinition): string[] {
   level.puzzles.forEach((p) => a(p.onSolve));
   level.combinations.forEach((x) => a(x.actions));
   level.hints.forEach((h) => { out.add(h.requiredFlagNotSet); c(h.when); });
+  level.tasks.forEach((t) => { c(t.when); c(t.done); });
+  level.journal.story.forEach((x) => c(x.when));
+  level.map?.rooms.forEach((r) => c(r.when));
+  [...level.victory.endings, ...(level.victory.report?.pages ?? [])].forEach((x) => c(x.when));
   level.views.forEach((v) => { v.onEnter.forEach((r) => { c(r.when); a(r.then); }); v.layers.forEach((l) => l.states.forEach((s) => c(s.when))); v.hotspots.forEach((h) => { c(h.visibleWhen); h.rules.forEach((r) => { c(r.when); a(r.then); }); }); });
   return [...out].filter(Boolean).sort();
 }

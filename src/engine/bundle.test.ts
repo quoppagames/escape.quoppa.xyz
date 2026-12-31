@@ -36,5 +36,10 @@ describe('bundles', () => {
     expect(size(turn.image)).toBeGreaterThan(2000); expect(size(rub.image)).toBeGreaterThan(size(rub.under)); expect(size(rub.under)).toBeGreaterThan(500);
     expect([tune.sound, tell.steps[0].image, tell.steps[0].focus]).toEqual([undefined, undefined, undefined]);
   });
+  it('leaves pictures and sounds that nobody has out of the extras', () => {
+    const { level } = createBlankRoom(); level.views[0].onEnter = [{ id: 'r', when: [], then: [{ type: 'dread', sound: 'a.mp3', seconds: 6 }] }];
+    const r = importJson(JSON.stringify({ ...level, victory: { report: { pages: [{ id: 'p', heading: 'P', text: 'P', image: 'b.webp' }] } } })).level;
+    expect([r.views[0].onEnter[0].then[0], r.victory.report!.pages[0].image]).toEqual([{ type: 'dread', seconds: 6 }, undefined]);
+  });
   it('puts the full schema in the prompt', () => { const p = buildAiPrompt('A lighthouse'); expect(p).toContain('A lighthouse'); expect(p).toContain('explicitSolutionText'); });
 });

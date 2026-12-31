@@ -13,3 +13,11 @@ export function SpiralSheet({ children, rule = 31, small, lines = true, classNam
     </div>
   );
 }
+
+/** A photograph held on with two bits of tape. */
+export const Taped = ({ src, className = '', tilt = -1.4 }: { src: string; className?: string; tilt?: number }) => (
+  <span className={`relative block ${className}`} style={{ rotate: `${tilt}deg` }}>
+    <img src={src} alt="" className="size-full border-[5px] border-[#f4efe2] object-cover shadow-[0_6px_14px_-4px_rgb(40_25_10/.65)] sepia-[.18]" />
+    <i aria-hidden className="tape -top-2 -left-4 -rotate-[38deg]" /><i aria-hidden className="tape -top-2 -right-4 rotate-[36deg]" />
+  </span>
+);
