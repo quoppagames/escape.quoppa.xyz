@@ -353,6 +353,8 @@ export function RoomInspector() {
             <div key={p.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
               <Field label={`Page ${i + 1}`}><Text value={p.heading} maxLength={80} onChange={(v) => set((x) => { x.heading = v; }, 'h')} /></Field>
               <Field label="Text on the page"><Text area rows={4} value={p.text} maxLength={2000} onChange={(v) => set((x) => { x.text = v; }, 'x')} /></Field>
+              <ConditionList empty="Always in the report" value={p.when} onChange={(c) => set((x) => { x.when = c; }, 'w')} />
+              {p.image ? <ImageField label="Picture" src={p.image} onChange={(s) => set((x) => { x.image = s; }, 'i')} /> : <UploadButton compact kind="image" label="Add a picture" onUploaded={(s) => set((x) => { x.image = s; }, 'i')} />}
               <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { const r = l.victory.report!; r.pages.splice(i, 1); if (!r.pages.length) delete l.victory.report; })}>Remove page</button>
             </div>); })}
         </div>}

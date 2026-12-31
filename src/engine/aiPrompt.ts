@@ -46,7 +46,7 @@ DESIGN RULES
 - Include at least one combination of two items and at least three of the twelve puzzle types.
 - One hotspot must end the game with {"type":"winGame"}.
 - tasks is a checklist for each place: { id, text, viewIds, when, done }. A line is listed in viewIds once "when" passes and ticks itself off once "done" passes. Say what to do there in plain words, without giving the answer away.
-- Notes can be written on torn spiral notebook pages with "paper": "spiral" and an "ink". Placing puzzles take the same "paper". journal.look can be "casefile" for a mystery.
+- Notes can be written on torn spiral notebook pages with "paper": "spiral" and an "ink". Placing puzzles take the same "paper". journal.look can be "casefile" for a mystery. It can also show journal.story: what the player knows so far, in short parts of { id, when, text }.
 - Write one hint per step, in order. viewIds says where the step is done. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
 - Leave out audio unless you were given files. ambience entries may carry notIn: ids of rooms where they are silent.
 - Write short, concrete lines with a dry sense of humour. Avoid purple prose.

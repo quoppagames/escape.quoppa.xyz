@@ -5,6 +5,7 @@ import { useGameStore } from '../store/useGameStore';
 import type { Clue, Person } from '../types/level.schema';
 import { ask } from '../ui/Ask';
 import { AddButton, DeleteButton, Field, ImageField, Section, Select, Text, UploadButton } from './controls';
+import { ConditionList } from './Logic';
 import { ListRow } from './SceneTab';
 
 const useJournal = () => useGameStore((s) => s.level!).journal;
@@ -26,7 +27,7 @@ export function JournalList() {
 }
 
 export function JournalInspector() {
-  const { people, clues } = useJournal(), { selection, select, edit } = useEditorStore();
+  const { people, clues, look, story } = useJournal(), { selection, select, edit } = useEditorStore();
   const clue = selection?.kind === 'clue' && clues.find((c) => c.id === selection.id), person = selection?.kind === 'person' && people.find((p) => p.id === selection.id);
   if (clue) {
     const set = (fn: (c: Clue) => void, k?: string) => edit((l) => { const c = l.journal.clues.find((x) => x.id === clue.id); if (c) fn(c); }, k && `${clue.id}-${k}`);
@@ -59,5 +60,22 @@ export function JournalInspector() {
       </>
     );
   }
-  return <p className="p-6 text-center text-[13px] text-mist">Choose a clue or a person to edit them.</p>;
+  return (
+    <>
+      <Section title="Journal"><div className="space-y-3">
+        <p className="text-[13px] text-mist">Choose a clue or a person to edit them.</p>
+        <Field label="It looks like"><Select value={look} options={[['notebook', 'An old notebook'], ['casefile', 'A case file']]} onChange={(v) => edit((l) => { l.journal.look = v; })} /></Field>
+      </div></Section>
+      <Section title="The story so far" action={<AddButton label="Part" onClick={() => edit((l) => { l.journal.look = 'casefile'; l.journal.story.push({ id: uniqueId('part', story.map((x) => x.id)), when: [], text: 'What the player knows by now.' }); })} />}>
+        <p className="mb-2 text-[13px] text-mist">What the player knows, in plain words. Each part is written down once its conditions pass. A case file shows it, and an old notebook does not.</p>
+        <div className="space-y-3">{story.map((x, i) => (
+          <div key={x.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
+            <Field label={`Part ${i + 1}`}><Text area rows={3} value={x.text} maxLength={500} onChange={(v) => edit((l) => { l.journal.story[i].text = v || ' '; }, `story-${i}`)} /></Field>
+            <ConditionList empty="Known from the start" value={x.when} onChange={(c) => edit((l) => { l.journal.story[i].when = c; }, `story-${i}-w`)} />
+            <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.journal.story.splice(i, 1); })}>Remove part</button>
+          </div>
+        ))}</div>
+      </Section>
+    </>
+  );
 }
