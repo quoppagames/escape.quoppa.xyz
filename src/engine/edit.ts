@@ -28,6 +28,7 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
   level.tasks.forEach((t) => (t.viewIds = t.viewIds.filter((v) => views.has(v))));
   level.journal.story = level.journal.story.filter((x) => x.when.every(alive));
   level.tasks = level.tasks.filter((t) => t.viewIds.length && [...t.when, ...t.done].every(alive));
+  level.showcase = level.showcase.filter((s) => views.has(s.viewId));
   level.journal.people.forEach((p) => (p.later = p.later.filter((x) => x.when.every(alive))));
   level.victory.endings = level.victory.endings.filter((e) => e.when.every(alive));
   level.victory.report?.pages.forEach((p) => (p.when = p.when.filter(alive)));
