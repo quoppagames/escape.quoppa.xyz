@@ -167,15 +167,15 @@ For your points to count, register for SWoC with the same GitHub username that o
 
 Once you are assigned, open a pull request within:
 
-| Level | Time |
-| --- | --- |
-| Beginner | 3 days |
-| Intermediate | 5 days |
-| Advanced | 7 days |
+| Level | Time | If you tell us why you're late |
+| --- | --- | --- |
+| Beginner | 3 days | up to 7 days in total |
+| Intermediate | 5 days | up to 7 days in total |
+| Advanced | 7 days | up to 10 days in total |
 
 A draft pull request is fine. Once it is open, take the time you need to finish the room well.
 
-Running late? Tell us why in a comment on the brief, and you can have up to 7 days in total. After that we unassign you, so that others can see who is active. You are welcome to ask again.
+Running late? Tell us why in a comment on the brief, and you get the longer time. After that we unassign you, so that others can see who is active. You are welcome to ask again.
 
 These are this project's own rules, not SWoC-wide ones.
 
