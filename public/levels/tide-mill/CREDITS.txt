@@ -1,0 +1,27 @@
+The Tide Mill, by Sohail Mulla
+
+Every image in this room was drawn as vector art for this project, by the
+contributor, with an AI coding agent (Claude, via Instinct). The drawings are
+released under CC0.
+
+My own work, released under CC0:
+ assets/images/bench-drawer.svg
+ assets/images/bench.svg
+ assets/images/crank.svg
+ assets/images/ledger.svg
+ assets/images/loft-near.svg
+ assets/images/loft.svg
+ assets/images/mill-near.svg
+ assets/images/mill-room.svg
+ assets/images/oil.svg
+ assets/images/oiled-crank.svg
+ assets/images/sluice-high.svg
+ assets/images/sluice-near.svg
+ assets/images/sluice.svg
+ assets/images/stones.svg
+ assets/images/wheel-case.svg
+ assets/images/wheel-turning.svg
+ assets/images/wheel.svg
+
+No third-party art, fonts or sound is used. All lettering is drawn with the
+system serif family in SVG text elements.

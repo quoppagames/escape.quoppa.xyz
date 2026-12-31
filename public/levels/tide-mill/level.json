@@ -1,0 +1,1191 @@
+{
+  "schemaVersion": 1,
+  "id": "tide-mill",
+  "title": "The Tide Mill",
+  "subtitle": "The wheel has not turned in three tides",
+  "description": "A tide mill at dusk, its wheel stopped and its door counterweighted shut. The miller is gone. The ledger, the oil can and the sluice are still here.",
+  "author": "Sohail Mulla",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/mill-room.svg",
+  "startView": "mill-floor",
+  "intro": "You came down the lane to buy flour and found the mill silent. The door will not move: it hangs on the weight of the wheel, and the wheel is dry. Somewhere above you the tide is still coming in.",
+  "contentNote": "No flashing images, no sudden sounds. One dim room and a lot of water.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "crank_taken": false,
+    "oil_taken": false,
+    "crank_oiled": false,
+    "gate_oiled": false,
+    "wheel_turning": false,
+    "plate_read": false,
+    "stones_set": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "crank",
+      "name": "Iron crank",
+      "description": "A square-socketed crank handle, wet with oil.",
+      "icon": "assets/images/crank.svg",
+      "lore": "Every gate on the marsh has a socket like this, and every socket has lost its crank."
+    },
+    {
+      "id": "oil",
+      "name": "Oil can",
+      "description": "A green can of lamp oil, nearly full.",
+      "icon": "assets/images/oil.svg",
+      "lore": "The miller's note says the gate wants oil, not strength."
+    },
+    {
+      "id": "oiled-crank",
+      "name": "Oiled crank",
+      "description": "The crank handle, greased at the socket and the screw.",
+      "icon": "assets/images/oiled-crank.svg",
+      "lore": "It turns easily now, the way it was meant to."
+    }
+  ],
+  "combinations": [
+    {
+      "id": "oil-the-crank",
+      "ingredients": [
+        "crank",
+        "oil"
+      ],
+      "result": "oiled-crank",
+      "text": "You work oil into the socket and along the square shank until it turns smoothly.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "crank_oiled",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "oiled-crank-clue"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "drawer",
+      "type": "clutter",
+      "title": "The bench drawer",
+      "image": "assets/images/bench-drawer.svg",
+      "prompt": "Clear the drawer. One thing in here will turn a seized screw.",
+      "targets": [
+        {
+          "id": "rag",
+          "label": "Oily rag",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 62
+            },
+            {
+              "x": 26,
+              "y": 58
+            },
+            {
+              "x": 30,
+              "y": 72
+            },
+            {
+              "x": 14,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "id": "twine",
+          "label": "Ball of twine",
+          "polygon": [
+            {
+              "x": 32,
+              "y": 66
+            },
+            {
+              "x": 42,
+              "y": 66
+            },
+            {
+              "x": 42,
+              "y": 76
+            },
+            {
+              "x": 32,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "id": "screwdriver",
+          "label": "Screwdriver",
+          "polygon": [
+            {
+              "x": 18,
+              "y": 36
+            },
+            {
+              "x": 40,
+              "y": 40
+            },
+            {
+              "x": 40,
+              "y": 46
+            },
+            {
+              "x": 18,
+              "y": 42
+            }
+          ]
+        },
+        {
+          "id": "crank",
+          "label": "Iron crank handle",
+          "polygon": [
+            {
+              "x": 57,
+              "y": 55
+            },
+            {
+              "x": 76,
+              "y": 62
+            },
+            {
+              "x": 74,
+              "y": 70
+            },
+            {
+              "x": 55,
+              "y": 63
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "crank"
+        },
+        {
+          "type": "setFlag",
+          "flag": "crank_taken",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "An iron crank handle, square at the socket. It has been used hard and put away wet."
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "note",
+      "title": "The miller's ledger",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Tide book, October",
+          "body": "The tide comes up the channel twice a day and fills the pond behind the gate. When the pond is full, the gate is opened and the wheel does the work of ten men for four hours.\n\nRule of the house: never let the pond run below two fingers, or the wheel sucks air and the bearings scream."
+        },
+        {
+          "heading": "On the gate",
+          "body": "Three gates feed the pond. The hatch gives five fingers, the spill takes three, and the feed above the walk adds two.\n\nThe gate screw wants oil, not strength. Every winter I say I will oil it in autumn, and every winter I forget until the ice comes."
+        },
+        {
+          "heading": "On the stones",
+          "body": "The gap is set by three rings, and the millwright stamps the setting into the hub plate so no one has to guess it twice.\n\nWhen the water stands at its mark, that mark is the last figure of the door. The door answers to the mill, not to me."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "ledger-gates"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Hatch five, spill three, feed two. And the gate wants oil, not strength."
+        }
+      ]
+    },
+    {
+      "id": "sluice",
+      "type": "sluice",
+      "title": "The sluice gate",
+      "prompt": "Turn the gates until the pond stands at its mark. The ledger keeps the numbers.",
+      "start": 2,
+      "max": 12,
+      "goal": 9,
+      "gates": [
+        {
+          "id": "hatch",
+          "label": "The hatch",
+          "glyph": "▲",
+          "change": 5
+        },
+        {
+          "id": "spill",
+          "label": "The spill",
+          "glyph": "▼",
+          "change": -3
+        },
+        {
+          "id": "feed",
+          "label": "The feed",
+          "glyph": "◆",
+          "change": 2
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "wheel_turning",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "water-mark"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Nine fingers at the sill. The gate takes the weight, and somewhere above you the wheel begins to turn."
+        }
+      ]
+    },
+    {
+      "id": "stones",
+      "type": "dial",
+      "title": "The gap rings",
+      "prompt": "Three rings, stamped once by the millwright. Set them as the plate says.",
+      "rings": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        [
+          "◆",
+          "▲",
+          "●",
+          "■",
+          "✦",
+          "◐",
+          "✚",
+          "◇"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      ],
+      "solution": [
+        "4",
+        "✦",
+        "2"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "stones_set",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "door-code"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The rings drop into their worn notches: four, the star, two. The last figure is the one the water keeps."
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "type": "keypad",
+      "title": "The mill door",
+      "mode": "numeric",
+      "finish": "brass",
+      "prompt": "Four figures. The plate gives three, the water gives the last.",
+      "solution": "4729",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "mill-floor",
+      "name": "The mill floor",
+      "kind": "room",
+      "nav": {
+        "left": "loft",
+        "right": "sluice-walk"
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Mill interior",
+          "depth": "background",
+          "src": "assets/images/mill-room.svg",
+          "parallax": 6
+        },
+        {
+          "id": "wheel",
+          "name": "The great wheel",
+          "depth": "midground",
+          "src": "assets/images/wheel.svg",
+          "rect": {
+            "x": 50,
+            "y": 6,
+            "w": 46,
+            "h": 82
+          },
+          "parallax": 14,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wheel_turning",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/wheel-turning.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Foreground",
+          "depth": "foreground",
+          "src": "assets/images/mill-near.svg",
+          "parallax": 26
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-door",
+          "label": "The counterweighted door",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 52
+            },
+            {
+              "x": 57,
+              "y": 52
+            },
+            {
+              "x": 57,
+              "y": 82
+            },
+            {
+              "x": 40,
+              "y": 82
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "door-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door stands open. The lane outside smells of wet rope."
+                }
+              ]
+            },
+            {
+              "id": "door-locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "door"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-ledger",
+          "label": "A book nailed to the post",
+          "polygon": [
+            {
+              "x": 26,
+              "y": 34
+            },
+            {
+              "x": 34,
+              "y": 34
+            },
+            {
+              "x": 34,
+              "y": 50
+            },
+            {
+              "x": 26,
+              "y": 50
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "ledger-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ledger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bench",
+          "label": "The workbench",
+          "polygon": [
+            {
+              "x": 62,
+              "y": 63
+            },
+            {
+              "x": 96,
+              "y": 63
+            },
+            {
+              "x": 96,
+              "y": 82
+            },
+            {
+              "x": 62,
+              "y": 82
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "bench-in",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "bench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-wheel-hub",
+          "label": "The wheel hub",
+          "polygon": [
+            {
+              "x": 78,
+              "y": 24
+            },
+            {
+              "x": 96,
+              "y": 24
+            },
+            {
+              "x": 96,
+              "y": 62
+            },
+            {
+              "x": 78,
+              "y": 62
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "wheel-in",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "wheel-case"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-arch",
+          "label": "The loft ladder",
+          "polygon": [
+            {
+              "x": 15,
+              "y": 58
+            },
+            {
+              "x": 34,
+              "y": 58
+            },
+            {
+              "x": 34,
+              "y": 82
+            },
+            {
+              "x": 15,
+              "y": 82
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "to-loft",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "loft"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loft",
+      "name": "The grain loft",
+      "kind": "room",
+      "nav": {
+        "back": "mill-floor"
+      },
+      "layers": [
+        {
+          "id": "loft",
+          "name": "Loft",
+          "depth": "background",
+          "src": "assets/images/loft.svg",
+          "parallax": 6
+        },
+        {
+          "id": "near",
+          "name": "Foreground",
+          "depth": "foreground",
+          "src": "assets/images/loft-near.svg",
+          "parallax": 24
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-oil",
+          "label": "A green oil can",
+          "polygon": [
+            {
+              "x": 63,
+              "y": 38
+            },
+            {
+              "x": 70,
+              "y": 38
+            },
+            {
+              "x": 70,
+              "y": 49
+            },
+            {
+              "x": 63,
+              "y": 49
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "notHasItem",
+              "itemId": "oil"
+            }
+          ],
+          "rules": [
+            {
+              "id": "take-oil",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "oil"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "oil_taken",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Lamp oil, thick as honey. The miller kept it for the gate, not the lamps."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-stones",
+          "label": "The gap-setting plate",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 37
+            },
+            {
+              "x": 81,
+              "y": 37
+            },
+            {
+              "x": 81,
+              "y": 50
+            },
+            {
+              "x": 68,
+              "y": 50
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "stones-in",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "stones"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sluice-walk",
+      "name": "The sluice walk",
+      "kind": "room",
+      "nav": {
+        "back": "mill-floor"
+      },
+      "layers": [
+        {
+          "id": "sluice",
+          "name": "The sluice",
+          "depth": "background",
+          "src": "assets/images/sluice.svg",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wheel_turning",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/sluice-high.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Foreground",
+          "depth": "foreground",
+          "src": "assets/images/sluice-near.svg",
+          "parallax": 22
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-gate",
+          "label": "The sluice gate",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 40
+            },
+            {
+              "x": 62,
+              "y": 40
+            },
+            {
+              "x": 62,
+              "y": 76
+            },
+            {
+              "x": 38,
+              "y": 76
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "gate-running",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wheel_turning",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Water roars through the open gate and the wheel answers it, slow and certain."
+                }
+              ]
+            },
+            {
+              "id": "gate-oiled",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "oiled-crank"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "gate_oiled",
+                  "value": true
+                },
+                {
+                  "type": "consumeItem",
+                  "itemId": "oiled-crank"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The crank bites. The gate rises an inch, then gives."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "sluice"
+                }
+              ]
+            },
+            {
+              "id": "gate-seized",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "crank"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The crank fits, but the gate screw will not turn. Something in the thread has seized."
+                }
+              ]
+            },
+            {
+              "id": "gate-bare",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A square socket for a crank, and no crank in it. The gate has not moved in years."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "The workbench",
+      "kind": "closeup",
+      "parentId": "mill-floor",
+      "layers": [
+        {
+          "id": "bench",
+          "name": "Bench",
+          "depth": "background",
+          "src": "assets/images/bench.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-drawer",
+          "label": "The bench drawer",
+          "polygon": [
+            {
+              "x": 39,
+              "y": 66
+            },
+            {
+              "x": 67,
+              "y": 66
+            },
+            {
+              "x": 67,
+              "y": 88
+            },
+            {
+              "x": 39,
+              "y": 88
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "drawer-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "crank_taken",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Empty now, but for a rag and a ball of twine."
+                }
+              ]
+            },
+            {
+              "id": "drawer-shut",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "drawer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "name": "The miller's ledger",
+      "kind": "closeup",
+      "parentId": "mill-floor",
+      "layers": [
+        {
+          "id": "ledger",
+          "name": "Ledger",
+          "depth": "background",
+          "src": "assets/images/ledger.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-ledger-read",
+          "label": "Read the ledger",
+          "polygon": [
+            {
+              "x": 20,
+              "y": 60
+            },
+            {
+              "x": 78,
+              "y": 60
+            },
+            {
+              "x": 78,
+              "y": 88
+            },
+            {
+              "x": 20,
+              "y": 88
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "read-ledger",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ledger"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wheel-case",
+      "name": "The wheel hub",
+      "kind": "closeup",
+      "parentId": "mill-floor",
+      "layers": [
+        {
+          "id": "case",
+          "name": "Hub",
+          "depth": "background",
+          "src": "assets/images/wheel-case.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-plate",
+          "label": "A brass plate on the hub",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 39
+            },
+            {
+              "x": 64,
+              "y": 39
+            },
+            {
+              "x": 64,
+              "y": 63
+            },
+            {
+              "x": 36,
+              "y": 63
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "plate-clean",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wheel_turning",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "plate_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Gap 4 · 7 · 2, stamped by the millwright who hung this wheel."
+                }
+              ]
+            },
+            {
+              "id": "plate-read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wheel_turning",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "plate_read",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "plate-marks"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The turning wheel wipes the silt away. Stamped in the brass: gap 4 · 7 · 2."
+                }
+              ]
+            },
+            {
+              "id": "plate-silt",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The plate is under a finger of silt. The wheel has not turned to wipe it clean."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stones",
+      "name": "The millstones",
+      "kind": "closeup",
+      "parentId": "loft",
+      "layers": [
+        {
+          "id": "stones",
+          "name": "Millstones",
+          "depth": "background",
+          "src": "assets/images/stones.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-stones-dial",
+          "label": "The gap rings",
+          "polygon": [
+            {
+              "x": 30,
+              "y": 22
+            },
+            {
+              "x": 70,
+              "y": 22
+            },
+            {
+              "x": 70,
+              "y": 78
+            },
+            {
+              "x": 30,
+              "y": 78
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "stones-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "stones_set",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The rings sit where the millwright left them: 4, 7, 2."
+                }
+              ]
+            },
+            {
+              "id": "stones-turn",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "stones"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-drawer",
+      "requiredFlagNotSet": "crank_taken",
+      "nudgeText": "There is a workbench under the window. Drawers are for opening.",
+      "explicitSolutionText": "Open the bench (click the workbench on the mill floor), then open the drawer and clear it. The iron crank handle is in the drawer."
+    },
+    {
+      "id": "hint-oil",
+      "requiredFlagNotSet": "crank_oiled",
+      "nudgeText": "The gate screw will not turn. What does a dry screw want?",
+      "explicitSolutionText": "Go up the ladder to the loft and take the green oil can from the shelf. Then open your bag, pick the crank and the oil can, and combine them."
+    },
+    {
+      "id": "hint-gate",
+      "requiredFlagNotSet": "gate_oiled",
+      "nudgeText": "The socket on the gate is square. You have something square.",
+      "explicitSolutionText": "With the oiled crank in your bag, go right to the sluice walk and click the sluice gate. That opens the water puzzle."
+    },
+    {
+      "id": "hint-water",
+      "requiredFlagNotSet": "wheel_turning",
+      "nudgeText": "The ledger keeps the numbers for the gates.",
+      "explicitSolutionText": "Hatch gives five, spill takes three, feed adds two, and the pond must reach nine. From two: hatch, hatch, spill (2+5+5-3 = 9)."
+    },
+    {
+      "id": "hint-plate",
+      "requiredFlagNotSet": "plate_read",
+      "nudgeText": "The plate on the hub is under silt. What wipes silt off?",
+      "explicitSolutionText": "Once the wheel is turning, click the hub on the mill floor and read the brass plate: gap 4 · 7 · 2."
+    },
+    {
+      "id": "hint-stones",
+      "requiredFlagNotSet": "stones_set",
+      "nudgeText": "Three rings on the millstones, and three figures on the plate.",
+      "explicitSolutionText": "In the loft, click the gap-setting plate and set the rings to 4, then the star, then 2."
+    },
+    {
+      "id": "hint-door",
+      "requiredFlagNotSet": "door_open",
+      "nudgeText": "The door wants four figures. The plate gave three. What did the water give?",
+      "explicitSolutionText": "The door code is 4729: 4 and 7 and 2 from the hub plate, then 9, the height the water stood at."
+    }
+  ],
+  "journal": {
+    "people": [],
+    "clues": [
+      {
+        "id": "ledger-gates",
+        "title": "The three gates",
+        "text": "Hatch five, spill three, feed two. The pond must never fall below two fingers."
+      },
+      {
+        "id": "plate-marks",
+        "title": "The hub plate",
+        "text": "Stamped in brass: gap 4 · 7 · 2."
+      },
+      {
+        "id": "water-mark",
+        "title": "The mark at the sill",
+        "text": "The pond stood at nine fingers when the wheel took the water."
+      },
+      {
+        "id": "door-code",
+        "title": "The door figures",
+        "text": "Four, star, two from the rings — and the water's own figure to finish it."
+      },
+      {
+        "id": "oiled-crank-clue",
+        "title": "Oil, not strength",
+        "text": "The gate screw was never seized. It was dry."
+      }
+    ]
+  },
+  "victory": {
+    "title": "Out on the lane",
+    "text": "The door lifts on its counterweight and the mill fills with the sound of water doing work again. Behind you the wheel turns, and the lane outside smells of wet rope and flour.",
+    "toBeContinued": false,
+    "endings": []
+  }
+}
