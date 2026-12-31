@@ -82,14 +82,14 @@
     "clues": [
       {
         "id": "clue-journal-seeds",
-        "title": "Germination Tray Order",
-        "text": "Bay I (North Glass): Glacier Snowdrop. Bay II: Copper Fern. Bay III (Copper Channel): Nightshade Moss. Bay IV (Brass Lamp): Solaris Orchid. Winter Briar does not belong in the tray.",
+        "title": "Germination Tray Rules",
+        "text": "Keep Winter Briar out. Glacier Snowdrop belongs at the frosty glass edge, farthest from the lamp. Solaris Orchid must sit two bays away from Copper Fern.",
         "personId": "eleanor-ashworth"
       },
       {
         "id": "clue-journal-boiler",
         "title": "Boiler Safety Code Clues",
-        "text": "Four digits left to right: (1) arched window bays, (2) tally on the brass thermometer, (3) raised brass rings on the cistern pipe, (4) petals of the Solaris key-bow.",
+        "text": "Four digits left to right: (1) arched window bays, (2) tally scratches on the brass thermometer, (3) raised brass rings on the cistern pipe, (4) petals of the Solaris key-bow.",
         "personId": "eleanor-ashworth"
       },
       {
@@ -100,7 +100,7 @@
       {
         "id": "clue-thermometer",
         "title": "Wall Thermometer Tally",
-        "text": "Scratched into the brass rim beside the stuck mercury needle: 7 winters since the last fire."
+        "text": "Tally scratches are etched into the lower face of the brass wall thermometer—one mark for every winter since the last fire."
       },
       {
         "id": "clue-pipe-rings",
@@ -115,7 +115,7 @@
       {
         "id": "clue-slate-frozen",
         "title": "Frosted Potting Slate",
-        "text": "Top chalk line reads: 'Sluice Target = Window Bays + Solaris Petals. Wait for the thaw.' Frost hides the rest."
+        "text": "Top chalk line reads: 'Exit Lock (4 digits) = [Window Bays × 6] | [Living Orchid Petals × 3]. Wait for the thaw.'"
       },
       {
         "id": "clue-chamber-frozen",
@@ -125,22 +125,22 @@
       {
         "id": "clue-orchid-bloom",
         "title": "Blooming Solaris Orchid",
-        "text": "In the warm sunlight, the Solaris Orchid opened into 5 radiant golden petals."
+        "text": "In the warm sunlight, the Solaris Orchid opened into 5 radiant golden petals above 3 emerald leaves. Plaque: 'Count my living petals for the exit lock's second half.'"
       },
       {
         "id": "clue-window-etching",
         "title": "Sunlit Window Etching",
-        "text": "With the frost melted, etched lines on the 4 arched bays clarify: 'Four bays of winter + living Solaris petals (5) = Sluice Target (9).'"
+        "text": "With the frost melted, etched lines on the 4 arched bays read: 'Four bays of winter, six sun-panes in each arch—take their product for the exit lock's first half.'"
       },
       {
         "id": "clue-slate-thawed",
         "title": "Cleared Potting Slate",
-        "text": "Target = 9 steps of 12. Start at 2, and use the Overflow Drain (-2) so you do not overshoot."
+        "text": "Exit Lock (4 digits): First two digits = Window Bays × 6. Last two digits = Living Solaris Orchid Petals × 3."
       },
       {
         "id": "clue-chamber-thawed",
         "title": "Thawed Cistern Plaque",
-        "text": "Cistern Capacity: 12. Winter Base: 2. Bring the water column to 9 to retract the exit bolt."
+        "text": "Cistern Capacity: 12. Winter Base: 2. Bring pressure to 8 to power the Conservatory Exit Lock."
       }
     ]
   },
@@ -170,17 +170,17 @@
       "pages": [
         {
           "heading": "Winter Germination Notes",
-          "body": "My four-bay potting tray keeps every specimen in its proper microclimate, from the icy North Glass at the left to the Brass Lamp at the right:\n\n• The Glacier Snowdrop thrives at the far left, pressed against the cold North Glass.\n• The Copper Fern grows directly to the right of the Snowdrop.\n• The Nightshade Moss sits in the third bay, above the copper watering channel.\n• My Solaris Orchid belongs at the far right, closest to the warm Brass Lamp.\n\nKeep the Winter Briar out of the tray—its thorns choke the roots.",
+          "body": "My four-bay potting tray keeps every specimen in its proper microclimate, from the icy North Glass on the left to the warm Brass Lamp on the right:\n\n• Never pot the Winter Briar in the tray—its thorns choke neighboring roots.\n• The Glacier Snowdrop needs the coldest draft; plant it against the frosty glass edge, as far from the brass lamp as possible.\n• The Solaris Orchid is a sun-seeker and must sit two bays away from the Copper Fern.\n\nOther margin rules are pinned beside the tray itself.",
           "glyph": "lotus"
         },
         {
           "heading": "Restarting the Old Boiler",
-          "body": "To prevent an apprentice from scorching the conservatory, I split the boiler key in two—half inside the germination tray's hidden drawer, half down in the water chamber.\n\nThe brass thermostat keypad takes four digits, read left to right:\nI. The tall arched window bays across the main greenhouse back wall.\nII. The tally of winters scratched into the brass wall thermometer.\nIII. The raised brass pressure rings around the vertical cistern intake pipe.\nIV. The petals stamped onto the Solaris key bow inside my potting drawer.",
+          "body": "To prevent an apprentice from scorching the conservatory, I split the boiler key in two—half inside the germination tray's hidden drawer, half down in the water chamber.\n\nThe brass thermostat keypad takes four digits, read left to right:\nI. The tall arched window bays across the main greenhouse back wall.\nII. The tally scratches etched onto the face of the brass wall thermometer.\nIII. The raised brass pressure rings around the vertical cistern intake pipe.\nIV. The petals stamped onto the Solaris key bow inside my potting drawer.",
           "glyph": "sun, key"
         },
         {
           "heading": "When Winter Ends",
-          "body": "I sealed the glasshouse in ice so the Solaris Orchid would endure until spring. Before the boiler wakes, the etched windows and potting slate keep their secrets under rime.\n\nOnce warmth returns, look again at what seemed barren: the dormant bud will declare its living petals, the clear glass will reveal my sum, and the cistern's winter mark will start the water flowing.\n\n— Eleanor Ashworth",
+          "body": "I sealed the glasshouse in ice to preserve the Solaris Orchid while I journeyed south for a blight-resistant graft. Before the boiler wakes, the etched windows and potting slate keep their secrets under rime.\n\nOnce warmth returns, power the hydraulic sluice and combine what the clear windows and living orchid reveal to unseal the exit lock.\n\n— Eleanor Ashworth",
           "glyph": "moon"
         }
       ]
@@ -195,11 +195,9 @@
       "bigPictures": true,
       "wrongText": "The drawer latch stays stubbornly shut.",
       "notes": [
-        "Glacier Snowdrop presses against the icy North Glass on the far left.",
-        "Copper Fern grows directly beside the Snowdrop.",
-        "Nightshade Moss sits over the copper channel in Bay III.",
-        "Solaris Orchid belongs closest to the warm Brass Lamp.",
-        "Leave the invasive Winter Briar off the tray."
+        "The Copper Fern cannot stand beside the Brass Lamp.",
+        "Nightshade Moss thrives above the copper channel between its neighbors.",
+        "Check Eleanor's journal for which specimen belongs at the icy glass and which two must stay two bays apart."
       ],
       "pieces": [
         {
@@ -307,10 +305,10 @@
       "id": "water-sluice",
       "type": "sluice",
       "title": "Conservatory Hydraulic Sluice",
-      "prompt": "Balance the cistern from its winter mark (2) to the spring target revealed by the clear windows and blooming Solaris Orchid.",
+      "prompt": "Balance the cistern from its winter mark (2) to step 8 to pressurize the Conservatory Exit Lock.",
       "start": 2,
       "max": 12,
-      "goal": 9,
+      "goal": 8,
       "gates": [
         {
           "id": "sun-inlet",
@@ -344,7 +342,35 @@
         },
         {
           "type": "showDialogue",
-          "text": "Water settles smoothly at step 9 of 12! A deep hydraulic click echoes from the arched Conservatory Exit Door."
+          "text": "Water settles smoothly at step 8 of 12! Hydraulic pressure hums into the brass keypad on the arched Conservatory Exit Door."
+        }
+      ]
+    },
+    {
+      "id": "exit-keypad",
+      "type": "keypad",
+      "title": "Conservatory Exit Lock",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "2415",
+      "prompt": "Enter the 4-digit code (Windows half, then Orchid half), then press Enter.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "exit_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/door-unbolt.wav",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "The heavy brass bolt slides clear and the arched glass door swings open into crisp morning sunlight!"
+        },
+        {
+          "type": "winGame"
         }
       ]
     }
@@ -416,7 +442,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "The Solaris Orchid has bloomed inside the glass bell jar—five radiant golden petals! The brass plaque gleams warmly: 'Count my living petals (5) to measure the spring chamber.'"
+                  "text": "The Solaris Orchid has bloomed inside the glass bell jar—5 radiant golden petals above 3 emerald leaves! The brass plaque gleams warmly: 'Count my living petals for the exit lock's second half.'"
                 }
               ]
             },
@@ -465,7 +491,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "Morning sunlight floods through the 4 clear arched window bays, illuminating delicate glass etchings once hidden by frost: 'Four bays of winter + living Solaris petals (5) = the Sluice Target (9).'"
+                  "text": "Morning sunlight floods through the 4 clear arched window bays, illuminating delicate glass etchings once hidden by frost: 'Four bays of winter, six sun-panes in each arch—take their product for the exit lock's first half.'"
                 }
               ]
             },
@@ -510,7 +536,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The frost has melted from the brass dial, and the mercury rests comfortably in the warm green zone. Scratched into its rim: '7 winters since the last fire.'"
+                  "text": "The frost has melted from the brass dial, and the mercury rests comfortably in the warm green zone. Tally scratches on its lower face mark the winters since the last fire."
                 }
               ]
             },
@@ -524,7 +550,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "Icicles cling to the brass wall thermometer. Scratched beside the frozen needle is a tally: '7 winters since the last fire.'"
+                  "text": "Icicles cling to the brass wall thermometer. Deep tally scratches score its lower dial face—count them to know how many winters have passed since the last fire."
                 }
               ]
             }
@@ -750,7 +776,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "The frost has melted from the slate, revealing Eleanor's complete white-chalk note: 'Sluice Target = Window Bays (4) + Solaris Petals (5) = 9 of 12. Start at 2, and use the Overflow Drain (-2) so you do not overshoot.'"
+                  "text": "The frost has melted from the slate, revealing Eleanor's complete chalk note: 'Exit Lock (4 digits): First two digits = Window Bays × 6. Last two digits = Living Solaris Orchid Petals × 3.'"
                 }
               ]
             },
@@ -764,7 +790,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "Thick white frost covers the lower half of the slate tablet. Only the top chalk words are readable: 'Sluice Target = Window Bays + Solaris Petals. Wait for the thaw.'"
+                  "text": "Thick white frost covers the lower half of the slate tablet. Only the top chalk words are readable: 'Exit Lock (4 digits) = [Window Bays × 6] | [Living Orchid Petals × 3]. Wait for the thaw.'"
                 }
               ]
             }
@@ -970,7 +996,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The turquoise water column rests steady at step 9 of 12, keeping the conservatory exit bolt unlatched."
+                  "text": "The turquoise water column rests steady at step 8 of 12, keeping the Conservatory Exit Lock powered."
                 }
               ]
             },
@@ -1031,7 +1057,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "Clean of frost, the brass plaque reads: 'Cistern Capacity: 12 steps. Winter Base: 2 steps. Balance the valves to the Greenhouse Target (4 bays + Solaris petals) to unbolt the exit door.'"
+                  "text": "Clean of frost, the brass plaque reads: 'Cistern Capacity: 12 steps. Winter Base: 2 steps. Bring pressure to 8 to power the Conservatory Exit Lock.'"
                 }
               ]
             },
@@ -1069,27 +1095,29 @@
               "when": [
                 {
                   "type": "flagEquals",
+                  "flag": "exit_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "exit-open-keypad",
+              "when": [
+                {
+                  "type": "flagEquals",
                   "flag": "sluice_solved",
                   "value": true
                 }
               ],
               "then": [
                 {
-                  "type": "setFlag",
-                  "flag": "exit_open",
-                  "value": true
-                },
-                {
-                  "type": "playSound",
-                  "src": "assets/audio/door-unbolt.wav",
-                  "volume": 0.75
-                },
-                {
-                  "type": "showDialogue",
-                  "text": "The heavy brass bolt slides clear and the arched glass door swings open into crisp morning sunlight!"
-                },
-                {
-                  "type": "winGame"
+                  "type": "openPuzzle",
+                  "puzzleId": "exit-keypad"
                 }
               ]
             },
@@ -1105,7 +1133,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Sunlight warms the clear glass door, yet the hydraulic brass bolt still holds it shut. Balance the water chamber sluice to retract the bolt."
+                  "text": "Sunlight warms the clear glass door, yet the hydraulic exit lock has no pressure. Balance the water chamber sluice to power it."
                 }
               ]
             },
@@ -1136,8 +1164,8 @@
       "id": "hint-seeds",
       "requiredFlagNotSet": "seeds_arranged",
       "when": [],
-      "nudgeText": "Eleanor's journal describes where four winter seed packets belong in the germination tray—and warns against one invasive briar.",
-      "explicitSolutionText": "Click the Germination Seed Tray on the Potting Table. Place left to right: Bay I = Glacier Snowdrop, Bay II = Copper Fern, Bay III = Nightshade Moss, Bay IV = Solaris Orchid (leave Winter Briar off), then click Check."
+      "nudgeText": "Combine Eleanor's journal rules with the margin notes beside the germination tray—especially where the Snowdrop belongs and which plant cannot stand beside the lamp.",
+      "explicitSolutionText": "Click the Germination Seed Tray on the Potting Table. Snowdrop goes at Bay I (North Glass), Fern cannot stand by the lamp and must be 2 bays from Orchid so Fern = Bay II and Orchid = Bay IV, and Moss = Bay III (leave Winter Briar off)."
     },
     {
       "id": "hint-shaft",
@@ -1164,26 +1192,26 @@
       "id": "hint-boiler-code",
       "requiredFlagNotSet": "heating_restored",
       "when": [],
-      "nudgeText": "The four digits match Eleanor's four winter constants: arched window bays, thermometer tally, pipe pressure rings, and the petals on your key bow.",
-      "explicitSolutionText": "Inspect the 4 arched window bays (4), wall thermometer tally (7), cistern pipe rings (2), and 9-petaled Orchid Key Bow (9). Enter 4729 into the boiler keypad and press Enter."
+      "nudgeText": "The four digits match Eleanor's four winter constants: arched window bays, tally scratches on the thermometer dial, pipe pressure rings, and the petals on your key bow.",
+      "explicitSolutionText": "Count the 4 arched window bays (4), the 7 tally scratches on the brass thermometer (7), the 2 cistern pipe rings (2), and the 9 petals on the Orchid Key Bow (9). Enter 4729 into the boiler keypad and press Enter."
     },
     {
       "id": "hint-sluice",
       "requiredFlagNotSet": "sluice_solved",
       "when": [],
-      "nudgeText": "Now that the conservatory has thawed, inspect the blooming Solaris Orchid, the clear arched windows, and the cleared potting slate to find the cistern's spring target.",
-      "explicitSolutionText": "The 4 arched window bays plus the 5 golden petals of the bloomed Solaris Orchid equal 9. Open the Water Chamber sluice (starts at 2 of 12) and turn: Overflow Drain (-2 to 0), Root Cistern (+5 to 5), Sun Inlet (+4 to 9)."
+      "nudgeText": "Now that the conservatory has thawed, read the stone cistern plaque in the Water Chamber to see how much pressure the exit lock needs.",
+      "explicitSolutionText": "Open the Water Chamber sluice (starts at 2 of 12, target 8) and turn: Overflow Drain (-2 to 0), Sun Inlet (+4 to 4), Sun Inlet (+4 to 8)."
     },
     {
       "id": "hint-exit",
       "requiredFlagNotSet": "exit_open",
       "when": [],
-      "nudgeText": "The hydraulic bolt has drawn back from the conservatory door.",
-      "explicitSolutionText": "Click the arched Conservatory Exit Door on the right side of the Water Chamber to step outside and finish the room."
+      "nudgeText": "The Conservatory Exit Lock is powered. Check the thawed Potting Slate for how to combine the clear Arched Windows and the bloomed Solaris Orchid.",
+      "explicitSolutionText": "Windows half: 4 bays × 6 sun-panes = 24. Orchid half: 5 petals × 3 leaves = 15. Click the Conservatory Exit Door and enter 2415 on the brass keypad."
     }
   ],
   "victory": {
     "title": "Spring Returns",
-    "text": "You step through the sunlit conservatory archway into crisp winter air. Behind you, golden warmth shimmers behind clear glass—the Solaris Orchid gleams inside its bell jar, and Eleanor Ashworth's glasshouse breathes again at last."
+    "text": "You step through the sunlit conservatory archway into crisp winter air. Eleanor had sealed the glasshouse seven winters ago to keep the last Solaris Orchid dormant while she journeyed south for a blight-resistant graft, leaving the boiler split so only a careful botanist could wake it.\n\nThough she never returned from that winter journey, her life's work has finally bloomed—and the Ashworth glasshouse breathes again at last."
   }
 }
