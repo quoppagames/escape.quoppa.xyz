@@ -5,7 +5,7 @@
   "author": "Tanmay Godha",
   "difficulty": "easy",
   "estimatedMinutes": 7,
-  "cover": "assets/images/cover.png",
+  "cover": "assets/images/cover.webp",
   "startView": "rooftop",
   "flags": {
     "kite_puzzle_solved": false,
@@ -23,7 +23,7 @@
         {
           "id": "backdrop",
           "name": "Backdrop",
-          "src": "assets/images/rooftop.png",
+          "src": "assets/images/rooftop.webp",
           "depth": "background",
           "parallax": 0,
           "states": [
@@ -35,7 +35,7 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/sunset.png"
+              "src": "assets/images/sunset.webp"
             }
           ]
         }
@@ -204,7 +204,7 @@
         {
           "id": "backdrop",
           "name": "Backdrop",
-          "src": "assets/images/kites.png",
+          "src": "assets/images/kites.webp",
           "depth": "background",
           "parallax": 0,
           "states": []
@@ -308,7 +308,7 @@
         {
           "id": "backdrop",
           "name": "Backdrop",
-          "src": "assets/images/charkhi.png",
+          "src": "assets/images/charkhi.webp",
           "depth": "background",
           "parallax": 0,
           "states": []
@@ -424,7 +424,7 @@
     {
       "id": "key",
       "name": "Grandpa's Brass Key",
-      "icon": "assets/images/key.png",
+      "icon": "assets/images/key.webp",
       "description": "A brass key tied to a scrap of red kite string.",
       "lore": "Under a fleck of turquoise paint, Grandpa engraved three Hindi words in order. PATANG (kite) • DOR (string) • CHARKHI (reel)."
     }
@@ -627,7 +627,7 @@
           }
         ],
         "title": "The Golden Kite Flies Again!",
-        "image": "assets/images/cover.png",
+        "image": "assets/images/cover.webp",
         "text": "Behind the door, the golden kite rests against a tin of til ki gajak, Grandpa’s favourite sesame brittle. He takes the reel and nods. This time, you fly it. Across the lane someone shouts “Woh kaata!” as a rival kite breaks free. Yours catches the last light above Jaipur."
       }
     ]

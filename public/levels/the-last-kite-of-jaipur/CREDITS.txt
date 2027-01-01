@@ -2,12 +2,12 @@ The Last Kite of Jaipur
 Room by Tanmay Godha (@tanmaygodha25)
 
 Original room artwork generated for this project using OpenAI ChatGPT image generation
-  assets/images/cover.png
-  assets/images/rooftop.png
-  assets/images/sunset.png
-  assets/images/kites.png
-  assets/images/charkhi.png
-  assets/images/key.png
+  assets/images/cover.webp
+  assets/images/rooftop.webp
+  assets/images/sunset.webp
+  assets/images/kites.webp
+  assets/images/charkhi.webp
+  assets/images/key.webp
 
 ChatGPT and Codex assisted with story text, puzzle design, room assembly and testing.
 No custom audio files or third-party artwork are included.
