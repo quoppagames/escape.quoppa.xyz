@@ -1,0 +1,118 @@
+Where the Chair Was, by Kanneboinashivakumar
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story, the puzzles and
+the hints, and wrote the code that models and lights the 3D rooms, draws the flat pictures
+and makes the sounds. No image generator was used. No existing art, photographs, music,
+recordings, models or textures were used: everything here was made for this room.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+If you use this art or sound, please credit Kanneboinashivakumar. This is a friendly request,
+not a condition.
+
+Pictures: 3D renders. Every room, piece of furniture, wallpaper and wood grain was modelled
+in code and rendered with Blender (Cycles), https://www.blender.org
+  assets/images/back-stopped.webp
+  assets/images/back-turned.webp
+  assets/images/back.webp
+  assets/images/cellar-low.webp
+  assets/images/cellar-open.webp
+  assets/images/cellar.webp
+  assets/images/chapter-says.webp
+  assets/images/chapter-studs.webp
+  assets/images/chapter-tenth.webp
+  assets/images/cover.webp
+  assets/images/dining-laid.webp
+  assets/images/dining-two.webp
+  assets/images/dining.webp
+  assets/images/ending-nine.webp
+  assets/images/ending-warm.webp
+  assets/images/front-dawn.webp
+  assets/images/front-nokey.webp
+  assets/images/front.webp
+  assets/images/hester-open.webp
+  assets/images/hester-taken.webp
+  assets/images/hester.webp
+  assets/images/items/cellar-key.webp
+  assets/images/items/front-key.webp
+  assets/images/items/hester-pages.webp
+  assets/images/items/notebook.webp
+  assets/images/items/place-setting.webp
+  assets/images/items/round-mirror.webp
+  assets/images/items/white-cup.webp
+  assets/images/items/wren-key.webp
+  assets/images/items/wren-pages.webp
+  assets/images/kitchen-beside.webp
+  assets/images/kitchen-down.webp
+  assets/images/kitchen-hook.webp
+  assets/images/kitchen.webp
+  assets/images/landing-ajar.webp
+  assets/images/landing-beam.webp
+  assets/images/landing-five.webp
+  assets/images/landing-lit.webp
+  assets/images/landing.webp
+  assets/images/middle-gone.webp
+  assets/images/middle.webp
+  assets/images/moved-bed.webp
+  assets/images/moved-chair.webp
+  assets/images/moved-clock.webp
+  assets/images/moved-cup.webp
+  assets/images/moved-door.webp
+  assets/images/moved-key.webp
+  assets/images/moved-lamp.webp
+  assets/images/moved-pictures.webp
+  assets/images/moved-place.webp
+  assets/images/parlour-friend.webp
+  assets/images/parlour-turned.webp
+  assets/images/parlour.webp
+  assets/images/pictures-turned.webp
+  assets/images/pictures.webp
+  assets/images/stones-open.webp
+  assets/images/stones-taken.webp
+  assets/images/stones.webp
+  assets/images/workroom-pages.webp
+  assets/images/workroom.webp
+  assets/images/worktable.webp
+  assets/images/wren-down.webp
+  assets/images/wren-empty.webp
+  assets/images/wren-nokey.webp
+  assets/images/wren-open.webp
+  assets/images/wren.webp
+
+Pictures: a 3D render beside a pencil drawing made from our own render of the same cabinet
+  assets/images/china.webp
+
+Pictures: drawn as vector shapes in code, and saved as pictures. The lettering uses the
+fonts that come with the studio: Domestic Manners by Dustin Norlander (GPL), and Cinzel,
+EB Garamond and JetBrains Mono (SIL Open Font License). No font file is in this folder.
+  assets/images/braille-plate.webp
+  assets/images/house-book.webp
+  assets/images/house-strip.webp
+  assets/images/items/alphabet-card.webp
+  assets/images/items/house-book.webp
+  assets/images/lamp-wide.webp
+  assets/images/paper-box.webp
+  assets/images/people/ambrose.webp
+  assets/images/people/crispin.webp
+  assets/images/people/hester.webp
+  assets/images/people/pell.webp
+  assets/images/people/wren.webp
+  assets/images/plan.webp
+  assets/images/round-book.webp
+  assets/images/tune.webp
+
+Sound: made from sine waves and noise in code. The music is an original piece built on the
+six notes of the puzzle in the stone room.
+  assets/audio/china.mp3
+  assets/audio/door.mp3
+  assets/audio/key.mp3
+  assets/audio/latch.mp3
+  assets/audio/marsh.mp3
+  assets/audio/music.mp3
+  assets/audio/paper.mp3
+  assets/audio/phone.mp3
+  assets/audio/scrape.mp3
+  assets/audio/sheet.mp3
+  assets/audio/switch.mp3
+  assets/audio/water.mp3

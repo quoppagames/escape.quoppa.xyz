@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2d28b"/>
+      <stop offset="45%" stop-color="#bf8933"/>
+      <stop offset="100%" stop-color="#5c3d0f"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8b3bf"/>
+      <stop offset="50%" stop-color="#515a66"/>
+      <stop offset="100%" stop-color="#22272e"/>
+    </linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="4" dy="10" stdDeviation="8" flood-color="#050806" flood-opacity="0.78"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)" transform="translate(1410, 760) rotate(-38) scale(1.85)">
+    <rect x="-18" y="-58" width="36" height="60" rx="16" fill="url(#brass)" stroke="#382307" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-48" rx="11" ry="4.5" fill="#ffe8b0" opacity="0.5"/>
+    <rect x="-14" y="0" width="28" height="11" rx="3" fill="url(#brass)" stroke="#382307" stroke-width="2"/>
+    <path d="M-15 11h30l5 32h-40z" fill="url(#steel)" stroke="#181c22" stroke-width="2.5"/>
+    <circle cx="0" cy="29" r="7" fill="#131817" stroke="#8994a1" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+The Last Winter, by Vedant Pawale
+
+All scenes, illustrations, puzzle diagrams, and sound effects were created specifically for this room and are released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+AI Tools Used:
+- Google Gemini / Nano Banana (image generation & image editing tool in Antigravity):
+  Used to generate the three frozen Victorian conservatory base illustrations and the thawed potting table illustration, then refined/color-graded/composited into optimized WebP layers using Sharp and original SVG overlays.
+  No copyrighted game assets, characters, or third-party unlicensed images were used.
+
+Images (original & AI-assisted, released under CC0):
+  assets/images/main-greenhouse-frozen.webp
+  assets/images/main-greenhouse-thawed.webp
+  assets/images/potting-table-frozen.webp
+  assets/images/potting-table-thawed.webp
+  assets/images/water-chamber-frozen.webp
+  assets/images/water-chamber-thawed.webp
+  assets/images/water-chamber-exit-open.webp
+  assets/images/items/key-bow.svg
+  assets/images/items/key-shaft.svg
+  assets/images/items/boiler-key.svg
+  assets/images/puzzles/seed-tray-board.svg
+  assets/images/puzzles/pack-snowdrop.svg
+  assets/images/puzzles/pack-fern.svg
+  assets/images/puzzles/pack-moss.svg
+  assets/images/puzzles/pack-orchid.svg
+  assets/images/puzzles/pack-briar.svg
+
+Sound (original procedural synthesis via Node.js, released under CC0):
+  assets/audio/winter-wind.wav
+  assets/audio/boiler-wake.wav
+  assets/audio/water-flow.wav
+  assets/audio/door-unbolt.wav

@@ -1,0 +1,1852 @@
+{
+  "schemaVersion": 1,
+  "id": "the-last-exposure",
+  "title": "The Last Exposure",
+  "subtitle": "Two sittings. One sheet of silver paper.",
+  "author": "raunaksahahere",
+  "difficulty": "easy",
+  "estimatedMinutes": 5,
+  "cover": "assets/images/cover.svg",
+  "startView": "studio",
+  "description": "A wedding car waits outside a shuttered portrait studio. Find a missing negative and make one last print before the car pulls away.",
+  "intro": "A ribboned car pulls up outside. You promised Nell you’d collect her print on the way to the ceremony.\n\nThe studio is empty. The shop shutter has rolled down behind you. The only other way out is through the darkroom.\n\nOn the desk, an envelope with Nell’s name on it. Flat as a leaf.",
+  "flags": {
+    "order": false,
+    "line": false,
+    "gap": false,
+    "found": false,
+    "tools": false,
+    "loaded": false,
+    "recipe": false,
+    "fixed": false,
+    "packed": false,
+    "sealed": false,
+    "left": false,
+    "mounted": false,
+    "height": 4
+  },
+  "items": [
+    {
+      "id": "negative",
+      "name": "May negative",
+      "description": "A wedding veil, cut off halfway across the frame. The other half is clear.",
+      "lore": "A slip of glass is tucked behind the film. The edge reads 1938. Both have the same tiny registration holes.",
+      "icon": "assets/images/negative.svg"
+    }
+  ],
+  "journal": {
+    "clues": [
+      {
+        "id": "order",
+        "title": "An order for one print",
+        "text": "Nell, wedding morning. One print, two sitters. Return the old glass plate with the new film. No charge."
+      },
+      {
+        "id": "line",
+        "title": "Drying line",
+        "text": "11 May, 10 May, 9 May. Nell in a veil, then two tests from a glass plate dated 1938. The same flower pin at the temple."
+      },
+      {
+        "id": "gap",
+        "title": "The May box",
+        "text": "12–16 May, one per day. Second sleeve from the left missing. April runs 30, 29, 28, 27. The reprint drawer takes day then month, two digits each."
+      },
+      {
+        "id": "recipe",
+        "title": "Three baths",
+        "text": "Develop, stop, then fix for daylight. Moon follows star. Only the diamond bath makes the print safe in daylight."
+      },
+      {
+        "id": "packed",
+        "title": "The join",
+        "text": "A hairline of silver runs between two women in the same flower pin. On the back of the print, two dates twenty years apart."
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "order-card",
+      "title": "For Nell",
+      "type": "note",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "Lark Portraits   /   1958",
+          "body": "Wedding morning. Collect before the car leaves.\n\nOne print. Two sitters.\nReturn the old glass plate with the new film.\n\nFee: struck through twice.\n\nA pressed flower falls out. On the back of a small black-edged card…\n\n“In memory of Mum, 1910–1940.”"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "order",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "order",
+          "quiet": true
+        }
+      ]
+    },
+    {
+      "id": "reprint",
+      "type": "keypad",
+      "title": "Reprint drawer",
+      "solution": "1505",
+      "prompt": "Missing sleeve • day then month (DDMM). May is month 05. One sleeve per day, 12–16 May.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "found",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "negative"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The drawer gives a little kick. A strip of film lies against a much older glass plate. Each carries half a face."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "type": "clutter",
+      "title": "The printing case",
+      "image": "assets/images/case.svg",
+      "prompt": "Find the three tools for printing two portraits on a single sheet.",
+      "targets": [
+        {
+          "id": "mask",
+          "label": "Two-window mask",
+          "polygon": [
+            {
+              "x": 54.375,
+              "y": 14.444444444444445
+            },
+            {
+              "x": 87.5,
+              "y": 14.444444444444445
+            },
+            {
+              "x": 87.5,
+              "y": 52.333333333333336
+            },
+            {
+              "x": 54.375,
+              "y": 52.333333333333336
+            }
+          ]
+        },
+        {
+          "id": "loupe",
+          "label": "Magnifier",
+          "polygon": [
+            {
+              "x": 12.75,
+              "y": 53.44444444444444
+            },
+            {
+              "x": 29.375,
+              "y": 53.44444444444444
+            },
+            {
+              "x": 29.375,
+              "y": 84.77777777777777
+            },
+            {
+              "x": 12.75,
+              "y": 84.77777777777777
+            }
+          ]
+        },
+        {
+          "id": "tongs",
+          "label": "Print tongs",
+          "polygon": [
+            {
+              "x": 58.625,
+              "y": 52.77777777777778
+            },
+            {
+              "x": 89.375,
+              "y": 52.77777777777778
+            },
+            {
+              "x": 89.375,
+              "y": 81.11111111111111
+            },
+            {
+              "x": 58.625,
+              "y": 81.11111111111111
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tools",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The mask has two oval windows. A few grains of silver glitter along the join. You take the tools to the enlarger."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "type": "note",
+      "title": "The bath card",
+      "pages": [
+        {
+          "heading": "Before daylight",
+          "body": "I   Develop until the faces appear.\nII  Stop the image getting darker.\nIII Fix the silver so daylight can’t spoil it.\n\nThe crescent goes straight after the star.\nOnly the diamond bath can face daylight.\n\nLast job before leaving — close the paper safe. Its lid lifts the bolt."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "recipe",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "recipe",
+          "quiet": true
+        }
+      ]
+    },
+    {
+      "id": "baths",
+      "title": "Three baths",
+      "type": "place",
+      "prompt": "Put one bottle at each tray, then check the baths.",
+      "notes": [
+        "Use the moon immediately after the star.",
+        "Only the diamond bath can face daylight."
+      ],
+      "pieces": [
+        {
+          "id": "moon",
+          "label": "☾ Moon",
+          "image": "assets/images/moon.svg"
+        },
+        {
+          "id": "diamond",
+          "label": "◇ Diamond",
+          "image": "assets/images/diamond.svg"
+        },
+        {
+          "id": "star",
+          "label": "★ Star",
+          "image": "assets/images/star.svg"
+        }
+      ],
+      "places": [
+        {
+          "id": "first",
+          "label": "Develop",
+          "answer": "star",
+          "x": 20,
+          "y": 58
+        },
+        {
+          "id": "second",
+          "label": "Stop",
+          "answer": "moon",
+          "x": 50,
+          "y": 58
+        },
+        {
+          "id": "third",
+          "label": "Fix",
+          "answer": "diamond",
+          "x": 80,
+          "y": 58
+        }
+      ],
+      "wrongText": "Follow the order on the card. Which bath makes the print safe in daylight?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "fixed",
+          "value": true
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "print"
+        }
+      ],
+      "image": "assets/images/baths.svg"
+    }
+  ],
+  "views": [
+    {
+      "id": "studio",
+      "name": "Front studio",
+      "lighting": {
+        "warmth": 0.1,
+        "vignette": 0.16,
+        "dust": 0.28
+      },
+      "layers": [
+        {
+          "id": "studio",
+          "name": "studio",
+          "depth": "background",
+          "src": "assets/images/studio.svg",
+          "parallax": 0
+        }
+      ],
+      "nav": {
+        "right": "darkroom"
+      },
+      "hotspots": [
+        {
+          "id": "order",
+          "label": "For Nell",
+          "polygon": [
+            {
+              "x": 36.25,
+              "y": 69.66666666666667
+            },
+            {
+              "x": 50.125,
+              "y": 69.66666666666667
+            },
+            {
+              "x": 50.125,
+              "y": 87.33333333333333
+            },
+            {
+              "x": 36.25,
+              "y": 87.33333333333333
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "order-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "order-card"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "proofs",
+          "label": "The drying line",
+          "polygon": [
+            {
+              "x": 30.6875,
+              "y": 23.444444444444443
+            },
+            {
+              "x": 70.5,
+              "y": 23.444444444444443
+            },
+            {
+              "x": 70.5,
+              "y": 54.22222222222222
+            },
+            {
+              "x": 30.6875,
+              "y": 54.22222222222222
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "proofs-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "line",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "line",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "11 May, 10 May, 9 May, from left to right. Nell wears a wedding veil. The other two are test prints from a 1938 plate. Both women wear the same flower pin."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "camera",
+          "label": "Portrait camera",
+          "polygon": [
+            {
+              "x": 6.25,
+              "y": 26.88888888888889
+            },
+            {
+              "x": 29.0625,
+              "y": 26.88888888888889
+            },
+            {
+              "x": 29.0625,
+              "y": 54.111111111111114
+            },
+            {
+              "x": 6.25,
+              "y": 54.111111111111114
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "camera-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A thread hangs from the shutter. Two chalk crosses mark the floor, one on either side of the lens."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drawer",
+          "label": "Negative files",
+          "polygon": [
+            {
+              "x": 51.375,
+              "y": 56
+            },
+            {
+              "x": 74.875,
+              "y": 56
+            },
+            {
+              "x": 74.875,
+              "y": 85.22222222222223
+            },
+            {
+              "x": 51.375,
+              "y": 85.22222222222223
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "drawer-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "files"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "case",
+          "label": "Leather printing case",
+          "polygon": [
+            {
+              "x": 13.4375,
+              "y": 61.666666666666664
+            },
+            {
+              "x": 35.625,
+              "y": 61.666666666666664
+            },
+            {
+              "x": 35.625,
+              "y": 84.77777777777777
+            },
+            {
+              "x": 13.4375,
+              "y": 84.77777777777777
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "case-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tools",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two oval dents in the lining. The mask and tools are ready in the darkroom."
+                }
+              ]
+            },
+            {
+              "id": "case-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "kit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curtain",
+          "label": "Enter darkroom",
+          "polygon": [
+            {
+              "x": 77.5625,
+              "y": 16.77777777777778
+            },
+            {
+              "x": 95.375,
+              "y": 16.77777777777778
+            },
+            {
+              "x": 95.375,
+              "y": 80.11111111111111
+            },
+            {
+              "x": 77.5625,
+              "y": 80.11111111111111
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "curtain-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "darkroom"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "name": "Negative files",
+      "lighting": {
+        "warmth": 0.1,
+        "vignette": 0.16,
+        "dust": 0.28
+      },
+      "layers": [
+        {
+          "id": "files",
+          "name": "files",
+          "depth": "background",
+          "src": "assets/images/files.svg",
+          "parallax": 0
+        },
+        {
+          "id": "receipt",
+          "name": "receipt",
+          "depth": "background",
+          "src": "assets/images/receipt.svg",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "found",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "kind": "closeup",
+      "parentId": "studio",
+      "hotspots": [
+        {
+          "id": "april",
+          "label": "April sleeves",
+          "polygon": [
+            {
+              "x": 11.3125,
+              "y": 14.555555555555555
+            },
+            {
+              "x": 88.9375,
+              "y": 14.555555555555555
+            },
+            {
+              "x": 88.9375,
+              "y": 27.333333333333332
+            },
+            {
+              "x": 11.3125,
+              "y": 27.333333333333332
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "april-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "30 April, 29 April, 28 April, 27 April. Each pocket holds a single day’s work."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "missing",
+          "label": "May sleeves",
+          "polygon": [
+            {
+              "x": 10.8125,
+              "y": 30.77777777777778
+            },
+            {
+              "x": 88.9375,
+              "y": 30.77777777777778
+            },
+            {
+              "x": 88.9375,
+              "y": 69.88888888888889
+            },
+            {
+              "x": 10.8125,
+              "y": 69.88888888888889
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "receipt",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "15 May. A carbon copy fills the gap where the film used to be."
+                }
+              ]
+            },
+            {
+              "id": "missing-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "gap",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "gap",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "12 to 16 May. Five slots, one per day. The second sleeve from the left is gone. A brass plate below reads “Reprints by date”."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "date",
+          "label": "Reprint drawer",
+          "polygon": [
+            {
+              "x": 58.375,
+              "y": 70.77777777777777
+            },
+            {
+              "x": 89.625,
+              "y": 70.77777777777777
+            },
+            {
+              "x": 89.625,
+              "y": 84.66666666666667
+            },
+            {
+              "x": 58.375,
+              "y": 84.66666666666667
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "date-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Only a paper band remains. 15 May, in thin sloping ink."
+                }
+              ]
+            },
+            {
+              "id": "date-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gap",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A date lock for reprints. Check which sleeve is missing first."
+                }
+              ]
+            },
+            {
+              "id": "date-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "reprint"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "week",
+          "label": "The week label",
+          "polygon": [
+            {
+              "x": 10.125,
+              "y": 71.88888888888889
+            },
+            {
+              "x": 57.6875,
+              "y": 71.88888888888889
+            },
+            {
+              "x": 57.6875,
+              "y": 84
+            },
+            {
+              "x": 10.125,
+              "y": 84
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "week-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "12–16 May, one sleeve per day. Nothing on the label says which end to start from."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darkroom",
+      "name": "Darkroom",
+      "lighting": {
+        "warmth": 0.1,
+        "vignette": 0.16,
+        "dust": 0.28
+      },
+      "layers": [
+        {
+          "id": "darkroom",
+          "name": "darkroom",
+          "depth": "background",
+          "src": "assets/images/darkroom.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sealed",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/daylight.svg"
+            }
+          ]
+        },
+        {
+          "id": "loaded",
+          "name": "loaded",
+          "depth": "midground",
+          "src": "assets/images/loaded.svg",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "visible": false
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "loaded",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "nav": {
+        "left": "studio"
+      },
+      "hotspots": [
+        {
+          "id": "enlarger",
+          "label": "Enlarger",
+          "polygon": [
+            {
+              "x": 4.9375,
+              "y": 13.222222222222221
+            },
+            {
+              "x": 27.8125,
+              "y": 13.222222222222221
+            },
+            {
+              "x": 27.8125,
+              "y": 63.77777777777778
+            },
+            {
+              "x": 4.9375,
+              "y": 63.77777777777778
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "enlarger-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "loaded",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two exposures on the same sheet. The paper slides into the first tray."
+                }
+              ]
+            },
+            {
+              "id": "resume",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mounted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "carrier"
+                }
+              ]
+            },
+            {
+              "id": "expose",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tools",
+                  "value": true
+                },
+                {
+                  "type": "itemEquipped",
+                  "itemId": "negative"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "negative"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "mounted",
+                  "value": true
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "carrier"
+                }
+              ]
+            },
+            {
+              "id": "enlarger-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tools",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Find the missing May negative in the studio files and select it. The mask fits, but the two halves need aligning."
+                }
+              ]
+            },
+            {
+              "id": "enlarger-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The carrier has two empty slots. The leather print kit in the studio should have a mask to fit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "label": "Bath card",
+          "polygon": [
+            {
+              "x": 47.0625,
+              "y": 13.222222222222221
+            },
+            {
+              "x": 66.8125,
+              "y": 13.222222222222221
+            },
+            {
+              "x": 66.8125,
+              "y": 42.55555555555556
+            },
+            {
+              "x": 47.0625,
+              "y": 42.55555555555556
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "card-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "formula"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bottles",
+          "label": "Three marked bottles",
+          "polygon": [
+            {
+              "x": 29.3125,
+              "y": 42.44444444444444
+            },
+            {
+              "x": 57.875,
+              "y": 42.44444444444444
+            },
+            {
+              "x": 57.875,
+              "y": 61.666666666666664
+            },
+            {
+              "x": 29.3125,
+              "y": 61.666666666666664
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "bottles-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Moon, diamond, star. The labels have washed off. The bath card above them is still legible."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trays",
+          "label": "Develop the print",
+          "polygon": [
+            {
+              "x": 15.75,
+              "y": 65.66666666666667
+            },
+            {
+              "x": 69.25,
+              "y": 65.66666666666667
+            },
+            {
+              "x": 69.25,
+              "y": 83.44444444444444
+            },
+            {
+              "x": 15.75,
+              "y": 83.44444444444444
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "trays-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "print"
+                }
+              ]
+            },
+            {
+              "id": "trays-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "loaded",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "recipe",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "baths"
+                }
+              ]
+            },
+            {
+              "id": "trays-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "loaded",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A blank sheet floats under the safelight. Check the bath card pinned above the bottles."
+                }
+              ]
+            },
+            {
+              "id": "trays-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Empty trays. First expose a sheet under the enlarger on the left."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "label": "Paper safe",
+          "polygon": [
+            {
+              "x": 79.0625,
+              "y": 47.333333333333336
+            },
+            {
+              "x": 95,
+              "y": 47.333333333333336
+            },
+            {
+              "x": 95,
+              "y": 70.77777777777777
+            },
+            {
+              "x": 79.0625,
+              "y": 70.77777777777777
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "paper-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sealed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lid is down. A narrow ribbon of daylight falls across the floor."
+                }
+              ]
+            },
+            {
+              "id": "paper-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "packed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "sealed",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The lid snaps down over the unused paper. A steel rod lifts the bolt."
+                }
+              ]
+            },
+            {
+              "id": "paper-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The print is ready. Lift it out of the tray before leaving."
+                }
+              ]
+            },
+            {
+              "id": "paper-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lid feeds the last sheet to the enlarger. Closing it now would waste Nell’s print."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "street",
+          "label": "Street door",
+          "polygon": [
+            {
+              "x": 77.0625,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 94.4375,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 94.4375,
+              "y": 45.111111111111114
+            },
+            {
+              "x": 77.0625,
+              "y": 45.111111111111114
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "street-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sealed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "left",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "street-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Bolted from inside. A rod connects the bolt to the paper safe. One shaft of daylight could spoil the whole stack."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "name": "The final wash",
+      "lighting": {
+        "warmth": 0.1,
+        "vignette": 0.16,
+        "dust": 0.28
+      },
+      "layers": [
+        {
+          "id": "print",
+          "name": "print",
+          "depth": "background",
+          "src": "assets/images/print.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "packed",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/packed.svg"
+            }
+          ]
+        }
+      ],
+      "kind": "closeup",
+      "parentId": "darkroom",
+      "hotspots": [
+        {
+          "id": "portrait",
+          "label": "Lift the wedding print",
+          "polygon": [
+            {
+              "x": 15.9375,
+              "y": 17.333333333333332
+            },
+            {
+              "x": 84.0625,
+              "y": 17.333333333333332
+            },
+            {
+              "x": 84.0625,
+              "y": 83.11111111111111
+            },
+            {
+              "x": 15.9375,
+              "y": 83.11111111111111
+            }
+          ],
+          "cursor": "grab",
+          "rules": [
+            {
+              "id": "portrait-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "packed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The portrait is safe in Nell’s envelope. The silver line is barely visible."
+                }
+              ]
+            },
+            {
+              "id": "portrait-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "order",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The print needs a sleeve. Check the envelope on the studio desk before lifting it."
+                }
+              ]
+            },
+            {
+              "id": "portrait-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "packed",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "packed",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The same pin, twice. A faint seam between their shoulders. On the back, “Mum, 1938. Nell, 1958.” You slip the print into the envelope."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carrier",
+      "name": "Twin carrier",
+      "lighting": {
+        "warmth": 0.1,
+        "vignette": 0.16,
+        "dust": 0.28
+      },
+      "layers": [
+        {
+          "id": "carrier",
+          "name": "carrier",
+          "depth": "background",
+          "src": "assets/images/carrier.svg",
+          "parallax": 0
+        },
+        {
+          "id": "slide4",
+          "name": "slide4",
+          "depth": "background",
+          "src": "assets/images/slide4.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 0
+                }
+              ],
+              "src": "assets/images/slide0.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 1
+                }
+              ],
+              "src": "assets/images/slide1.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "src": "assets/images/slide2.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 3
+                }
+              ],
+              "src": "assets/images/slide3.svg"
+            }
+          ]
+        }
+      ],
+      "kind": "closeup",
+      "parentId": "darkroom",
+      "hotspots": [
+        {
+          "id": "raise",
+          "label": "Raise the film",
+          "polygon": [
+            {
+              "x": 31.8125,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 42.9375,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 42.9375,
+              "y": 89.55555555555556
+            },
+            {
+              "x": 31.8125,
+              "y": 89.55555555555556
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "raise-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 0
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The guide is at the end of its track. Try the other arrow."
+                }
+              ]
+            },
+            {
+              "id": "raise-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 1
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "id": "raise-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "id": "raise-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 3
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "id": "raise-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 4
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "label": "Lower the film",
+          "polygon": [
+            {
+              "x": 43.625,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 55.0625,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 55.0625,
+              "y": 89.55555555555556
+            },
+            {
+              "x": 43.625,
+              "y": 89.55555555555556
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "lower-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 0
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "id": "lower-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 1
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "id": "lower-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "id": "lower-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 3
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "id": "lower-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 4
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The guide is at the end of its track. Try the other arrow."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plates",
+          "label": "Registration marks",
+          "polygon": [
+            {
+              "x": 21.75,
+              "y": 12
+            },
+            {
+              "x": 78.1875,
+              "y": 12
+            },
+            {
+              "x": 78.1875,
+              "y": 72.44444444444444
+            },
+            {
+              "x": 21.75,
+              "y": 72.44444444444444
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "plates-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The glass is fixed. The arrows move the film on the right. Two black triangles should meet to form one diamond."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "expose",
+          "label": "Expose the sheet",
+          "polygon": [
+            {
+              "x": 55.8125,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 69.875,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 69.875,
+              "y": 89.55555555555556
+            },
+            {
+              "x": 55.8125,
+              "y": 89.55555555555556
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "expose-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "loaded",
+                  "value": true
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "darkroom"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Two clicks, a single sheet. The image is still invisible."
+                }
+              ]
+            },
+            {
+              "id": "expose-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The shutter catches. The two half diamonds on the inside edges must meet first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-order",
+      "requiredFlagNotSet": "order",
+      "nudgeText": "A name on the desk matches the name on the wedding car.",
+      "explicitSolutionText": "In the front studio, open the sealed envelope between the leather case and the cabinet. Read the order and put it down."
+    },
+    {
+      "id": "hint-line",
+      "requiredFlagNotSet": "line",
+      "nudgeText": "The prints are still wet. Which end of the line got the last peg?",
+      "explicitSolutionText": "Inspect the three prints above the cabinet. From left to right they read 11, 10, 9 May. The newest goes on the left.",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "found",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "hint-gap",
+      "requiredFlagNotSet": "gap",
+      "nudgeText": "Look for the original plates in the wooden drawers below them.",
+      "explicitSolutionText": "Open the Negatives cabinet. Inspect the second slot in the lower row. Compare the order with April above it."
+    },
+    {
+      "id": "hint-found",
+      "requiredFlagNotSet": "found",
+      "nudgeText": "Count from the newest end of the week. Which date belongs in the gap?",
+      "explicitSolutionText": "From the left the sleeves run 16, 15, 14, 13, 12 May. Select REPRINT at the bottom right, enter 1505 for 15 May and press Enter."
+    },
+    {
+      "id": "hint-tools",
+      "requiredFlagNotSet": "tools",
+      "nudgeText": "Two portraits on one sheet will need more than a lens.",
+      "explicitSolutionText": "In the front studio open the brown PRINT KIT. Find the two-window mask at upper right, the magnifier at lower left and the tongs at lower right."
+    },
+    {
+      "id": "hint-mounted",
+      "requiredFlagNotSet": "mounted",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "loaded",
+          "value": false
+        }
+      ],
+      "nudgeText": "The big camera takes pictures. The machine under the red light makes prints.",
+      "explicitSolutionText": "In the studio go through DARKROOM. Select the negative in your inventory, then tap the enlarger on the left."
+    },
+    {
+      "id": "hint-loaded",
+      "requiredFlagNotSet": "loaded",
+      "nudgeText": "Look between the portraits. What shape could the two marks make?",
+      "explicitSolutionText": "At the enlarger, use the arrows to line up the black triangles. From the lowest position press Up twice, then EXPOSE."
+    },
+    {
+      "id": "hint-recipe",
+      "requiredFlagNotSet": "recipe",
+      "nudgeText": "The bottles are marked with shapes. The slip pinned over them tells you what they do.",
+      "explicitSolutionText": "Read the BATHS card over the bottles in the darkroom, then put it down."
+    },
+    {
+      "id": "hint-fixed",
+      "requiredFlagNotSet": "fixed",
+      "nudgeText": "Which bath keeps the picture safe when the light comes on? Work backwards from that tray.",
+      "explicitSolutionText": "Tap the trays. Put Star at I (develop), Moon at II (stop) and Diamond at III (fix). Press Check."
+    },
+    {
+      "id": "hint-packed",
+      "requiredFlagNotSet": "packed",
+      "nudgeText": "Look closely at the finished portrait. What joins the two halves?",
+      "explicitSolutionText": "Tap the portrait in the bath to put it in the envelope. If you stepped back, tap the trays to see it again."
+    },
+    {
+      "id": "hint-sealed",
+      "requiredFlagNotSet": "sealed",
+      "nudgeText": "The street door lets daylight in. What still needs protecting?",
+      "explicitSolutionText": "In the darkroom press the PAPER box below the STREET sign to seal the unused sheets and free the bolt."
+    },
+    {
+      "id": "hint-left",
+      "requiredFlagNotSet": "left",
+      "nudgeText": "The bolt has lifted. Someone is waiting outside.",
+      "explicitSolutionText": "Use the upper part of the STREET door on the right of the darkroom."
+    }
+  ],
+  "victory": {
+    "title": "Just once, together",
+    "text": "You step into the morning and pass the envelope through the car window. Nell runs a finger along the fine silver line between the two shoulders.\n\nShe takes the flower pin out of her hair and fastens the print inside her bouquet. The car pulls away."
+  }
+}

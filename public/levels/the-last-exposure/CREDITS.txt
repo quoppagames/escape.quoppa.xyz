@@ -1,0 +1,28 @@
+The Last Exposure, by raunaksahahere
+
+Original room concept by raunaksahahere. OpenAI Codex helped write the room data, story and puzzles, draw the original SVG illustrations in code, and test the room. All characters are fictional.
+
+Original artwork released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/):
+  assets/images/baths.svg
+  assets/images/carrier.svg
+  assets/images/case.svg
+  assets/images/cover.svg
+  assets/images/darkroom.svg
+  assets/images/daylight.svg
+  assets/images/diamond.svg
+  assets/images/files.svg
+  assets/images/loaded.svg
+  assets/images/moon.svg
+  assets/images/negative.svg
+  assets/images/packed.svg
+  assets/images/print.svg
+  assets/images/receipt.svg
+  assets/images/slide0.svg
+  assets/images/slide1.svg
+  assets/images/slide2.svg
+  assets/images/slide3.svg
+  assets/images/slide4.svg
+  assets/images/star.svg
+  assets/images/studio.svg
+
+No external artwork, audio or fonts are bundled.
