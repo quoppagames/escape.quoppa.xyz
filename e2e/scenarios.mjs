@@ -523,6 +523,73 @@ export async function clock({ page, expect }) {
   expect((await passes()) === 0, 'the clock stops while a hint is open');
 }
 
+/** A room holding only the given puzzles, one hotspot each, built and started. */
+async function tryOut(page, puzzles) {
+  const art = 'assets/images/hall.svg';
+  const hotspots = puzzles.map((p, i) => ({ id: `go-${p.id}`, label: p.id, polygon: [[0, 0], [12, 0], [12, 18], [0, 18]].map(([x, y]) => ({ x: 30 + i * 15 + x, y: 40 + y })), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: p.id }] }] }));
+  const room = { schemaVersion: 1, id: 'try', title: 'Try out', startView: 'hall', puzzles: puzzles.map((p) => ({ title: p.id, ...(p.type === 'turn' && { image: art }), ...p })), views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots }] };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
+}
+
+/** Tab stays in a puzzle after the focused button is disabled or removed. */
+export async function trappedFocus({ page, expect }) {
+  await tryOut(page, [
+    { id: 'tell', type: 'tell', steps: [{ id: 's1', text: 'Who?', choices: [{ text: 'The cook', right: true }, { text: 'Nobody' }] }, { id: 's2', text: 'Why?', choices: [{ text: 'Hunger', right: true }, { text: 'Spite' }] }] },
+    { id: 'turn', type: 'turn', cols: 2, rows: 2 },
+  ]);
+  const stays = async (after) => {
+    for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key); expect(await page.evaluate(() => !!document.activeElement.closest('[role=dialog]')), `${key} stays in the puzzle after ${after}`);
+    }
+  };
+  const open = async (id) => { await page.locator(`[data-hotspot="go-${id}"]`).focus(); await page.keyboard.press('Enter'); await page.getByTestId(`${id}-puzzle`).waitFor(); await page.waitForTimeout(500); };
+  const press = async (selector) => { await page.locator(selector).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); };
+  // The last answer is a wrong one, so nothing in the puzzle comes after the button that is disabled.
+  await open('tell'); await press('[data-choice="1"]'); await stays('a wrong answer');
+  await press('[data-choice="0"]'); await press('[data-testid="tell-next"]'); await stays('the next question');
+  await page.keyboard.press('Escape'); await page.getByTestId('tell-puzzle').waitFor({ state: 'detached' });
+  await open('turn');
+  const last = page.locator('[data-piece][data-right="false"]').last(), piece = `[data-piece="${await last.getAttribute('data-piece')}"]`;
+  await page.locator(piece).focus();
+  for (let n = 0; n < 4 && (await page.locator(piece).getAttribute('data-right')) === 'false'; n++) await page.keyboard.press('Enter');
+  await stays('a piece comes right');
+}
+
+/** A finger drags a ring round, as a mouse does. */
+export async function ringSwipe({ page, shot, expect }) {
+  await tryOut(page, [{ id: 'turn', type: 'turn', cut: 'rings', rings: 3 }]);
+  await hot(page, 'go-turn'); await page.getByTestId('turn-puzzle').waitFor(); await page.waitForTimeout(700);
+  const ring = page.locator('[data-piece="0"]'), turned = () => ring.evaluate((e) => e.style.transform);
+  const before = await turned(), b = await ring.boundingBox(), touch = await page.context().newCDPSession(page);
+  // A quarter turn on the outer ring, starting at three o'clock.
+  const send = (type, a) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: a === undefined ? [] : [{ x: b.x + b.width * (0.5 + 0.42 * Math.cos(a)), y: b.y + b.height * (0.5 + 0.42 * Math.sin(a)) }] });
+  await send('touchStart', 0);
+  for (let i = 1; i <= 12; i++) { await send('touchMove', (i * Math.PI) / 24); await page.waitForTimeout(30); }
+  await send('touchEnd'); await page.waitForTimeout(900); await shot('turned');
+  const degrees = (t) => Number(t.match(/rotate\((-?[\d.]+)deg\)/)?.[1] ?? 0), by = degrees(await turned()) - degrees(before);
+  expect(Math.round(by) === 90, `the ring follows the finger a quarter turn (turned ${by})`);
+}
+
+/** The longest transcript can be scrolled to on a phone held sideways. */
+export async function longTape({ page, shot, expect }) {
+  await tryOut(page, [{ id: 'tune', type: 'tune', knobs: [{ id: 'k', label: 'Speed', start: 10, answer: 60 }], lines: Array.from({ length: 8 }, (_, i) => `Line ${i + 1} of what was said.`) }]);
+  await hot(page, 'go-tune'); const panel = page.getByTestId('tune-puzzle'); await panel.waitFor(); await page.waitForTimeout(700);
+  const box = await panel.boundingBox(), { width, height } = page.viewportSize();
+  expect(box.y >= 0 && box.y + box.height <= height, `the panel fits the screen (${JSON.stringify(box)})`);
+  const touch = await page.context().newCDPSession(page);
+  const send = (type, y) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: y === undefined ? [] : [{ x: width / 2, y }] });
+  for (let swipe = 0; swipe < 2; swipe++) {
+    await send('touchStart', height - 30);
+    for (let i = 1; i <= 10; i++) { await send('touchMove', height - 30 - (i * (height - 60)) / 10); await page.waitForTimeout(30); }
+    await send('touchEnd'); await page.waitForTimeout(700);
+  }
+  await shot('end', 500);
+  const end = await panel.locator('[role=status] p').last().boundingBox();
+  expect(end.y + end.height <= height, 'a swipe brings the last line into view');
+}
+
 /** The first room from start to finish by touch, then the controls that only phones have. */
 export async function phone({ page, shot, expect }) {
   await home(page); await shot('hub', 1500);
