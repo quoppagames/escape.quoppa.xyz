@@ -2,18 +2,20 @@
  "schemaVersion": 1,
  "id": "the-missing-breakfast",
  "title": "The Missing Breakfast",
- "subtitle": "Sunday. Bengaluru. Nothing is on the leaf.",
- "description": "The family is on its way and there is no breakfast. Search a South Indian kitchen, follow Ajji's notes, and serve dosas before anyone asks.",
+ "subtitle": "Sunday. Bengaluru. Someone moved the batter.",
+ "description": "Breakfast is due and the dosa batter has vanished from its locked cupboard. Question the clues left by Amma, Ajji and Appa, piece together the morning timeline, and serve dosas before anyone asks.",
  "author": "Goutham M",
  "difficulty": "easy",
  "estimatedMinutes": 10,
  "cover": "assets/images/cover.webp",
  "startView": "kitchen",
- "intro": "Sunday morning. The filter coffee is dripping, the banana leaf is washed, and breakfast is nowhere. Amma has left a note.",
+ "intro": "Sunday morning. The filter coffee is dripping, the banana leaf is washed, and the dosa batter is missing. Amma has left a note.",
  "flags": {
   "readNote": false,
   "soaked": false,
   "opened": false,
+  "solvedTimeline": false,
+  "gotBatter": false,
   "dosas": false,
   "gotScraper": false,
   "gotCoconut": false,
@@ -78,8 +80,8 @@
    "type": "note",
    "pages": [
     {
-     "heading": "Sunday, 7 a.m.",
-     "body": "Gone for flowers. Everyone arrives for breakfast soon.\n\nDosas and chutney, served on the banana leaf. The batter is in the warm cupboard (it rose overnight, unlike your father).\n\nHouse rule: soak tomorrow's batch BEFORE you use today's. The labels on the dabbas are fine. My patience is not.\n\n- Amma"
+     "heading": "Sunday, 6:45 a.m.",
+     "body": "Gone for flowers. Everyone arrives for breakfast soon.\n\nThe dosa batter is in the warm cupboard, locked with Ajji's spice code. Serve dosas and coconut chutney on the banana leaf.\n\nHouse rule: soak tomorrow's batch in the dabbas BEFORE you use today's.\n\n- Amma"
     }
    ],
    "onSolve": [
@@ -87,6 +89,10 @@
      "type": "setFlag",
      "flag": "readNote",
      "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "amma-clue"
     }
    ]
   },
@@ -94,9 +100,9 @@
    "id": "soak",
    "title": "Soak tomorrow's batch",
    "type": "place",
-   "prompt": "Put the right ingredient in each measure.",
+   "prompt": "Put the right grain in each measure.",
    "notes": [
-    "Ajji's wall chart has the recipe."
+    "Ajji's wall chart lists the measures."
    ],
    "wrongText": "Ajji would notice. Check her wall chart.",
    "pieces": [
@@ -160,7 +166,7 @@
     },
     {
      "type": "showDialogue",
-     "text": "Soaking, done. Under the last lid is a slip from Ajji: 'Cupboard code = the tin numbers, in the order things go into my oggarane (tempering).' It is in your journal."
+     "text": "Tomorrow's batch is soaking. Under the lid lies Ajji's oggarane slip (5:30 a.m.)."
     }
    ]
   },
@@ -168,106 +174,99 @@
    "id": "lock",
    "title": "Warm cupboard lock",
    "type": "keypad",
-   "finish": "steel",
+   "mode": "numeric",
+   "prompt": "Four spice-tin numbers, in oggarane order.",
    "solution": "5283",
-   "prompt": "Four digits, in Ajji's tempering order.",
    "onSolve": [
-    {
-     "type": "giveItem",
-     "itemId": "batter"
-    },
     {
      "type": "setFlag",
      "flag": "opened",
      "value": true
     },
     {
+     "type": "addClue",
+     "clueId": "appa-note"
+    },
+    {
      "type": "showDialogue",
-     "text": "Click. Inside: a steel vessel of batter, risen to the lid."
+     "text": "The cupboard swings open... and it's empty! Only a crumpled note from Appa (6:25 a.m.) sits on the shelf."
     }
    ]
   },
   {
    "id": "sequence",
-   "title": "Make the dosas",
+   "title": "Order the morning's events",
    "type": "place",
-   "prompt": "Put the steps in order.",
+   "prompt": "Piece together what happened to the batter.",
    "notes": [
-    "Ajji's recipe card gives the order."
+    "Check the timestamps in your journal clues and kitchen notes."
    ],
-   "wrongText": "That dosa did not survive. Read the card again.",
+   "wrongText": "Not quite. Check the times on the notes in your journal.",
    "pieces": [
     {
-     "id": "pour",
-     "label": "Pour and spread"
+     "id": "night",
+     "label": "Amma locks batter in cupboard"
     },
     {
-     "id": "heat",
-     "label": "Heat the tawa"
+     "id": "five30",
+     "label": "Ajji leaves oggarane slip"
     },
     {
-     "id": "fold",
-     "label": "Ghee and fold"
+     "id": "six15",
+     "label": "Ajji hears padlock click"
     },
     {
-     "id": "stir",
-     "label": "Stir the batter"
+     "id": "six25",
+     "label": "Appa moves batter, makes coffee"
     },
     {
-     "id": "wipe",
-     "label": "Sprinkle and wipe"
+     "id": "flowers",
+     "label": "Amma returns with flowers"
     }
    ],
    "places": [
     {
-     "id": "s1",
-     "label": "1",
-     "x": 10,
+     "id": "t1",
+     "label": "Night before",
+     "x": 14,
      "y": 50,
-     "answer": "stir"
+     "answer": "night"
     },
     {
-     "id": "s2",
-     "label": "2",
-     "x": 30,
+     "id": "t2",
+     "label": "5:30 a.m.",
+     "x": 38,
      "y": 50,
-     "answer": "heat"
+     "answer": "five30"
     },
     {
-     "id": "s3",
-     "label": "3",
-     "x": 50,
+     "id": "t3",
+     "label": "6:15 a.m.",
+     "x": 62,
      "y": 50,
-     "answer": "wipe"
+     "answer": "six15"
     },
     {
-     "id": "s4",
-     "label": "4",
-     "x": 70,
+     "id": "t4",
+     "label": "6:25 a.m.",
+     "x": 86,
      "y": 50,
-     "answer": "pour"
-    },
-    {
-     "id": "s5",
-     "label": "5",
-     "x": 90,
-     "y": 50,
-     "answer": "fold"
+     "answer": "six25"
     }
    ],
    "onSolve": [
     {
-     "type": "consumeItem",
-     "itemId": "batter"
-    },
-    {
      "type": "setFlag",
-     "flag": "dosas",
+     "flag": "solvedTimeline",
      "value": true
     },
     {
+     "type": "addClue",
+     "clueId": "timeline-clue"
+    },
+    {
      "type": "showDialogue",
-     "text": "The first dosa tears. It is tradition. The rest come out golden."
+     "text": "That settles it: Appa moved the batter at 6:25 a.m. to the coolest shaded spot—behind the copper water pot in the washing area!"
     }
    ]
   }
@@ -426,7 +425,7 @@
     },
     {
      "id": "recipe",
-     "label": "Recipe card",
+     "label": "Morning log",
      "cursor": "inspect",
      "polygon": [
       {
@@ -472,16 +471,28 @@
      ],
      "rules": [
       {
-       "id": "recipe-0",
+       "id": "r-done",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "solvedTimeline",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The timeline is clear: Appa tucked the batter behind the copper water pot in the washing area."
+        }
+       ]
+      },
+      {
+       "id": "r-open",
        "when": [],
        "then": [
         {
-         "type": "addClue",
-         "clueId": "recipe"
-        },
-        {
-         "type": "showDialogue",
-         "text": "Ajji's dosa card: 'Stir the batter gently. THEN light the stove and heat the tawa. Sprinkle water and wipe. Pour one ladle and spread in circles. Last, ghee and fold.'"
+         "type": "openPuzzle",
+         "puzzleId": "sequence"
         }
        ]
       }
@@ -535,7 +546,7 @@
      ],
      "rules": [
       {
-       "id": "cupboard-0",
+       "id": "c-opened",
        "when": [
         {
          "type": "flagEquals",
@@ -546,12 +557,12 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "Warm, dark and now empty. Its job is done."
+         "text": "Empty except for Appa's 6:25 a.m. note: he moved the batter somewhere cool and shady, then made filter coffee."
         }
        ]
       },
       {
-       "id": "cupboard-1",
+       "id": "c-locked",
        "when": [
         {
          "type": "flagEquals",
@@ -567,12 +578,12 @@
        ]
       },
       {
-       "id": "cupboard-2",
+       "id": "c-rule",
        "when": [],
        "then": [
         {
          "type": "showDialogue",
-         "text": "A tag: 'Batter inside. Nobody takes today's batter until tomorrow's is soaking. Ingredients are in the storage corner.'"
+         "text": "Locked with a brass padlock. Amma's rule: soak tomorrow's batch in the storage dabbas first."
         }
        ]
       }
@@ -626,7 +637,7 @@
      ],
      "rules": [
       {
-       "id": "stove-0",
+       "id": "st-done",
        "when": [
         {
          "type": "flagEquals",
@@ -637,46 +648,36 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "A stack of golden dosas. Do not 'test' another one."
+         "text": "Golden dosas are stacked and ready for the banana leaf."
         }
        ]
       },
       {
-       "id": "stove-1",
+       "id": "st-cook",
        "when": [
         {
          "type": "itemEquipped",
+         "itemId": "batter"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
          "itemId": "batter"
         },
         {
-         "type": "clueFound",
-         "clueId": "recipe"
-        }
-       ],
-       "then": [
-        {
-         "type": "openPuzzle",
-         "puzzleId": "sequence"
-        }
-       ]
-      },
-      {
-       "id": "stove-2",
-       "when": [
-        {
-         "type": "itemEquipped",
-         "itemId": "batter"
-        }
-       ],
-       "then": [
+         "type": "setFlag",
+         "flag": "dosas",
+         "value": true
+        },
         {
          "type": "showDialogue",
-         "text": "You have batter and confidence. You need a recipe. Ajji's card is on the wall."
+         "text": "Sizzle! Golden, crisp dosas stack up beside the tawa."
         }
        ]
       },
       {
-       "id": "stove-3",
+       "id": "st-hold",
        "when": [
         {
          "type": "hasItem",
@@ -686,17 +687,17 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "Take the batter in hand first, then use it here."
+         "text": "Select the dosa batter from your inventory and click the tawa."
         }
        ]
       },
       {
-       "id": "stove-4",
+       "id": "st-empty",
        "when": [],
        "then": [
         {
          "type": "showDialogue",
-         "text": "The tawa is clean and cold. It is waiting for batter."
+         "text": "The cast-iron tawa is clean and waiting for dosa batter."
         }
        ]
       }
@@ -750,12 +751,16 @@
      ],
      "rules": [
       {
-       "id": "coffee-0",
+       "id": "cf-1",
        "when": [],
        "then": [
         {
+         "type": "addClue",
+         "clueId": "coffee-clue"
+        },
+        {
          "type": "showDialogue",
-         "text": "Steel filter, tumbler and dabarah (the little saucer-bowl). Appa has set the decoction dripping. It is the one job he finished."
+         "text": "Still warm! A fresh ring of filter coffee sits beside the pot, with a faint white batter drip leading toward the washing area."
         }
        ]
       }
@@ -1331,12 +1336,57 @@
      ],
      "rules": [
       {
-       "id": "sink-0",
-       "when": [],
+       "id": "sk-done",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "gotBatter",
+         "value": true
+        }
+       ],
        "then": [
         {
          "type": "showDialogue",
-         "text": "The tap drips. A slip of tape on the pot: 'Scraper is drying on the rack. Mixer is for chutney only.'"
+         "text": "The copper water pot keeps this corner cool and shaded."
+        }
+       ]
+      },
+      {
+       "id": "sk-take",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "solvedTimeline",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "giveItem",
+         "itemId": "batter"
+        },
+        {
+         "type": "setFlag",
+         "flag": "gotBatter",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "Found it! Tucked neatly behind the cool copper water pot—the missing dosa batter, risen and ready."
+        }
+       ]
+      },
+      {
+       "id": "sk-clue",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "sink-clue"
+        },
+        {
+         "type": "showDialogue",
+         "text": "The copper water pot keeps this corner cool. There's a faint white smudge on the granite behind it—piece together the morning timeline to be sure."
         }
        ]
       }
@@ -1931,79 +1981,145 @@
    "id": "h1",
    "requiredFlagNotSet": "readNote",
    "nudgeText": "Mothers leave instructions. Look around the main kitchen.",
-   "explicitSolutionText": "Click Amma's note, top left of the main kitchen, and close it."
+   "explicitSolutionText": "Click Amma's note on the left wall of the main kitchen."
   },
   {
    "id": "h2",
    "requiredFlagNotSet": "soaked",
-   "nudgeText": "The storage corner has both the dabbas and the recipe.",
-   "explicitSolutionText": "Open the steel dabbas: Idli rice in two big measures, Urad dal in one measure, Fenugreek seeds in the small spoon."
+   "nudgeText": "The storage corner has both the dabbas and Ajji's wall chart.",
+   "explicitSolutionText": "In the storage corner, click the steel dabbas: Idli rice in two big measures, Urad dal in one measure, Fenugreek seeds in the small spoon."
   },
   {
    "id": "h3",
    "requiredFlagNotSet": "opened",
-   "nudgeText": "Ajji's slip is in your journal. The spice tins have numbers.",
+   "nudgeText": "Ajji's slip is in your journal. Match the oggarane order to the spice shelf.",
    "explicitSolutionText": "Mustard 5, urad dal 2, curry leaves 8, asafoetida 3. Enter 5283 on the warm cupboard."
   },
   {
    "id": "h4",
-   "requiredFlagNotSet": "dosas",
-   "nudgeText": "Read Ajji's card, then take the batter to the tawa.",
-   "explicitSolutionText": "Click the recipe card, select the batter, click the stove. Order: Stir, Heat, Sprinkle and wipe, Pour, Ghee and fold."
+   "requiredFlagNotSet": "solvedTimeline",
+   "nudgeText": "Check the cupboard note, coffee set, and sink, then order the morning's events on the Morning log.",
+   "explicitSolutionText": "Click the Morning log beside Amma's note. Order: Night before (Amma locks batter), 5:30 a.m. (Ajji leaves slip), 6:15 a.m. (padlock clicks), 6:25 a.m. (Appa moves batter)."
   },
   {
    "id": "h5",
-   "requiredFlagNotSet": "gotScraper",
-   "nudgeText": "Chutney starts at the washing area.",
-   "explicitSolutionText": "Pick up the scraper from the drying rack in the washing area."
+   "requiredFlagNotSet": "gotBatter",
+   "nudgeText": "Your timeline points to the coolest shaded spot in the washing area.",
+   "explicitSolutionText": "Click the sink and copper water pot in the washing area to pick up the dosa batter."
   },
   {
    "id": "h6",
-   "requiredFlagNotSet": "gotCoconut",
-   "nudgeText": "The storage corner keeps more than dry goods.",
-   "explicitSolutionText": "Pick up the coconut from the basket in the storage corner."
+   "requiredFlagNotSet": "dosas",
+   "nudgeText": "Take the dosa batter back to the cast-iron tawa.",
+   "explicitSolutionText": "Select the dosa batter in your inventory and click the stove and tawa in the main kitchen."
   },
   {
    "id": "h7",
+   "requiredFlagNotSet": "gotScraper",
+   "nudgeText": "Chutney starts at the washing area.",
+   "explicitSolutionText": "Pick up the coconut scraper from the drying rack in the washing area."
+  },
+  {
+   "id": "h8",
+   "requiredFlagNotSet": "gotCoconut",
+   "nudgeText": "The storage corner keeps more than dry goods.",
+   "explicitSolutionText": "Pick up the coconut half from the basket in the storage corner."
+  },
+  {
+   "id": "h9",
    "requiredFlagNotSet": "grated",
    "nudgeText": "Two things in your inventory belong together.",
    "explicitSolutionText": "Combine the coconut half with the coconut scraper."
   },
   {
-   "id": "h8",
+   "id": "h10",
    "requiredFlagNotSet": "chutney",
    "nudgeText": "The grated coconut needs grinding.",
    "explicitSolutionText": "Select the grated coconut and click the mixer grinder in the washing area."
   },
   {
-   "id": "h9",
+   "id": "h11",
    "requiredFlagNotSet": "served",
    "nudgeText": "Where does breakfast go in this house?",
-   "explicitSolutionText": "After making the dosas, select the chutney and click the banana leaf in the main kitchen."
+   "explicitSolutionText": "Select the coconut chutney and click the banana leaf in the main kitchen."
   }
  ],
  "journal": {
-  "people": [],
-  "clues": [
+  "people": [
    {
-    "id": "recipe",
-    "title": "Ajji's dosa card",
-    "text": "Stir batter, heat tawa, sprinkle water and wipe, pour and spread, ghee and fold."
+    "id": "amma",
+    "name": "Amma",
+    "role": "Left for flowers at 6:45 a.m.",
+    "pages": [
+     {
+      "heading": "Amma",
+      "body": "Locked the dosa batter inside the warm cupboard last night with Ajji's spice code (5283) so it would rise safely."
+     }
+    ]
    },
    {
-    "id": "ratio",
-    "title": "Batter for tomorrow",
-    "text": "Two big measures idli rice, one measure urad dal, one small spoon fenugreek."
+    "id": "ajji",
+    "name": "Ajji",
+    "role": "On the veranda since 6:15 a.m.",
+    "pages": [
+     {
+      "heading": "Ajji",
+      "body": "Up at 5:30 a.m. Left her oggarane slip by the dabbas. Heard the brass padlock click behind her when she stepped outside at 6:15 a.m."
+     }
+    ]
+   },
+   {
+    "id": "appa",
+    "name": "Appa",
+    "role": "Out for the Sunday paper",
+    "pages": [
+     {
+      "heading": "Appa",
+      "body": "Swears he only made filter coffee. Worried the morning sun would make the warm cupboard too hot for the batter."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "id": "amma-clue",
+    "title": "Amma's note",
+    "text": "6:45 a.m.: Batter was locked in the warm cupboard last night. Soak tomorrow's batch first."
    },
    {
     "id": "slip",
     "title": "Ajji's slip",
-    "text": "Cupboard code: tin numbers in oggarane order. Oggarane (tempering): first sasive (mustard) until it pops, then uddina bele (urad dal), then karibevu (curry leaves), last a pinch of ingu (asafoetida). No jeerige today."
+    "text": "5:30 a.m.: Cupboard code is tin numbers in oggarane order (sasive, uddina bele, karibevu, ingu; no jeerige). Cupboard was still locked."
+   },
+   {
+    "id": "appa-note",
+    "title": "Appa's cupboard note",
+    "text": "6:25 a.m.: Too warm in here for the batter! Moved the vessel somewhere cool and shady. Made myself filter coffee right after."
+   },
+   {
+    "id": "coffee-clue",
+    "title": "Filter coffee ring",
+    "text": "Fresh warm coffee ring beside the filter, and a faint white drip leading toward the washing area."
+   },
+   {
+    "id": "sink-clue",
+    "title": "Copper water pot",
+    "text": "Coolest shaded corner in the kitchen. A faint white smudge sits on the granite behind the copper pot."
+   },
+   {
+    "id": "timeline-clue",
+    "title": "Where the batter went",
+    "text": "Appa moved the batter at 6:25 a.m. to the shaded spot behind the copper water pot in the washing area."
+   },
+   {
+    "id": "ratio",
+    "title": "Soaking measures",
+    "text": "Two big measures idli rice, one measure urad dal, one small spoon fenugreek."
    }
   ]
  },
  "victory": {
-  "title": "Breakfast is ready",
-  "text": "The doorbell rings. Dosas on the leaf, chutney beside them, coffee in the tumbler. Amma looks around, nods once, and says the dosas could be crispier. High praise."
+  "title": "Mystery solved, breakfast served",
+  "text": "The doorbell rings. Crispy dosas on the leaf, fresh coconut chutney beside them, filter coffee in the tumbler. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper water pot so it wouldn't over-ferment."
  }
 }
