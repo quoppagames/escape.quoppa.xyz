@@ -1,0 +1,184 @@
+The First Copy, by Rishav Raj
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story and puzzles,
+wrote the code that builds and renders the 3D scenes, and synthesised every sound from
+sine waves and noise. No existing art, music or recordings were used, apart from the CC0
+models and textures listed at the end.
+
+Naulakot, the Courier and everybody in the story are invented.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images. The rooms, close-ups and portraits are 3D renders. The .svg ones hold the renders
+and the movement, with no scripts. The newspaper, the proof and the fire plan are drawings.
+  assets/images/archive-lit.svg
+  assets/images/archive-open.webp
+  assets/images/archive.webp
+  assets/images/back-clock-2.webp
+  assets/images/back-clock-3.webp
+  assets/images/back-clock-4.webp
+  assets/images/back-clock-5.webp
+  assets/images/behind.webp
+  assets/images/bits/b1.webp
+  assets/images/bits/b2.webp
+  assets/images/bits/b3.webp
+  assets/images/bits/b4.webp
+  assets/images/bits/b5.webp
+  assets/images/bits/b6.webp
+  assets/images/block-board.webp
+  assets/images/block-done.webp
+  assets/images/board-done.webp
+  assets/images/board.webp
+  assets/images/broken-box.webp
+  assets/images/cabinet-near.webp
+  assets/images/cabinet-open.webp
+  assets/images/chapter-five.webp
+  assets/images/chapter-four.webp
+  assets/images/chapter-three.webp
+  assets/images/chapter-two.webp
+  assets/images/cover.webp
+  assets/images/crossword.webp
+  assets/images/dark-lit.svg
+  assets/images/dark.svg
+  assets/images/desk.webp
+  assets/images/door-open.svg
+  assets/images/drawer-open.webp
+  assets/images/end-dark.webp
+  assets/images/end.svg
+  assets/images/fire-plan.webp
+  assets/images/friday-word.webp
+  assets/images/front-board.webp
+  assets/images/front-photo.webp
+  assets/images/front-top.webp
+  assets/images/gauge.webp
+  assets/images/hall-clock-2.webp
+  assets/images/hall-clock-3.webp
+  assets/images/hall-clock-4.webp
+  assets/images/hall-clock-5.webp
+  assets/images/hall-empty.webp
+  assets/images/hall-out.svg
+  assets/images/hall.svg
+  assets/images/hands.webp
+  assets/images/hoist-clock-2.webp
+  assets/images/hoist-clock-3.webp
+  assets/images/hoist-clock-4.webp
+  assets/images/hoist-clock-5.webp
+  assets/images/hoist-up.webp
+  assets/images/hoist.webp
+  assets/images/items/fire-plan.webp
+  assets/images/items/handle.webp
+  assets/images/items/lit-lamp.webp
+  assets/images/items/matches.webp
+  assets/images/items/new-plate.webp
+  assets/images/items/oil-lamp.webp
+  assets/images/items/sealed-letter.webp
+  assets/images/items/spectacles.webp
+  assets/images/items/store-key.webp
+  assets/images/items/wedding-card.webp
+  assets/images/knock.svg
+  assets/images/new-photo.webp
+  assets/images/new-print.webp
+  assets/images/new-top.webp
+  assets/images/news-back.svg
+  assets/images/news-clock-2.webp
+  assets/images/news-clock-3.webp
+  assets/images/news-clock-4.webp
+  assets/images/news-clock-5.webp
+  assets/images/news-empty.webp
+  assets/images/news-out.svg
+  assets/images/news.svg
+  assets/images/office-clock-3.webp
+  assets/images/office-clock-4.webp
+  assets/images/office-clock-5.webp
+  assets/images/office.svg
+  assets/images/page-four.webp
+  assets/images/people/balbir.webp
+  assets/images/people/keshav.webp
+  assets/images/people/lalit.webp
+  assets/images/people/ruth.webp
+  assets/images/people/sarla.webp
+  assets/images/people/yusuf-specs.webp
+  assets/images/people/yusuf.webp
+  assets/images/pinned.webp
+  assets/images/plan-small.webp
+  assets/images/plan.webp
+  assets/images/plate-clock.webp
+  assets/images/press-dial-2.webp
+  assets/images/press-dial-3.webp
+  assets/images/press-dial-4.webp
+  assets/images/press-dial-5.webp
+  assets/images/press-out.svg
+  assets/images/press.svg
+  assets/images/proof-stamp.webp
+  assets/images/rack.webp
+  assets/images/ruth-gone.webp
+  assets/images/same-r.webp
+  assets/images/sleeve-1010.webp
+  assets/images/stairs.svg
+  assets/images/stone.webp
+  assets/images/store.svg
+  assets/images/table-true.webp
+  assets/images/table.webp
+  assets/images/ticket-pair.webp
+  assets/images/tickets.webp
+  assets/images/type-block.webp
+  assets/images/type-clock-2.webp
+  assets/images/type-clock-3.webp
+  assets/images/type-clock-4.webp
+  assets/images/type-clock-5.webp
+  assets/images/type-dial-2.webp
+  assets/images/type-dial-3.webp
+  assets/images/type-dial-4.webp
+  assets/images/type-dial-5.webp
+  assets/images/type-empty.webp
+  assets/images/type-out.svg
+  assets/images/type-up.webp
+  assets/images/type.svg
+  assets/images/where-board.webp
+  assets/images/who.webp
+  assets/images/yard-clock-4.webp
+  assets/images/yard-clock-5.webp
+  assets/images/yard-snow.svg
+  assets/images/yard.webp
+  assets/images/yusuf-specs.webp
+
+Sound:
+  assets/audio/bell.mp3
+  assets/audio/cabinet.mp3
+  assets/audio/chalk.mp3
+  assets/audio/crank.mp3
+  assets/audio/door.mp3
+  assets/audio/drawer.mp3
+  assets/audio/engine.mp3
+  assets/audio/glass.mp3
+  assets/audio/hum.mp3
+  assets/audio/match.mp3
+  assets/audio/music.mp3
+  assets/audio/paper.mp3
+  assets/audio/press.mp3
+  assets/audio/silence.mp3
+  assets/audio/snow.mp3
+  assets/audio/stamp.mp3
+  assets/audio/wind.mp3
+
+Third-party, CC0, used inside the 3D renders:
+
+  Poly Haven, https://polyhaven.com
+  Models:
+  Camera_01, WoodenChair_01, barrel_stove, binder_notebook, book_encyclopedia_set_01,
+  desk_lamp_arm_01, magnifying_glass_01, mantel_clock_01, metal_jug, metal_toolbox,
+  oil_tin, round_spectacles, rubber_boots, small_oil_can_01, stationery_supplies,
+  vintage_grandfather_clock_01, vintage_oil_lamp, vintage_suitcase,
+  vintage_wooden_drawer_01, wicker_basket_01, wooden_bookshelf_worn, wooden_broom,
+  wooden_crate_02, wooden_hammer_01, wooden_stool_01, wooden_table_02
+  Textures:
+  castle_wall_slates, concrete_floor_worn_001, dark_wooden_planks, green_metal_rust,
+  knitted_fleece, old_wood_floor, old_wooden_floor_02, painted_plaster_wall,
+  plastered_wall_03, poly_wool_herringbone, red_brick_plaster_patch_02, rough_linen,
+  snow_02, wood_table_001, wood_table_worn, worn_plaster_wall
+
+  MakeHuman, https://github.com/makehumancommunity/makehuman
+  The people: base mesh, skeleton and shape targets, and the skins, hair and clothes in
+  the CC0 asset packs makehuman_system_assets, hats01, shirts01 and suits01,
+  https://static.makehumancommunity.org/assets/assetpacks.html

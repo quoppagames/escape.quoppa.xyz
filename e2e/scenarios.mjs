@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
@@ -23,7 +24,7 @@ export async function playthrough({ page, shot, expect }) {
   expect((await page.getByTestId('victory').locator('xpath=..').textContent()).includes('3 of 3'), 'all three puzzles counted');
   const [card] = await Promise.all([page.waitForEvent('download'), page.getByText('Save card').click()]);
   expect(card.suggestedFilename() === 'clockmakers-study-scorecard.png', 'scorecard downloads');
-  await card.saveAs(new URL('./shots/scorecard.png', import.meta.url).pathname);
+  await card.saveAs(path.join(path.dirname(fileURLToPath(import.meta.url)), 'shots', 'scorecard.png'));
   await page.getByText('Play again').click();
   await page.getByText('Things you pick up are kept here').waitFor();
 }
