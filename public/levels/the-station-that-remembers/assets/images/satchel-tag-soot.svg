@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="50%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="soot1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141210" stop-opacity="0.98"/>
+      <stop offset="80%" stop-color="#1f1b17" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2c2621" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#181410"/>
+  <!-- Brass tag silhouette -->
+  <polygon points="620,60 1300,60 1420,210 1420,1010 500,1010 500,210" fill="url(#brass)" stroke="#4f3510" stroke-width="14"/>
+  <circle cx="960" cy="145" r="36" fill="#181410" stroke="#4f3510" stroke-width="8"/>
+  <text x="960" y="965" text-anchor="middle" font-family="monospace" font-size="30" fill="#3a250b">PARCEL #104 — CLARA BRAM</text>
+  <!-- Heavy soot patches covering all 3 spots (50%,27% / 50%,51% / 50%,75%) -->
+  <ellipse cx="960" cy="300" rx="340" ry="150" fill="url(#soot1)"/>
+  <ellipse cx="960" cy="550" rx="360" ry="150" fill="url(#soot1)"/>
+  <ellipse cx="960" cy="805" rx="330" ry="140" fill="url(#soot1)"/>
+  <text x="960" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#8b7f70" opacity="0.65">SOOT</text>
+  <text x="960" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#8b7f70" opacity="0.65">SOOT</text>
+  <text x="960" y="815" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#8b7f70" opacity="0.65">SOOT</text>
+</svg>

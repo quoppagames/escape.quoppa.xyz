@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2329"/>
+      <stop offset="100%" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="platformGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#ffe18d" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#e3a436" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e3a436" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.58"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <!-- Left: LIT Platform 2 window! -->
+  <rect x="140" y="160" width="600" height="720" rx="12" fill="#212b3d" stroke="#5a3d29" stroke-width="20"/>
+  <circle cx="440" cy="390" r="290" fill="url(#platformGlow)"/>
+  <rect x="418" y="340" width="44" height="72" rx="6" fill="#fff0b8" stroke="url(#brass)" stroke-width="5"/>
+  <line x1="440" y1="160" x2="440" y2="880" stroke="#5a3d29" stroke-width="14"/>
+  <line x1="140" y1="520" x2="740" y2="520" stroke="#5a3d29" stroke-width="14"/>
+  <text x="440" y="810" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="4" fill="#ffe6a3">PLATFORM 2 (LIT)</text>
+  <!-- Answered Speaking-Tube Box -->
+  <rect x="880" y="140" width="840" height="780" rx="22" fill="#2d2118" stroke="url(#brass)" stroke-width="16"/>
+  <text x="1300" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="5" fill="#9ffcb8">REPLY RECEIVED</text>
+  <circle cx="1300" cy="430" r="145" fill="#162116" stroke="url(#brass)" stroke-width="14"/>
+  <text x="1300" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="64" letter-spacing="10" fill="#7dffa0">E·0·R</text>
+  <!-- Claim Hatch with fresh yellow Reply Tag (hotspot x:52-84, y:62-84) -->
+  <rect x="1050" y="680" width="500" height="84" rx="8" fill="#17120e" stroke="url(#brass)" stroke-width="6"/>
+  <polygon points="1130,695 1470,695 1495,865 1105,865" fill="#f3d98b" stroke="#856527" stroke-width="6"/>
+  <text x="1300" y="758" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#3c2412">E · 0 · R</text>
+  <text x="1300" y="812" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#5e3e22">Click to read the reply</text>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

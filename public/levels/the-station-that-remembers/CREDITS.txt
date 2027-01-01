@@ -1,0 +1,32 @@
+The Station That Remembers
+Room by arpitpatel460606
+
+All artwork, story text, and puzzle data in this folder are original works created for this project and released under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Made with AI assistance:
+- Gemini (Antigravity) assisted with story/puzzle refinement, handcrafted SVG artwork, level.json assembly, and verification.
+- No third-party artwork or custom audio files are included. UI sound effects come from the studio's shared /public/audio/ directory.
+
+Images (all original handcrafted SVG, released under CC0):
+  assets/images/cover.svg
+  assets/images/office.svg
+  assets/images/office-lit.svg
+  assets/images/office-exit-open.svg
+  assets/images/shelves.svg
+  assets/images/shelves-sorted.svg
+  assets/images/shelves-locker-open.svg
+  assets/images/counter.svg
+  assets/images/locker-closed.svg
+  assets/images/locker-open.svg
+  assets/images/dispatch-closed.svg
+  assets/images/dispatch-open.svg
+  assets/images/dispatch-answered.svg
+  assets/images/sorting-board.svg
+  assets/images/rack-clutter.svg
+  assets/images/satchel-tag-soot.svg
+  assets/images/satchel-tag-clean.svg
+  assets/images/items/brass-collar.svg
+  assets/images/items/chamois-cloth.svg
+  assets/images/items/dispatch-pin.svg
+  assets/images/items/hatch-key.svg
