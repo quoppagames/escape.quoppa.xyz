@@ -1,0 +1,3 @@
+The Last Show, by Arnav0107
+
+All SVG images in assets/images were drawn with Claude (Anthropic), an AI tool, and are released under CC0.
