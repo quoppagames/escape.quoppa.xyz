@@ -1,7 +1,7 @@
 type Bus = 'music' | 'sfx';
 export type UiSound = 'click' | 'detent' | 'key-press' | 'success' | 'error' | 'pickup' | 'combine' | 'drawer' | 'hover' | 'page';
 
-interface Loop { stop: () => void }
+interface Loop { src: string; stop: () => void; turn: (on: boolean) => void }
 
 /** Web Audio mixer: two buses, cached buffers, and loops that crossfade so encoder padding never clicks. */
 class AudioManager {
@@ -9,6 +9,7 @@ class AudioManager {
   private bus: Record<Bus, GainNode> | null = null;
   private cache = new Map<string, Promise<AudioBuffer | null>>();
   private loops: Loop[] = [];
+  private silent = new Set<string>();
   private generation = 0;
   private muted = localStorage.getItem('ec-muted') === '1';
 
@@ -25,7 +26,7 @@ class AudioManager {
   setMuted(m: boolean) {
     this.muted = m;
     localStorage.setItem('ec-muted', m ? '1' : '0');
-    if (this.ctx && this.bus) for (const g of Object.values(this.bus)) g.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05);
+    if (this.ctx && this.bus) for (const g of Object.values(this.bus)) { g.gain.cancelScheduledValues(this.ctx.currentTime); g.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05); }
   }
   private load(url: string) {
     let p = this.cache.get(url);
@@ -45,6 +46,12 @@ class AudioManager {
     const src = this.ctx.createBufferSource(), g = this.ctx.createGain();
     src.buffer = buf; g.gain.value = volume;
     src.connect(g).connect(this.bus.sfx); src.start();
+  }
+  /** The music and the weather fall silent for a while. What is heard over it is left alone. */
+  hush(seconds: number) {
+    if (!this.ctx || !this.bus || this.muted) return;
+    const g = this.bus.music.gain, at = this.ctx.currentTime;
+    g.cancelScheduledValues(at); g.setTargetAtTime(0.03, at, 0.12); g.setTargetAtTime(1, at + seconds, 1.4);
   }
   /** A struck stone or bell: a low hum with the higher rings dying away first. */
   tone(hz: number, volume = 0.5) {
@@ -68,13 +75,15 @@ class AudioManager {
       if (!this.ctx) return;
       const buf = await this.load(t.src);
       if (!buf || gen !== this.generation) continue;
-      this.loops.push(this.loop(buf, t.volume));
+      this.loops.push(this.loop(buf, t.volume, t.src));
     }
   }
-  private loop(buf: AudioBuffer, volume: number): Loop {
+  /** Fades out the loops that do not belong in this room, and brings the others back. */
+  silence(srcs: string[]) { this.silent = new Set(srcs); this.loops.forEach((l) => l.turn(!this.silent.has(l.src))); }
+  private loop(buf: AudioBuffer, volume: number, src: string): Loop {
     const ctx = this.ctx!, out = ctx.createGain();
     out.gain.setValueAtTime(0, ctx.currentTime);
-    out.gain.linearRampToValueAtTime(volume, ctx.currentTime + 2);
+    out.gain.linearRampToValueAtTime(this.silent.has(src) ? 0 : volume, ctx.currentTime + 2);
     out.connect(this.bus!.music);
     const fade = Math.min(1.5, buf.duration / 6), span = buf.duration - fade;
     let timer = 0, next = ctx.currentTime, live: AudioBufferSourceNode[] = [];
@@ -89,7 +98,7 @@ class AudioManager {
       timer = window.setTimeout(schedule, Math.max(100, (next - ctx.currentTime - 1) * 1000));
     };
     schedule();
-    return { stop: () => {
+    return { src, turn: (on) => { out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(on ? volume : 0, ctx.currentTime, 0.6); }, stop: () => {
       clearTimeout(timer);
       out.gain.cancelScheduledValues(ctx.currentTime);
       out.gain.setTargetAtTime(0, ctx.currentTime, 0.25);

@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal, hasScares } from '../engine/logic';
+import { doorTotal, hasJournal, hasPlan, scareWord, speakerFace, taskList, wayTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
@@ -14,9 +14,10 @@ import { InspectModal } from './InspectModal';
 import { InventoryDock } from './InventoryDock';
 import { Journal } from './Journal';
 import { PuzzleHost } from './puzzles/PuzzleHost';
-import { Scare } from './Scare';
+import { Dread, Scare } from './Scare';
 import { Scorecard } from './Scorecard';
 import { Stage } from './Stage';
+import { Tasks } from './Tasks';
 
 export function Player() {
   const g = useGameStore();
@@ -45,6 +46,12 @@ export function Player() {
     return () => audio.stopLoops();
   }, [level, assets]);
 
+  const room = view?.id;
+  useEffect(() => {
+    if (!level || !room) return;
+    audio.silence([level.audio.music, ...level.audio.ambience].flatMap((t) => (t?.notIn?.includes(room) ? [assets.resolve(t.src)] : [])));
+  }, [level, assets, room]);
+
   useEffect(() => {
     let last = performance.now();
     const t = window.setInterval(() => { const now = performance.now(); if (!document.hidden) useGameStore.getState().tick(Math.min(1000, now - last)); last = now; }, 200);
@@ -52,6 +59,8 @@ export function Player() {
   }, []);
 
   const back = view?.nav.back ?? (view?.kind === 'closeup' ? view.parentId : undefined);
+  // Nothing left to do here: point out the way to the place that has something.
+  const tasks = level && taskList(level, g.play), way = tasks?.next && tasks.here.every((l) => l.done) ? wayTo(level!, g.play, tasks.next)?.arrow : undefined;
   const nameOf = (id?: string) => level?.views.find((v) => v.id === id)?.name;
 
   useEffect(() => {
@@ -63,7 +72,8 @@ export function Player() {
       if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
       if (e.key.toLowerCase() === 'h') s.toggleHint();
       if (e.key.toLowerCase() === 'j' && s.level && hasJournal(s.level)) s.openJournal();
-      if (e.key.toLowerCase() === 'm' && s.level?.map) s.openMap();
+      if (e.key.toLowerCase() === 'm' && s.level && hasPlan(s.level, s.play)) s.openMap();
+      if (e.key.toLowerCase() === 't' && s.level?.tasks.length) s.toggleTasks();
       const n = Number(e.key);
       if (n >= 1 && s.play.inventory[n - 1]) s.equip(s.play.inventory[n - 1]);
     };
@@ -74,7 +84,7 @@ export function Player() {
   if (!level || !view) return null;
   const held = level.items.find((i) => i.id === play.equipped);
   const line = g.dialogue[0];
-  const face = line?.speaker && level.journal.people.find((p) => p.name === line.speaker)?.portrait;
+  const face = line?.speaker && speakerFace(level, play, line.speaker);
   const toasts = g.toasts.map((t) => {
     if (t.kind === 'item') return <ItemToast key={t.id} id={t.id} itemId={t.of} />;
     if (t.kind === 'clue') return <NoteToast key={t.id} id={t.id} icon={<NotebookPen size={22} />} title={level.journal.clues.find((c) => c.id === t.of)?.title ?? ''} text={level.journal.clues.find((c) => c.id === t.of)?.hand ? 'Somebody has written in your journal.' : 'Written in your journal. Open it to read.'} onClick={g.openJournal} />;
@@ -85,15 +95,17 @@ export function Player() {
     <div className="relative h-full overflow-hidden">
       {/* On a phone the scene sits between the controls, so nothing covers it. */}
       <div className="absolute inset-0 wide:right-[66px] wide:left-[58px] tall:top-[60px] tall:bottom-[82px]">
-      <Stage pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      <Stage hushed={!!g.dread} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
       </div>
+      <Dread />
+      <Tasks />
       <TopBar />
-      {view.nav.left && <Arrow side="left" label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
-      {view.nav.right && <Arrow side="right" label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
+      {view.nav.left && <Arrow side="left" next={way === 'left'} label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
+      {view.nav.right && <Arrow side="right" next={way === 'right'} label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
-            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2"><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className={`text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw] tall:truncate'}`}>to {nameOf(back)}</span></motion.button>
+            className={`glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2 ${way === 'back' ? 'signpost !text-brass-lit' : ''}`}><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className={`text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw] tall:truncate'}`}>to {nameOf(back)}</span></motion.button>
         )}
       </AnimatePresence>
       {/* On a phone news arrives at the top, clear of the floor and of what people say. */}
@@ -124,7 +136,7 @@ export function Player() {
           <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(560px,calc(100vw-3rem))] overflow-y-auto px-10 py-9 text-center max-md:px-6">
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
             <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
-            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{hasScares(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off sudden scares</label>}</div>}
+            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{scareWord(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off {scareWord(level)}</label>}</div>}
             <button className="btn-brass mt-8 mb-1 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
           </Modal>
         )}
@@ -133,14 +145,14 @@ export function Player() {
   );
 }
 
-function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string; onClick: () => void }) {
+function Arrow({ side, label, next, onClick }: { side: 'left' | 'right'; label: string; next?: boolean; onClick: () => void }) {
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
   return (
     <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
       className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3 tall:left-1 wide:left-[62px]' : 'right-3 tall:right-1 wide:right-[70px]'}`}>
-      <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
+      <span className={`glass grid h-16 w-11 place-items-center rounded-lg wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit ${next ? 'signpost text-brass-lit' : 'text-ivory'}`}><Icon size={24} /></span>
       {/* Out of the layout, so the hidden label never blocks hotspots beside the arrow. */}
-      <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>
+      <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap ${next ? '' : 'opacity-0'} transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>
     </button>
   );
 }
