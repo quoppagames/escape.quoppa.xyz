@@ -1,8 +1,10 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 export const URL_ = process.env.APP_URL ?? 'http://localhost:5199/';
-export const SHOTS = new URL('./shots/', import.meta.url).pathname;
+export const SHOTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const isPhone = (w, h) => Math.min(w, h) <= 500;
@@ -22,7 +24,7 @@ export async function open(name, { width = 1920, height = 1080 } = {}) {
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
   page.setDefaultTimeout(8000);
   // Only screenshots wait for animations to finish; the playthrough itself does not.
-  const shot = async (n, settleMs = 0) => { await page.waitForTimeout(settleMs); await page.screenshot({ path: `${SHOTS}${name}-${n}.png` }); };
+  const shot = async (n, settleMs = 0) => { await page.waitForTimeout(settleMs); await page.screenshot({ path: path.join(SHOTS, `${name}-${n}.png`) }); };
   const expect = (cond, msg) => { if (!cond) throw new Error(`Expected: ${msg}`); };
   return { browser, page, problems, shot, expect };
 }
