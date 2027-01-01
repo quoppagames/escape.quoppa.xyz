@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "id": "the-last-kite-of-jaipur",
+  "title": "The Last Kite of Jaipur",
+  "author": "Tanmay Godha",
+  "difficulty": "easy",
+  "estimatedMinutes": 7,
+  "cover": "assets/images/cover.webp",
+  "startView": "rooftop",
+  "flags": {
+    "kite_puzzle_solved": false,
+    "charkhi_solved": false,
+    "door_open": false,
+    "flight_solved": false
+  },
+  "description": "Grandpa has hidden his golden kite on a Jaipur rooftop. Follow a thread of clues through three handmade kites and an old wooden reel before the last light fades.",
+  "intro": "Jaipur, 5:15 pm. Every Makar Sankranti we race upstairs to fly kites. Grandpa usually hands me the charkhi, the reel that feeds out the string. Today he hands me a challenge instead. “Find our golden kite before sunset and I’ll hold the reel for you.” Three paper kites wait on the bench.",
+  "views": [
+    {
+      "id": "rooftop",
+      "name": "Jaipur Rooftop",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "src": "assets/images/rooftop.webp",
+          "depth": "background",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "charkhi_solved",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/sunset.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bench",
+          "label": "Inspect the three kites",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 3,
+              "y": 46
+            },
+            {
+              "x": 36,
+              "y": 46
+            },
+            {
+              "x": 36,
+              "y": 70
+            },
+            {
+              "x": 3,
+              "y": 70
+            }
+          ],
+          "rules": [
+            {
+              "id": "bench0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "kites"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stool",
+          "label": "Inspect Grandpa’s charkhi",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 43,
+              "y": 54
+            },
+            {
+              "x": 66,
+              "y": 54
+            },
+            {
+              "x": 66,
+              "y": 72
+            },
+            {
+              "x": 43,
+              "y": 72
+            }
+          ],
+          "rules": [
+            {
+              "id": "stool0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "flight_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "charkhi"
+                }
+              ]
+            },
+            {
+              "id": "goFly",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "kite_puzzle_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "flight"
+                }
+              ]
+            },
+            {
+              "id": "stool1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Grandpa always prepares his kites before touching the charkhi. I should look at the three on the bench."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door",
+          "label": "Turquoise door",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 75,
+              "y": 9
+            },
+            {
+              "x": 97,
+              "y": 9
+            },
+            {
+              "x": 97,
+              "y": 81
+            },
+            {
+              "x": 75,
+              "y": 81
+            }
+          ],
+          "rules": [
+            {
+              "id": "door0",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "lock"
+                }
+              ]
+            },
+            {
+              "id": "door1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Locked. A strand of red thread sticks out of the keyhole. It matches the thread on Grandpa’s reel."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kites",
+      "name": "Kite Corner",
+      "kind": "closeup",
+      "parentId": "rooftop",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "src": "assets/images/kites.webp",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "three",
+          "label": "Grandpa’s flying order",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 2,
+              "y": 12
+            },
+            {
+              "x": 98,
+              "y": 12
+            },
+            {
+              "x": 98,
+              "y": 71
+            },
+            {
+              "x": 2,
+              "y": 71
+            }
+          ],
+          "rules": [
+            {
+              "id": "three0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "kite_puzzle_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stripes, crescent, sun. I can still feel the tug of that last flight."
+                }
+              ]
+            },
+            {
+              "id": "three1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "order"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "carving",
+          "label": "Read the bench edge",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 4,
+              "y": 73
+            },
+            {
+              "x": 96,
+              "y": 73
+            },
+            {
+              "x": 96,
+              "y": 86
+            },
+            {
+              "x": 4,
+              "y": 86
+            }
+          ],
+          "rules": [
+            {
+              "id": "carve0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A scratch in the wood traces a tiny kite. Below it, two sets of initials and a date. “Our first flight • 14 January.”"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charkhi",
+      "name": "Charkhi Corner",
+      "kind": "closeup",
+      "parentId": "rooftop",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "src": "assets/images/charkhi.webp",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "letter",
+          "label": "Grandpa’s secret letter",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 53,
+              "y": 55
+            },
+            {
+              "x": 85,
+              "y": 45
+            },
+            {
+              "x": 93,
+              "y": 76
+            },
+            {
+              "x": 57,
+              "y": 85
+            }
+          ],
+          "rules": [
+            {
+              "id": "letter0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Remember our first flight? You stood on the bench so you could see over the wall. By dusk we’d carved our initials into its wooden edge. Your hands were sticky with gajak. Mine were too. — Grandpa"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reel",
+          "label": "Unlock the charkhi",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 1,
+              "y": 46
+            },
+            {
+              "x": 21,
+              "y": 14
+            },
+            {
+              "x": 56,
+              "y": 1
+            },
+            {
+              "x": 78,
+              "y": 11
+            },
+            {
+              "x": 78,
+              "y": 23
+            },
+            {
+              "x": 62,
+              "y": 48
+            },
+            {
+              "x": 28,
+              "y": 67
+            },
+            {
+              "x": 1,
+              "y": 57
+            }
+          ],
+          "rules": [
+            {
+              "id": "reel0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "charkhi_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The hollow handle is empty. The key still has a fleck of turquoise paint."
+                }
+              ]
+            },
+            {
+              "id": "reel1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "date"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "key",
+      "name": "Grandpa's Brass Key",
+      "icon": "assets/images/key.webp",
+      "description": "A brass key tied to a scrap of red kite string.",
+      "lore": "Under a fleck of turquoise paint, Grandpa engraved three Hindi words in order. PATANG (kite) • DOR (string) • CHARKHI (reel)."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "order",
+      "title": "The Secret Kite Sequence",
+      "type": "place",
+      "pieces": [
+        {
+          "id": "sun",
+          "label": "Red • Sun"
+        },
+        {
+          "id": "moon",
+          "label": "Blue • Moon"
+        },
+        {
+          "id": "stripes",
+          "label": "Green • Stripes"
+        }
+      ],
+      "places": [
+        {
+          "id": "Morning",
+          "label": "First",
+          "x": 19,
+          "y": 50,
+          "answer": "stripes"
+        },
+        {
+          "id": "Afternoon",
+          "label": "Second",
+          "x": 50,
+          "y": 50,
+          "answer": "moon"
+        },
+        {
+          "id": "Night",
+          "label": "Third",
+          "x": 81,
+          "y": 50,
+          "answer": "sun"
+        }
+      ],
+      "notes": [
+        "Grandpa’s flight log",
+        "The sun flew just after the crescent, with no flight in between.",
+        "The striped kite was already packed away when we launched the last one."
+      ],
+      "wrongText": "Keep the crescent and sun together. Which end has room for stripes?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "kite_puzzle_solved",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Stripes, crescent, sun! Grandpa hands me the red line. “Your turn. Step back and take the charkhi.”"
+        }
+      ]
+    },
+    {
+      "id": "flight",
+      "type": "place",
+      "title": "Take the String",
+      "notes": [
+        "Grandpa calls from the bench. “Feel the line in your fingers.”",
+        "A belly in the string means too much line. A hard tug needs a little give. When the kite floats evenly, leave the reel alone."
+      ],
+      "pieces": [
+        {
+          "id": "hold",
+          "label": "Hold steady"
+        },
+        {
+          "id": "wind",
+          "label": "Reel in"
+        },
+        {
+          "id": "give",
+          "label": "Let out"
+        }
+      ],
+      "places": [
+        {
+          "id": "gust",
+          "label": "Hard tug",
+          "x": 19,
+          "y": 50,
+          "answer": "give"
+        },
+        {
+          "id": "slack",
+          "label": "Slack loop",
+          "x": 50,
+          "y": 50,
+          "answer": "wind"
+        },
+        {
+          "id": "level",
+          "label": "Steady glide",
+          "x": 81,
+          "y": 50,
+          "answer": "hold"
+        }
+      ],
+      "wrongText": "Which way should the reel turn to shorten a loose line?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "flight_solved",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The kite steadies above the fort. As Grandpa takes the line, an envelope slips out from under the reel. Look closer at the charkhi."
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "type": "keypad",
+      "title": "Grandpa's Charkhi Lock",
+      "prompt": "A tiny kite is carved above four wheels. The first pair bears DD, the second MM.",
+      "solution": "1401",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "charkhi_solved",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "key"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The handle clicks open. A brass key slips out, tied to red string. Inspect the key for three engraved words before trying the turquoise door. On a phone, tap the key, then tap its name."
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "type": "keypad",
+      "title": "The Turquoise Door",
+      "prompt": "Count the letters in each Hindi word engraved on the key, in order. One digit per word.",
+      "solution": "637",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "kite_puzzle_solved",
+      "requiredFlagNotSet": "kite_puzzle_solved",
+      "nudgeText": "On the bench, the crescent and sun form a pair. Try fitting that pair into the last two flights.",
+      "explicitSolutionText": "Inspect the three kites. Place Stripes first, Moon second and Sun third. Press Check."
+    },
+    {
+      "id": "flight_solved",
+      "requiredFlagNotSet": "flight_solved",
+      "nudgeText": "Step back to the rooftop and touch the reel. A slack line needs to get shorter.",
+      "explicitSolutionText": "At the reel, match Hard tug with Let out, Slack loop with Reel in, and Steady glide with Hold steady. Press Check."
+    },
+    {
+      "id": "charkhi_solved",
+      "requiredFlagNotSet": "charkhi_solved",
+      "nudgeText": "Read the envelope beside the reel. Where did you and Grandpa carve your initials? Look below the kites.",
+      "explicitSolutionText": "The bench in Kite Corner says 14 January. Return to the reel, enter 1401 and press Enter."
+    },
+    {
+      "id": "door_open",
+      "requiredFlagNotSet": "door_open",
+      "nudgeText": "Inspect the brass key. Skip the English translations.",
+      "explicitSolutionText": "Return to the turquoise door. PATANG has 6 letters, DOR has 3 and CHARKHI has 7. Enter 637."
+    }
+  ],
+  "victory": {
+    "title": "The Golden Kite Flies Again!",
+    "text": "Behind the door, the golden kite rests against a tin of til ki gajak, Grandpa’s favourite sesame brittle. He takes the reel and nods. This time, you fly it. Across the lane someone shouts “Woh kaata!” as a rival kite breaks free. Yours catches the last light above Jaipur.",
+    "endings": [
+      {
+        "id": "gold",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "door_open",
+            "value": true
+          }
+        ],
+        "title": "The Golden Kite Flies Again!",
+        "image": "assets/images/cover.webp",
+        "text": "Behind the door, the golden kite rests against a tin of til ki gajak, Grandpa’s favourite sesame brittle. He takes the reel and nods. This time, you fly it. Across the lane someone shouts “Woh kaata!” as a rival kite breaks free. Yours catches the last light above Jaipur."
+      }
+    ]
+  }
+}

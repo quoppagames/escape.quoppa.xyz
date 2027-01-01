@@ -145,6 +145,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dread: effects.dread ?? g.dread,
       chapterOpen: effects.chapter ?? g.chapterOpen,
       activePuzzle: effects.openPuzzle ?? g.activePuzzle,
+      hintOpen: !effects.openPuzzle && g.hintOpen,
       zoom: moved ? { ...(origin ?? { x: 50, y: 50 }), dir: target?.kind === 'closeup' ? 'in' : 'turn' } : g.zoom,
     }));
     if (effects.won) {

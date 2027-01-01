@@ -614,6 +614,74 @@ export async function phone({ page, shot, expect }) {
   await solveStudy(page, shot);
 }
 
+/** Required interactions and the timer in The House of Forty Doors. */
+export async function fortyDoors({ page, shot, expect }) {
+  await page.addInitScript(() => {
+    localStorage.setItem('quoppa-progress:/levels/house-of-forty-doors', JSON.stringify({
+      v: 1, elapsed: 60_000,
+      play: {
+        viewId: 'stage', inventory: ['pocket-watch'],
+        flags: {
+          bag_open: true, heard_kasi: true, heard_alam: true, heard_mya: true, heard_somu: true,
+          heard_muth: true, heard_nat: true, seats_done: true, foot_seen: true,
+        },
+      },
+    }));
+  });
+  await page.goto(new URL('/room/house-of-forty-doors/', URL_).href);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  const bride = page.getByRole('button', { name: 'Valli, the bride', exact: true });
+  await bride.click();
+  await page.getByTestId('dialogue').getByText('Valli:', { exact: true }).waitFor();
+  await shot('valli', 400);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await page.getByTestId('dialogue').first().waitFor({ state: 'detached' });
+
+  await hot(page, 'trays');
+  const dialog = page.getByRole('dialog');
+  const targets = dialog.locator('[data-target]');
+  const count = await targets.count();
+  expect(count === 12, 'the trays puzzle starts with twelve targets');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await shot('wedding-trays-keyboard', 400);
+  for (let i = 0; i < count; i++) {
+    const focused = dialog.locator('[data-target]:focus');
+    expect(await focused.count() === 1, 'focus stays on an unfound object');
+    expect(Boolean(await focused.getAttribute('aria-label')), 'the object has an accessible name');
+    await page.keyboard.press(i % 2 === 0 ? 'Enter' : 'Space');
+    await targets.first().waitFor({ state: i === count - 1 ? 'detached' : 'attached' });
+    expect(await targets.count() === count - i - 1, 'keyboard activation collects exactly one object');
+  }
+  await dialog.waitFor({ state: 'detached' });
+
+  await page.getByRole('button', { name: 'Go to Great hall', exact: true }).click();
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  await page.getByRole('button', { name: 'Show me the answer', exact: true }).click();
+  await page.getByTestId('hint').getByText(/select the wall clock/).waitFor();
+  await page.getByRole('button', { name: 'Hold Pocket watch', exact: true }).click();
+  await shot('clock-hint', 400);
+  await hot(page, 'clock');
+  const clock = page.getByRole('dialog', { name: 'The hall clock' });
+  await clock.getByRole('button', { name: '4', exact: true }).click();
+  await clock.getByRole('button', { name: 'Enter', exact: true }).click();
+  await clock.waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Go to Wedding stage', exact: true }).click();
+  await hot(page, 'passage');
+  await page.getByRole('button', { name: 'Go on', exact: true }).click();
+
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  await hot(page, 'fuses');
+  const fuses = page.getByRole('dialog', { name: 'The fuse box' });
+  await fuses.waitFor();
+  await page.getByTestId('hint').waitFor({ state: 'detached' });
+  const timer = await page.getByTestId('timer').textContent();
+  await page.waitForFunction((before) => document.querySelector('[data-testid="timer"]').textContent !== before, timer);
+  expect(await fuses.isVisible(), 'the timer advances while the fuse box stays open');
+  await shot('active-fuse-box', 400);
+}
+
 /** The welcome must be possible to close on a phone held sideways. */
 export async function sideways({ page, shot }) {
   await page.goto(new URL('/room/house-of-forty-doors/', URL_).href);
