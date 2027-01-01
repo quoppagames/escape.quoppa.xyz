@@ -1,0 +1,30 @@
+The Salt-Glass Conservatory, by Dev Balaji A (iblamedev)
+
+Original visual artwork generated with Nano Banana (Google Gemini image generation) via Antigravity, converted and cropped to WebP locally with Pillow, released under CC0:
+  assets/images/workbench.webp
+  assets/images/goblet-rack.webp
+  assets/images/goblet-rack-lit.webp
+  assets/images/barometer-wall.webp
+  assets/images/chest-closeup.webp
+  assets/images/shutter-door.webp
+  assets/images/shutter-door-open.webp
+  assets/images/clutter-tray.webp
+  assets/images/cover.webp
+  assets/images/items/brass-rim.webp
+  assets/images/items/reading-lens.webp
+  assets/images/items/calibrated-loupe.webp
+  assets/images/items/glass-stopper.webp
+  assets/images/items/harbour-key.webp
+
+My own vector diagram, released under CC0:
+  assets/images/barometer-score.svg
+
+Original audio synthesized with Python stdlib (wave, math, random, struct) and encoded to MP3 with ffmpeg (libmp3lame), released under CC0:
+  assets/audio/rain-loop.mp3
+  assets/audio/glass-bed.mp3
+  assets/audio/chime.mp3
+  assets/audio/unlock.mp3
+  assets/audio/paper.mp3
+  assets/audio/door-open.mp3
+
+Room design, puzzle text, and level.json drafted with assistance from Antigravity (Gemini) and verified locally with npm test (schema + automated solvability checks).

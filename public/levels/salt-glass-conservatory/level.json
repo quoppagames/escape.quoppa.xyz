@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "id": "salt-glass-conservatory",
+  "title": "The Salt-Glass Conservatory",
+  "subtitle": "A coastal acoustics workshop tuned to warn of storm surge",
+  "description": "A retired glassblower tuned five water-filled crystal goblets as a silent storm-surge scale. Unlatch the conservatory shutters before the gale crests — every note can be read by eye as well as by ear.",
+  "author": "Dev Balaji A (iblamedev)",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.webp",
+  "startView": "workbench",
+  "intro": "Rain hammers the arched glass roof of Salt Point Conservatory. Bramwell Haldane left in haste before the winter gale, latching the storm shutters from inside. His brass harbour-gate key is sealed inside the barometer chest — and every clue in the room can be read with the sound turned off.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/glass-bed.mp3",
+      "volume": 0.22
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/rain-loop.mp3",
+        "volume": 0.3
+      }
+    ]
+  },
+  "flags": {
+    "notebook_read": false,
+    "tray_searched": false,
+    "rim_taken": false,
+    "loupe_built": false,
+    "etching_read": false,
+    "barometer_unlocked": false,
+    "scale_tuned": false,
+    "chest_unlocked": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "reading_lens",
+      "name": "Reading Lens",
+      "description": "A thick beveled crystal lens with a sea-green tint.",
+      "lore": "Ground by Bramwell for inspecting hairline scratches etched into barometer glass. It needs a brass rim to hold steady.",
+      "icon": "assets/images/items/reading-lens.webp"
+    },
+    {
+      "id": "glass_stopper",
+      "name": "Glass Stopper",
+      "description": "A faceted crystal stopper with a frosted neck.",
+      "lore": "Keeps the tuning water from evaporating during dry coastal winds. A small etched mark shows it belongs beside the goblets.",
+      "icon": "assets/images/items/glass-stopper.webp"
+    },
+    {
+      "id": "brass_rim",
+      "name": "Brass Rim",
+      "description": "An empty knurled brass lens collar with faint salt patina.",
+      "lore": "Recovered from the slate drip trough beneath the goblet rack. Threaded inside to hold a thick circular lens.",
+      "icon": "assets/images/items/brass-rim.webp"
+    },
+    {
+      "id": "calibrated_loupe",
+      "name": "Calibrated Loupe",
+      "description": "A complete brass jeweler's loupe with a vernier ring.",
+      "lore": "The beveled lens seats snugly inside the brass collar. Strong enough to read faint scratches through cracked glass.",
+      "icon": "assets/images/items/calibrated-loupe.webp"
+    },
+    {
+      "id": "harbour_key",
+      "name": "Harbour Key",
+      "description": "A heavy antique brass key with a nautical ring bow.",
+      "lore": "Slightly cold with sea salt. Fits the ornate deadbolt on the storm-shuttered conservatory doors.",
+      "icon": "assets/images/items/harbour-key.webp"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "repair_loupe",
+      "ingredients": [
+        "reading_lens",
+        "brass_rim"
+      ],
+      "result": "calibrated_loupe",
+      "text": "The thick crystal lens clicks cleanly into the knurled brass collar. You now have a calibrated reading loupe.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "loupe_built",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.55
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "haldane_notebook",
+      "type": "note",
+      "title": "Bramwell Haldane's Tuning Notebook",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "notebook_read",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.65
+        }
+      ],
+      "pages": [
+        {
+          "heading": "I. The Five-Goblet Storm Scale",
+          "body": "When the gale hits Salt Point, no one hears a bell over the surf. I tuned five crystal goblets so a watcher can read the scale by eye alone — by the thickness of the glass, the etched silver ring, and the ripples in the slate trough.\n\n1. Low Surge — widest goblet, 2 slow wide ripples\n2. Ebb — broad goblet, 3 wide ripples\n3. Still Water — middle goblet, 4 steady ripples\n4. Gale Warning — slender goblet, 5 quick ripples\n5. High Crest — narrowest goblet, 6 tight ripples"
+        },
+        {
+          "heading": "II. The Hidden Trace",
+          "body": "The barometric trace is locked behind the wooden inspection panel beside my cracked marine barometer. To turn its four brass rings, read the hairline scratch along the lower rim of the glass — you will need my reading loupe.\n\n(The beveled lens always drifts into the sorting tray; the brass rim slipped down beside the goblet trough last Tuesday.)"
+        },
+        {
+          "heading": "III. The Chest Pressure Code",
+          "body": "Once the panel opens, compare the needle heights on the barometric trace against the five goblets. Strike the goblets in that exact order to release the brass valve on my chest.\n\nThe chest keypad takes the four distinct steps of the trace — skipping the repeat before the final crest."
+        }
+      ]
+    },
+    {
+      "id": "workbench_clutter",
+      "type": "clutter",
+      "title": "The Glassblower's Sorting Tray",
+      "image": "assets/images/clutter-tray.webp",
+      "prompt": "Search the green baize felt for the three useful items: the beveled reading lens, the folded tide slip, and the crystal glass stopper.",
+      "targets": [
+        {
+          "id": "t_lens",
+          "label": "Reading Lens",
+          "polygon": [
+            { "x": 21, "y": 22 },
+            { "x": 38, "y": 22 },
+            { "x": 38, "y": 51 },
+            { "x": 21, "y": 51 }
+          ]
+        },
+        {
+          "id": "t_slip",
+          "label": "Tide Slip",
+          "polygon": [
+            { "x": 64, "y": 21 },
+            { "x": 86, "y": 21 },
+            { "x": 86, "y": 51 },
+            { "x": 64, "y": 51 }
+          ]
+        },
+        {
+          "id": "t_stopper",
+          "label": "Glass Stopper",
+          "polygon": [
+            { "x": 57, "y": 50 },
+            { "x": 70, "y": 50 },
+            { "x": 70, "y": 80 },
+            { "x": 57, "y": 80 }
+          ]
+        }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "tray_searched", "value": true },
+        { "type": "giveItem", "itemId": "reading_lens" },
+        { "type": "giveItem", "itemId": "glass_stopper" },
+        { "type": "playSound", "src": "assets/audio/paper.mp3", "volume": 0.65 },
+        { "type": "showDialogue", "text": "You recover the beveled reading lens, the crystal stopper, and a folded tide slip: 'Combine lens with brass rim before inspecting the cracked barometer.'" }
+      ]
+    },
+    {
+      "id": "barometer_etching",
+      "type": "note",
+      "title": "Hairline Etching Under the Glass",
+      "style": "typewriter",
+      "onSolve": [
+        { "type": "setFlag", "flag": "etching_read", "value": true },
+        { "type": "playSound", "src": "assets/audio/paper.mp3", "volume": 0.6 }
+      ],
+      "pages": [
+        {
+          "heading": "Revealed Through the Calibrated Loupe",
+          "body": "Scratched neatly along the inner brass bezel in Bramwell's tiny hand:\n\n    EBB  —  WEST  —  STILL  —  SALT\n\nAlign those four words on the brass dial latch of the wooden inspection panel beside the barometer."
+        }
+      ]
+    },
+    {
+      "id": "barometer_dial",
+      "type": "dial",
+      "title": "Inspection Panel Dial Latch",
+      "prompt": "Align the four brass rings to the hairline etching hidden beneath the cracked barometer glass.",
+      "rings": [
+        ["RISE", "EBB", "FLOOD", "SLACK"],
+        ["NORTH", "EAST", "WEST", "SOUTH"],
+        ["GALE", "CREST", "STILL", "SQUALL"],
+        ["BRASS", "GLASS", "IRON", "SALT"]
+      ],
+      "solution": ["EBB", "WEST", "STILL", "SALT"],
+      "onSolve": [
+        { "type": "setFlag", "flag": "barometer_unlocked", "value": true },
+        { "type": "playSound", "src": "assets/audio/unlock.mp3", "volume": 0.7 },
+        { "type": "showDialogue", "text": "The panel latch clicks open! Inside sits a brass barometric trace plate showing the storm sequence as rising and falling needle marks." }
+      ]
+    },
+    {
+      "id": "barometer_score",
+      "type": "note",
+      "title": "Salt Point Barometric Trace",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Five-Step Storm Trace",
+          "body": "The same five-note storm scale appears here silently as pressure needle heights — from 2 (lowest, widest ripple) up to 6 (highest crest, tightest ripple):\n\nI. Gale (4)  →  II. Low (1)  →  III. Still (3)  →  IV. Gale (4)  →  V. Crest (5)\n\nPlay that order on the goblet rack. For the brass chest keypad, enter the four distinct steps without repeating the second Gale: 4-1-3-5.",
+          "image": "assets/images/barometer-score.svg"
+        }
+      ]
+    },
+    {
+      "id": "goblet_tones",
+      "type": "tones",
+      "title": "The Salt-Glass Goblet Scale",
+      "prompt": "Strike the five crystal goblets in the storm-warning order traced inside the barometer panel. Watch the ripple counts: 5 → 2 → 4 → 5 → 6.",
+      "pillars": [
+        { "id": "g1", "label": "1 · Low (2)", "hz": 146.83, "size": 1.0 },
+        { "id": "g2", "label": "2 · Ebb (3)", "hz": 174.61, "size": 0.78 },
+        { "id": "g3", "label": "3 · Still (4)", "hz": 196.0, "size": 0.56 },
+        { "id": "g4", "label": "4 · Gale (5)", "hz": 220.0, "size": 0.36 },
+        { "id": "g5", "label": "5 · Crest (6)", "hz": 261.63, "size": 0.15 }
+      ],
+      "solution": ["g4", "g1", "g3", "g4", "g5"],
+      "onSolve": [
+        { "type": "setFlag", "flag": "scale_tuned", "value": true },
+        { "type": "playSound", "src": "assets/audio/chime.mp3", "volume": 0.75 },
+        { "type": "showDialogue", "text": "The five goblets hum together in a warm amber glow. Beneath the floorboards, a brass pressure valve releases on the workbench chest." }
+      ]
+    },
+    {
+      "id": "chest_keypad",
+      "type": "keypad",
+      "title": "Brass Barometer Chest",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "4135",
+      "prompt": "Enter the four distinct goblet steps from the barometric trace (skipping the repeated Gale).",
+      "onSolve": [
+        { "type": "setFlag", "flag": "chest_unlocked", "value": true },
+        { "type": "giveItem", "itemId": "harbour_key" },
+        { "type": "playSound", "src": "assets/audio/unlock.mp3", "volume": 0.75 },
+        { "type": "showDialogue", "text": "The hammered-brass clasp springs open. Inside rests the heavy harbour-gate key." }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "workbench",
+      "name": "Workbench",
+      "kind": "room",
+      "nav": {
+        "left": "barometer_wall",
+        "right": "goblet_rack"
+      },
+      "lighting": { "vignette": 0.45, "warmth": 0.25, "dust": 0.5 },
+      "layers": [
+        {
+          "id": "wb_bg",
+          "name": "Workbench",
+          "depth": "background",
+          "src": "assets/images/workbench.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_notebook",
+          "label": "Open tuning notebook",
+          "cursor": "inspect",
+          "layerId": "wb_bg",
+          "polygon": [
+            { "x": 13, "y": 57 },
+            { "x": 41, "y": 57 },
+            { "x": 41, "y": 83 },
+            { "x": 13, "y": 83 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "read_notebook",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "haldane_notebook" }]
+            }
+          ]
+        },
+        {
+          "id": "hs_tray",
+          "label": "Search sorting tray",
+          "cursor": "inspect",
+          "layerId": "wb_bg",
+          "polygon": [
+            { "x": 38, "y": 53 },
+            { "x": 67, "y": 53 },
+            { "x": 67, "y": 72 },
+            { "x": 38, "y": 72 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "tray_already_done",
+              "when": [{ "type": "flagEquals", "flag": "tray_searched", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "Only corks, copper coils, and sea-glass scraps remain in the green baize tray." }]
+            },
+            {
+              "id": "open_tray",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "workbench_clutter" }]
+            }
+          ]
+        },
+        {
+          "id": "hs_chest_nav",
+          "label": "Inspect brass chest",
+          "cursor": "navigate",
+          "layerId": "wb_bg",
+          "polygon": [
+            { "x": 44, "y": 76 },
+            { "x": 71, "y": 76 },
+            { "x": 71, "y": 96 },
+            { "x": 44, "y": 96 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "go_chest",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "chest_closeup" }]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "goblet_rack",
+      "name": "Goblet Rack",
+      "kind": "room",
+      "nav": {
+        "left": "workbench",
+        "right": "barometer_wall"
+      },
+      "lighting": { "vignette": 0.4, "warmth": 0.22, "dust": 0.45 },
+      "layers": [
+        {
+          "id": "gr_bg",
+          "name": "Goblet Rack",
+          "depth": "background",
+          "src": "assets/images/goblet-rack.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
+              "src": "assets/images/goblet-rack-lit.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_goblets",
+          "label": "Five tuning goblets",
+          "cursor": "gear",
+          "layerId": "gr_bg",
+          "polygon": [
+            { "x": 20, "y": 24 },
+            { "x": 78, "y": 24 },
+            { "x": 78, "y": 72 },
+            { "x": 20, "y": 72 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "goblets_done",
+              "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The goblets still glow faintly in the lantern light. Their pressure valve has already released the chest." }]
+            },
+            {
+              "id": "goblets_ready",
+              "when": [{ "type": "flagEquals", "flag": "barometer_unlocked", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "goblet_tones" }]
+            },
+            {
+              "id": "goblets_early",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/chime.mp3", "volume": 0.45 },
+                { "type": "showDialogue", "text": "Five crystal goblets, descending cleanly from widest to slenderest. Each silver ring marks a different water level — unlock the barometer panel first to learn their storm sequence." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs_brass_rim",
+          "label": "Brass collar ring",
+          "cursor": "grab",
+          "layerId": "gr_bg",
+          "polygon": [
+            { "x": 71, "y": 75 },
+            { "x": 80, "y": 75 },
+            { "x": 80, "y": 87 },
+            { "x": 71, "y": 87 }
+          ],
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "rim_taken", "value": false }
+          ],
+          "rules": [
+            {
+              "id": "take_rim",
+              "when": [],
+              "then": [
+                { "type": "setFlag", "flag": "rim_taken", "value": true },
+                { "type": "giveItem", "itemId": "brass_rim" },
+                { "type": "playSound", "src": "assets/audio/chime.mp3", "volume": 0.5 },
+                { "type": "showDialogue", "text": "You pick up the knurled brass collar ring from the slate drip trough." }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "barometer_wall",
+      "name": "Barometer Wall",
+      "kind": "room",
+      "nav": {
+        "left": "goblet_rack",
+        "right": "workbench"
+      },
+      "lighting": { "vignette": 0.48, "warmth": 0.28, "dust": 0.45 },
+      "layers": [
+        {
+          "id": "bw_bg",
+          "name": "Barometer Wall",
+          "depth": "background",
+          "src": "assets/images/barometer-wall.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_barometer",
+          "label": "Cracked marine barometer",
+          "cursor": "inspect",
+          "layerId": "bw_bg",
+          "polygon": [
+            { "x": 21, "y": 22 },
+            { "x": 47, "y": 22 },
+            { "x": 47, "y": 72 },
+            { "x": 21, "y": 72 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "inspect_with_loupe",
+              "when": [{ "type": "hasItem", "itemId": "calibrated_loupe" }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "barometer_etching" }]
+            },
+            {
+              "id": "inspect_no_loupe",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "Fine letters are scratched along the inner brass bezel, far too tiny to read through the cracked glass without a loupe." }]
+            }
+          ]
+        },
+        {
+          "id": "hs_panel",
+          "label": "Wooden inspection panel",
+          "cursor": "gear",
+          "layerId": "bw_bg",
+          "polygon": [
+            { "x": 48, "y": 32 },
+            { "x": 61, "y": 32 },
+            { "x": 61, "y": 69 },
+            { "x": 48, "y": 69 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "open_score_after_unlock",
+              "when": [{ "type": "flagEquals", "flag": "barometer_unlocked", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "barometer_score" }]
+            },
+            {
+              "id": "open_dial_latch",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "barometer_dial" }]
+            }
+          ]
+        },
+        {
+          "id": "hs_door_nav",
+          "label": "Storm-shuttered doors",
+          "cursor": "navigate",
+          "layerId": "bw_bg",
+          "polygon": [
+            { "x": 72, "y": 35 },
+            { "x": 97, "y": 35 },
+            { "x": 97, "y": 95 },
+            { "x": 72, "y": 95 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "go_door",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "shutter_door" }]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "chest_closeup",
+      "name": "Brass Chest",
+      "kind": "closeup",
+      "parentId": "workbench",
+      "nav": { "back": "workbench" },
+      "lighting": { "vignette": 0.5, "warmth": 0.3, "dust": 0.35 },
+      "layers": [
+        {
+          "id": "cc_bg",
+          "name": "Brass Chest",
+          "depth": "background",
+          "src": "assets/images/chest-closeup.webp",
+          "parallax": 4,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_chest_lock",
+          "label": "Four-digit brass lock",
+          "cursor": "gear",
+          "layerId": "cc_bg",
+          "polygon": [
+            { "x": 42, "y": 42 },
+            { "x": 71, "y": 42 },
+            { "x": 71, "y": 79 },
+            { "x": 42, "y": 79 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "chest_already_open",
+              "when": [{ "type": "flagEquals", "flag": "chest_unlocked", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The brass chest is unlocked and empty. Take the harbour key to the conservatory doors." }]
+            },
+            {
+              "id": "chest_ready",
+              "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "chest_keypad" }]
+            },
+            {
+              "id": "chest_sealed",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "A brass valve holds the clasp tight from inside. Tune the five-goblet storm scale to release the pressure lock first." }]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "shutter_door",
+      "name": "Conservatory Doors",
+      "kind": "closeup",
+      "parentId": "barometer_wall",
+      "nav": { "back": "barometer_wall" },
+      "lighting": { "vignette": 0.48, "warmth": 0.18, "dust": 0.35 },
+      "layers": [
+        {
+          "id": "sd_bg",
+          "name": "Conservatory Doors",
+          "depth": "background",
+          "src": "assets/images/shutter-door.webp",
+          "parallax": 4,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "door_open", "value": true }],
+              "src": "assets/images/shutter-door-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_keyhole",
+          "label": "Brass deadbolt",
+          "cursor": "gear",
+          "layerId": "sd_bg",
+          "polygon": [
+            { "x": 42, "y": 36 },
+            { "x": 50, "y": 36 },
+            { "x": 50, "y": 64 },
+            { "x": 42, "y": 64 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "unlock_exit",
+              "when": [{ "type": "hasItem", "itemId": "harbour_key" }],
+              "then": [
+                { "type": "consumeItem", "itemId": "harbour_key" },
+                { "type": "setFlag", "flag": "door_open", "value": true },
+                { "type": "playSound", "src": "assets/audio/door-open.mp3", "volume": 0.75 },
+                { "type": "winGame" }
+              ]
+            },
+            {
+              "id": "locked_door",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "The storm shutters are deadbolted from inside. You need the brass harbour key sealed in Bramwell's barometer chest." }]
+            }
+          ]
+        },
+        {
+          "id": "hs_plaque",
+          "label": "Weathered brass plaque",
+          "cursor": "inspect",
+          "layerId": "sd_bg",
+          "polygon": [
+            { "x": 50, "y": 38 },
+            { "x": 59, "y": 38 },
+            { "x": 59, "y": 61 },
+            { "x": 50, "y": 61 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "read_plaque",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "Salt Point Conservatory — Built by B. Haldane. 'No lantern outlasts the gale, but a steady eye reads the glass even when the surf drowns the bell.'" }]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    }
+  ],
+  "hints": [
+    {
+      "id": "h_tray",
+      "requiredFlagNotSet": "tray_searched",
+      "when": [],
+      "nudgeText": "Start at the workbench: read Bramwell's notebook and search the wooden sorting tray in the center.",
+      "explicitSolutionText": "Click the sorting tray on the workbench and pick up the Reading Lens (upper left), Tide Slip (upper right), and Glass Stopper (lower right)."
+    },
+    {
+      "id": "h_rim",
+      "requiredFlagNotSet": "rim_taken",
+      "when": [{ "type": "flagEquals", "flag": "tray_searched", "value": true }],
+      "nudgeText": "The reading lens needs a frame. Look carefully along the wet slate trough beneath the goblet rack.",
+      "explicitSolutionText": "Turn right to the Goblet Rack and pick up the gleaming Brass Rim sitting on the bottom-right corner of the drip trough."
+    },
+    {
+      "id": "h_loupe",
+      "requiredFlagNotSet": "loupe_built",
+      "when": [
+        { "type": "hasItem", "itemId": "reading_lens" },
+        { "type": "hasItem", "itemId": "brass_rim" }
+      ],
+      "nudgeText": "You now hold both parts of Bramwell's reading loupe in your inventory.",
+      "explicitSolutionText": "Combine the Reading Lens with the Brass Rim in your inventory to assemble the Calibrated Loupe."
+    },
+    {
+      "id": "h_dial",
+      "requiredFlagNotSet": "barometer_unlocked",
+      "when": [{ "type": "flagEquals", "flag": "loupe_built", "value": true }],
+      "nudgeText": "Use the Calibrated Loupe on the cracked marine barometer to read the tiny etching along its rim, then set the adjacent wooden panel's dial.",
+      "explicitSolutionText": "On the Barometer Wall, inspect the barometer to read EBB — WEST — STILL — SALT, then open the wooden inspection panel and align those four words on the dial latch."
+    },
+    {
+      "id": "h_tones",
+      "requiredFlagNotSet": "scale_tuned",
+      "when": [{ "type": "flagEquals", "flag": "barometer_unlocked", "value": true }],
+      "nudgeText": "Check the barometric trace inside the unlocked panel — its needle heights match the goblet ripple counts (2 to 6).",
+      "explicitSolutionText": "On the Goblet Rack, strike the goblets in this order (ripple counts 5 → 2 → 4 → 5 → 6): 4 · Gale, 1 · Low, 3 · Still, 4 · Gale, 5 · Crest."
+    },
+    {
+      "id": "h_chest",
+      "requiredFlagNotSet": "chest_unlocked",
+      "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
+      "nudgeText": "The pressure valve is released. Return to the brass chest under the workbench and enter the four distinct steps from the barometric trace.",
+      "explicitSolutionText": "Inspect the brass chest from the Workbench and enter 4135 on the keypad to claim the Harbour Key."
+    },
+    {
+      "id": "h_door",
+      "requiredFlagNotSet": "door_open",
+      "when": [{ "type": "hasItem", "itemId": "harbour_key" }],
+      "nudgeText": "You have the Harbour Key. Head to the storm-shuttered conservatory doors on the Barometer Wall.",
+      "explicitSolutionText": "Open the Conservatory Doors close-up and click the ornate brass deadbolt to unlatch the shutters and escape."
+    }
+  ],
+  "victory": {
+    "title": "The Shutters Give Way",
+    "text": "The brass deadbolt slides back with a clean, heavy ring. Cold salt air rushes inside as the storm lifts off Salt Point. Behind you, the five crystal goblets still catch the first thin gold of morning light — silent, steady, and true.",
+    "toBeContinued": false,
+    "endings": []
+  }
+}
