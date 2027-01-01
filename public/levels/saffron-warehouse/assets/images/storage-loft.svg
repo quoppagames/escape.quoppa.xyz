@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#273738"/><stop offset="1" stop-color="#121d1f"/></linearGradient><linearGradient id="f" x2="0" y2="1"><stop stop-color="#735237"/><stop offset="1" stop-color="#241c1a"/></linearGradient><pattern id="grain" width="190" height="57" patternUnits="userSpaceOnUse"><path d="M0 2h190M16 5v48M0 56h190" fill="none" stroke="#edbd78" stroke-opacity=".17" stroke-width="3"/></pattern></defs>
+<rect width="1920" height="1080" fill="url(#w)"/><path d="M0 670h1920v410H0z" fill="url(#f)"/><path d="M0 670h1920v410H0z" fill="url(#grain)"/>
+<path d="M0 0h1920v145H0z" fill="#1a2828" stroke="#98704a" stroke-width="12"/><path d="M120 145 390 0m190 145L850 0m210 145L1330 0m210 145L1810 0" stroke="#986f49" stroke-width="34"/>
+<path d="M1320 160h468v466h-468z" fill="#142225" stroke="#966f4c" stroke-width="17"/><path d="M1352 192h404v402h-404z" fill="#44504a"/><path d="M1554 192v402m-202-203h404" stroke="#987149" stroke-width="14"/><path d="M1402 210h304v334h-304z" fill="#1a3033" opacity=".76"/>
+<g stroke="#2c211a" stroke-width="14"><path d="M126 359h495v311H126z" fill="#986a3f"/><path d="M650 430h497v240H650z" fill="#ad7948"/><path d="M1185 503h600v167h-600z" fill="#805734"/><path d="M316 121h436v238H316z" fill="#795333"/><path d="M1030 156h372v274H1030z" fill="#96683d"/></g>
+<g stroke="#3b281c" stroke-width="12" fill="none"><path d="M126 359h495l-95 92H215zM621 359v311M126 359v311M650 430h497l-74 72H725zM1147 430v240M650 430v240M1185 503h600l-80 77h-520zM1785 503v167M1185 503v167M316 121h436l-83 71H397zM752 121v238M316 121v238M1030 156h372l-83 69h-289zM1402 156v274M1030 156v274"/></g>
+<g fill="#e2bf86" font-family="Georgia,serif" font-size="28" text-anchor="middle"><text x="373" y="522">LOT 04</text><text x="887" y="568">LOT 08</text><text x="1490" y="624">LOT 12</text><text x="523" y="276">EMPTY</text><text x="1213" y="312">HOLD</text></g>
+<path d="M821 732h316v232H821z" fill="#493323" stroke="#c39a65" stroke-width="13"/><path d="M845 757h268v174H845z" fill="#1d2422"/><path d="M874 785h208v116H874z" fill="#c7a978"/><path d="M902 807h150v65H902z" fill="#7b5531" stroke="#34251c" stroke-width="7"/><path d="M925 824h104" stroke="#e4c791" stroke-width="5"/>
+<path d="M86 781h303v194H86z" fill="#38271d" stroke="#a77c50" stroke-width="12"/><path d="M107 804h261v145H107z" fill="#795331"/><path d="M107 875h261" stroke="#38271d" stroke-width="12"/>
+<text x="960" y="105" text-anchor="middle" fill="#efc98d" font-family="Georgia,serif" font-size="38" letter-spacing="10">STORAGE LOFT</text>
+<rect width="1920" height="1080" fill="#080d0e" opacity=".14"/>
+</svg>
