@@ -21,6 +21,10 @@ My own work, released under CC0:
  assets/images/stones.svg
  assets/images/wheel-case.svg
  assets/images/wheel-turning.svg
+ assets/images/gear-board.svg
+ assets/images/mill-flour.svg
+ assets/images/sluice-gate-open.svg
+ assets/images/wheel-case-silt.svg
  assets/images/wheel.svg
 
 No third-party art, fonts or sound is used. All lettering is drawn with the

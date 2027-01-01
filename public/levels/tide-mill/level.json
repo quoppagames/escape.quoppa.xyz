@@ -22,7 +22,8 @@
     "wheel_turning": false,
     "plate_read": false,
     "stones_set": false,
-    "door_open": false
+    "door_open": false,
+    "drive_set": false
   },
   "items": [
     {
@@ -198,7 +199,11 @@
         },
         {
           "heading": "On the stones",
-          "body": "The gap is set by three rings, and the millwright stamps the setting into the hub plate so no one has to guess it twice.\n\nWhen the water stands at its mark, that mark is the last figure of the door. The door answers to the mill, not to me."
+          "body": "The gap is set by three rings, and the millwright stamps the setting into the hub plate so no one has to guess it twice.\n\nEvery ring is read from the chisel notch at its head, that first mark counting as one, and counted round to the right. Three figures, and they run from the rim inwards: the number ring, the sign ring, the number ring again.\n\nWhen the water stands at its mark, that mark is the last figure of the door."
+        },
+        {
+          "heading": "On the gearing",
+          "body": "The wheel turns the great cog on its own axle. The great cog turns the little cog at the foot of the upright shaft, and the shaft carries it up to the spur wheel at its head. The spur wheel turns the stone nut, and the stone nut turns the stones.\n\nLift the nut off the spur wheel and the stones sleep, however fast the water runs. Let it down and they wake. I keep the nut on the ledge when I dress the stones, so the water is not wasted on a sleeping mill."
         }
       ],
       "onSolve": [
@@ -260,7 +265,7 @@
       "id": "stones",
       "type": "dial",
       "title": "The gap rings",
-      "prompt": "Three rings, stamped once by the millwright. Set them as the plate says.",
+      "prompt": "Three rings, stamped once by the millwright. Set them as the plate says, counting each ring from its notch.",
       "rings": [
         [
           "1",
@@ -311,6 +316,84 @@
         {
           "type": "showDialogue",
           "text": "The rings drop into their worn notches: four, the star, two. The last figure is the one the water keeps."
+        }
+      ]
+    },
+    {
+      "id": "drive",
+      "type": "place",
+      "title": "The gear pit",
+      "prompt": "Four parts, four sockets. The ledger says which turns which.",
+      "image": "assets/images/gear-board.svg",
+      "showScore": true,
+      "wrongText": "The chalk says no. Set like that, nothing would turn.",
+      "notes": [
+        "The wheel turns the great cog on its own axle.",
+        "The great cog turns the little cog at the foot of the upright shaft.",
+        "The shaft carries it up to the spur wheel at its head.",
+        "The spur wheel turns the stone nut, and the stone nut turns the stones."
+      ],
+      "pieces": [
+        {
+          "id": "great-cog",
+          "label": "The great cog"
+        },
+        {
+          "id": "little-cog",
+          "label": "The little cog"
+        },
+        {
+          "id": "spur-wheel",
+          "label": "The spur wheel"
+        },
+        {
+          "id": "stone-nut",
+          "label": "The stone nut"
+        }
+      ],
+      "places": [
+        {
+          "id": "axle",
+          "label": "On the wheel's axle",
+          "x": 17,
+          "y": 68,
+          "answer": "great-cog"
+        },
+        {
+          "id": "foot",
+          "label": "Foot of the shaft",
+          "x": 40,
+          "y": 68,
+          "answer": "little-cog"
+        },
+        {
+          "id": "head",
+          "label": "Head of the shaft",
+          "x": 40,
+          "y": 33,
+          "answer": "spur-wheel"
+        },
+        {
+          "id": "spindle",
+          "label": "On the stone spindle",
+          "x": 70,
+          "y": 33,
+          "answer": "stone-nut"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "drive_set",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "drive-clue"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The stone nut drops onto the spur wheel with a knock, and the whole train takes the water. Under your feet the mill begins to grind."
         }
       ]
     },
@@ -373,6 +456,26 @@
                 }
               ],
               "src": "assets/images/wheel-turning.svg"
+            }
+          ]
+        },
+        {
+          "id": "meal",
+          "name": "The meal spout",
+          "depth": "midground",
+          "src": "assets/images/mill-flour.svg",
+          "parallax": 18,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drive_set",
+                  "value": true
+                }
+              ],
+              "visible": true
             }
           ]
         },
@@ -575,6 +678,41 @@
               ]
             }
           ]
+        },
+        {
+          "id": "hs-gear",
+          "label": "An iron hatch in the floor",
+          "polygon": [
+            {
+              "x": 20,
+              "y": 84
+            },
+            {
+              "x": 36,
+              "y": 84
+            },
+            {
+              "x": 36,
+              "y": 96
+            },
+            {
+              "x": 20,
+              "y": 96
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "gear-in",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gearing"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -713,6 +851,16 @@
                 }
               ],
               "src": "assets/images/sluice-high.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_oiled",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/sluice-gate-open.svg"
             }
           ]
         },
@@ -967,8 +1115,20 @@
           "id": "case",
           "name": "Hub",
           "depth": "background",
-          "src": "assets/images/wheel-case.svg",
-          "parallax": 3
+          "src": "assets/images/wheel-case-silt.svg",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wheel_turning",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/wheel-case.svg"
+            }
+          ]
         }
       ],
       "hotspots": [
@@ -1037,7 +1197,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "The turning wheel wipes the silt away. Stamped in the brass: gap 4 · 7 · 2."
+                  "text": "The turning wheel wipes the silt away. Stamped in the brass: gap 4 · 7 · 2, read from the chisel notch and rim inwards."
                 }
               ]
             },
@@ -1048,6 +1208,74 @@
                 {
                   "type": "showDialogue",
                   "text": "The plate is under a finger of silt. The wheel has not turned to wipe it clean."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gearing",
+      "name": "The gear pit",
+      "kind": "closeup",
+      "parentId": "mill-floor",
+      "layers": [
+        {
+          "id": "board",
+          "name": "The millwright's board",
+          "depth": "background",
+          "src": "assets/images/gear-board.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-board",
+          "label": "The millwright's chalk board",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 8
+            },
+            {
+              "x": 92,
+              "y": 8
+            },
+            {
+              "x": 92,
+              "y": 92
+            },
+            {
+              "x": 8,
+              "y": 92
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "board-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drive_set",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The train is in mesh: chalk lines, iron teeth, and the stones turning somewhere above your head."
+                }
+              ]
+            },
+            {
+              "id": "board-turn",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "drive"
                 }
               ]
             }
@@ -1153,13 +1381,19 @@
       "id": "hint-plate",
       "requiredFlagNotSet": "plate_read",
       "nudgeText": "The plate on the hub is under silt. What wipes silt off?",
-      "explicitSolutionText": "Once the wheel is turning, click the hub on the mill floor and read the brass plate: gap 4 · 7 · 2."
+      "explicitSolutionText": "Once the wheel is turning, click the hub on the mill floor and read the brass plate: gap 4 · 7 · 2. Read the rings from the rim inwards, each one counted from its chisel notch."
     },
     {
       "id": "hint-stones",
       "requiredFlagNotSet": "stones_set",
       "nudgeText": "Three rings on the millstones, and three figures on the plate.",
-      "explicitSolutionText": "In the loft, click the gap-setting plate and set the rings to 4, then the star, then 2."
+      "explicitSolutionText": "In the loft, click the gap-setting plate and set the rings to 4, then the star, then 2. The star is the seventh sign counting from the chisel notch at the head."
+    },
+    {
+      "id": "hint-drive",
+      "requiredFlagNotSet": "drive_set",
+      "nudgeText": "The stones are dressed, but nothing is turning them. Something in the pit under the floor is not in mesh.",
+      "explicitSolutionText": "Go down to the mill floor and open the iron hatch at the foot of the wheel. On the millwright's board put the great cog on the wheel's axle, the little cog at the foot of the shaft, the spur wheel at its head and the stone nut on the stone spindle. Then check."
     },
     {
       "id": "hint-door",
@@ -1195,6 +1429,11 @@
         "id": "oiled-crank-clue",
         "title": "Oil, not strength",
         "text": "The gate screw was never seized. It was dry."
+      },
+      {
+        "id": "drive-clue",
+        "title": "The gear train",
+        "text": "The wheel turns the great cog, the great cog the little one, the shaft the spur wheel, and the spur wheel the stone nut, which turns the stones."
       }
     ]
   },
