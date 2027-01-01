@@ -31,7 +31,9 @@
     "barometer_unlocked": false,
     "scale_tuned": false,
     "chest_unlocked": false,
-    "door_open": false
+    "door_open": false,
+    "stopper_placed": false,
+    "cistern_balanced": false
   },
   "items": [
     {
@@ -45,7 +47,7 @@
       "id": "glass_stopper",
       "name": "Glass Stopper",
       "description": "A faceted crystal stopper with a frosted neck.",
-      "lore": "Keeps the tuning water from evaporating during dry coastal winds. A small etched mark shows it belongs beside the goblets.",
+      "lore": "A tapered ground-glass plug cut to seal the leaking drain beneath the goblet rack cistern before filling it to the tuning mark.",
       "icon": "assets/images/items/glass-stopper.webp"
     },
     {
@@ -114,15 +116,15 @@
       "pages": [
         {
           "heading": "I. The Five-Goblet Storm Scale",
-          "body": "When the gale hits Salt Point, no one hears a bell over the surf. I tuned five crystal goblets so a watcher can read the scale by eye alone — by the thickness of the glass, the etched silver ring, and the ripples in the slate trough.\n\n1. Low Surge — widest goblet, 2 slow wide ripples\n2. Ebb — broad goblet, 3 wide ripples\n3. Still Water — middle goblet, 4 steady ripples\n4. Gale Warning — slender goblet, 5 quick ripples\n5. High Crest — narrowest goblet, 6 tight ripples"
+          "body": "When the gale hits Salt Point, no one hears a bell over the surf. I numbered five crystal goblets 1 through 5 so a watcher can read the scale by eye alone — by the thickness of the glass, the etched silver ring, and the ripples in the slate trough.\n\n1. Low — widest goblet, fewest and widest ripples\n2. Ebb — broad goblet, slower ripples\n3. Still — middle goblet, steady ripples\n4. Gale — slender goblet, faster ripples\n5. Crest — narrowest goblet, sharpest and closest ripples"
         },
         {
-          "heading": "II. The Hidden Trace",
-          "body": "The barometric trace is locked behind the wooden inspection panel beside my cracked marine barometer. To turn its four brass rings, read the hairline scratch along the lower rim of the glass — you will need my reading loupe.\n\n(The beveled lens always drifts into the sorting tray; the brass rim slipped down beside the goblet trough last Tuesday.)"
+          "heading": "II. The Hidden Trace & Leaking Trough",
+          "body": "The barometric trace is locked behind the wooden inspection panel beside my cracked marine barometer. To turn its four brass rings, read the hairline scratch along the lower rim of the glass — you will need my reading loupe.\n\nIf the slate trough beneath the goblets runs dry, plug its drain with the crystal glass stopper from the sorting tray and balance the cistern valves to the halfway mark before playing the scale."
         },
         {
           "heading": "III. The Chest Pressure Code",
-          "body": "Once the panel opens, compare the needle heights on the barometric trace against the five goblets. Strike the goblets in that exact order to release the brass valve on my chest.\n\nThe chest keypad takes the four distinct steps of the trace — skipping the repeat before the final crest."
+          "body": "Once the panel opens, read the rising and falling marks on the barometric trace against goblets 1 through 5. Strike the goblets in that order to release the brass valve on my chest.\n\nThe chest keypad takes the four distinct goblet numbers from the trace — skipping the repeated step."
         }
       ]
     },
@@ -137,39 +139,92 @@
           "id": "t_lens",
           "label": "Reading Lens",
           "polygon": [
-            { "x": 21, "y": 22 },
-            { "x": 38, "y": 22 },
-            { "x": 38, "y": 51 },
-            { "x": 21, "y": 51 }
+            {
+              "x": 21,
+              "y": 22
+            },
+            {
+              "x": 38,
+              "y": 22
+            },
+            {
+              "x": 38,
+              "y": 51
+            },
+            {
+              "x": 21,
+              "y": 51
+            }
           ]
         },
         {
           "id": "t_slip",
           "label": "Tide Slip",
           "polygon": [
-            { "x": 64, "y": 21 },
-            { "x": 86, "y": 21 },
-            { "x": 86, "y": 51 },
-            { "x": 64, "y": 51 }
+            {
+              "x": 64,
+              "y": 21
+            },
+            {
+              "x": 86,
+              "y": 21
+            },
+            {
+              "x": 86,
+              "y": 51
+            },
+            {
+              "x": 64,
+              "y": 51
+            }
           ]
         },
         {
           "id": "t_stopper",
           "label": "Glass Stopper",
           "polygon": [
-            { "x": 57, "y": 50 },
-            { "x": 70, "y": 50 },
-            { "x": 70, "y": 80 },
-            { "x": 57, "y": 80 }
+            {
+              "x": 57,
+              "y": 50
+            },
+            {
+              "x": 70,
+              "y": 50
+            },
+            {
+              "x": 70,
+              "y": 80
+            },
+            {
+              "x": 57,
+              "y": 80
+            }
           ]
         }
       ],
       "onSolve": [
-        { "type": "setFlag", "flag": "tray_searched", "value": true },
-        { "type": "giveItem", "itemId": "reading_lens" },
-        { "type": "giveItem", "itemId": "glass_stopper" },
-        { "type": "playSound", "src": "assets/audio/paper.mp3", "volume": 0.65 },
-        { "type": "showDialogue", "text": "You recover the beveled reading lens, the crystal stopper, and a folded tide slip: 'Combine lens with brass rim before inspecting the cracked barometer.'" }
+        {
+          "type": "setFlag",
+          "flag": "tray_searched",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "reading_lens"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "glass_stopper"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.65
+        },
+        {
+          "type": "showDialogue",
+          "text": "You recover the beveled reading lens, the crystal stopper, and a folded tide slip: 'Combine lens with brass rim before inspecting the cracked barometer.'"
+        }
       ]
     },
     {
@@ -178,8 +233,16 @@
       "title": "Hairline Etching Under the Glass",
       "style": "typewriter",
       "onSolve": [
-        { "type": "setFlag", "flag": "etching_read", "value": true },
-        { "type": "playSound", "src": "assets/audio/paper.mp3", "volume": 0.6 }
+        {
+          "type": "setFlag",
+          "flag": "etching_read",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        }
       ],
       "pages": [
         {
@@ -194,16 +257,52 @@
       "title": "Inspection Panel Dial Latch",
       "prompt": "Align the four brass rings to the hairline etching hidden beneath the cracked barometer glass.",
       "rings": [
-        ["RISE", "EBB", "FLOOD", "SLACK"],
-        ["NORTH", "EAST", "WEST", "SOUTH"],
-        ["GALE", "CREST", "STILL", "SQUALL"],
-        ["BRASS", "GLASS", "IRON", "SALT"]
+        [
+          "RISE",
+          "EBB",
+          "FLOOD",
+          "SLACK"
+        ],
+        [
+          "NORTH",
+          "EAST",
+          "WEST",
+          "SOUTH"
+        ],
+        [
+          "GALE",
+          "CREST",
+          "STILL",
+          "SQUALL"
+        ],
+        [
+          "BRASS",
+          "GLASS",
+          "IRON",
+          "SALT"
+        ]
       ],
-      "solution": ["EBB", "WEST", "STILL", "SALT"],
+      "solution": [
+        "EBB",
+        "WEST",
+        "STILL",
+        "SALT"
+      ],
       "onSolve": [
-        { "type": "setFlag", "flag": "barometer_unlocked", "value": true },
-        { "type": "playSound", "src": "assets/audio/unlock.mp3", "volume": 0.7 },
-        { "type": "showDialogue", "text": "The panel latch clicks open! Inside sits a brass barometric trace plate showing the storm sequence as rising and falling needle marks." }
+        {
+          "type": "setFlag",
+          "flag": "barometer_unlocked",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "The panel latch clicks open! Inside sits a brass barometric trace plate showing the storm sequence as rising and falling needle marks."
+        }
       ]
     },
     {
@@ -214,8 +313,50 @@
       "pages": [
         {
           "heading": "Five-Step Storm Trace",
-          "body": "The same five-note storm scale appears here silently as pressure needle heights — from 2 (lowest, widest ripple) up to 6 (highest crest, tightest ripple):\n\nI. Gale (4)  →  II. Low (1)  →  III. Still (3)  →  IV. Gale (4)  →  V. Crest (5)\n\nPlay that order on the goblet rack. For the brass chest keypad, enter the four distinct steps without repeating the second Gale: 4-1-3-5.",
+          "body": "Read the five marks on the trace from left to right (I to V) against goblets 1 through 5.\n\nStrike the goblets in that order on the rack to release the chest valve. For the brass chest keypad, enter the four distinct goblet numbers in order, skipping the repeated step.",
           "image": "assets/images/barometer-score.svg"
+        }
+      ]
+    },
+    {
+      "id": "cistern_sluice",
+      "type": "sluice",
+      "title": "Goblet Trough Cistern",
+      "prompt": "With the drain plugged by the glass stopper, bring the slate trough cistern from 2 to 5 steps so the five goblets ring true.",
+      "start": 2,
+      "max": 8,
+      "goal": 5,
+      "gates": [
+        {
+          "id": "high_inlet",
+          "label": "High Tide Inlet (+4)",
+          "change": 4
+        },
+        {
+          "id": "ebb_drain",
+          "label": "Ebb Drain (-3)",
+          "change": -3
+        },
+        {
+          "id": "rain_catch",
+          "label": "Rain Catch (+2)",
+          "change": 2
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cistern_balanced",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.65
+        },
+        {
+          "type": "showDialogue",
+          "text": "The slate trough settles cleanly at the halfway mark. All five crystal goblets are now ready to play."
         }
       ]
     },
@@ -223,19 +364,61 @@
       "id": "goblet_tones",
       "type": "tones",
       "title": "The Salt-Glass Goblet Scale",
-      "prompt": "Strike the five crystal goblets in the storm-warning order traced inside the barometer panel. Watch the ripple counts: 5 → 2 → 4 → 5 → 6.",
+      "prompt": "Strike the five crystal goblets in the storm-warning order plotted inside the barometer panel.",
       "pillars": [
-        { "id": "g1", "label": "1 · Low (2)", "hz": 146.83, "size": 1.0 },
-        { "id": "g2", "label": "2 · Ebb (3)", "hz": 174.61, "size": 0.78 },
-        { "id": "g3", "label": "3 · Still (4)", "hz": 196.0, "size": 0.56 },
-        { "id": "g4", "label": "4 · Gale (5)", "hz": 220.0, "size": 0.36 },
-        { "id": "g5", "label": "5 · Crest (6)", "hz": 261.63, "size": 0.15 }
+        {
+          "id": "g1",
+          "label": "1 · Low",
+          "hz": 146.83,
+          "size": 1.0
+        },
+        {
+          "id": "g2",
+          "label": "2 · Ebb",
+          "hz": 174.61,
+          "size": 0.78
+        },
+        {
+          "id": "g3",
+          "label": "3 · Still",
+          "hz": 196.0,
+          "size": 0.56
+        },
+        {
+          "id": "g4",
+          "label": "4 · Gale",
+          "hz": 220.0,
+          "size": 0.36
+        },
+        {
+          "id": "g5",
+          "label": "5 · Crest",
+          "hz": 261.63,
+          "size": 0.15
+        }
       ],
-      "solution": ["g4", "g1", "g3", "g4", "g5"],
+      "solution": [
+        "g4",
+        "g1",
+        "g3",
+        "g4",
+        "g5"
+      ],
       "onSolve": [
-        { "type": "setFlag", "flag": "scale_tuned", "value": true },
-        { "type": "playSound", "src": "assets/audio/chime.mp3", "volume": 0.75 },
-        { "type": "showDialogue", "text": "The five goblets hum together in a warm amber glow. Beneath the floorboards, a brass pressure valve releases on the workbench chest." }
+        {
+          "type": "setFlag",
+          "flag": "scale_tuned",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/chime.mp3",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "The five goblets hum together in a warm amber glow. Beneath the floorboards, a brass pressure valve releases on the workbench chest."
+        }
       ]
     },
     {
@@ -245,12 +428,26 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "4135",
-      "prompt": "Enter the four distinct goblet steps from the barometric trace (skipping the repeated Gale).",
+      "prompt": "Enter the four distinct goblet numbers from the barometric trace (skipping the repeated step).",
       "onSolve": [
-        { "type": "setFlag", "flag": "chest_unlocked", "value": true },
-        { "type": "giveItem", "itemId": "harbour_key" },
-        { "type": "playSound", "src": "assets/audio/unlock.mp3", "volume": 0.75 },
-        { "type": "showDialogue", "text": "The hammered-brass clasp springs open. Inside rests the heavy harbour-gate key." }
+        {
+          "type": "setFlag",
+          "flag": "chest_unlocked",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "harbour_key"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "The hammered-brass clasp springs open. Inside rests the heavy harbour-gate key."
+        }
       ]
     }
   ],
@@ -263,7 +460,11 @@
         "left": "barometer_wall",
         "right": "goblet_rack"
       },
-      "lighting": { "vignette": 0.45, "warmth": 0.25, "dust": 0.5 },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.5
+      },
       "layers": [
         {
           "id": "wb_bg",
@@ -283,17 +484,34 @@
           "cursor": "inspect",
           "layerId": "wb_bg",
           "polygon": [
-            { "x": 13, "y": 57 },
-            { "x": 41, "y": 57 },
-            { "x": 41, "y": 83 },
-            { "x": 13, "y": 83 }
+            {
+              "x": 13,
+              "y": 57
+            },
+            {
+              "x": 41,
+              "y": 57
+            },
+            {
+              "x": 41,
+              "y": 83
+            },
+            {
+              "x": 13,
+              "y": 83
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "read_notebook",
               "when": [],
-              "then": [{ "type": "openPuzzle", "puzzleId": "haldane_notebook" }]
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "haldane_notebook"
+                }
+              ]
             }
           ]
         },
@@ -303,22 +521,50 @@
           "cursor": "inspect",
           "layerId": "wb_bg",
           "polygon": [
-            { "x": 38, "y": 53 },
-            { "x": 67, "y": 53 },
-            { "x": 67, "y": 72 },
-            { "x": 38, "y": 72 }
+            {
+              "x": 38,
+              "y": 53
+            },
+            {
+              "x": 67,
+              "y": 53
+            },
+            {
+              "x": 67,
+              "y": 72
+            },
+            {
+              "x": 38,
+              "y": 72
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "tray_already_done",
-              "when": [{ "type": "flagEquals", "flag": "tray_searched", "value": true }],
-              "then": [{ "type": "showDialogue", "text": "Only corks, copper coils, and sea-glass scraps remain in the green baize tray." }]
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_searched",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Only corks, copper coils, and sea-glass scraps remain in the green baize tray."
+                }
+              ]
             },
             {
               "id": "open_tray",
               "when": [],
-              "then": [{ "type": "openPuzzle", "puzzleId": "workbench_clutter" }]
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "workbench_clutter"
+                }
+              ]
             }
           ]
         },
@@ -328,17 +574,34 @@
           "cursor": "navigate",
           "layerId": "wb_bg",
           "polygon": [
-            { "x": 44, "y": 76 },
-            { "x": 71, "y": 76 },
-            { "x": 71, "y": 96 },
-            { "x": 44, "y": 96 }
+            {
+              "x": 44,
+              "y": 76
+            },
+            {
+              "x": 71,
+              "y": 76
+            },
+            {
+              "x": 71,
+              "y": 96
+            },
+            {
+              "x": 44,
+              "y": 96
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "go_chest",
               "when": [],
-              "then": [{ "type": "navigateToView", "viewId": "chest_closeup" }]
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "chest_closeup"
+                }
+              ]
             }
           ]
         }
@@ -353,7 +616,11 @@
         "left": "workbench",
         "right": "barometer_wall"
       },
-      "lighting": { "vignette": 0.4, "warmth": 0.22, "dust": 0.45 },
+      "lighting": {
+        "vignette": 0.4,
+        "warmth": 0.22,
+        "dust": 0.45
+      },
       "layers": [
         {
           "id": "gr_bg",
@@ -365,7 +632,13 @@
           "visible": true,
           "states": [
             {
-              "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "scale_tuned",
+                  "value": true
+                }
+              ],
               "src": "assets/images/goblet-rack-lit.webp"
             }
           ]
@@ -378,29 +651,145 @@
           "cursor": "gear",
           "layerId": "gr_bg",
           "polygon": [
-            { "x": 20, "y": 24 },
-            { "x": 78, "y": 24 },
-            { "x": 78, "y": 72 },
-            { "x": 20, "y": 72 }
+            {
+              "x": 20,
+              "y": 24
+            },
+            {
+              "x": 78,
+              "y": 24
+            },
+            {
+              "x": 78,
+              "y": 72
+            },
+            {
+              "x": 20,
+              "y": 72
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "goblets_done",
-              "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
-              "then": [{ "type": "showDialogue", "text": "The goblets still glow faintly in the lantern light. Their pressure valve has already released the chest." }]
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "scale_tuned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The goblets still glow faintly in the lantern light. Their pressure valve has already released the chest."
+                }
+              ]
             },
             {
               "id": "goblets_ready",
-              "when": [{ "type": "flagEquals", "flag": "barometer_unlocked", "value": true }],
-              "then": [{ "type": "openPuzzle", "puzzleId": "goblet_tones" }]
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cistern_balanced",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "goblet_tones"
+                }
+              ]
+            },
+            {
+              "id": "cistern_resume",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "stopper_placed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cistern_sluice"
+                }
+              ]
+            },
+            {
+              "id": "plug_cistern_with_stopper",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "barometer_unlocked",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "glass_stopper"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "glass_stopper"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "stopper_placed",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/unlock.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The crystal stopper seals the leaking drain in the slate trough. Now balance the cistern valves to the tuning mark."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cistern_sluice"
+                }
+              ]
+            },
+            {
+              "id": "goblets_need_stopper",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "barometer_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/chime.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The slate trough beneath the goblets is draining dry. Find the crystal glass stopper in the sorting tray to plug it first."
+                }
+              ]
             },
             {
               "id": "goblets_early",
               "when": [],
               "then": [
-                { "type": "playSound", "src": "assets/audio/chime.mp3", "volume": 0.45 },
-                { "type": "showDialogue", "text": "Five crystal goblets, descending cleanly from widest to slenderest. Each silver ring marks a different water level — unlock the barometer panel first to learn their storm sequence." }
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/chime.mp3",
+                  "volume": 0.45
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Five crystal goblets, numbered 1 to 5 from widest to slenderest. Unlock the barometer panel first to learn their storm sequence."
+                }
               ]
             }
           ]
@@ -411,23 +800,53 @@
           "cursor": "grab",
           "layerId": "gr_bg",
           "polygon": [
-            { "x": 71, "y": 75 },
-            { "x": 80, "y": 75 },
-            { "x": 80, "y": 87 },
-            { "x": 71, "y": 87 }
+            {
+              "x": 71,
+              "y": 75
+            },
+            {
+              "x": 80,
+              "y": 75
+            },
+            {
+              "x": 80,
+              "y": 87
+            },
+            {
+              "x": 71,
+              "y": 87
+            }
           ],
           "visibleWhen": [
-            { "type": "flagEquals", "flag": "rim_taken", "value": false }
+            {
+              "type": "flagEquals",
+              "flag": "rim_taken",
+              "value": false
+            }
           ],
           "rules": [
             {
               "id": "take_rim",
               "when": [],
               "then": [
-                { "type": "setFlag", "flag": "rim_taken", "value": true },
-                { "type": "giveItem", "itemId": "brass_rim" },
-                { "type": "playSound", "src": "assets/audio/chime.mp3", "volume": 0.5 },
-                { "type": "showDialogue", "text": "You pick up the knurled brass collar ring from the slate drip trough." }
+                {
+                  "type": "setFlag",
+                  "flag": "rim_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "brass_rim"
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/chime.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You pick up the knurled brass collar ring from the slate drip trough."
+                }
               ]
             }
           ]
@@ -443,7 +862,11 @@
         "left": "goblet_rack",
         "right": "workbench"
       },
-      "lighting": { "vignette": 0.48, "warmth": 0.28, "dust": 0.45 },
+      "lighting": {
+        "vignette": 0.48,
+        "warmth": 0.28,
+        "dust": 0.45
+      },
       "layers": [
         {
           "id": "bw_bg",
@@ -463,22 +886,49 @@
           "cursor": "inspect",
           "layerId": "bw_bg",
           "polygon": [
-            { "x": 21, "y": 22 },
-            { "x": 47, "y": 22 },
-            { "x": 47, "y": 72 },
-            { "x": 21, "y": 72 }
+            {
+              "x": 21,
+              "y": 22
+            },
+            {
+              "x": 47,
+              "y": 22
+            },
+            {
+              "x": 47,
+              "y": 72
+            },
+            {
+              "x": 21,
+              "y": 72
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "inspect_with_loupe",
-              "when": [{ "type": "hasItem", "itemId": "calibrated_loupe" }],
-              "then": [{ "type": "openPuzzle", "puzzleId": "barometer_etching" }]
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "calibrated_loupe"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "barometer_etching"
+                }
+              ]
             },
             {
               "id": "inspect_no_loupe",
               "when": [],
-              "then": [{ "type": "showDialogue", "text": "Fine letters are scratched along the inner brass bezel, far too tiny to read through the cracked glass without a loupe." }]
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Fine letters are scratched along the inner brass bezel, far too tiny to read through the cracked glass without a loupe."
+                }
+              ]
             }
           ]
         },
@@ -488,22 +938,50 @@
           "cursor": "gear",
           "layerId": "bw_bg",
           "polygon": [
-            { "x": 48, "y": 32 },
-            { "x": 61, "y": 32 },
-            { "x": 61, "y": 69 },
-            { "x": 48, "y": 69 }
+            {
+              "x": 48,
+              "y": 32
+            },
+            {
+              "x": 61,
+              "y": 32
+            },
+            {
+              "x": 61,
+              "y": 69
+            },
+            {
+              "x": 48,
+              "y": 69
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "open_score_after_unlock",
-              "when": [{ "type": "flagEquals", "flag": "barometer_unlocked", "value": true }],
-              "then": [{ "type": "openPuzzle", "puzzleId": "barometer_score" }]
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "barometer_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "barometer_score"
+                }
+              ]
             },
             {
               "id": "open_dial_latch",
               "when": [],
-              "then": [{ "type": "openPuzzle", "puzzleId": "barometer_dial" }]
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "barometer_dial"
+                }
+              ]
             }
           ]
         },
@@ -513,17 +991,34 @@
           "cursor": "navigate",
           "layerId": "bw_bg",
           "polygon": [
-            { "x": 72, "y": 35 },
-            { "x": 97, "y": 35 },
-            { "x": 97, "y": 95 },
-            { "x": 72, "y": 95 }
+            {
+              "x": 72,
+              "y": 35
+            },
+            {
+              "x": 97,
+              "y": 35
+            },
+            {
+              "x": 97,
+              "y": 95
+            },
+            {
+              "x": 72,
+              "y": 95
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "go_door",
               "when": [],
-              "then": [{ "type": "navigateToView", "viewId": "shutter_door" }]
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "shutter_door"
+                }
+              ]
             }
           ]
         }
@@ -535,8 +1030,14 @@
       "name": "Brass Chest",
       "kind": "closeup",
       "parentId": "workbench",
-      "nav": { "back": "workbench" },
-      "lighting": { "vignette": 0.5, "warmth": 0.3, "dust": 0.35 },
+      "nav": {
+        "back": "workbench"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.3,
+        "dust": 0.35
+      },
       "layers": [
         {
           "id": "cc_bg",
@@ -556,27 +1057,66 @@
           "cursor": "gear",
           "layerId": "cc_bg",
           "polygon": [
-            { "x": 42, "y": 42 },
-            { "x": 71, "y": 42 },
-            { "x": 71, "y": 79 },
-            { "x": 42, "y": 79 }
+            {
+              "x": 42,
+              "y": 42
+            },
+            {
+              "x": 71,
+              "y": 42
+            },
+            {
+              "x": 71,
+              "y": 79
+            },
+            {
+              "x": 42,
+              "y": 79
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "chest_already_open",
-              "when": [{ "type": "flagEquals", "flag": "chest_unlocked", "value": true }],
-              "then": [{ "type": "showDialogue", "text": "The brass chest is unlocked and empty. Take the harbour key to the conservatory doors." }]
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "chest_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The brass chest is unlocked and empty. Take the harbour key to the conservatory doors."
+                }
+              ]
             },
             {
               "id": "chest_ready",
-              "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
-              "then": [{ "type": "openPuzzle", "puzzleId": "chest_keypad" }]
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "scale_tuned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "chest_keypad"
+                }
+              ]
             },
             {
               "id": "chest_sealed",
               "when": [],
-              "then": [{ "type": "showDialogue", "text": "A brass valve holds the clasp tight from inside. Tune the five-goblet storm scale to release the pressure lock first." }]
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass valve holds the clasp tight from inside. Tune the five-goblet storm scale to release the pressure lock first."
+                }
+              ]
             }
           ]
         }
@@ -588,8 +1128,14 @@
       "name": "Conservatory Doors",
       "kind": "closeup",
       "parentId": "barometer_wall",
-      "nav": { "back": "barometer_wall" },
-      "lighting": { "vignette": 0.48, "warmth": 0.18, "dust": 0.35 },
+      "nav": {
+        "back": "barometer_wall"
+      },
+      "lighting": {
+        "vignette": 0.48,
+        "warmth": 0.18,
+        "dust": 0.35
+      },
       "layers": [
         {
           "id": "sd_bg",
@@ -601,7 +1147,13 @@
           "visible": true,
           "states": [
             {
-              "when": [{ "type": "flagEquals", "flag": "door_open", "value": true }],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
               "src": "assets/images/shutter-door-open.webp"
             }
           ]
@@ -614,27 +1166,62 @@
           "cursor": "gear",
           "layerId": "sd_bg",
           "polygon": [
-            { "x": 42, "y": 36 },
-            { "x": 50, "y": 36 },
-            { "x": 50, "y": 64 },
-            { "x": 42, "y": 64 }
+            {
+              "x": 42,
+              "y": 36
+            },
+            {
+              "x": 50,
+              "y": 36
+            },
+            {
+              "x": 50,
+              "y": 64
+            },
+            {
+              "x": 42,
+              "y": 64
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "unlock_exit",
-              "when": [{ "type": "hasItem", "itemId": "harbour_key" }],
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "harbour_key"
+                }
+              ],
               "then": [
-                { "type": "consumeItem", "itemId": "harbour_key" },
-                { "type": "setFlag", "flag": "door_open", "value": true },
-                { "type": "playSound", "src": "assets/audio/door-open.mp3", "volume": 0.75 },
-                { "type": "winGame" }
+                {
+                  "type": "consumeItem",
+                  "itemId": "harbour_key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "door_open",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/door-open.mp3",
+                  "volume": 0.75
+                },
+                {
+                  "type": "winGame"
+                }
               ]
             },
             {
               "id": "locked_door",
               "when": [],
-              "then": [{ "type": "showDialogue", "text": "The storm shutters are deadbolted from inside. You need the brass harbour key sealed in Bramwell's barometer chest." }]
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The storm shutters are deadbolted from inside. You need the brass harbour key sealed in Bramwell's barometer chest."
+                }
+              ]
             }
           ]
         },
@@ -644,17 +1231,34 @@
           "cursor": "inspect",
           "layerId": "sd_bg",
           "polygon": [
-            { "x": 50, "y": 38 },
-            { "x": 59, "y": 38 },
-            { "x": 59, "y": 61 },
-            { "x": 50, "y": 61 }
+            {
+              "x": 50,
+              "y": 38
+            },
+            {
+              "x": 59,
+              "y": 38
+            },
+            {
+              "x": 59,
+              "y": 61
+            },
+            {
+              "x": 50,
+              "y": 61
+            }
           ],
           "visibleWhen": [],
           "rules": [
             {
               "id": "read_plaque",
               "when": [],
-              "then": [{ "type": "showDialogue", "text": "Salt Point Conservatory — Built by B. Haldane. 'No lantern outlasts the gale, but a steady eye reads the glass even when the surf drowns the bell.'" }]
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Salt Point Conservatory — Built by B. Haldane. 'No lantern outlasts the gale, but a steady eye reads the glass even when the surf drowns the bell.'"
+                }
+              ]
             }
           ]
         }
@@ -673,7 +1277,13 @@
     {
       "id": "h_rim",
       "requiredFlagNotSet": "rim_taken",
-      "when": [{ "type": "flagEquals", "flag": "tray_searched", "value": true }],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "tray_searched",
+          "value": true
+        }
+      ],
       "nudgeText": "The reading lens needs a frame. Look carefully along the wet slate trough beneath the goblet rack.",
       "explicitSolutionText": "Turn right to the Goblet Rack and pick up the gleaming Brass Rim sitting on the bottom-right corner of the drip trough."
     },
@@ -681,8 +1291,14 @@
       "id": "h_loupe",
       "requiredFlagNotSet": "loupe_built",
       "when": [
-        { "type": "hasItem", "itemId": "reading_lens" },
-        { "type": "hasItem", "itemId": "brass_rim" }
+        {
+          "type": "hasItem",
+          "itemId": "reading_lens"
+        },
+        {
+          "type": "hasItem",
+          "itemId": "brass_rim"
+        }
       ],
       "nudgeText": "You now hold both parts of Bramwell's reading loupe in your inventory.",
       "explicitSolutionText": "Combine the Reading Lens with the Brass Rim in your inventory to assemble the Calibrated Loupe."
@@ -690,28 +1306,64 @@
     {
       "id": "h_dial",
       "requiredFlagNotSet": "barometer_unlocked",
-      "when": [{ "type": "flagEquals", "flag": "loupe_built", "value": true }],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "loupe_built",
+          "value": true
+        }
+      ],
       "nudgeText": "Use the Calibrated Loupe on the cracked marine barometer to read the tiny etching along its rim, then set the adjacent wooden panel's dial.",
       "explicitSolutionText": "On the Barometer Wall, inspect the barometer to read EBB — WEST — STILL — SALT, then open the wooden inspection panel and align those four words on the dial latch."
     },
     {
+      "id": "h_cistern",
+      "requiredFlagNotSet": "cistern_balanced",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "barometer_unlocked",
+          "value": true
+        }
+      ],
+      "nudgeText": "The slate trough needs sealing and balancing before the goblets will ring true.",
+      "explicitSolutionText": "Click the Goblet Rack to plug the drain with the Glass Stopper, then turn the valves in order: High Tide Inlet (+4), Ebb Drain (-3), Rain Catch (+2) to reach 5."
+    },
+    {
       "id": "h_tones",
       "requiredFlagNotSet": "scale_tuned",
-      "when": [{ "type": "flagEquals", "flag": "barometer_unlocked", "value": true }],
-      "nudgeText": "Check the barometric trace inside the unlocked panel — its needle heights match the goblet ripple counts (2 to 6).",
-      "explicitSolutionText": "On the Goblet Rack, strike the goblets in this order (ripple counts 5 → 2 → 4 → 5 → 6): 4 · Gale, 1 · Low, 3 · Still, 4 · Gale, 5 · Crest."
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cistern_balanced",
+          "value": true
+        }
+      ],
+      "nudgeText": "Check the barometric trace inside the unlocked panel — read each mark left to right against goblets 1 through 5.",
+      "explicitSolutionText": "On the Goblet Rack, strike the goblets in this order: 4 · Gale, 1 · Low, 3 · Still, 4 · Gale, 5 · Crest."
     },
     {
       "id": "h_chest",
       "requiredFlagNotSet": "chest_unlocked",
-      "when": [{ "type": "flagEquals", "flag": "scale_tuned", "value": true }],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "scale_tuned",
+          "value": true
+        }
+      ],
       "nudgeText": "The pressure valve is released. Return to the brass chest under the workbench and enter the four distinct steps from the barometric trace.",
       "explicitSolutionText": "Inspect the brass chest from the Workbench and enter 4135 on the keypad to claim the Harbour Key."
     },
     {
       "id": "h_door",
       "requiredFlagNotSet": "door_open",
-      "when": [{ "type": "hasItem", "itemId": "harbour_key" }],
+      "when": [
+        {
+          "type": "hasItem",
+          "itemId": "harbour_key"
+        }
+      ],
       "nudgeText": "You have the Harbour Key. Head to the storm-shuttered conservatory doors on the Barometer Wall.",
       "explicitSolutionText": "Open the Conservatory Doors close-up and click the ornate brass deadbolt to unlatch the shutters and escape."
     }
