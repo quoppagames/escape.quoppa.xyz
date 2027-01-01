@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const ID = 'virtual:rooms', FIRST = 'clockmakers-study', SITE = 'https://escape.quoppa.xyz/';
+const ID = 'virtual:rooms', FIRST = 'clockmakers-study', SITE = 'https://playtest-monsoon-weir.escape-quoppa-xyz.pages.dev/';
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
