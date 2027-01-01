@@ -1,10 +1,30 @@
 The Missing Breakfast, by Goutham M
 
-AI tools:
-  Room design, writing, level.json and all SVG artwork: made with Claude (Anthropic).
+Made with Antigravity using Three.js WebGPU path tracing (three-gpu-pathtracer +
+oidn-webgpu) in headless Chrome.
 
-Images (released under CC0):
-  All files in assets/images/
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
 
-Sounds:
-  None.
+Images (3D renders):
+  assets/images/kitchen.webp
+  assets/images/storage.webp
+  assets/images/washing.webp
+  assets/images/spiceshelf.webp
+  assets/images/cover.webp
+  assets/images/cupboard-open.webp
+  assets/images/dosa-stack.webp
+  assets/images/served-leaf.webp
+  assets/images/coconut-on.webp
+  assets/images/scraper-on.webp
+  assets/images/item-batter.webp
+  assets/images/item-coconut.webp
+  assets/images/item-scraper.webp
+  assets/images/item-grated.webp
+  assets/images/item-chutney.webp
+
+Third-party, CC0, used inside the 3D renders:
+
+  Poly Haven, https://polyhaven.com
+  Sky HDRI: kloofendal_48d_partly_cloudy_puresky
+  Textures: wood_table_worn, marble_01, metal_plate_02
