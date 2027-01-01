@@ -1,0 +1,2358 @@
+{
+  "schemaVersion": 1,
+  "id": "the-last-bell",
+  "title": "The Last Bell",
+  "subtitle": "Anybody can pull a rope. That is not the same as ringing it.",
+  "description": "The hill school closes tomorrow, and its bells have been sold for scrap. You were sent up the tower to count them. Then the door barred itself, and it seems the bell-ringer has left one last lesson for whoever came.",
+  "author": "ThatKJ",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.svg",
+  "startView": "chamber",
+  "intro": "Five bells, the form says. Count them, weigh them, sign here.\n\nThe school closes in the morning. The children have gone down the hill and the bell-ringer has gone after them, forty-one years to the day.\n\nBehind you an iron arm swings across the door and drops into place. Somewhere above, something heavy and bronze gives a small, satisfied hum.\n\nThis room is about sound, but you can finish all of it in silence.",
+  "audio": {
+    "ambience": [
+      {
+        "src": "assets/audio/wind.mp3",
+        "volume": 0.3
+      }
+    ]
+  },
+  "flags": {
+    "board_read": false,
+    "notebook_read": false,
+    "rope_taken": false,
+    "cord_found": false,
+    "rope_mended": false,
+    "rope_up": false,
+    "trunk_open": false,
+    "bells_hung": false,
+    "mirror_up": false,
+    "wall_lit": false,
+    "shadows_seen": false,
+    "day_rung": false,
+    "register_read": false,
+    "door_open": false,
+    "left": false
+  },
+  "items": [
+    {
+      "id": "rope-end",
+      "name": "Broken Bell Rope",
+      "description": "A bell rope with a patched woollen grip.",
+      "lore": "The wool has been mended so often that there is more patch than grip. Each patch is a different hand: his, and then a good many smaller ones.",
+      "icon": "assets/images/items/rope-end.svg"
+    },
+    {
+      "id": "cord",
+      "name": "Ball of Cord",
+      "description": "Waxed cord for binding ropes.",
+      "lore": "ROPES ONLY, NOT KITES. There is a kite tail tied to the other end.",
+      "icon": "assets/images/items/cord.svg"
+    },
+    {
+      "id": "mended-rope",
+      "name": "Mended Bell Rope",
+      "description": "Bound tight, with the ends tucked under.",
+      "lore": "Not as neat as his would have been. It will hold.",
+      "icon": "assets/images/items/mended-rope.svg"
+    },
+    {
+      "id": "mirror",
+      "name": "Shaving Mirror",
+      "description": "Round, brass-backed, and very clean.",
+      "lore": "Scratched on the back, where only he would see it: \"Up before the birds.\"",
+      "icon": "assets/images/items/mirror.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "mend-rope",
+      "ingredients": [
+        "rope-end",
+        "cord"
+      ],
+      "result": "mended-rope",
+      "text": "You lay the broken ends side by side and wind the cord round and round them until they stop arguing.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "rope_mended",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/rope.mp3",
+          "volume": 0.6
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "timetable",
+      "type": "note",
+      "title": "The timetable",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "board_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "",
+          "image": "assets/images/timetable.svg",
+          "body": "The paint has come away at the bottom corner and taken two of the hours with it.\n\nSomebody has written along the frame in pencil: \"Ask the bell-ringer. He is never wrong.\""
+        }
+      ]
+    },
+    {
+      "id": "notebook",
+      "type": "note",
+      "title": "The bell-ringer's notebook",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "notebook_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Forty-one years",
+          "body": "They have asked me for a list of everything in this tower and what it would fetch. I have written: five bells, five ropes, one stool.\n\nThey did not ask what the bells are for, so I have not told them.\n\nThe damp has had the bottom of the timetable. No matter. Games came three hours after dinner, and lamps out four hours after that, and I was never once late."
+        },
+        {
+          "heading": "What I have done",
+          "body": "The new owners will ring the last bell tomorrow, for the photographs. Anybody can pull a rope.\n\nSo I have hung the bells in the wrong order, and tied the door to them. It opens for the closing bell, properly rung, and for nothing else.\n\nWhoever can do that has understood what this place was. They may go home."
+        },
+        {
+          "heading": "How to learn it",
+          "body": "Mend the patched rope, for the ladder hangs on it.\n\nHang the bells in the order of the day, morning first.\n\nThen put my shaving mirror back in its stand and let the moon in. It throws the bells on the white wall, and there is the tune, left to right. A big bell is a slow bell. I drew its swings under it, for little Dolma, who could not hear them and never missed one.\n\nMadhav, bell-ringer"
+        }
+      ]
+    },
+    {
+      "id": "photograph",
+      "type": "note",
+      "title": "A photograph",
+      "style": "parchment",
+      "onSolve": [],
+      "pages": [
+        {
+          "heading": "",
+          "image": "assets/images/photograph.svg",
+          "body": "Class 5, squinting. Behind them, very straight, a man in a white cap who has clearly been told to smile and is thinking it over.\n\nOn the back: \"Mine, all of them.\""
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "type": "clutter",
+      "title": "Lost property",
+      "image": "assets/images/shelf.svg",
+      "prompt": "Everything a child ever left behind in forty-one years.",
+      "targets": [
+        {
+          "id": "clock",
+          "label": "Alarm clock",
+          "polygon": [
+            {
+              "x": 40.62,
+              "y": 14.35
+            },
+            {
+              "x": 48.96,
+              "y": 14.35
+            },
+            {
+              "x": 48.96,
+              "y": 31.02
+            },
+            {
+              "x": 40.62,
+              "y": 31.02
+            }
+          ]
+        },
+        {
+          "id": "slate",
+          "label": "Slate with a wrong sum",
+          "polygon": [
+            {
+              "x": 15.52,
+              "y": 44.26
+            },
+            {
+              "x": 27.19,
+              "y": 44.26
+            },
+            {
+              "x": 27.19,
+              "y": 60.37
+            },
+            {
+              "x": 15.52,
+              "y": 60.37
+            }
+          ]
+        },
+        {
+          "id": "ball",
+          "label": "Cricket ball",
+          "polygon": [
+            {
+              "x": 29.17,
+              "y": 51.48
+            },
+            {
+              "x": 34.38,
+              "y": 51.48
+            },
+            {
+              "x": 34.38,
+              "y": 60.56
+            },
+            {
+              "x": 29.17,
+              "y": 60.56
+            }
+          ]
+        },
+        {
+          "id": "whistle",
+          "label": "Whistle",
+          "polygon": [
+            {
+              "x": 70.42,
+              "y": 55.74
+            },
+            {
+              "x": 75.26,
+              "y": 55.74
+            },
+            {
+              "x": 75.26,
+              "y": 61.85
+            },
+            {
+              "x": 70.42,
+              "y": 61.85
+            }
+          ]
+        },
+        {
+          "id": "top",
+          "label": "Spinning top",
+          "polygon": [
+            {
+              "x": 88.96,
+              "y": 46.3
+            },
+            {
+              "x": 94.38,
+              "y": 46.3
+            },
+            {
+              "x": 94.38,
+              "y": 60.56
+            },
+            {
+              "x": 88.96,
+              "y": 60.56
+            }
+          ]
+        },
+        {
+          "id": "specs",
+          "label": "Spectacles",
+          "polygon": [
+            {
+              "x": 42.08,
+              "y": 80.93
+            },
+            {
+              "x": 52.71,
+              "y": 80.93
+            },
+            {
+              "x": 52.71,
+              "y": 90.37
+            },
+            {
+              "x": 42.08,
+              "y": 90.37
+            }
+          ]
+        },
+        {
+          "id": "cord",
+          "label": "Ball of cord",
+          "polygon": [
+            {
+              "x": 63.85,
+              "y": 79.26
+            },
+            {
+              "x": 73.54,
+              "y": 79.26
+            },
+            {
+              "x": 73.54,
+              "y": 90.19
+            },
+            {
+              "x": 63.85,
+              "y": 90.19
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "cord"
+        },
+        {
+          "type": "setFlag",
+          "flag": "cord_found",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/click.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "A ball of waxed cord, just right of the chalk tin. The label says ROPES ONLY, NOT KITES. It is a good deal smaller than it used to be."
+        }
+      ]
+    },
+    {
+      "id": "trunk-lock",
+      "type": "dial",
+      "title": "The trunk",
+      "prompt": "Four small brass labels: LESSONS, DINNER, GAMES, LAMPS OUT.",
+      "rings": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "9",
+          "10",
+          "11",
+          "12",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "1"
+        ]
+      ],
+      "solution": [
+        "8",
+        "12",
+        "3",
+        "7"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "trunk_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "mirror"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/latch.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "The lid comes up on a smell of soap and camphor. One good blanket, folded. On top of it, wrapped in a towel, a shaving mirror."
+        }
+      ]
+    },
+    {
+      "id": "hang-bells",
+      "type": "place",
+      "title": "The order of the day",
+      "prompt": "Hang each bell on the hook for the hour it rang. Every one has a line cast into its rim.",
+      "image": "assets/images/beam-drawing.svg",
+      "showScore": true,
+      "wrongText": "The beam creaks. That is no sort of day.",
+      "wrongSound": "assets/audio/creak.mp3",
+      "notes": [
+        "Heaviest bell: \"I speak last. After me, only owls.\"",
+        "Bell with birds: \"Nobody has ever thanked me. They pull up the blanket.\"",
+        "Bell with chalk marks: \"Caps off. Slates out.\"",
+        "Bell with a kite: \"I am the one they listen for all day.\"",
+        "Smallest bell: \"Cook does not like to be kept waiting.\""
+      ],
+      "pieces": [
+        {
+          "id": "kite",
+          "label": "Bell with a kite"
+        },
+        {
+          "id": "heavy",
+          "label": "Heaviest bell"
+        },
+        {
+          "id": "chalk",
+          "label": "Bell with chalk marks"
+        },
+        {
+          "id": "small",
+          "label": "Smallest bell"
+        },
+        {
+          "id": "birds",
+          "label": "Bell with birds"
+        }
+      ],
+      "places": [
+        {
+          "id": "hook-1",
+          "label": "Wake",
+          "x": 12,
+          "y": 51,
+          "answer": "birds"
+        },
+        {
+          "id": "hook-2",
+          "label": "Lessons",
+          "x": 31,
+          "y": 51,
+          "answer": "chalk"
+        },
+        {
+          "id": "hook-3",
+          "label": "Dinner",
+          "x": 50,
+          "y": 51,
+          "answer": "small"
+        },
+        {
+          "id": "hook-4",
+          "label": "Games",
+          "x": 69,
+          "y": 51,
+          "answer": "kite"
+        },
+        {
+          "id": "hook-5",
+          "label": "Lamps out",
+          "x": 88,
+          "y": 51,
+          "answer": "heavy"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "bells_hung",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/bell-low.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "They go up on their hooks one by one, and settle. Morning on the left, night on the right. The heaviest one hums for a while, as if it had been waiting to."
+        }
+      ]
+    },
+    {
+      "id": "moon-mirrors",
+      "type": "mirrors",
+      "title": "Letting the moon in",
+      "prompt": "The stands from above. Turn the mirrors until the moon reaches the white wall.",
+      "cols": 9,
+      "rows": 6,
+      "source": {
+        "col": 0,
+        "row": 5,
+        "dir": "right"
+      },
+      "target": {
+        "col": 8,
+        "row": 0,
+        "label": "The white wall"
+      },
+      "mirrors": [
+        {
+          "id": "m1",
+          "col": 3,
+          "row": 5,
+          "turned": true
+        },
+        {
+          "id": "m2",
+          "col": 3,
+          "row": 2,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 6,
+          "row": 2,
+          "turned": false
+        },
+        {
+          "id": "m4",
+          "col": 6,
+          "row": 4,
+          "turned": false
+        },
+        {
+          "id": "m5",
+          "col": 7,
+          "row": 4,
+          "turned": true
+        },
+        {
+          "id": "m6",
+          "col": 7,
+          "row": 0,
+          "turned": true
+        },
+        {
+          "id": "m7",
+          "col": 1,
+          "row": 2,
+          "turned": true
+        },
+        {
+          "id": "m8",
+          "col": 5,
+          "row": 5,
+          "turned": false
+        }
+      ],
+      "walls": [
+        {
+          "col": 6,
+          "row": 0
+        },
+        {
+          "col": 6,
+          "row": 1
+        },
+        {
+          "col": 8,
+          "row": 2
+        },
+        {
+          "col": 4,
+          "row": 4
+        },
+        {
+          "col": 0,
+          "row": 3
+        },
+        {
+          "col": 2,
+          "row": 0
+        },
+        {
+          "col": 8,
+          "row": 5
+        },
+        {
+          "col": 4,
+          "row": 1
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "wall_lit",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/chime.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "The moon goes from glass to glass, up past the bells and on to the white wall. Five shadows, swinging a little."
+        }
+      ]
+    },
+    {
+      "id": "ring-day",
+      "type": "tones",
+      "title": "Ring the day",
+      "prompt": "Five ropes for five bells. A slow, heavy bell makes few ripples. A small, quick one makes many.",
+      "pillars": [
+        {
+          "id": "striped",
+          "label": "Striped",
+          "hz": 261.6,
+          "size": 0.55
+        },
+        {
+          "id": "plain",
+          "label": "Plain",
+          "hz": 196.0,
+          "size": 1
+        },
+        {
+          "id": "knotted",
+          "label": "Knotted",
+          "hz": 392.0,
+          "size": 0.05
+        },
+        {
+          "id": "braided",
+          "label": "Braided",
+          "hz": 220.0,
+          "size": 0.78
+        },
+        {
+          "id": "patched",
+          "label": "Patched",
+          "hz": 293.7,
+          "size": 0.3
+        }
+      ],
+      "solution": [
+        "braided",
+        "striped",
+        "knotted",
+        "patched",
+        "plain"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "day_rung",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/latch.mp3",
+          "volume": 0.8
+        },
+        {
+          "type": "showDialogue",
+          "text": "Wake, lessons, dinner, games, lamps out. A whole day, in five notes. Behind you the cupboard clicks, and one of its doors swings open."
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "type": "note",
+      "title": "The last register",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "register_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "",
+          "image": "assets/images/register.svg",
+          "body": "Asha, Bittu, Dolma, Farid, Tara, Joseph, Zoya. All present. But nobody marks a register like this. Each stroke has been drawn with a ruler, to its own length."
+        },
+        {
+          "heading": "Inside the cover",
+          "body": "I had them sign for the closing bell themselves, one stroke each.\n\nA long stroke for a big bell. A short one for a small bell.\n\nIt is only the day again, as far as Tara. I asked why they had gone on past lamps out. Zoya looked at me as if I were simple.\n\n\"Because then it's morning,\" she said."
+        }
+      ]
+    },
+    {
+      "id": "closing-bell",
+      "type": "tones",
+      "title": "The closing bell",
+      "prompt": "One stroke for every name in the register.",
+      "pillars": [
+        {
+          "id": "striped",
+          "label": "Striped",
+          "hz": 261.6,
+          "size": 0.55
+        },
+        {
+          "id": "plain",
+          "label": "Plain",
+          "hz": 196.0,
+          "size": 1
+        },
+        {
+          "id": "knotted",
+          "label": "Knotted",
+          "hz": 392.0,
+          "size": 0.05
+        },
+        {
+          "id": "braided",
+          "label": "Braided",
+          "hz": 220.0,
+          "size": 0.78
+        },
+        {
+          "id": "patched",
+          "label": "Patched",
+          "hz": 293.7,
+          "size": 0.3
+        }
+      ],
+      "solution": [
+        "braided",
+        "striped",
+        "knotted",
+        "patched",
+        "plain",
+        "braided",
+        "braided"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/door.mp3",
+          "volume": 0.9
+        },
+        {
+          "type": "showDialogue",
+          "text": "The last note goes out over the valley. The iron arm on the wall drops, and the bolt slides back. Down the hill, a door opens. Then another."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "chamber",
+      "name": "The ringing chamber",
+      "kind": "room",
+      "nav": {
+        "right": "lodging"
+      },
+      "lighting": {
+        "vignette": 0.4,
+        "warmth": 0.18,
+        "dust": 0.5
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Chamber",
+          "depth": "background",
+          "src": "assets/images/chamber.svg",
+          "parallax": 9,
+          "states": []
+        },
+        {
+          "id": "ladder",
+          "name": "Ladder",
+          "depth": "background",
+          "src": "assets/images/ladder-up.svg",
+          "parallax": 9,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rope_up",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/ladder-down.svg"
+            }
+          ]
+        },
+        {
+          "id": "door",
+          "name": "Door",
+          "depth": "background",
+          "src": "assets/images/door-shut.svg",
+          "parallax": 9,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/door-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "cupboard",
+          "name": "Cupboard",
+          "depth": "background",
+          "src": "assets/images/cupboard-shut.svg",
+          "parallax": 9,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "day_rung",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cupboard-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "ropes",
+          "name": "Bell ropes",
+          "depth": "midground",
+          "src": "assets/images/ropes-broken.svg",
+          "parallax": 15,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rope_up",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/ropes-mended.svg"
+            }
+          ]
+        },
+        {
+          "id": "coil",
+          "name": "Broken rope",
+          "depth": "midground",
+          "src": "assets/images/rope-floor.svg",
+          "parallax": 15,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rope_taken",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Close to you",
+          "depth": "foreground",
+          "src": "assets/images/near-chamber.svg",
+          "parallax": 40,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "coil",
+          "label": "Broken bell rope",
+          "polygon": [
+            {
+              "x": 54.69,
+              "y": 74.07
+            },
+            {
+              "x": 67.71,
+              "y": 74.07
+            },
+            {
+              "x": 67.71,
+              "y": 93.52
+            },
+            {
+              "x": 54.69,
+              "y": 93.52
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "rope_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "rope-end"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "rope_taken",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/rope.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A length of bell rope with a patched woollen grip, broken off at the top. The break is clean. It could be bound together with the right cord."
+                }
+              ]
+            }
+          ],
+          "layerId": "coil"
+        },
+        {
+          "id": "ropes",
+          "label": "Bell ropes",
+          "polygon": [
+            {
+              "x": 31.51,
+              "y": 11.11
+            },
+            {
+              "x": 66.41,
+              "y": 11.11
+            },
+            {
+              "x": 66.41,
+              "y": 69.44
+            },
+            {
+              "x": 31.51,
+              "y": 69.44
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The ropes are still swaying. You leave them to it."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rope_up",
+                  "value": false
+                },
+                {
+                  "type": "itemEquipped",
+                  "itemId": "mended-rope"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "mended-rope"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "rope_up",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/ladder.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You tie the patched rope back on and lean on it. Something heavy shifts overhead, and a ladder comes down through the ceiling as politely as a lift."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rope_up",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five ropes should hang here. The last one has snapped off short, and the end is on the floor."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "day_rung",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "register_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "closing-bell"
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "day_rung",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The day has been rung. The cupboard behind you is open now."
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ring-day"
+                }
+              ]
+            },
+            {
+              "id": "rule-7",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You pull one, gently. The note that comes back is not the one you expected. Up there the bells are all in the wrong places."
+                }
+              ]
+            }
+          ],
+          "layerId": "ropes"
+        },
+        {
+          "id": "door",
+          "label": "Tower door",
+          "polygon": [
+            {
+              "x": 5.73,
+              "y": 27.96
+            },
+            {
+              "x": 22.4,
+              "y": 27.96
+            },
+            {
+              "x": 22.4,
+              "y": 86.11
+            },
+            {
+              "x": 5.73,
+              "y": 86.11
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "left",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Barred, with no keyhole that does anything. An iron arm runs from the lock into the wall, and up towards the bells."
+                }
+              ]
+            }
+          ],
+          "layerId": "door"
+        },
+        {
+          "id": "timetable",
+          "label": "Timetable",
+          "polygon": [
+            {
+              "x": 78.12,
+              "y": 18.15
+            },
+            {
+              "x": 94.48,
+              "y": 18.15
+            },
+            {
+              "x": 94.48,
+              "y": 52.59
+            },
+            {
+              "x": 78.12,
+              "y": 52.59
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "timetable"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "ladder",
+          "label": "Ladder",
+          "polygon": [
+            {
+              "x": 67.19,
+              "y": 0.0
+            },
+            {
+              "x": 78.12,
+              "y": 0.0
+            },
+            {
+              "x": 78.12,
+              "y": 73.15
+            },
+            {
+              "x": 67.19,
+              "y": 73.15
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rope_up",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "belfry"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A trapdoor in the ceiling, with a ladder folded up behind it. The rope that lowers it is the broken one."
+                }
+              ]
+            }
+          ],
+          "layerId": "ladder"
+        },
+        {
+          "id": "cupboard",
+          "label": "Cupboard",
+          "polygon": [
+            {
+              "x": 74.48,
+              "y": 63.89
+            },
+            {
+              "x": 91.67,
+              "y": 63.89
+            },
+            {
+              "x": 91.67,
+              "y": 87.04
+            },
+            {
+              "x": 74.48,
+              "y": 87.04
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "day_rung",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "register"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Shut fast. There is no lock you can see, only a thin wire that goes up into the ceiling with the ropes."
+                }
+              ]
+            }
+          ],
+          "layerId": "cupboard"
+        },
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 24.48,
+              "y": 13.89
+            },
+            {
+              "x": 30.52,
+              "y": 13.89
+            },
+            {
+              "x": 30.52,
+              "y": 31.48
+            },
+            {
+              "x": 24.48,
+              "y": 31.48
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The school, dark for the first time. One star is a lamp on somebody's porch."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "names",
+          "label": "Names on the wall",
+          "polygon": [
+            {
+              "x": 25.0,
+              "y": 40.74
+            },
+            {
+              "x": 31.77,
+              "y": 40.74
+            },
+            {
+              "x": 31.77,
+              "y": 66.67
+            },
+            {
+              "x": 25.0,
+              "y": 66.67
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Names, cut into the stone at about the height of a ten-year-old. R.K. was here in 1931. So was nearly everybody."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        }
+      ]
+    },
+    {
+      "id": "lodging",
+      "name": "The bell-ringer's room",
+      "kind": "room",
+      "nav": {
+        "left": "chamber"
+      },
+      "lighting": {
+        "vignette": 0.4,
+        "warmth": 0.25,
+        "dust": 0.55
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Room",
+          "depth": "background",
+          "src": "assets/images/lodging.svg",
+          "parallax": 9,
+          "states": []
+        },
+        {
+          "id": "trunk",
+          "name": "Trunk",
+          "depth": "midground",
+          "src": "assets/images/trunk-shut.svg",
+          "parallax": 15,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trunk_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/trunk-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Close to you",
+          "depth": "foreground",
+          "src": "assets/images/near-lodging.svg",
+          "parallax": 40,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "notebook",
+          "label": "Notebook",
+          "polygon": [
+            {
+              "x": 48.18,
+              "y": 55.56
+            },
+            {
+              "x": 62.24,
+              "y": 55.56
+            },
+            {
+              "x": 62.24,
+              "y": 60.19
+            },
+            {
+              "x": 48.18,
+              "y": 60.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "notebook"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "shelf",
+          "label": "Shelf of lost property",
+          "polygon": [
+            {
+              "x": 35.94,
+              "y": 17.13
+            },
+            {
+              "x": 61.46,
+              "y": 17.13
+            },
+            {
+              "x": 61.46,
+              "y": 42.13
+            },
+            {
+              "x": 35.94,
+              "y": 42.13
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cord_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You put everything back where you found it. It seems only right."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "shelf"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "trunk",
+          "label": "Trunk",
+          "polygon": [
+            {
+              "x": 71.35,
+              "y": 61.85
+            },
+            {
+              "x": 94.27,
+              "y": 61.85
+            },
+            {
+              "x": 94.27,
+              "y": 88.52
+            },
+            {
+              "x": 71.35,
+              "y": 88.52
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trunk_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One blanket, folded square. He travelled light, for a man who stayed so long."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "trunk-lock"
+                }
+              ]
+            }
+          ],
+          "layerId": "trunk"
+        },
+        {
+          "id": "photograph",
+          "label": "Photograph",
+          "polygon": [
+            {
+              "x": 67.71,
+              "y": 17.59
+            },
+            {
+              "x": 79.17,
+              "y": 17.59
+            },
+            {
+              "x": 79.17,
+              "y": 33.33
+            },
+            {
+              "x": 67.71,
+              "y": 33.33
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "photograph"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "coat",
+          "label": "Coat",
+          "polygon": [
+            {
+              "x": 82.29,
+              "y": 21.3
+            },
+            {
+              "x": 91.15,
+              "y": 21.3
+            },
+            {
+              "x": 91.15,
+              "y": 52.41
+            },
+            {
+              "x": 82.29,
+              "y": 52.41
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "His red coat, with five brass buttons. He polished them for a job nobody ever saw him do."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "bed",
+          "label": "Bed",
+          "polygon": [
+            {
+              "x": 3.12,
+              "y": 64.81
+            },
+            {
+              "x": 33.44,
+              "y": 64.81
+            },
+            {
+              "x": 33.44,
+              "y": 87.04
+            },
+            {
+              "x": 3.12,
+              "y": 87.04
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Made, with the corners tucked in. He has gone, but he has not gone in a hurry."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 7.81,
+              "y": 15.74
+            },
+            {
+              "x": 26.56,
+              "y": 15.74
+            },
+            {
+              "x": 26.56,
+              "y": 52.78
+            },
+            {
+              "x": 7.81,
+              "y": 52.78
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A full moon, and lamps in the village. People there have set their clocks by this tower all their lives."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "mug",
+          "label": "Mug",
+          "polygon": [
+            {
+              "x": 43.75,
+              "y": 54.17
+            },
+            {
+              "x": 47.81,
+              "y": 54.17
+            },
+            {
+              "x": 47.81,
+              "y": 59.44
+            },
+            {
+              "x": 43.75,
+              "y": 59.44
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Tea, stone cold, with a saucer put on top to keep it warm. Some habits outlast their usefulness."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        }
+      ]
+    },
+    {
+      "id": "belfry",
+      "name": "The belfry",
+      "kind": "room",
+      "nav": {
+        "back": "chamber"
+      },
+      "lighting": {
+        "vignette": 0.4,
+        "warmth": 0.03,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Belfry",
+          "depth": "background",
+          "src": "assets/images/belfry.svg",
+          "parallax": 7,
+          "states": []
+        },
+        {
+          "id": "shadows",
+          "name": "White wall",
+          "depth": "background",
+          "src": "assets/images/wall-lit.svg",
+          "parallax": 7,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_lit",
+                  "value": false
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "bells",
+          "name": "Bells",
+          "depth": "midground",
+          "src": "assets/images/bells-wrong.svg",
+          "parallax": 13,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bells_hung",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/bells-right.svg"
+            }
+          ]
+        },
+        {
+          "id": "mirrors",
+          "name": "Mirror stands",
+          "depth": "midground",
+          "src": "assets/images/mirrors-empty.svg",
+          "parallax": 13,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirror_up",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/mirrors-full.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Close to you",
+          "depth": "foreground",
+          "src": "assets/images/near-belfry.svg",
+          "parallax": 38,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bells",
+          "label": "The five bells",
+          "polygon": [
+            {
+              "x": 17.19,
+              "y": 17.59
+            },
+            {
+              "x": 77.08,
+              "y": 17.59
+            },
+            {
+              "x": 77.08,
+              "y": 63.89
+            },
+            {
+              "x": 17.19,
+              "y": 63.89
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bells_hung",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Morning, lessons, dinner, games, night. In the right order they look less like scrap and more like a sentence."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "hang-bells"
+                }
+              ]
+            }
+          ],
+          "layerId": "bells"
+        },
+        {
+          "id": "mirrors",
+          "label": "Mirror stands",
+          "polygon": [
+            {
+              "x": 38.02,
+              "y": 68.52
+            },
+            {
+              "x": 75.52,
+              "y": 68.52
+            },
+            {
+              "x": 75.52,
+              "y": 87.04
+            },
+            {
+              "x": 38.02,
+              "y": 87.04
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The moon is where it should be. Best not to breathe on it."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirror_up",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "bells_hung",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "moon-mirrors"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirror_up",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The mirrors are ready, but the light would fall on the bells in the wrong order. Hang them properly first."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "mirror"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "mirror"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "mirror_up",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/click.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The shaving mirror drops into the empty ring with a click. It has done this before."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three stands for three mirrors, and the first is an empty ring. It is about the size of a face."
+                }
+              ]
+            }
+          ],
+          "layerId": "mirrors"
+        },
+        {
+          "id": "white-wall",
+          "label": "White wall",
+          "polygon": [
+            {
+              "x": 79.17,
+              "y": 8.33
+            },
+            {
+              "x": 96.88,
+              "y": 8.33
+            },
+            {
+              "x": 96.88,
+              "y": 73.15
+            },
+            {
+              "x": 79.17,
+              "y": 73.15
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "shadow-wall"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One patch of the wall has been whitewashed, over and over, for years. There are pencil marks on it, too faint to read in this light."
+                }
+              ]
+            }
+          ],
+          "layerId": "shadows"
+        },
+        {
+          "id": "trapdoor",
+          "label": "Down the ladder",
+          "polygon": [
+            {
+              "x": 11.46,
+              "y": 91.2
+            },
+            {
+              "x": 29.17,
+              "y": 91.2
+            },
+            {
+              "x": 29.17,
+              "y": 98.7
+            },
+            {
+              "x": 11.46,
+              "y": 98.7
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "chamber"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        }
+      ]
+    },
+    {
+      "id": "shadow-wall",
+      "name": "Shadows on the wall",
+      "kind": "closeup",
+      "parentId": "belfry",
+      "lighting": {
+        "vignette": 0.3,
+        "warmth": 0,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Shadows",
+          "depth": "background",
+          "src": "assets/images/wall.svg",
+          "parallax": 5,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "shadows",
+          "label": "Five shadows",
+          "polygon": [
+            {
+              "x": 1.56,
+              "y": 9.26
+            },
+            {
+              "x": 98.44,
+              "y": 9.26
+            },
+            {
+              "x": 98.44,
+              "y": 67.59
+            },
+            {
+              "x": 1.56,
+              "y": 67.59
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "shadows_seen",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Second biggest, then the middle one, then the smallest, then the one next up from that, then the biggest of all. Morning to night."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "swings",
+          "label": "Pencil marks",
+          "polygon": [
+            {
+              "x": 1.56,
+              "y": 68.52
+            },
+            {
+              "x": 98.44,
+              "y": 68.52
+            },
+            {
+              "x": 98.44,
+              "y": 88.89
+            },
+            {
+              "x": 1.56,
+              "y": 88.89
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "shadows_seen",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Under each bell he has drawn how it moves. Three, four, six, five, two. The big one hardly troubles itself. The small one cannot sit still."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-notebook",
+      "requiredFlagNotSet": "notebook_read",
+      "when": [],
+      "nudgeText": "The man who did this was proud of his work. He will have written it down.",
+      "explicitSolutionText": "Go right to the bell-ringer's room, click the open notebook on the desk and read all three pages."
+    },
+    {
+      "id": "hint-rope",
+      "requiredFlagNotSet": "rope_taken",
+      "when": [],
+      "nudgeText": "One of the five ropes is not hanging with the others.",
+      "explicitSolutionText": "In the ringing chamber, click the coil of rope on the floor, to the right of the rug."
+    },
+    {
+      "id": "hint-cord",
+      "requiredFlagNotSet": "cord_found",
+      "when": [],
+      "nudgeText": "A broken rope wants binding. He kept everything on that shelf.",
+      "explicitSolutionText": "In the bell-ringer's room, click the shelf and find all seven things. The ball of cord is on the bottom shelf, just right of the chalk tin."
+    },
+    {
+      "id": "hint-mend",
+      "requiredFlagNotSet": "rope_mended",
+      "when": [],
+      "nudgeText": "You have a break, and something to bind it with.",
+      "explicitSolutionText": "In your things at the bottom of the screen, drag the ball of cord onto the broken bell rope. You can also click one, then the other."
+    },
+    {
+      "id": "hint-hang",
+      "requiredFlagNotSet": "rope_up",
+      "when": [],
+      "nudgeText": "The mended rope belongs with the other four.",
+      "explicitSolutionText": "Click the mended rope to hold it, then click the bell ropes in the ringing chamber. The ladder comes down."
+    },
+    {
+      "id": "hint-board",
+      "requiredFlagNotSet": "board_read",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "trunk_open",
+          "value": false
+        }
+      ],
+      "nudgeText": "The trunk is locked with the hours of the school day. They were painted up for everybody to see.",
+      "explicitSolutionText": "In the ringing chamber, click the green timetable. Waking is at 6, and two of the other hours can be worked out from it."
+    },
+    {
+      "id": "hint-trunk",
+      "requiredFlagNotSet": "trunk_open",
+      "when": [],
+      "nudgeText": "The timetable has some of the hours. The first page of the notebook has the rest.",
+      "explicitSolutionText": "Lessons are two hours after 6, so 8. Dinner is at 12. Games are three hours later, at 3. Lamps out is four hours after that, at 7. Set the trunk in the bell-ringer's room to 8, 12, 3, 7."
+    },
+    {
+      "id": "hint-bells",
+      "requiredFlagNotSet": "bells_hung",
+      "when": [],
+      "nudgeText": "Each bell has a line cast into it. Ask yourself what time of day would say that.",
+      "explicitSolutionText": "Climb the ladder and click the bells. From left to right: bell with birds, bell with chalk marks, smallest bell, bell with a kite, heaviest bell."
+    },
+    {
+      "id": "hint-mirror",
+      "requiredFlagNotSet": "mirror_up",
+      "when": [],
+      "nudgeText": "One of the mirror stands in the belfry is an empty ring.",
+      "explicitSolutionText": "Click the shaving mirror to hold it, then click the mirror stands in the belfry."
+    },
+    {
+      "id": "hint-moon",
+      "requiredFlagNotSet": "wall_lit",
+      "when": [],
+      "nudgeText": "Follow the light. Only the mirror it is touching matters.",
+      "explicitSolutionText": "Click the mirror stands. The light should go right, up, right, down, right, up, right. Start with the first mirror on the bottom row, follow the light, and turn any mirror that sends it the wrong way. Five of them need turning."
+    },
+    {
+      "id": "hint-shadows",
+      "requiredFlagNotSet": "shadows_seen",
+      "when": [],
+      "nudgeText": "The moon has put the bells on the white wall for you.",
+      "explicitSolutionText": "In the belfry, click the white wall on the right. Look at how big each shadow is, from left to right."
+    },
+    {
+      "id": "hint-day",
+      "requiredFlagNotSet": "day_rung",
+      "when": [],
+      "nudgeText": "Match each shadow to a rope. Strike the ropes to see how many ripples each one makes, and compare them with the pencil marks.",
+      "explicitSolutionText": "In the ringing chamber, click the ropes and pull: braided, striped, knotted, patched, plain."
+    },
+    {
+      "id": "hint-register",
+      "requiredFlagNotSet": "register_read",
+      "when": [],
+      "nudgeText": "Something opened when you rang the day.",
+      "explicitSolutionText": "In the ringing chamber, click the open cupboard and read both pages of the register."
+    },
+    {
+      "id": "hint-closing",
+      "requiredFlagNotSet": "door_open",
+      "when": [],
+      "nudgeText": "Seven names, seven strokes. A long stroke is a big bell, and most of it you already know.",
+      "explicitSolutionText": "Click the ropes in the ringing chamber and pull: braided, striped, knotted, patched, plain, braided, braided. It is the day, and then morning twice more."
+    },
+    {
+      "id": "hint-leave",
+      "requiredFlagNotSet": "left",
+      "when": [],
+      "nudgeText": "The door is open.",
+      "explicitSolutionText": "In the ringing chamber, click the open door on the left."
+    }
+  ],
+  "victory": {
+    "title": "Present, all of them",
+    "text": "By the time you reach the gate the lane is full of lamps. Somebody's grandmother is there in her slippers. Somebody has brought a kite. They heard the closing bell, and then they heard it go on into morning, so they came to see who was up.\n\nOn your form, under Bells, you write: five. Under Condition: in use."
+  }
+}
