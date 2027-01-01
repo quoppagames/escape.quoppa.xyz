@@ -8,6 +8,8 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 Images (3D renders):
   assets/images/kitchen.webp
+  assets/images/kitchen-mid.webp
+  assets/images/kitchen-fg.webp
   assets/images/storage.webp
   assets/images/washing.webp
   assets/images/spiceshelf.webp
