@@ -93,7 +93,8 @@
   <line x1="755" y1="455" x2="1045" y2="455" stroke="#a63c2c" stroke-width="9"/>
   <line x1="900" y1="340" x2="900" y2="575" stroke="#a63c2c" stroke-width="9"/>
   <circle cx="900" cy="455" r="22" fill="#a63c2c"/>
-  <text x="900" y="408" font-family="monospace" font-size="24" font-weight="700" text-anchor="middle" fill="#8b3326">PAID IN FULL</text>
+  <rect x="790" y="378" width="220" height="44" rx="5" fill="#fbf4e2" stroke="#c4aa7e" stroke-width="2" transform="rotate(-3,900,400)"/>
+  <text x="900" y="408" font-family="monospace" font-size="24" font-weight="700" text-anchor="middle" fill="#8b3326" transform="rotate(-3,900,400)">PAID IN FULL</text>
   <text x="900" y="625" font-family="Georgia, serif" font-size="24" text-anchor="middle" fill="#f3e6c8">Pawn Receipts</text>
   
   <ellipse cx="800" cy="450" rx="540" ry="300" fill="url(#lampGlow)" opacity="0.55"/>
