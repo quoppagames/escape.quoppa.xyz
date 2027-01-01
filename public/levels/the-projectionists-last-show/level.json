@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "id": "projectionists_last_show",
+  "title": "The Projectionist's Last Show",
+  "subtitle": "One theatre. One locked door. One film that should not exist.",
+  "description": "The old Bellweather Cinema has been sealed since its projectionist vanished. Tonight, the projector has started by itself.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "medium",
+  "estimatedMinutes": 25,
+  "startView": "auditorium",
+  "intro": "October 1968. You are inside the abandoned Bellweather Cinema. The front door has locked behind you. Somewhere in the building, a projector is running. Find the way out.",
+  "contentNote": "Mild suspense in an abandoned cinema. No graphic content.",
+  "flags": {
+    "ticketFound": false,
+    "filmFound": false,
+    "lensFound": false,
+    "lensMade": false,
+    "boothUnlocked": false,
+    "noteRead": false,
+    "exitKeyFound": false,
+    "doorOpen": false
+  },
+  "items": [
+    {
+      "id": "ticket",
+      "name": "Old Ticket",
+      "description": "A ticket dated October 31, 1968.",
+      "icon": "assets/items/ticket.svg"
+    },
+    {
+      "id": "film_strip",
+      "name": "Film Strip",
+      "description": "A damaged strip of film.",
+      "icon": "assets/items/film.svg"
+    },
+    {
+      "id": "glass_lens",
+      "name": "Glass Lens",
+      "description": "A spare lens from an old projector.",
+      "icon": "assets/items/lens.svg"
+    },
+    {
+      "id": "projector_lens",
+      "name": "Prepared Projector Lens",
+      "description": "A glass lens fitted into a film frame.",
+      "icon": "assets/items/projector_lens.svg"
+    },
+    {
+      "id": "brass_key",
+      "name": "Brass Exit Key",
+      "description": "A heavy key marked with the cinema logo.",
+      "icon": "assets/items/brass_key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "make_projector_lens",
+      "ingredients": [
+        "glass_lens",
+        "film_strip"
+      ],
+      "result": "projector_lens",
+      "text": "You fit the glass lens into the empty film frame. Not elegant, but it should work.",
+      "actions": [
+        {
+          "type": "consumeItem",
+          "itemId": "glass_lens"
+        },
+        {
+          "type": "consumeItem",
+          "itemId": "film_strip"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "projector_lens"
+        },
+        {
+          "type": "setFlag",
+          "flag": "lensMade",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "booth_keypad",
+      "title": "Projection Booth Access",
+      "type": "keypad",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "1031",
+      "prompt": "Enter the date printed on the old cinema ticket.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "boothUnlocked",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The keypad clicks. The projection booth is open."
+        }
+      ]
+    },
+    {
+      "id": "film_note",
+      "title": "The Projectionist's Note",
+      "type": "note",
+      "paper": "spiral",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "A Warning",
+          "body": "If the final show begins again, do not stop the projector."
+        },
+        {
+          "heading": "The Exit Key",
+          "body": "The exit key is hidden where the audience never looks."
+        },
+        {
+          "heading": "The First Show",
+          "body": "The four numbers are the date of the first show. October 31."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "noteRead",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Journal",
+          "text": "The projectionist left instructions. The exit key is hidden in the audience."
+        }
+      ]
+    },
+    {
+      "id": "seat_search",
+      "title": "The Empty Seat",
+      "type": "clutter",
+      "image": "assets/puzzles/seat_search.svg",
+      "prompt": "Find the brass key hidden among the theatre seats.",
+      "targets": [
+        {
+          "id": "target_key",
+          "label": "Brass key",
+          "polygon": [
+            {
+              "x": 43,
+              "y": 42
+            },
+            {
+              "x": 51,
+              "y": 42
+            },
+            {
+              "x": 51,
+              "y": 53
+            },
+            {
+              "x": 43,
+              "y": 53
+            }
+          ]
+        },
+        {
+          "id": "target_ticket",
+          "label": "Old ticket stub",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 17,
+              "y": 20
+            },
+            {
+              "x": 17,
+              "y": 29
+            },
+            {
+              "x": 10,
+              "y": 29
+            }
+          ]
+        },
+        {
+          "id": "target_button",
+          "label": "Loose button",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 61
+            },
+            {
+              "x": 78,
+              "y": 61
+            },
+            {
+              "x": 78,
+              "y": 70
+            },
+            {
+              "x": 70,
+              "y": 70
+            }
+          ]
+        },
+        {
+          "id": "target_coin",
+          "label": "Old coin",
+          "polygon": [
+            {
+              "x": 23,
+              "y": 65
+            },
+            {
+              "x": 30,
+              "y": 65
+            },
+            {
+              "x": 30,
+              "y": 74
+            },
+            {
+              "x": 23,
+              "y": 74
+            }
+          ]
+        },
+        {
+          "id": "target_wrapper",
+          "label": "Sweet wrapper",
+          "polygon": [
+            {
+              "x": 82,
+              "y": 24
+            },
+            {
+              "x": 89,
+              "y": 24
+            },
+            {
+              "x": 89,
+              "y": 33
+            },
+            {
+              "x": 82,
+              "y": 33
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "brass_key"
+        },
+        {
+          "type": "setFlag",
+          "flag": "exitKeyFound",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "A brass key was tucked beneath the middle seat. Someone really wanted to hide it."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "auditorium",
+      "name": "Main Auditorium",
+      "kind": "room",
+      "nav": {
+        "right": "lobby"
+      },
+      "layers": [
+        {
+          "id": "aud_bg",
+          "name": "Old Cinema Auditorium",
+          "depth": "background",
+          "src": "assets/images/auditorium.svg"
+        },
+        {
+          "id": "aud_seats",
+          "name": "Dusty Seats",
+          "depth": "midground",
+          "src": "assets/images/auditorium_seats.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "seat_row",
+          "label": "Middle Theatre Seats",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 45
+            },
+            {
+              "x": 61,
+              "y": 45
+            },
+            {
+              "x": 61,
+              "y": 69
+            },
+            {
+              "x": 38,
+              "y": 69
+            }
+          ],
+          "rules": [
+            {
+              "id": "search_seats",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "noteRead",
+                  "value": true
+                }
+              ],
+              "actions": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "seat_search"
+                }
+              ]
+            },
+            {
+              "id": "seat_hint",
+              "when": [],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "The seats may hide something. First, find out what the projectionist wanted you to look for."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ticket_pickup",
+          "label": "Old Ticket",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 14,
+              "y": 62
+            },
+            {
+              "x": 24,
+              "y": 62
+            },
+            {
+              "x": 24,
+              "y": 73
+            },
+            {
+              "x": 14,
+              "y": 73
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "ticketFound",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "take_ticket",
+              "when": [],
+              "actions": [
+                {
+                  "type": "giveItem",
+                  "itemId": "ticket"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "ticketFound",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "An old ticket. October 31, 1968. The ink is still readable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "screen",
+          "label": "Cinema Screen",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 15
+            },
+            {
+              "x": 66,
+              "y": 15
+            },
+            {
+              "x": 66,
+              "y": 39
+            },
+            {
+              "x": 34,
+              "y": 39
+            }
+          ],
+          "rules": [
+            {
+              "id": "screen_default",
+              "when": [],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "A blank cinema screen. It has seen better films."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "name": "Ticket Lobby",
+      "kind": "room",
+      "nav": {
+        "left": "auditorium",
+        "right": "booth_hall"
+      },
+      "layers": [
+        {
+          "id": "lobby_bg",
+          "name": "Cinema Lobby",
+          "depth": "background",
+          "src": "assets/images/lobby.svg"
+        },
+        {
+          "id": "lobby_desk",
+          "name": "Ticket Desk",
+          "depth": "midground",
+          "src": "assets/images/ticket_desk.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "film_pickup",
+          "label": "Loose Film Strip",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 19,
+              "y": 62
+            },
+            {
+              "x": 29,
+              "y": 62
+            },
+            {
+              "x": 29,
+              "y": 74
+            },
+            {
+              "x": 19,
+              "y": 74
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "filmFound",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "take_film",
+              "when": [],
+              "actions": [
+                {
+                  "type": "giveItem",
+                  "itemId": "film_strip"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "filmFound",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A loose film strip. Someone cut it out of a reel."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lens_pickup",
+          "label": "Spare Glass Lens",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 43
+            },
+            {
+              "x": 80,
+              "y": 43
+            },
+            {
+              "x": 80,
+              "y": 56
+            },
+            {
+              "x": 70,
+              "y": 56
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "lensFound",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "take_lens",
+              "when": [],
+              "actions": [
+                {
+                  "type": "giveItem",
+                  "itemId": "glass_lens"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "lensFound",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A spare glass lens. It looks useful."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "poster",
+          "label": "First Show Poster",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 35,
+              "y": 16
+            },
+            {
+              "x": 48,
+              "y": 16
+            },
+            {
+              "x": 48,
+              "y": 37
+            },
+            {
+              "x": 35,
+              "y": 37
+            }
+          ],
+          "rules": [
+            {
+              "id": "poster_clue",
+              "when": [],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "The poster reads: FIRST SHOW — OCTOBER 31."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "booth_hall",
+      "name": "Projection Booth Corridor",
+      "kind": "room",
+      "nav": {
+        "left": "lobby"
+      },
+      "layers": [
+        {
+          "id": "hall_bg",
+          "name": "Narrow Corridor",
+          "depth": "background",
+          "src": "assets/images/booth_corridor.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "booth_door",
+          "label": "Projection Booth Door",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 20
+            },
+            {
+              "x": 61,
+              "y": 20
+            },
+            {
+              "x": 61,
+              "y": 76
+            },
+            {
+              "x": 38,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "booth_already_open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "boothUnlocked",
+                  "value": true
+                }
+              ],
+              "actions": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "projection_booth"
+                }
+              ]
+            },
+            {
+              "id": "booth_code",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "ticket"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "booth_keypad"
+                }
+              ]
+            },
+            {
+              "id": "booth_locked",
+              "when": [],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "A keypad blocks the door. The ticket date may matter."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projection_booth",
+      "name": "Projection Booth",
+      "kind": "closeup",
+      "parentId": "booth_hall",
+      "nav": {
+        "back": "booth_hall"
+      },
+      "layers": [
+        {
+          "id": "booth_bg",
+          "name": "Projection Booth Interior",
+          "depth": "background",
+          "src": "assets/images/projection_booth.svg"
+        },
+        {
+          "id": "projector",
+          "name": "Old Film Projector",
+          "depth": "midground",
+          "src": "assets/images/old_projector.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "projector_slot",
+          "label": "Projector Lens Slot",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 34
+            },
+            {
+              "x": 57,
+              "y": 34
+            },
+            {
+              "x": 57,
+              "y": 54
+            },
+            {
+              "x": 42,
+              "y": 54
+            }
+          ],
+          "rules": [
+            {
+              "id": "fit_lens",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "projector_lens"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "projector_lens"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The lens fits. The projector throws a message onto the screen: READ THE PROJECTIONIST'S NOTEBOOK."
+                }
+              ]
+            },
+            {
+              "id": "lens_in_bag",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "projector_lens"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "Select the prepared projector lens in your inventory first."
+                }
+              ]
+            },
+            {
+              "id": "slot_default",
+              "when": [],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "The projector needs a lens."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "projection_note",
+          "label": "Projectionist's Notebook",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 16,
+              "y": 58
+            },
+            {
+              "x": 29,
+              "y": 58
+            },
+            {
+              "x": 29,
+              "y": 73
+            },
+            {
+              "x": 16,
+              "y": 73
+            }
+          ],
+          "rules": [
+            {
+              "id": "read_note",
+              "when": [],
+              "actions": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "film_note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exit_door",
+          "label": "Cinema Exit Door",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 72,
+              "y": 20
+            },
+            {
+              "x": 90,
+              "y": 20
+            },
+            {
+              "x": 90,
+              "y": 72
+            },
+            {
+              "x": 72,
+              "y": 72
+            }
+          ],
+          "rules": [
+            {
+              "id": "exit_open",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "brass_key"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "brass_key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "doorOpen",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "exit_has_key",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "brass_key"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "Select the brass exit key in your inventory, then use it on the door."
+                }
+              ]
+            },
+            {
+              "id": "exit_locked",
+              "when": [],
+              "actions": [
+                {
+                  "type": "showDialogue",
+                  "text": "The exit is locked. The key is hidden in the auditorium seats."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint_ticket",
+      "requiredFlagNotSet": "ticketFound",
+      "viewIds": [
+        "auditorium"
+      ],
+      "nudgeText": "Something small is lying near the seats.",
+      "explicitSolutionText": "Click the old ticket in the auditorium to collect it."
+    },
+    {
+      "id": "hint_lobby",
+      "requiredFlagNotSet": "lensMade",
+      "viewIds": [
+        "lobby"
+      ],
+      "nudgeText": "The ticket desk has two useful objects.",
+      "explicitSolutionText": "Collect the film strip and spare glass lens, then combine them in your inventory."
+    },
+    {
+      "id": "hint_booth",
+      "requiredFlagNotSet": "boothUnlocked",
+      "viewIds": [
+        "booth_hall"
+      ],
+      "nudgeText": "The keypad wants a date.",
+      "explicitSolutionText": "Use the ticket date: enter 1031."
+    },
+    {
+      "id": "hint_note",
+      "requiredFlagNotSet": "noteRead",
+      "viewIds": [
+        "projection_booth"
+      ],
+      "nudgeText": "The notebook belongs to the projectionist.",
+      "explicitSolutionText": "Click the notebook and read all three pages."
+    },
+    {
+      "id": "hint_key",
+      "requiredFlagNotSet": "exitKeyFound",
+      "viewIds": [
+        "auditorium"
+      ],
+      "nudgeText": "The note points to the audience.",
+      "explicitSolutionText": "Return to the auditorium and search the middle theatre seats."
+    },
+    {
+      "id": "hint_escape",
+      "requiredFlagNotSet": "doorOpen",
+      "viewIds": [
+        "projection_booth"
+      ],
+      "nudgeText": "The brass key should fit the exit.",
+      "explicitSolutionText": "Select the brass exit key, then click the cinema exit door."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_ticket",
+      "text": "Find something that identifies the old access code.",
+      "viewIds": [
+        "auditorium"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "ticketFound",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "task_equipment",
+      "text": "Search the ticket lobby for useful projector parts.",
+      "viewIds": [
+        "lobby"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "lensMade",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "task_booth",
+      "text": "Find a way into the projection booth.",
+      "viewIds": [
+        "booth_hall"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "boothUnlocked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "task_note",
+      "text": "Read the projectionist's instructions.",
+      "viewIds": [
+        "projection_booth"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "noteRead",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "task_key",
+      "text": "Search the auditorium for the hidden exit key.",
+      "viewIds": [
+        "auditorium"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "exitKeyFound",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "task_escape",
+      "text": "Unlock the cinema exit.",
+      "viewIds": [
+        "projection_booth"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "doorOpen",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "look": "notebook",
+    "people": [
+      {
+        "id": "edwin_hale",
+        "name": "Edwin Hale",
+        "role": "Former projectionist",
+        "about": "Edwin operated the Bellweather Cinema projector for nearly twenty years. He disappeared after the final show in October 1968."
+      }
+    ],
+    "story": [
+      {
+        "id": "story_one",
+        "when": [],
+        "text": "The cinema was abandoned after its projectionist, Edwin Hale, vanished. The building is locked, but the projector is running."
+      },
+      {
+        "id": "story_two",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "noteRead",
+            "value": true
+          }
+        ],
+        "text": "Edwin hid the exit key beneath a middle seat. The final show was a message."
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue_ticket",
+        "title": "The Old Ticket",
+        "text": "The ticket is dated October 31, 1968.",
+        "personId": "edwin_hale"
+      },
+      {
+        "id": "clue_note",
+        "title": "Projectionist's Note",
+        "text": "The exit key is hidden where the audience never looks.",
+        "personId": "edwin_hale",
+        "said": true
+      }
+    ]
+  },
+  "victory": {
+    "title": "The Final Show Is Over",
+    "text": "The brass key turns. The exit opens. Behind you, the projector stops for the first time in fifty-eight years. Edwin Hale's final message was meant for whoever came looking.",
+    "toBeContinued": false,
+    "report": {
+      "title": "What Really Happened",
+      "pages": [
+        {
+          "id": "report_one",
+          "heading": "The Projectionist",
+          "text": "Edwin Hale was the Bellweather Cinema's projectionist. He discovered that the owner planned to demolish the building and hide its original records. Edwin left clues so someone could find the truth."
+        },
+        {
+          "id": "report_two",
+          "heading": "The Last Reel",
+          "text": "The final film was altered to reveal a message when the correct lens was fitted. The message pointed to the key beneath the middle seat."
+        },
+        {
+          "id": "report_three",
+          "heading": "The Empty Seat",
+          "text": "Edwin disappeared after leaving the cinema. The projector continued to run because its timer repeated the final reel. The building was not haunted. It was simply committed to its schedule."
+        }
+      ]
+    }
+  }
+}
