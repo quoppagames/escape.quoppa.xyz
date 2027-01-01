@@ -25647,52 +25647,52 @@
      "label": "Your tea",
      "polygon": [
       {
-       "x": 57.81,
-       "y": 86.0
+       "x": 86.71,
+       "y": 86.5
       },
       {
-       "x": 59.36,
-       "y": 87.14
+       "x": 87.98,
+       "y": 87.42
       },
       {
-       "x": 60.0,
-       "y": 89.9
+       "x": 88.5,
+       "y": 89.65
       },
       {
-       "x": 60.0,
-       "y": 95.1
+       "x": 88.5,
+       "y": 93.85
       },
       {
-       "x": 59.36,
-       "y": 97.86
+       "x": 87.98,
+       "y": 96.08
       },
       {
-       "x": 57.81,
-       "y": 99.0
+       "x": 86.71,
+       "y": 97
       },
       {
-       "x": 51.19,
-       "y": 99.0
+       "x": 81.29,
+       "y": 97
       },
       {
-       "x": 49.64,
-       "y": 97.86
+       "x": 80.02,
+       "y": 96.08
       },
       {
-       "x": 49.0,
-       "y": 95.1
+       "x": 79.5,
+       "y": 93.85
       },
       {
-       "x": 49.0,
-       "y": 89.9
+       "x": 79.5,
+       "y": 89.65
       },
       {
-       "x": 49.64,
-       "y": 87.14
+       "x": 80.02,
+       "y": 87.42
       },
       {
-       "x": 51.19,
-       "y": 86.0
+       "x": 81.29,
+       "y": 86.5
       }
      ],
      "cursor": "inspect",
@@ -30648,7 +30648,7 @@
     "night"
    ],
    "nudgeText": "You know how this evening ended. You drank it.",
-   "explicitSolutionText": "In the room in 1998, click the cup of tea in front of you, in the middle."
+   "explicitSolutionText": "In the room in 1998, click the cup of tea on the right, in front of the plant."
   },
   {
    "id": "h-door-open9",
