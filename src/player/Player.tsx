@@ -29,7 +29,7 @@ export function Player() {
   useEffect(() => {
     if (!level) return;
     const layers = level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])).filter(Boolean), srcs = new Set<string>();
-    level.puzzles.forEach((p) => { if (p.type === 'clutter' && p.image) layers.push(p.image); if (p.type === 'place') srcs.add(p.image ?? ''); });
+    level.puzzles.forEach((p) => { if ((p.type === 'clutter' || p.type === 'turn') && p.image) layers.push(p.image); if (p.type === 'rub') layers.push(p.image, p.under); if (p.type === 'tell') p.steps.forEach((s) => s.image && layers.push(s.image)); if (p.type === 'place') srcs.add(p.image ?? ''); });
     for (const [, src] of JSON.stringify(level.views).matchAll(/"type":"scare","image":"([^"]+)"/g)) srcs.add(src);
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
     level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
@@ -23,7 +24,7 @@ export async function playthrough({ page, shot, expect }) {
   expect((await page.getByTestId('victory').locator('xpath=..').textContent()).includes('3 of 3'), 'all three puzzles counted');
   const [card] = await Promise.all([page.waitForEvent('download'), page.getByText('Save card').click()]);
   expect(card.suggestedFilename() === 'clockmakers-study-scorecard.png', 'scorecard downloads');
-  await card.saveAs(new URL('./shots/scorecard.png', import.meta.url).pathname);
+  await card.saveAs(path.join(path.dirname(fileURLToPath(import.meta.url)), 'shots', 'scorecard.png'));
   await page.getByText('Play again').click();
   await page.getByText('Things you pick up are kept here').waitFor();
 }
@@ -430,6 +431,40 @@ export async function waterAndLight({ page, shot, expect }) {
   const light = page.getByTestId('mirrors-puzzle'); await light.waitFor(); await page.locator('[data-mirror="one"]').click(); await shot('light', 500); await page.locator('[data-mirror="two"]').click();
   await light.waitFor({ state: 'detached' }); expect((await name('b')) === 'Cellar', 'a secret room has its name once you have been in it');
   await hot(page, 'mirror'); await page.getByText('You kept the lamp').first().waitFor(); await shot('ending', 900);
+}
+/** The four puzzles played with the hands. */
+export async function handsOn({ page, shot, expect }) {
+  const box = (x, y = 40) => [{ x, y }, { x: x + 12, y }, { x: x + 12, y: y + 18 }, { x, y: y + 18 }], set = (flag) => ({ type: 'setFlag', flag, value: true }), is = (flag) => ({ type: 'flagEquals', flag, value: true });
+  const art = 'assets/images/hall.svg', open = (id, x, y) => ({ id: `go-${id}`, label: id, polygon: box(x, y), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: id }] }] });
+  const room = {
+    schemaVersion: 1, id: 'hands', title: 'By hand', startView: 'hall',
+    puzzles: [
+      { id: 'turn', type: 'turn', title: 'Turned', image: art, cols: 2, rows: 2, crop: { x: 20, y: 5, w: 40 }, onSolve: [set('turned')] },
+      { id: 'rub', type: 'rub', title: 'Rubbed', image: art, under: art, spots: [{ id: 'a', x: 30, y: 40, rx: 7, ry: 9, text: 'Gone.' }], onSolve: [set('rubbed')] },
+      { id: 'tune', type: 'tune', title: 'Tuned', knobs: [{ id: 'k', label: 'Speed', start: 10, answer: 60 }], lines: ['Hello'], onSolve: [set('tuned')] },
+      { id: 'tell', type: 'tell', title: 'Told', steps: [{ id: 's1', text: 'Who?', choices: [{ text: 'Nobody', reply: 'There is mud.' }, { text: 'The cook', right: true }] }, { id: 's2', text: 'Why?', choices: [{ text: 'Hunger', right: true, reply: 'Yes.' }, { text: 'Spite' }] }], onSolve: [set('told')] },
+    ],
+    views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots: [open('turn', 25), open('rub', 42), open('tune', 59), open('tell', 42, 66), { id: 'arch', label: 'Arch', polygon: box(76), rules: [{ id: 'r', when: ['turned', 'rubbed', 'tuned', 'told'].map(is), then: [{ type: 'winGame' }] }] }] }],
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'By hand', exact: true }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
+  const gone = (id) => page.getByTestId(id).waitFor({ state: 'detached', timeout: 9000 });
+  await hot(page, 'go-turn'); await page.getByTestId('turn-puzzle').waitFor(); await shot('turn', 600);
+  expect(await page.locator('[data-piece="0"] img').evaluate((i) => i.naturalWidth > 0), 'there is a picture to turn, even in a room without art of its own');
+  for (let i = 0; i < 4; i++) { const q = page.locator(`[data-piece="${i}"]`); for (let n = 0; n < 4 && (await q.getAttribute('data-right')) === 'false'; n++) await q.click(); expect((await q.getAttribute('data-right')) === 'true', 'every piece comes right'); }
+  await gone('turn-puzzle');
+  await hot(page, 'go-rub'); const rub = page.locator('[data-testid="rub-puzzle"] canvas'); await rub.waitFor(); await page.waitForTimeout(700); await settle(page, '[data-testid="rub-puzzle"]');
+  const b = await rub.boundingBox(), at = (x, y) => page.mouse.move(b.x + (b.width * x) / 100, b.y + (b.height * y) / 100, { steps: 6 });
+  await at(70, 70); await page.mouse.down(); await at(80, 80); expect((await page.getByTestId('rub-puzzle').innerText()).includes('0 of 1'), 'rubbing somewhere else does nothing');
+  await page.mouse.up(); await at(22, 30); await page.mouse.down(); for (let y = 30; y <= 50 && !(await page.getByText('Gone.').count()); y += 5) { await at(38, y); await at(22, y + 2); } await page.mouse.up();
+  await page.getByText('Gone.').waitFor(); await shot('rub', 300); await gone('rub-puzzle');
+  await hot(page, 'go-tune'); await page.getByTestId('tune-puzzle').waitFor(); await shot('tune', 500);
+  const knob = page.locator('[data-knob="k"]'); await knob.focus(); for (let i = 0; i < 47; i++) await page.keyboard.press('ArrowRight');
+  await page.getByText('Hello').waitFor(); await gone('tune-puzzle');
+  await hot(page, 'go-tell'); await page.locator('[data-choice="0"]').click(); await page.getByText('There is mud.').waitFor(); expect(!(await page.getByTestId('tell-next').count()), 'a wrong answer goes nowhere');
+  await page.locator('[data-choice="1"]').click(); await shot('tell', 600); await page.getByTestId('tell-next').click(); await page.locator('[data-choice="0"]').click(); await page.getByTestId('tell-next').click(); await gone('tell-puzzle');
+  await hot(page, 'arch'); await page.getByTestId('victory').waitFor();
 }
 export { clickShape };
 
