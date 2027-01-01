@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#050c14"/>
+    <stop offset="48%" stop-color="#0f2335"/>
+    <stop offset="100%" stop-color="#1f3b4f"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#223039"/>
+    <stop offset="55%" stop-color="#162127"/>
+    <stop offset="100%" stop-color="#0c1317"/>
+  </linearGradient>
+  <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#332b24"/>
+    <stop offset="55%" stop-color="#211c17"/>
+    <stop offset="100%" stop-color="#120f0c"/>
+  </linearGradient>
+  <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2d3b43"/>
+    <stop offset="60%" stop-color="#1b252b"/>
+    <stop offset="100%" stop-color="#0e1418"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e616d"/>
+    <stop offset="45%" stop-color="#2b3840"/>
+    <stop offset="100%" stop-color="#161f24"/>
+  </linearGradient>
+  <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#5d7480"/>
+    <stop offset="30%" stop-color="#354650"/>
+    <stop offset="80%" stop-color="#182228"/>
+    <stop offset="100%" stop-color="#0e151a"/>
+  </linearGradient>
+  <linearGradient id="pipeV" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#5d7480"/>
+    <stop offset="30%" stop-color="#354650"/>
+    <stop offset="85%" stop-color="#151f24"/>
+    <stop offset="100%" stop-color="#0d1317"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f7d883"/>
+    <stop offset="40%" stop-color="#c99335"/>
+    <stop offset="78%" stop-color="#875c18"/>
+    <stop offset="100%" stop-color="#54360a"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#614027"/>
+    <stop offset="50%" stop-color="#422a18"/>
+    <stop offset="100%" stop-color="#24160c"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2e6c8"/>
+    <stop offset="100%" stop-color="#cfb989"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#165163"/>
+    <stop offset="40%" stop-color="#0c3442"/>
+    <stop offset="100%" stop-color="#04151c"/>
+  </linearGradient>
+  <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffdd8c" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe6a8" stop-opacity="0.88"/>
+    <stop offset="40%" stop-color="#e39d2f" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#9cf7eb" stop-opacity="0.78"/>
+    <stop offset="45%" stop-color="#2ea69b" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#0f4742" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#020609" stop-opacity="0.62"/>
+  </radialGradient>
+  <linearGradient id="dampStain" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0b151a" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#0b151a" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="winGate"><rect x="528" y="138" width="544" height="294"/></clipPath>
+  <clipPath id="winRadio"><rect x="178" y="158" width="1244" height="314"/></clipPath>
+  <clipPath id="winDesk"><rect x="148" y="98" width="1304" height="344"/></clipPath>
+</defs>
+  <rect width="1600" height="900" fill="#18120c"/>
+  <rect x="76" y="84" width="1448" height="732" rx="16" fill="url(#wood)" stroke="#7a5832" stroke-width="12"/>
+  <line x1="84" y1="184.5" x2="1516" y2="184.5" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="186.5" x2="1516" y2="186.5" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="84" y1="273.0" x2="1516" y2="273.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="275.0" x2="1516" y2="275.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="84" y1="361.5" x2="1516" y2="361.5" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="363.5" x2="1516" y2="363.5" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="84" y1="450.0" x2="1516" y2="450.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="452.0" x2="1516" y2="452.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="84" y1="538.5" x2="1516" y2="538.5" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="540.5" x2="1516" y2="540.5" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="84" y1="627.0" x2="1516" y2="627.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="629.0" x2="1516" y2="629.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="84" y1="715.5" x2="1516" y2="715.5" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="84" y1="717.5" x2="1516" y2="717.5" stroke="#7a5332" stroke-width="1" opacity="0.22"/><path d="M96 135.8 Q585.2 131.8 1057.7600000000002 135.8 T1504 136.8" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 224.3 Q585.2 228.3 1057.7600000000002 224.3 T1504 225.3" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 312.8 Q585.2 308.8 1057.7600000000002 312.8 T1504 313.8" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 401.3 Q585.2 405.3 1057.7600000000002 401.3 T1504 402.3" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 489.8 Q585.2 485.8 1057.7600000000002 489.8 T1504 490.8" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 578.3 Q585.2 582.3 1057.7600000000002 578.3 T1504 579.3" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 666.8 Q585.2 662.8 1057.7600000000002 666.8 T1504 667.8" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M96 755.3 Q585.2 759.3 1057.7600000000002 755.3 T1504 756.3" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/>
+  <circle cx="104" cy="112" r="6.2" fill="#0a0e12" opacity="0.55"/><circle cx="104" cy="112" r="5" fill="#d6a951"/><circle cx="102.6" cy="110.6" r="1.75" fill="#fff3c7" opacity="0.8"/><circle cx="1496" cy="112" r="6.2" fill="#0a0e12" opacity="0.55"/><circle cx="1496" cy="112" r="5" fill="#d6a951"/><circle cx="1494.6" cy="110.6" r="1.75" fill="#fff3c7" opacity="0.8"/><circle cx="104" cy="788" r="6.2" fill="#0a0e12" opacity="0.55"/><circle cx="104" cy="788" r="5" fill="#d6a951"/><circle cx="102.6" cy="786.6" r="1.75" fill="#fff3c7" opacity="0.8"/><circle cx="1496" cy="788" r="6.2" fill="#0a0e12" opacity="0.55"/><circle cx="1496" cy="788" r="5" fill="#d6a951"/><circle cx="1494.6" cy="786.6" r="1.75" fill="#fff3c7" opacity="0.8"/>
+  <!-- Breaker panel box -->
+  <rect x="195" y="180" width="540" height="420" rx="10" fill="url(#steel)" stroke="#5b727d" stroke-width="8"/>
+  <rect x="235" y="220" width="205" height="145" rx="6" fill="#131c22" stroke="#7d94a1" stroke-width="3"/>
+  <rect x="475" y="220" width="220" height="330" rx="6" fill="#10181d" stroke="#4c606b" stroke-width="3"/>
+  <rect x="520" y="280" width="44" height="80" rx="6" fill="#852b22"/>
+  <rect x="598" y="280" width="44" height="80" rx="6" fill="#2b3840"/>
+  <!-- Compartmentalized brass-rimmed tray -->
+  <rect x="865" y="190" width="515" height="475" rx="12" fill="#261c14" stroke="url(#brass)" stroke-width="7"/>
+  <rect x="890" y="216" width="465" height="422" rx="6" fill="#1c140e"/>
+  <circle cx="1122" cy="427" r="145" fill="url(#amberGlow)" opacity="0.22"/>
+  <rect x="1056" y="410" width="116" height="36" rx="10" fill="url(#brass)" stroke="#ffe599" stroke-width="3"/>
+  <rect x="1032" y="406" width="28" height="44" rx="5" fill="#e8b853"/>
+  <rect x="1168" y="406" width="28" height="44" rx="5" fill="#e8b853"/>
+  <text x="800" y="146" text-anchor="middle" fill="#f0d599" font-family="serif" font-size="28" letter-spacing="4">BREAKER BENCH</text>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>
