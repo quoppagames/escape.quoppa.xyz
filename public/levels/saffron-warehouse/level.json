@@ -15,6 +15,7 @@
     "weights_sorted": false,
     "bin_open": false,
     "slip_found": false,
+    "dispatch_checked": false,
     "chain_ready": false,
     "handover_verified": false,
     "lift_running": false
@@ -31,7 +32,7 @@
       "id": "lot-slip",
       "name": "Lot slip",
       "description": "A damp copy of the final handover tally, folded into the false bottom of a crate.",
-      "lore": "The first and last net weights open the desk safe. The chain drum takes the net weights from lightest to heaviest.",
+      "lore": "The first and last net weights open the desk safe. The chain drum takes the net weights from lightest to heaviest. Return the lightest lot to market, keep the sack in the warehouse, and send the crate to the growers.",
       "icon": "assets/images/items/lot-slip.svg"
     },
     {
@@ -114,6 +115,30 @@
         { "type": "setFlag", "flag": "chain_ready", "value": true },
         { "type": "giveItem", "itemId": "lift-crank" },
         { "type": "showDialogue", "text": "The drum turns once and frees its handwheel. The lift chain is ready to take the load." }
+      ]
+    },
+    {
+      "id": "dispatch-route",
+      "type": "place",
+      "title": "Morning dispatch board",
+      "prompt": "Route each lot according to Nila’s slip: return the lightest, keep the middle lot, and send the heaviest to the growers.",
+      "image": "assets/images/dispatch-board.svg",
+      "showScore": true,
+      "wrongText": "The growers’ copy and the warehouse tally still disagree.",
+      "pieces": [
+        { "id": "pepper-tin", "label": "Pepper tin · 04 kg" },
+        { "id": "ginger-sack", "label": "Ginger sack · 08 kg" },
+        { "id": "saffron-crate", "label": "Saffron crate · 12 kg" }
+      ],
+      "places": [
+        { "id": "market", "label": "Return to market", "x": 18.4, "y": 67, "answer": "pepper-tin" },
+        { "id": "warehouse", "label": "Keep in warehouse", "x": 50, "y": 67, "answer": "ginger-sack" },
+        { "id": "growers", "label": "Send to growers", "x": 81.6, "y": 67, "answer": "saffron-crate" }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "dispatch_checked", "value": true },
+        { "type": "addClue", "clueId": "dispatch-route", "quiet": true },
+        { "type": "showDialogue", "text": "The three lots are routed by their true net weights. Nila’s copy will reach the growers before the duplicate tally can be sold." }
       ]
     },
     {
@@ -226,11 +251,19 @@
           "rules": [{ "id": "read-ledger", "then": [{ "type": "openPuzzle", "puzzleId": "night-ledger" }] }]
         },
         {
+          "id": "dispatch-board",
+          "label": "Morning dispatch board",
+          "cursor": "gear",
+          "polygon": [{ "x": 36, "y": 17 }, { "x": 65, "y": 17 }, { "x": 65, "y": 49 }, { "x": 36, "y": 49 }],
+          "visibleWhen": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
+          "rules": [{ "id": "route-lots", "then": [{ "type": "openPuzzle", "puzzleId": "dispatch-route" }] }]
+        },
+        {
           "id": "handover-safe",
           "label": "Handover safe",
           "cursor": "gear",
           "polygon": [{ "x": 71, "y": 38 }, { "x": 85, "y": 38 }, { "x": 85, "y": 67 }, { "x": 71, "y": 67 }],
-          "visibleWhen": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
+          "visibleWhen": [{ "type": "flagEquals", "flag": "dispatch_checked", "value": true }],
           "rules": [{ "id": "verify-record", "then": [{ "type": "openPuzzle", "puzzleId": "handover-safe" }] }]
         }
       ]
@@ -265,6 +298,13 @@
       "explicitSolutionText": "Open the false-bottom search in the loft and find all three targets: the old seal, replacement lot tag, and folded handover slip."
     },
     {
+      "id": "route-dispatch",
+      "requiredFlagNotSet": "dispatch_checked",
+      "when": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
+      "nudgeText": "The slip describes three destinations for the lots, using their true weights.",
+      "explicitSolutionText": "Route the 04 kg pepper tin to market, keep the 08 kg ginger sack in the warehouse, and send the 12 kg saffron crate to the growers."
+    },
+    {
       "id": "turn-chain",
       "requiredFlagNotSet": "chain_ready",
       "when": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
@@ -292,6 +332,7 @@
       { "id": "tare-note", "title": "Nila’s tare notes", "text": "Tin tare 04 kg, sack tare 02 kg, crate tare 06 kg. The safe uses the smallest and largest net weights; the chain drum uses all three in order.", "personId": "nila" },
       { "id": "net-order", "title": "The true net weights", "text": "Tin 04 kg, sack 08 kg, crate 12 kg. The brass key came from the weighing rack." },
       { "id": "false-bottom", "title": "The false bottom", "text": "The old seal is intact but the replacement tag was written later. Nila hid the correct handover slip inside the loft bin.", "personId": "nila" },
+      { "id": "dispatch-route", "title": "Nila’s dispatch route", "text": "Return the 04 kg pepper tin to market, keep the 08 kg ginger sack in the warehouse, and send the 12 kg saffron crate to the growers.", "personId": "nila" },
       { "id": "true-handover", "title": "Nila’s clean copy", "text": "Nila left to take the growers’ copy of the accurate tally. The missing harvest was counted twice in the warehouse book, but only once in the safe copy.", "personId": "nila" }
     ]
   },
