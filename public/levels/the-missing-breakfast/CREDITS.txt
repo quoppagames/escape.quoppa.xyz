@@ -11,8 +11,14 @@ Images (3D renders):
   assets/images/kitchen-mid.webp
   assets/images/kitchen-fg.webp
   assets/images/storage.webp
+  assets/images/storage-mid.webp
+  assets/images/storage-fg.webp
   assets/images/washing.webp
+  assets/images/washing-mid.webp
+  assets/images/washing-fg.webp
   assets/images/spiceshelf.webp
+  assets/images/spiceshelf-mid.webp
+  assets/images/spiceshelf-fg.webp
   assets/images/cover.webp
   assets/images/cupboard-open.webp
   assets/images/dosa-stack.webp
