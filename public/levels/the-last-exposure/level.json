@@ -21,7 +21,9 @@
     "fixed": false,
     "packed": false,
     "sealed": false,
-    "left": false
+    "left": false,
+    "mounted": false,
+    "height": 4
   },
   "items": [
     {
@@ -52,7 +54,7 @@
       {
         "id": "recipe",
         "title": "Three baths",
-        "text": "I. Star brings out the picture. II. Moon stops it changing. III. Diamond makes it safe in daylight."
+        "text": "Develop, stop, then fix for daylight. Moon follows star. Only the diamond bath makes the print safe in daylight."
       },
       {
         "id": "packed",
@@ -201,7 +203,7 @@
       "pages": [
         {
           "heading": "Before daylight",
-          "body": "I   Develop until the faces appear.\nII  Stop the image getting darker.\nIII Fix the silver, then rinse.\n\nThe star brings out the picture.\nThe diamond makes it safe in sunlight.\nThe crescent moon stops the developer.\n\nBefore opening the street door, close the paper safe. The lid lifts the bolt."
+          "body": "I   Develop until the faces appear.\nII  Stop the image getting darker.\nIII Fix the silver so daylight can’t spoil it.\n\nThe crescent goes straight after the star.\nOnly the diamond bath can face daylight.\n\nLast job before leaving — close the paper safe. Its lid lifts the bolt."
         }
       ],
       "onSolve": [
@@ -223,47 +225,50 @@
       "type": "place",
       "prompt": "Put one bottle at each tray, then check the baths.",
       "notes": [
-        "The diamond bath comes last.",
-        "Use the moon immediately after the star."
+        "Use the moon immediately after the star.",
+        "Only the diamond bath can face daylight."
       ],
       "pieces": [
         {
           "id": "moon",
-          "label": "☾ Moon"
+          "label": "☾ Moon",
+          "image": "assets/images/moon.svg"
         },
         {
           "id": "diamond",
-          "label": "◇ Diamond"
+          "label": "◇ Diamond",
+          "image": "assets/images/diamond.svg"
         },
         {
           "id": "star",
-          "label": "★ Star"
+          "label": "★ Star",
+          "image": "assets/images/star.svg"
         }
       ],
       "places": [
         {
           "id": "first",
-          "label": "I   Develop",
+          "label": "Develop",
           "answer": "star",
-          "x": 21,
-          "y": 21
+          "x": 20,
+          "y": 58
         },
         {
           "id": "second",
-          "label": "II   Stop",
+          "label": "Stop",
           "answer": "moon",
           "x": 50,
-          "y": 41
+          "y": 58
         },
         {
           "id": "third",
-          "label": "III   Fix",
+          "label": "Fix",
           "answer": "diamond",
-          "x": 79,
-          "y": 61
+          "x": 80,
+          "y": 58
         }
       ],
-      "wrongText": "Check the marks on the bottles against the bath card.",
+      "wrongText": "Follow the order on the card. Which bath makes the print safe in daylight?",
       "onSolve": [
         {
           "type": "setFlag",
@@ -274,7 +279,8 @@
           "type": "navigateToView",
           "viewId": "print"
         }
-      ]
+      ],
+      "image": "assets/images/baths.svg"
     }
   ],
   "views": [
@@ -552,6 +558,26 @@
           "depth": "background",
           "src": "assets/images/files.svg",
           "parallax": 0
+        },
+        {
+          "id": "receipt",
+          "name": "receipt",
+          "depth": "background",
+          "src": "assets/images/receipt.svg",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "found",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
         }
       ],
       "kind": "closeup",
@@ -615,6 +641,22 @@
           ],
           "cursor": "inspect",
           "rules": [
+            {
+              "id": "receipt",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "15 May. A carbon copy fills the gap where the film used to be."
+                }
+              ]
+            },
             {
               "id": "missing-0",
               "when": [],
@@ -781,6 +823,16 @@
               "when": [
                 {
                   "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "visible": false
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
                   "flag": "loaded",
                   "value": true
                 }
@@ -834,6 +886,22 @@
               ]
             },
             {
+              "id": "resume",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mounted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "carrier"
+                }
+              ]
+            },
+            {
               "id": "expose",
               "when": [
                 {
@@ -853,12 +921,12 @@
                 },
                 {
                   "type": "setFlag",
-                  "flag": "loaded",
+                  "flag": "mounted",
                   "value": true
                 },
                 {
-                  "type": "showDialogue",
-                  "text": "The two halves line up in the mask. Two soft clicks. The sheet still looks blank."
+                  "type": "navigateToView",
+                  "viewId": "carrier"
                 }
               ]
             },
@@ -1303,6 +1371,390 @@
           ]
         }
       ]
+    },
+    {
+      "id": "carrier",
+      "name": "Twin carrier",
+      "lighting": {
+        "warmth": 0.1,
+        "vignette": 0.16,
+        "dust": 0.28
+      },
+      "layers": [
+        {
+          "id": "carrier",
+          "name": "carrier",
+          "depth": "background",
+          "src": "assets/images/carrier.svg",
+          "parallax": 0
+        },
+        {
+          "id": "slide4",
+          "name": "slide4",
+          "depth": "background",
+          "src": "assets/images/slide4.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 0
+                }
+              ],
+              "src": "assets/images/slide0.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 1
+                }
+              ],
+              "src": "assets/images/slide1.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "src": "assets/images/slide2.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 3
+                }
+              ],
+              "src": "assets/images/slide3.svg"
+            }
+          ]
+        }
+      ],
+      "kind": "closeup",
+      "parentId": "darkroom",
+      "hotspots": [
+        {
+          "id": "raise",
+          "label": "Raise the film",
+          "polygon": [
+            {
+              "x": 31.8125,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 42.9375,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 42.9375,
+              "y": 89.55555555555556
+            },
+            {
+              "x": 31.8125,
+              "y": 89.55555555555556
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "raise-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 0
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The guide is at the end of its track. Try the other arrow."
+                }
+              ]
+            },
+            {
+              "id": "raise-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 1
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "id": "raise-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "id": "raise-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 3
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "id": "raise-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 4
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "label": "Lower the film",
+          "polygon": [
+            {
+              "x": 43.625,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 55.0625,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 55.0625,
+              "y": 89.55555555555556
+            },
+            {
+              "x": 43.625,
+              "y": 89.55555555555556
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "lower-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 0
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "id": "lower-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 1
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "id": "lower-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "id": "lower-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 3
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "height",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "id": "lower-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 4
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The guide is at the end of its track. Try the other arrow."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plates",
+          "label": "Registration marks",
+          "polygon": [
+            {
+              "x": 21.75,
+              "y": 12
+            },
+            {
+              "x": 78.1875,
+              "y": 12
+            },
+            {
+              "x": 78.1875,
+              "y": 72.44444444444444
+            },
+            {
+              "x": 21.75,
+              "y": 72.44444444444444
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "plates-0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The glass is fixed. The arrows move the film on the right. Two black triangles should meet to form one diamond."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "expose",
+          "label": "Expose the sheet",
+          "polygon": [
+            {
+              "x": 55.8125,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 69.875,
+              "y": 74.44444444444444
+            },
+            {
+              "x": 69.875,
+              "y": 89.55555555555556
+            },
+            {
+              "x": 55.8125,
+              "y": 89.55555555555556
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "expose-0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "height",
+                  "value": 2
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "loaded",
+                  "value": true
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "darkroom"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Two clicks, a single sheet. The image is still invisible."
+                }
+              ]
+            },
+            {
+              "id": "expose-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The shutter catches. The two half diamonds on the inside edges must meet first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "hints": [
@@ -1344,10 +1796,23 @@
       "explicitSolutionText": "In the front studio open the brown PRINT KIT. Find the two-window mask at upper right, the magnifier at lower left and the tongs at lower right."
     },
     {
-      "id": "hint-loaded",
-      "requiredFlagNotSet": "loaded",
+      "id": "hint-mounted",
+      "requiredFlagNotSet": "mounted",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "loaded",
+          "value": false
+        }
+      ],
       "nudgeText": "The big camera takes pictures. The machine under the red light makes prints.",
       "explicitSolutionText": "In the studio go through DARKROOM. Select the negative in your inventory, then tap the enlarger on the left."
+    },
+    {
+      "id": "hint-loaded",
+      "requiredFlagNotSet": "loaded",
+      "nudgeText": "Look between the portraits. What shape could the two marks make?",
+      "explicitSolutionText": "At the enlarger, use the arrows to line up the black triangles. From the lowest position press Up twice, then EXPOSE."
     },
     {
       "id": "hint-recipe",
@@ -1358,7 +1823,7 @@
     {
       "id": "hint-fixed",
       "requiredFlagNotSet": "fixed",
-      "nudgeText": "Match each bottle to a job. The picture has to appear before you can stop it changing.",
+      "nudgeText": "Which bath keeps the picture safe when the light comes on? Work backwards from that tray.",
       "explicitSolutionText": "Tap the trays. Put Star at I (develop), Moon at II (stop) and Diamond at III (fix). Press Check."
     },
     {
