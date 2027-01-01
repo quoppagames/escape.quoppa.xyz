@@ -4,16 +4,17 @@
   "title": "The Last Kite of Jaipur",
   "author": "Tanmay Godha",
   "difficulty": "easy",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 7,
   "cover": "assets/images/cover.png",
   "startView": "rooftop",
   "flags": {
     "kite_puzzle_solved": false,
     "charkhi_solved": false,
-    "door_open": false
+    "door_open": false,
+    "flight_solved": false
   },
   "description": "Grandpa has hidden his golden kite on a Jaipur rooftop. Follow a thread of clues through three handmade kites and an old wooden reel before the last light fades.",
-  "intro": "Jaipur, 14 January, 5:15 pm. Every Makar Sankranti we race upstairs to fly kites. Grandpa usually hands me the charkhi, the reel that feeds out the string. Today he hands me a challenge instead. “Find our golden kite before sunset and I’ll hold the reel for you.” Three paper kites wait on the bench.",
+  "intro": "Jaipur, 5:15 pm. Every Makar Sankranti we race upstairs to fly kites. Grandpa usually hands me the charkhi, the reel that feeds out the string. Today he hands me a challenge instead. “Find our golden kite before sunset and I’ll hold the reel for you.” Three paper kites wait on the bench.",
   "views": [
     {
       "id": "rooftop",
@@ -103,7 +104,7 @@
               "when": [
                 {
                   "type": "flagEquals",
-                  "flag": "kite_puzzle_solved",
+                  "flag": "flight_solved",
                   "value": true
                 }
               ],
@@ -111,6 +112,22 @@
                 {
                   "type": "navigateToView",
                   "viewId": "charkhi"
+                }
+              ]
+            },
+            {
+              "id": "goFly",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "kite_puzzle_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "flight"
                 }
               ]
             },
@@ -209,11 +226,11 @@
             },
             {
               "x": 98,
-              "y": 77
+              "y": 71
             },
             {
               "x": 2,
-              "y": 77
+              "y": 71
             }
           ],
           "rules": [
@@ -229,7 +246,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Sun, stripes, moon. Grandpa’s note pointed me to the reel."
+                  "text": "Stripes, crescent, sun. I can still feel the tug of that last flight."
                 }
               ]
             },
@@ -240,6 +257,41 @@
                 {
                   "type": "openPuzzle",
                   "puzzleId": "order"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "carving",
+          "label": "Read the bench edge",
+          "layerId": "backdrop",
+          "polygon": [
+            {
+              "x": 4,
+              "y": 73
+            },
+            {
+              "x": 96,
+              "y": 73
+            },
+            {
+              "x": 96,
+              "y": 86
+            },
+            {
+              "x": 4,
+              "y": 86
+            }
+          ],
+          "rules": [
+            {
+              "id": "carve0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A scratch in the wood traces a tiny kite. Below it, two sets of initials and a date. “Our first flight • 14 January.”"
                 }
               ]
             }
@@ -292,7 +344,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "My dear child, remember our first kite together? I circled 14 January on the calendar for Makar Sankranti. That date opens the reel. Two digits for the day, then two for the month. Love, Grandpa"
+                  "text": "Remember our first flight? You stood on the bench so you could see over the wall. By dusk we’d carved our initials into its wooden edge. Your hands were sticky with gajak. Mine were too. — Grandpa"
                 }
               ]
             }
@@ -399,32 +451,32 @@
       "places": [
         {
           "id": "Morning",
-          "label": "Morning",
+          "label": "First",
           "x": 19,
-          "y": 50,
-          "answer": "sun"
-        },
-        {
-          "id": "Afternoon",
-          "label": "Afternoon",
-          "x": 50,
           "y": 50,
           "answer": "stripes"
         },
         {
-          "id": "Night",
-          "label": "Night",
-          "x": 81,
+          "id": "Afternoon",
+          "label": "Second",
+          "x": 50,
           "y": 50,
           "answer": "moon"
+        },
+        {
+          "id": "Night",
+          "label": "Third",
+          "x": 81,
+          "y": 50,
+          "answer": "sun"
         }
       ],
       "notes": [
-        "The rising sun flies first.",
-        "The striped kite flies between the sun and the moon.",
-        "The crescent comes out after sunset."
+        "Grandpa’s flight log",
+        "The sun flew just after the crescent, with no flight in between.",
+        "The striped kite was already packed away when we launched the last one."
       ],
-      "wrongText": "Think of each mark as a time of day.",
+      "wrongText": "Keep the crescent and sun together. Which end has room for stripes?",
       "onSolve": [
         {
           "type": "setFlag",
@@ -433,7 +485,65 @@
         },
         {
           "type": "showDialogue",
-          "text": "A note slips from behind the striped kite. “Look beside the red charkhi, the wooden reel that holds our kite string.”"
+          "text": "Stripes, crescent, sun! Grandpa hands me the red line. “Your turn. Step back and take the charkhi.”"
+        }
+      ]
+    },
+    {
+      "id": "flight",
+      "type": "place",
+      "title": "Take the String",
+      "notes": [
+        "Grandpa calls from the bench. “Feel the line in your fingers.”",
+        "A belly in the string means too much line. A hard tug needs a little give. When the kite floats evenly, leave the reel alone."
+      ],
+      "pieces": [
+        {
+          "id": "hold",
+          "label": "Hold steady"
+        },
+        {
+          "id": "wind",
+          "label": "Reel in"
+        },
+        {
+          "id": "give",
+          "label": "Let out"
+        }
+      ],
+      "places": [
+        {
+          "id": "gust",
+          "label": "Hard tug",
+          "x": 19,
+          "y": 50,
+          "answer": "give"
+        },
+        {
+          "id": "slack",
+          "label": "Slack loop",
+          "x": 50,
+          "y": 50,
+          "answer": "wind"
+        },
+        {
+          "id": "level",
+          "label": "Steady glide",
+          "x": 81,
+          "y": 50,
+          "answer": "hold"
+        }
+      ],
+      "wrongText": "Which way should the reel turn to shorten a loose line?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "flight_solved",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The kite steadies above the fort. As Grandpa takes the line, an envelope slips out from under the reel. Look closer at the charkhi."
         }
       ]
     },
@@ -441,7 +551,7 @@
       "id": "date",
       "type": "keypad",
       "title": "Grandpa's Charkhi Lock",
-      "prompt": "Four digits guard a secret inside the wooden reel. Did Grandpa leave a letter?",
+      "prompt": "A tiny kite is carved above four wheels. The first pair bears DD, the second MM.",
       "solution": "1401",
       "onSolve": [
         {
@@ -481,14 +591,20 @@
     {
       "id": "kite_puzzle_solved",
       "requiredFlagNotSet": "kite_puzzle_solved",
-      "nudgeText": "Which mark on the kites rises in the morning?",
-      "explicitSolutionText": "Click the kites twice. Place Sun in Morning, Stripes in Afternoon and Moon at Night. Press Check."
+      "nudgeText": "On the bench, the crescent and sun form a pair. Try fitting that pair into the last two flights.",
+      "explicitSolutionText": "Inspect the three kites. Place Stripes first, Moon second and Sun third. Press Check."
+    },
+    {
+      "id": "flight_solved",
+      "requiredFlagNotSet": "flight_solved",
+      "nudgeText": "Step back to the rooftop and touch the reel. A slack line needs to get shorter.",
+      "explicitSolutionText": "At the reel, match Hard tug with Let out, Slack loop with Reel in, and Steady glide with Hold steady. Press Check."
     },
     {
       "id": "charkhi_solved",
       "requiredFlagNotSet": "charkhi_solved",
-      "nudgeText": "Step back to the rooftop and read the envelope beside the red reel.",
-      "explicitSolutionText": "Click the reel, enter 1401 for 14 January and press Enter."
+      "nudgeText": "Read the envelope beside the reel. Where did you and Grandpa carve your initials? Look below the kites.",
+      "explicitSolutionText": "The bench in Kite Corner says 14 January. Return to the reel, enter 1401 and press Enter."
     },
     {
       "id": "door_open",
