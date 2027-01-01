@@ -1,0 +1,3301 @@
+{
+  "schemaVersion": 1,
+  "id": "the-last-post-boat",
+  "title": "The Last Post Boat",
+  "subtitle": "One card still to deliver, and nobody has told the boatman who it is for.",
+  "description": "The engine has stopped in the middle of the river, the boatman has rowed off for fuel, and it is getting dark. Everything on board is marked with a picture instead of a word. Work out why, wake the engine, and take the last of the post where it has to go tonight.",
+  "author": "Rishav Raj",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/cover.webp",
+  "startView": "wheelhouse",
+  "intro": "You only wanted a lift across the river.\n\nHalfway over, the engine coughed and stopped. \"Out of fuel,\" said the boatman. \"Don't touch Auntie.\" Then he climbed into the rowing boat and went to find some.\n\nThat was two hours ago. It is nearly dark, the boat is drifting, and the big lamp on the mast is out. Even if he is looking for you, he has nothing to look for.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music.mp3",
+      "volume": 0.25
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/river.mp3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "flags": {
+    "notebook_read": false,
+    "sack_moved": false,
+    "can_found": false,
+    "fuel_in": false,
+    "water_in": false,
+    "barrel_open": false,
+    "engine_on": false,
+    "card_found": false,
+    "arrived": false,
+    "delivered": false
+  },
+  "items": [
+    {
+      "id": "fuel-can",
+      "name": "Fuel can",
+      "description": "Full, and heavy. Somebody has painted a turtle on the side.",
+      "lore": "Under the turtle, in small careful letters: \"SPARE. Kaka, you forgot again. M.\"",
+      "icon": "assets/images/items/fuel-can.webp"
+    },
+    {
+      "id": "postcard",
+      "name": "Postcard",
+      "description": "To Madhav, the house by the big tree. It has no picture tied to it.",
+      "lore": "Baba, whoever is reading this to you, please thank them. I'm coming home on the fourteenth. The last bus stops at the old jetty, on the far bank, at nine. If I see your lamp on the water I'll wait for it. Tara.",
+      "icon": "assets/images/items/postcard.webp"
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "notebook",
+      "type": "note",
+      "title": "A school notebook",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "notebook_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "For whoever is helping Kaka today",
+          "body": "Kaka is my uncle. He has run the post boat since before I was born. He knows everything about this river, and he can't read. He won't tell you that, so I am telling you.\n\nThat is why the whole boat is in pictures. Every landing has one, and the clerk in town ties it to the post. If something comes without a picture, he puts it in the last hole on the shelf and doesn't say anything.\n\nThis is for when I'm at school.\n\nMeera"
+        },
+        {
+          "heading": "How to wake Auntie",
+          "body": "Auntie is the engine. She is older than both of us.\n\n1. Feed her. Kaka always forgets fuel, so I keep a spare can behind the sack with the patch. Don't tell him.\n\n2. Give her a drink. Up to the brass line and no more.\n\n3. Open the barrel. It keeps the boys from starting her. Three rings: air, fuel, spark. Each one has a picture on the thing itself: the air pipe, the fuel can, the battery box.\n\n4. Shake her hand. When she runs, the big lamp comes on."
+        },
+        {
+          "heading": "The peg board",
+          "body": "There are posts in the river to show the way in to each landing. Every one has a shape on top.\n\nAt night Kaka sets the peg board before he moves. One peg for each post, the nearest post first. He says that when you are steering it is too late to start thinking.\n\nThere is no post for going fast. Kaka says there is no such thing."
+        },
+        {
+          "heading": "What the posts mean",
+          "body": "Ring: deep water. Keep close to it.\n\nTriangle: sand. Keep well away.\n\nCross: somebody's nets. Stop the engine and drift over.\n\nSquare: the rope ferry. Sound the horn.",
+          "image": "assets/images/posts.svg"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "type": "note",
+      "title": "A postcard",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "postcard"
+        },
+        {
+          "type": "setFlag",
+          "flag": "card_found",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "It was never sorted. There is no picture tied to it."
+        }
+      ],
+      "pages": [
+        {
+          "heading": "To Madhav, the house by the big tree",
+          "body": "Baba,\n\nWhoever is reading this to you, please thank them.\n\nI'm coming home on the fourteenth. The last bus stops at the old jetty, on the far bank, at nine. Nobody goes there at night now, so nobody will know I'm there but you.\n\nIf I see your lamp on the water, I'll wait for it. If I don't, I'll take the morning bus back. I won't be angry.\n\nTara"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "type": "sluice",
+      "title": "Auntie's water tank",
+      "prompt": "Fill it to the brass line. The pump takes big gulps and the tap lets out small ones.",
+      "start": 2,
+      "max": 12,
+      "goal": 6,
+      "gates": [
+        {
+          "id": "pump",
+          "label": "Foot pump",
+          "change": 5
+        },
+        {
+          "id": "tap",
+          "label": "Drain tap",
+          "change": -3
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "water_in",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/valve.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "The float lifts and a little brass valve clicks open. On the gauge, the needle climbs off the bottom and stays up."
+        }
+      ]
+    },
+    {
+      "id": "barrel",
+      "type": "dial",
+      "title": "The starting barrel",
+      "prompt": "Three rings, left to right: air, fuel, spark.",
+      "rings": [
+        [
+          "fish",
+          "turtle",
+          "sun",
+          "feather",
+          "lotus",
+          "crocodile"
+        ],
+        [
+          "sun",
+          "lotus",
+          "crocodile",
+          "fish",
+          "turtle",
+          "feather"
+        ],
+        [
+          "turtle",
+          "feather",
+          "lotus",
+          "crocodile",
+          "fish",
+          "sun"
+        ]
+      ],
+      "solution": [
+        "feather",
+        "turtle",
+        "sun"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "barrel_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/barrel.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "The barrel slides apart, and a crank handle folds out from inside it. It has been held so often that the brass has gone pale."
+        }
+      ]
+    },
+    {
+      "id": "pegs",
+      "type": "place",
+      "title": "The peg board",
+      "prompt": "One peg for each post on the way to your landing. The nearest post goes first.",
+      "image": "assets/images/peg-board.webp",
+      "showScore": true,
+      "wrongText": "You try it in your head, post by post, and hear the bottom scrape.",
+      "pieces": [
+        {
+          "id": "close",
+          "label": "Keep close"
+        },
+        {
+          "id": "away",
+          "label": "Keep well away"
+        },
+        {
+          "id": "drift",
+          "label": "Drift over"
+        },
+        {
+          "id": "horn",
+          "label": "Sound the horn"
+        },
+        {
+          "id": "fast",
+          "label": "Go fast"
+        }
+      ],
+      "places": [
+        {
+          "id": "first",
+          "label": "First post",
+          "x": 22,
+          "y": 42,
+          "answer": "away"
+        },
+        {
+          "id": "second",
+          "label": "Second post",
+          "x": 50,
+          "y": 42,
+          "answer": "drift"
+        },
+        {
+          "id": "third",
+          "label": "Third post",
+          "x": 78,
+          "y": 42,
+          "answer": "close"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "arrived",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/engine-run.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "You take the wheel and do it post by post. Well away from the sand. Engine off over the nets, with the floats bumping along the side. In close at the ring, where it is deep. Then there are steps in front of you, and a very big tree, and a man standing up with a lantern."
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "landing"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "wheelhouse",
+      "name": "The wheelhouse",
+      "nav": {
+        "right": "cabin"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.2,
+        "dust": 0.25
+      },
+      "layers": [
+        {
+          "id": "outside",
+          "name": "outside",
+          "depth": "background",
+          "src": "assets/images/outside-dusk.svg",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/outside-lit.svg"
+            }
+          ]
+        },
+        {
+          "id": "room",
+          "name": "room",
+          "depth": "midground",
+          "src": "assets/images/wheelhouse-off.svg",
+          "parallax": 9,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/wheelhouse-on.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "near",
+          "depth": "foreground",
+          "src": "assets/images/wheelhouse-near.webp",
+          "parallax": 38,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "window",
+          "label": "Front window",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20.63,
+              "y": 13.7
+            },
+            {
+              "x": 74.27,
+              "y": 13.7
+            },
+            {
+              "x": 74.27,
+              "y": 49.63
+            },
+            {
+              "x": 20.63,
+              "y": 49.63
+            }
+          ],
+          "rules": [
+            {
+              "id": "window-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "river"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "notebook",
+          "label": "School notebook",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 78.61,
+              "y": 55.95
+            },
+            {
+              "x": 79.28,
+              "y": 41.51
+            },
+            {
+              "x": 79.29,
+              "y": 41.49
+            },
+            {
+              "x": 81.77,
+              "y": 39.37
+            },
+            {
+              "x": 81.87,
+              "y": 39.3
+            },
+            {
+              "x": 81.99,
+              "y": 39.28
+            },
+            {
+              "x": 82.1,
+              "y": 39.33
+            },
+            {
+              "x": 85.65,
+              "y": 42.05
+            },
+            {
+              "x": 84.92,
+              "y": 56.64
+            },
+            {
+              "x": 78.78,
+              "y": 56.1
+            }
+          ],
+          "rules": [
+            {
+              "id": "notebook-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "notebook"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "licence",
+          "label": "Boatman's licence",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 7.35,
+              "y": 17.8
+            },
+            {
+              "x": 12.6,
+              "y": 17.8
+            },
+            {
+              "x": 13.28,
+              "y": 18.17
+            },
+            {
+              "x": 13.65,
+              "y": 19.37
+            },
+            {
+              "x": 13.93,
+              "y": 31.69
+            },
+            {
+              "x": 13.15,
+              "y": 33.12
+            },
+            {
+              "x": 7.97,
+              "y": 33.12
+            },
+            {
+              "x": 7.09,
+              "y": 32.53
+            },
+            {
+              "x": 6.89,
+              "y": 31.65
+            },
+            {
+              "x": 6.56,
+              "y": 19.25
+            }
+          ],
+          "rules": [
+            {
+              "id": "licence-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "MADHAV, licensed boatman. It has been renewed thirty times. Where the signature should go there are thirty thumbprints."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "battery",
+          "label": "Battery box",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 81.12,
+              "y": 76.09
+            },
+            {
+              "x": 81.31,
+              "y": 74.79
+            },
+            {
+              "x": 85.21,
+              "y": 72.23
+            },
+            {
+              "x": 92.59,
+              "y": 72.72
+            },
+            {
+              "x": 97.48,
+              "y": 79.24
+            },
+            {
+              "x": 97.59,
+              "y": 80.76
+            },
+            {
+              "x": 96.4,
+              "y": 95.87
+            },
+            {
+              "x": 96.07,
+              "y": 96.3
+            },
+            {
+              "x": 83.56,
+              "y": 95.25
+            },
+            {
+              "x": 81.39,
+              "y": 90.27
+            }
+          ],
+          "rules": [
+            {
+              "id": "battery-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The battery box. That is where the spark comes from. A big round sun is painted on the front."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "stool",
+          "label": "Stool",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 67.2,
+              "y": 93.1
+            },
+            {
+              "x": 69.86,
+              "y": 73.76
+            },
+            {
+              "x": 71.78,
+              "y": 71.76
+            },
+            {
+              "x": 74.59,
+              "y": 71.48
+            },
+            {
+              "x": 77.8,
+              "y": 72.11
+            },
+            {
+              "x": 80.41,
+              "y": 73.66
+            },
+            {
+              "x": 81.21,
+              "y": 75.42
+            },
+            {
+              "x": 83.76,
+              "y": 98.88
+            },
+            {
+              "x": 73.84,
+              "y": 99
+            },
+            {
+              "x": 73.48,
+              "y": 99
+            }
+          ],
+          "rules": [
+            {
+              "id": "stool-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A red cushion, worn down in the middle. Thirty years of one man sitting still and watching water."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "wheel",
+          "label": "Ship's wheel",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 35.2,
+              "y": 42.57
+            },
+            {
+              "x": 44.82,
+              "y": 32.27
+            },
+            {
+              "x": 45.28,
+              "y": 32.16
+            },
+            {
+              "x": 55.77,
+              "y": 37.21
+            },
+            {
+              "x": 56.14,
+              "y": 37.71
+            },
+            {
+              "x": 61.5,
+              "y": 55.1
+            },
+            {
+              "x": 58.36,
+              "y": 73.81
+            },
+            {
+              "x": 49.09,
+              "y": 83.08
+            },
+            {
+              "x": 38.14,
+              "y": 77.98
+            },
+            {
+              "x": 32.63,
+              "y": 61.71
+            }
+          ],
+          "rules": [
+            {
+              "id": "wheel-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It pulls against your hands now. She wants to go somewhere. Set the pegs first."
+                }
+              ]
+            },
+            {
+              "id": "wheel-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It turns as easily as a bicycle wheel in the air. With no engine, there is nothing to steer."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "dash-panel",
+          "label": "Lamp and gauges",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 3.12,
+              "y": 58.19
+            },
+            {
+              "x": 3.19,
+              "y": 43.2
+            },
+            {
+              "x": 3.55,
+              "y": 42.68
+            },
+            {
+              "x": 19.25,
+              "y": 42.68
+            },
+            {
+              "x": 19.94,
+              "y": 42.89
+            },
+            {
+              "x": 20.16,
+              "y": 43.39
+            },
+            {
+              "x": 20.12,
+              "y": 58.04
+            },
+            {
+              "x": 19.9,
+              "y": 58.55
+            },
+            {
+              "x": 19.2,
+              "y": 58.71
+            },
+            {
+              "x": 3.47,
+              "y": 58.71
+            }
+          ],
+          "rules": [
+            {
+              "id": "dash-panel-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Every needle is up, and the switch marked with a lamp is glowing."
+                }
+              ]
+            },
+            {
+              "id": "dash-panel-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three dead needles, and a switch with a picture of a lamp. It clicks, and nothing happens. The lamp runs off the engine."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "peg-board",
+          "label": "Peg board",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 77.16,
+              "y": 35.29
+            },
+            {
+              "x": 77.48,
+              "y": 16.42
+            },
+            {
+              "x": 77.74,
+              "y": 15.91
+            },
+            {
+              "x": 78.02,
+              "y": 15.7
+            },
+            {
+              "x": 94.97,
+              "y": 15.7
+            },
+            {
+              "x": 95.26,
+              "y": 16.2
+            },
+            {
+              "x": 94.73,
+              "y": 35.26
+            },
+            {
+              "x": 94.5,
+              "y": 35.71
+            },
+            {
+              "x": 94.03,
+              "y": 35.78
+            },
+            {
+              "x": 77.44,
+              "y": 35.78
+            }
+          ],
+          "rules": [
+            {
+              "id": "peg-board-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five pegs and three holes. It is for planning the way in, one peg for each post. But the boat isn't going anywhere yet, and it is too dark to see the posts."
+                }
+              ]
+            },
+            {
+              "id": "peg-board-2",
+              "when": [
+                {
+                  "type": "notHasItem",
+                  "itemId": "postcard"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You could go now. But go where? There are two landings out there. Something on board must say where the last of the post belongs."
+                }
+              ]
+            },
+            {
+              "id": "peg-board-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pegs"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "name": "Through the window",
+      "kind": "closeup",
+      "parentId": "wheelhouse",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.1,
+        "dust": 0.1
+      },
+      "layers": [
+        {
+          "id": "water",
+          "name": "water",
+          "depth": "background",
+          "src": "assets/images/river-dark.svg",
+          "parallax": 5,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/river-lit.svg"
+            }
+          ]
+        },
+        {
+          "id": "frame",
+          "name": "frame",
+          "depth": "foreground",
+          "src": "assets/images/river-frame.svg",
+          "parallax": 14,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "dark-river",
+          "label": "The dark river",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 6.77,
+              "y": 8.52
+            },
+            {
+              "x": 93.23,
+              "y": 8.52
+            },
+            {
+              "x": 93.23,
+              "y": 88.15
+            },
+            {
+              "x": 6.77,
+              "y": 88.15
+            }
+          ],
+          "rules": [
+            {
+              "id": "dark-river-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Too dark. There are posts out there, but you can't see what is on top of them. A long way off on the left, low down, a small light is swinging to and fro."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": false
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "tree-landing",
+          "label": "Landing on the left",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 6.25,
+              "y": 8.33
+            },
+            {
+              "x": 33.33,
+              "y": 8.33
+            },
+            {
+              "x": 33.33,
+              "y": 28.7
+            },
+            {
+              "x": 17.74,
+              "y": 35.19
+            },
+            {
+              "x": 17.74,
+              "y": 55.56
+            },
+            {
+              "x": 6.25,
+              "y": 55.56
+            }
+          ],
+          "rules": [
+            {
+              "id": "tree-landing-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone steps going down into the water, and a small house under one enormous tree. Somebody is standing there with a lantern."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "tower-landing",
+          "label": "Landing on the right",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 79.11,
+              "y": 9.26
+            },
+            {
+              "x": 94.22,
+              "y": 9.26
+            },
+            {
+              "x": 94.22,
+              "y": 35.19
+            },
+            {
+              "x": 79.11,
+              "y": 35.19
+            }
+          ],
+          "rules": [
+            {
+              "id": "tower-landing-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A wooden pier, and a water tower on four legs. There is nobody about."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "left-1",
+          "label": "Nearest post, left channel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 28.78,
+              "y": 29.37
+            },
+            {
+              "x": 36.91,
+              "y": 29.37
+            },
+            {
+              "x": 36.91,
+              "y": 84.92
+            },
+            {
+              "x": 28.78,
+              "y": 84.92
+            }
+          ],
+          "rules": [
+            {
+              "id": "left-1-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The left-hand channel, the nearest post. There is a triangle on top."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "left-2",
+          "label": "Second post, left channel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 23.1,
+              "y": 35.97
+            },
+            {
+              "x": 28.6,
+              "y": 35.97
+            },
+            {
+              "x": 28.6,
+              "y": 68.38
+            },
+            {
+              "x": 23.1,
+              "y": 68.38
+            }
+          ],
+          "rules": [
+            {
+              "id": "left-2-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The left-hand channel, the second post. There is a cross on top."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "left-3",
+          "label": "Third post, left channel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 17.95,
+              "y": 38.76
+            },
+            {
+              "x": 22.33,
+              "y": 38.76
+            },
+            {
+              "x": 22.33,
+              "y": 59.1
+            },
+            {
+              "x": 17.95,
+              "y": 59.1
+            }
+          ],
+          "rules": [
+            {
+              "id": "left-3-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The left-hand channel, the last post before the steps. There is a ring on top."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "right-1",
+          "label": "Nearest post, right channel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 65.77,
+              "y": 29.37
+            },
+            {
+              "x": 73.9,
+              "y": 29.37
+            },
+            {
+              "x": 73.9,
+              "y": 84.92
+            },
+            {
+              "x": 65.77,
+              "y": 84.92
+            }
+          ],
+          "rules": [
+            {
+              "id": "right-1-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The right-hand channel, the nearest post. There is a ring on top."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "right-2",
+          "label": "Second post, right channel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 77.57,
+              "y": 35.97
+            },
+            {
+              "x": 83.07,
+              "y": 35.97
+            },
+            {
+              "x": 83.07,
+              "y": 68.38
+            },
+            {
+              "x": 77.57,
+              "y": 68.38
+            }
+          ],
+          "rules": [
+            {
+              "id": "right-2-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The right-hand channel, the second post. There is a square on top."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        },
+        {
+          "id": "right-3",
+          "label": "Third post, right channel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 82.87,
+              "y": 38.76
+            },
+            {
+              "x": 87.24,
+              "y": 38.76
+            },
+            {
+              "x": 87.24,
+              "y": 59.1
+            },
+            {
+              "x": 82.87,
+              "y": 59.1
+            }
+          ],
+          "rules": [
+            {
+              "id": "right-3-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The right-hand channel, the last post before the pier. There is a triangle on top."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "engine_on",
+              "value": true
+            }
+          ],
+          "layerId": "water"
+        }
+      ]
+    },
+    {
+      "id": "cabin",
+      "name": "The mail cabin",
+      "nav": {
+        "left": "wheelhouse"
+      },
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.45
+      },
+      "layers": [
+        {
+          "id": "porthole",
+          "name": "porthole",
+          "depth": "background",
+          "src": "assets/images/porthole-dusk.svg",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/porthole-lit.svg"
+            }
+          ]
+        },
+        {
+          "id": "room",
+          "name": "room",
+          "depth": "midground",
+          "src": "assets/images/cabin.svg",
+          "parallax": 9,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "card_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-lit-empty.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-lit.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "can_found",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "card_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-clear-empty.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "can_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-clear.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sack_moved",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "card_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-can-empty.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sack_moved",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-can.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "card_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-empty.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "near",
+          "depth": "foreground",
+          "src": "assets/images/cabin-near.webp",
+          "parallax": 40,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "shelf-pictures",
+          "label": "Sorting shelf",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 10.71,
+              "y": 47.54
+            },
+            {
+              "x": 10.76,
+              "y": 5.66
+            },
+            {
+              "x": 10.83,
+              "y": 5.39
+            },
+            {
+              "x": 11.04,
+              "y": 5.25
+            },
+            {
+              "x": 50.79,
+              "y": 5.25
+            },
+            {
+              "x": 51.04,
+              "y": 5.69
+            },
+            {
+              "x": 51.04,
+              "y": 48.64
+            },
+            {
+              "x": 50.79,
+              "y": 49.09
+            },
+            {
+              "x": 10.95,
+              "y": 49.09
+            },
+            {
+              "x": 10.71,
+              "y": 48.69
+            }
+          ],
+          "rules": [
+            {
+              "id": "shelf-pictures-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A picture over every hole. Fish, lotus, crocodile, moon, crown. All of them have been emptied today. One hole, at the bottom right, has no picture."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "last-hole",
+          "label": "The hole with no picture",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 37.35,
+              "y": 33
+            },
+            {
+              "x": 49.59,
+              "y": 33
+            },
+            {
+              "x": 49.59,
+              "y": 46.55
+            },
+            {
+              "x": 37.35,
+              "y": 46.55
+            }
+          ],
+          "rules": [
+            {
+              "id": "last-hole-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "card_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Empty now. It is the only hole on the shelf with nothing painted over it."
+                }
+              ]
+            },
+            {
+              "id": "last-hole-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "card"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "sacks",
+          "label": "Mail sacks",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 87.3,
+              "y": 79.18
+            },
+            {
+              "x": 90.49,
+              "y": 59.67
+            },
+            {
+              "x": 96.31,
+              "y": 60.05
+            },
+            {
+              "x": 97.75,
+              "y": 62.89
+            },
+            {
+              "x": 99,
+              "y": 74.79
+            },
+            {
+              "x": 99,
+              "y": 85.29
+            },
+            {
+              "x": 99,
+              "y": 93.23
+            },
+            {
+              "x": 96.39,
+              "y": 94.7
+            },
+            {
+              "x": 90.64,
+              "y": 92.58
+            },
+            {
+              "x": 88.05,
+              "y": 87.86
+            }
+          ],
+          "rules": [
+            {
+              "id": "sacks-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Mail sacks, empty and tied. Every one of them has been mended, but only one has a patch."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "patched-sack",
+          "label": "Sack with a patch",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 71.51,
+              "y": 72.45
+            },
+            {
+              "x": 74.27,
+              "y": 56.62
+            },
+            {
+              "x": 80.9,
+              "y": 56.81
+            },
+            {
+              "x": 82.26,
+              "y": 59.75
+            },
+            {
+              "x": 84.89,
+              "y": 82.98
+            },
+            {
+              "x": 84.22,
+              "y": 90.48
+            },
+            {
+              "x": 80.6,
+              "y": 93.5
+            },
+            {
+              "x": 76.81,
+              "y": 92.96
+            },
+            {
+              "x": 72.43,
+              "y": 89.44
+            },
+            {
+              "x": 71.01,
+              "y": 80.6
+            }
+          ],
+          "rules": [
+            {
+              "id": "patched-sack-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "sack_moved",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/sack.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "It is stuffed with old newspaper. You drag it aside, and there is a can behind it."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "sack_moved",
+              "value": false
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "moved-sack",
+          "label": "Sack with a patch",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 54.43,
+              "y": 70.85
+            },
+            {
+              "x": 56.8,
+              "y": 56.06
+            },
+            {
+              "x": 63.19,
+              "y": 56.06
+            },
+            {
+              "x": 65.72,
+              "y": 71.48
+            },
+            {
+              "x": 66.44,
+              "y": 82.21
+            },
+            {
+              "x": 66,
+              "y": 88.23
+            },
+            {
+              "x": 61.93,
+              "y": 92.04
+            },
+            {
+              "x": 58.35,
+              "y": 91.72
+            },
+            {
+              "x": 54.29,
+              "y": 87.51
+            },
+            {
+              "x": 53.56,
+              "y": 81.38
+            }
+          ],
+          "rules": [
+            {
+              "id": "moved-sack-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Old newspaper, and a square patch in careful stitches."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "sack_moved",
+              "value": true
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "can",
+          "label": "Fuel can",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 72.2,
+              "y": 71.75
+            },
+            {
+              "x": 72.95,
+              "y": 68.91
+            },
+            {
+              "x": 74.75,
+              "y": 67.08
+            },
+            {
+              "x": 78.95,
+              "y": 67.09
+            },
+            {
+              "x": 79.58,
+              "y": 67.54
+            },
+            {
+              "x": 80.8,
+              "y": 70.76
+            },
+            {
+              "x": 80.77,
+              "y": 84.92
+            },
+            {
+              "x": 79.91,
+              "y": 87.29
+            },
+            {
+              "x": 73.49,
+              "y": 86.64
+            },
+            {
+              "x": 72.19,
+              "y": 82.33
+            }
+          ],
+          "rules": [
+            {
+              "id": "can-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "fuel-can"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "can_found",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/can.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Full. There is a turtle painted on the side, and some very small writing."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "sack_moved",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "can_found",
+              "value": false
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "tags",
+          "label": "Picture tags",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 52.81,
+              "y": 31.31
+            },
+            {
+              "x": 70.19,
+              "y": 31.31
+            },
+            {
+              "x": 70.19,
+              "y": 45.02
+            },
+            {
+              "x": 52.81,
+              "y": 45.02
+            }
+          ],
+          "rules": [
+            {
+              "id": "tags-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Wooden tags on a string: fish, moon, lotus, crown. The same pictures as on the shelf. The clerk in town ties one to each bundle."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "porthole",
+          "label": "Porthole",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 84.39,
+              "y": 19.44
+            },
+            {
+              "x": 83.17,
+              "y": 26.11
+            },
+            {
+              "x": 79.98,
+              "y": 30.22
+            },
+            {
+              "x": 76.04,
+              "y": 30.22
+            },
+            {
+              "x": 72.85,
+              "y": 26.11
+            },
+            {
+              "x": 71.64,
+              "y": 19.44
+            },
+            {
+              "x": 72.85,
+              "y": 12.78
+            },
+            {
+              "x": 76.04,
+              "y": 8.67
+            },
+            {
+              "x": 79.98,
+              "y": 8.67
+            },
+            {
+              "x": 83.17,
+              "y": 12.78
+            }
+          ],
+          "rules": [
+            {
+              "id": "porthole-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stars, and a long yellow path across the water."
+                }
+              ]
+            },
+            {
+              "id": "porthole-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The last of the light. The bank is going past, very slowly, the wrong way."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "calendar",
+          "label": "Calendar",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 55.72,
+              "y": 8.79
+            },
+            {
+              "x": 55.78,
+              "y": 8.64
+            },
+            {
+              "x": 60.07,
+              "y": 6.99
+            },
+            {
+              "x": 60.19,
+              "y": 6.99
+            },
+            {
+              "x": 64.42,
+              "y": 8.64
+            },
+            {
+              "x": 64.48,
+              "y": 9.25
+            },
+            {
+              "x": 64.27,
+              "y": 26.69
+            },
+            {
+              "x": 55.92,
+              "y": 26.69
+            },
+            {
+              "x": 55.91,
+              "y": 26.61
+            },
+            {
+              "x": 55.72,
+              "y": 9.27
+            }
+          ],
+          "rules": [
+            {
+              "id": "calendar-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Every day has been crossed off, up to the fourteenth. That is today."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "hatch",
+          "label": "Engine hatch",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 19.88,
+              "y": 58.19
+            },
+            {
+              "x": 42.07,
+              "y": 58.19
+            },
+            {
+              "x": 39.96,
+              "y": 95.27
+            },
+            {
+              "x": 11.87,
+              "y": 95.27
+            }
+          ],
+          "rules": [
+            {
+              "id": "hatch-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "engine"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "Auntie",
+      "kind": "closeup",
+      "parentId": "cabin",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.3,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "engine",
+          "name": "engine",
+          "depth": "background",
+          "src": "assets/images/engine.svg",
+          "parallax": 8,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-on.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "barrel_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-fuelwateropen.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "barrel_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-wateropen.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "barrel_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-fuelopen.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-fuelwater.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "barrel_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-open.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-water.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/engine-fuel.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "engine-block",
+          "label": "The engine",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 30.18,
+              "y": 92.38
+            },
+            {
+              "x": 30.87,
+              "y": 59.77
+            },
+            {
+              "x": 36.32,
+              "y": 28.33
+            },
+            {
+              "x": 37.79,
+              "y": 25.64
+            },
+            {
+              "x": 53.49,
+              "y": 24.89
+            },
+            {
+              "x": 58.19,
+              "y": 28.35
+            },
+            {
+              "x": 63.65,
+              "y": 59.73
+            },
+            {
+              "x": 64.3,
+              "y": 92.38
+            },
+            {
+              "x": 62.53,
+              "y": 94.33
+            },
+            {
+              "x": 30.71,
+              "y": 94.29
+            }
+          ],
+          "rules": [
+            {
+              "id": "engine-block-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "She has found her rhythm. The whole boat hums with it."
+                }
+              ]
+            },
+            {
+              "id": "engine-block-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The boat is held together with paint and rope, but there isn't a speck of dust on her. Somebody wipes her down every single day."
+                }
+              ]
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "air-pipe",
+          "label": "Air pipe",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 14.07,
+              "y": 16.45
+            },
+            {
+              "x": 20.34,
+              "y": 16.45
+            },
+            {
+              "x": 24.24,
+              "y": 18.26
+            },
+            {
+              "x": 37.87,
+              "y": 40.6
+            },
+            {
+              "x": 38.44,
+              "y": 48.08
+            },
+            {
+              "x": 36.93,
+              "y": 49.34
+            },
+            {
+              "x": 24.64,
+              "y": 47.9
+            },
+            {
+              "x": 21.22,
+              "y": 46.31
+            },
+            {
+              "x": 17.63,
+              "y": 40.02
+            },
+            {
+              "x": 13.19,
+              "y": 17.54
+            }
+          ],
+          "rules": [
+            {
+              "id": "air-pipe-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The air pipe. A long white feather is tied to the end of it."
+                }
+              ]
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "filler",
+          "label": "Fuel filler",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 36.05,
+              "y": 9.49
+            },
+            {
+              "x": 36.63,
+              "y": 8.3
+            },
+            {
+              "x": 43.9,
+              "y": 4.01
+            },
+            {
+              "x": 55.71,
+              "y": 7.82
+            },
+            {
+              "x": 55.71,
+              "y": 21.21
+            },
+            {
+              "x": 49.15,
+              "y": 28.61
+            },
+            {
+              "x": 39.71,
+              "y": 28.61
+            },
+            {
+              "x": 38.88,
+              "y": 27.37
+            },
+            {
+              "x": 36.42,
+              "y": 21.32
+            },
+            {
+              "x": 35.66,
+              "y": 15.05
+            }
+          ],
+          "rules": [
+            {
+              "id": "filler-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The little glass beside it is full to the top."
+                }
+              ]
+            },
+            {
+              "id": "filler-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "fuel-can"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "fuel-can"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "fuel_in",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/pour.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You pour in the whole can, and the little glass beside the cap fills up. You stand the empty can against the wall."
+                }
+              ]
+            },
+            {
+              "id": "filler-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "fuel-can"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "This is where the fuel goes, and you have some. Hold the can first."
+                }
+              ]
+            },
+            {
+              "id": "filler-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The fuel cap. The little glass beside it is dry right down to the bottom."
+                }
+              ]
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "empty-can",
+          "label": "Empty fuel can",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 8.98,
+              "y": 93.19
+            },
+            {
+              "x": 9.02,
+              "y": 81.06
+            },
+            {
+              "x": 9.42,
+              "y": 76.86
+            },
+            {
+              "x": 11.14,
+              "y": 74.74
+            },
+            {
+              "x": 13.3,
+              "y": 73.69
+            },
+            {
+              "x": 18.05,
+              "y": 73.16
+            },
+            {
+              "x": 19.1,
+              "y": 74.68
+            },
+            {
+              "x": 19.07,
+              "y": 89.63
+            },
+            {
+              "x": 17.42,
+              "y": 94.54
+            },
+            {
+              "x": 10.16,
+              "y": 95.48
+            }
+          ],
+          "rules": [
+            {
+              "id": "empty-can-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The empty can. A turtle is painted on the side."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "fuel_in",
+              "value": true
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "big-wheel",
+          "label": "Big wheel",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 67.09,
+              "y": 62.28
+            },
+            {
+              "x": 72.13,
+              "y": 53.32
+            },
+            {
+              "x": 81.37,
+              "y": 52.02
+            },
+            {
+              "x": 88.72,
+              "y": 62.75
+            },
+            {
+              "x": 89.93,
+              "y": 74.81
+            },
+            {
+              "x": 87.17,
+              "y": 86.03
+            },
+            {
+              "x": 83.54,
+              "y": 91.12
+            },
+            {
+              "x": 76.75,
+              "y": 93.28
+            },
+            {
+              "x": 72.76,
+              "y": 91.12
+            },
+            {
+              "x": 67.09,
+              "y": 80.9
+            }
+          ],
+          "rules": [
+            {
+              "id": "big-wheel-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It is going round too fast to see. Keep your sleeves away from it."
+                }
+              ]
+            },
+            {
+              "id": "big-wheel-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A heavy iron wheel, taller than your knees. You can't turn it by the rim. It wants a proper handle."
+                }
+              ]
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "tank",
+          "label": "Water tank",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 65.23,
+              "y": 15.94
+            },
+            {
+              "x": 66.46,
+              "y": 13.79
+            },
+            {
+              "x": 71.93,
+              "y": 11.6
+            },
+            {
+              "x": 75.61,
+              "y": 11.14
+            },
+            {
+              "x": 81.43,
+              "y": 12.03
+            },
+            {
+              "x": 82.78,
+              "y": 13.99
+            },
+            {
+              "x": 84.1,
+              "y": 36.81
+            },
+            {
+              "x": 83.58,
+              "y": 42.25
+            },
+            {
+              "x": 65.43,
+              "y": 41.89
+            },
+            {
+              "x": 65.2,
+              "y": 38.36
+            }
+          ],
+          "rules": [
+            {
+              "id": "tank-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Full to the brass line, and not a drop over."
+                }
+              ]
+            },
+            {
+              "id": "tank-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "water"
+                }
+              ]
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "pump",
+          "label": "Foot pump",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 88.37,
+              "y": 41.42
+            },
+            {
+              "x": 88.64,
+              "y": 40.56
+            },
+            {
+              "x": 94.95,
+              "y": 40.56
+            },
+            {
+              "x": 95.26,
+              "y": 41.36
+            },
+            {
+              "x": 96.61,
+              "y": 81.7
+            },
+            {
+              "x": 96.6,
+              "y": 83.16
+            },
+            {
+              "x": 93.6,
+              "y": 94.09
+            },
+            {
+              "x": 91.64,
+              "y": 94.36
+            },
+            {
+              "x": 90.06,
+              "y": 92.49
+            },
+            {
+              "x": 87.33,
+              "y": 80.58
+            }
+          ],
+          "rules": [
+            {
+              "id": "pump-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Full to the brass line, and not a drop over."
+                }
+              ]
+            },
+            {
+              "id": "pump-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "water"
+                }
+              ]
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "barrel-lock",
+          "label": "Brass barrel",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 35.8,
+              "y": 72.57
+            },
+            {
+              "x": 38.4,
+              "y": 67.07
+            },
+            {
+              "x": 38.67,
+              "y": 66.85
+            },
+            {
+              "x": 55.77,
+              "y": 66.85
+            },
+            {
+              "x": 58.63,
+              "y": 72.57
+            },
+            {
+              "x": 58.67,
+              "y": 75.55
+            },
+            {
+              "x": 55.93,
+              "y": 81.83
+            },
+            {
+              "x": 38.38,
+              "y": 81.83
+            },
+            {
+              "x": 38.1,
+              "y": 81.47
+            },
+            {
+              "x": 35.74,
+              "y": 75.55
+            }
+          ],
+          "rules": [
+            {
+              "id": "barrel-lock-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "barrel"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "barrel_open",
+              "value": false
+            }
+          ],
+          "layerId": "engine"
+        },
+        {
+          "id": "handle",
+          "label": "Crank handle",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 46.05,
+              "y": 91.25
+            },
+            {
+              "x": 46.18,
+              "y": 75.42
+            },
+            {
+              "x": 46.62,
+              "y": 73.32
+            },
+            {
+              "x": 47.37,
+              "y": 72.13
+            },
+            {
+              "x": 49.13,
+              "y": 71.81
+            },
+            {
+              "x": 50.41,
+              "y": 74.4
+            },
+            {
+              "x": 50.46,
+              "y": 76.65
+            },
+            {
+              "x": 47.87,
+              "y": 92.01
+            },
+            {
+              "x": 47.3,
+              "y": 93.5
+            },
+            {
+              "x": 46.23,
+              "y": 92.87
+            }
+          ],
+          "rules": [
+            {
+              "id": "handle-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "engine_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "She is running. Leave her alone."
+                }
+              ]
+            },
+            {
+              "id": "handle-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "engine_on",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/engine-start.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You shake her hand. She coughs, thinks about it, and catches. The big wheel becomes a blur, the bulb over your head comes on, and up on deck something very bright lights the whole river."
+                }
+              ]
+            },
+            {
+              "id": "handle-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuel_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/crank.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The big wheel goes round once and stops dead. The needle on the water gauge hasn't moved off the bottom."
+                }
+              ]
+            },
+            {
+              "id": "handle-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/crank.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The big wheel goes round twice and sighs. The little fuel glass is dry."
+                }
+              ]
+            },
+            {
+              "id": "handle-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/crank.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The big wheel goes round once and gives up. No fuel in the glass, no water on the gauge."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "barrel_open",
+              "value": true
+            }
+          ],
+          "layerId": "engine"
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "The landing",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.35,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "landing",
+          "name": "landing",
+          "depth": "background",
+          "src": "assets/images/landing.svg",
+          "parallax": 9,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "near",
+          "depth": "foreground",
+          "src": "assets/images/landing-near.svg",
+          "parallax": 40,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "boatman",
+          "label": "The boatman",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 44.28,
+              "y": 48.64
+            },
+            {
+              "x": 44.5,
+              "y": 41.49
+            },
+            {
+              "x": 46.76,
+              "y": 33.43
+            },
+            {
+              "x": 48.98,
+              "y": 33.52
+            },
+            {
+              "x": 53.88,
+              "y": 42.98
+            },
+            {
+              "x": 54.32,
+              "y": 45.7
+            },
+            {
+              "x": 54.23,
+              "y": 52.37
+            },
+            {
+              "x": 50.75,
+              "y": 72.82
+            },
+            {
+              "x": 45,
+              "y": 73.03
+            },
+            {
+              "x": 44.66,
+              "y": 69.89
+            }
+          ],
+          "rules": [
+            {
+              "id": "boatman-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "postcard"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "postcard"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "delivered",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "\"It is for you,\" you say."
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "boatman-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You touched Auntie.",
+                  "speaker": "The boatman"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He looks up at the lamp, and across at the pegs. \"And you did it properly.\"",
+                  "speaker": "The boatman"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He nods at the card. \"That one had no picture. I was going to ask somebody.\"",
+                  "speaker": "The boatman"
+                }
+              ]
+            }
+          ],
+          "layerId": "landing"
+        },
+        {
+          "id": "tree",
+          "label": "The big tree",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 2.6,
+              "y": 2.78
+            },
+            {
+              "x": 33.33,
+              "y": 2.78
+            },
+            {
+              "x": 42.71,
+              "y": 13.89
+            },
+            {
+              "x": 41.67,
+              "y": 21.3
+            },
+            {
+              "x": 35,
+              "y": 23.15
+            },
+            {
+              "x": 33.85,
+              "y": 12.22
+            },
+            {
+              "x": 7.29,
+              "y": 11.85
+            },
+            {
+              "x": 2.6,
+              "y": 21.3
+            }
+          ],
+          "rules": [
+            {
+              "id": "tree-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One tree, with so many trunks that it looks like a crowd. You could see it from anywhere on this river."
+                }
+              ]
+            }
+          ],
+          "layerId": "landing"
+        },
+        {
+          "id": "house",
+          "label": "The house",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 5,
+              "y": 12.59
+            },
+            {
+              "x": 34.17,
+              "y": 12.59
+            },
+            {
+              "x": 34.17,
+              "y": 50.56
+            },
+            {
+              "x": 5,
+              "y": 50.56
+            }
+          ],
+          "rules": [
+            {
+              "id": "house-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The house by the big tree. The door is open and the light is on."
+                }
+              ]
+            }
+          ],
+          "layerId": "landing"
+        },
+        {
+          "id": "rowing-boat",
+          "label": "Rowing boat",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 64.13,
+              "y": 73.94
+            },
+            {
+              "x": 86.43,
+              "y": 68.86
+            },
+            {
+              "x": 99,
+              "y": 71.2
+            },
+            {
+              "x": 99,
+              "y": 72.02
+            },
+            {
+              "x": 99,
+              "y": 80.24
+            },
+            {
+              "x": 92.33,
+              "y": 86.32
+            },
+            {
+              "x": 76.6,
+              "y": 88.57
+            },
+            {
+              "x": 70.53,
+              "y": 88.09
+            },
+            {
+              "x": 65.69,
+              "y": 85.98
+            },
+            {
+              "x": 64.66,
+              "y": 82.85
+            }
+          ],
+          "rules": [
+            {
+              "id": "rowing-boat-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "There is a can of fuel in it, and the oars are still wet. He has been up and down all this time, looking for you."
+                }
+              ]
+            }
+          ],
+          "layerId": "landing"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-notebook",
+      "requiredFlagNotSet": "notebook_read",
+      "when": [],
+      "nudgeText": "Somebody on this boat likes writing things down. Look by the wheel.",
+      "explicitSolutionText": "In the wheelhouse, click the school notebook hanging on the right and read every page."
+    },
+    {
+      "id": "hint-can",
+      "requiredFlagNotSet": "can_found",
+      "when": [],
+      "nudgeText": "Meera keeps something behind a sack, and tells you which one.",
+      "explicitSolutionText": "Turn right to the mail cabin. Click the sack with the square patch, then take the fuel can behind it."
+    },
+    {
+      "id": "hint-fuel",
+      "requiredFlagNotSet": "fuel_in",
+      "when": [],
+      "nudgeText": "You have the food. Now find the mouth.",
+      "explicitSolutionText": "In the mail cabin, open the engine hatch. Click the fuel can to hold it, then click the fuel filler at the top."
+    },
+    {
+      "id": "hint-water",
+      "requiredFlagNotSet": "water_in",
+      "when": [],
+      "nudgeText": "Overshoot, and let a little out again. More than once.",
+      "explicitSolutionText": "In the engine hatch, click the water tank. Pump, tap, pump, tap: 2, 7, 4, 9, 6."
+    },
+    {
+      "id": "hint-barrel",
+      "requiredFlagNotSet": "barrel_open",
+      "when": [],
+      "nudgeText": "Air, fuel, spark. Go and look at the air pipe, the fuel can and the battery box. Each one has a picture on it.",
+      "explicitSolutionText": "The air pipe in the engine hatch has a feather, the fuel can has a turtle, and the battery box in the wheelhouse has a sun. Click the brass barrel, set feather, turtle, sun, and pull."
+    },
+    {
+      "id": "hint-start",
+      "requiredFlagNotSet": "engine_on",
+      "when": [],
+      "nudgeText": "She has been fed and watered. Be polite.",
+      "explicitSolutionText": "In the engine hatch, click the crank handle."
+    },
+    {
+      "id": "hint-card",
+      "requiredFlagNotSet": "card_found",
+      "when": [],
+      "nudgeText": "What happens to post that comes without a picture? Meera wrote it on her first page.",
+      "explicitSolutionText": "In the mail cabin, click the card in the hole with no picture, at the bottom right of the sorting shelf, and read it."
+    },
+    {
+      "id": "hint-pegs",
+      "requiredFlagNotSet": "arrived",
+      "when": [],
+      "nudgeText": "The card says who and where. Which landing is that? Then look out of the front window at the posts on the way to it, nearest first, and find each shape in the notebook.",
+      "explicitSolutionText": "The big tree is the landing on the left. From the nearest, its posts are triangle, cross, ring. In the wheelhouse, click the peg board and set Keep well away, Drift over, Keep close. Then press Check."
+    },
+    {
+      "id": "hint-deliver",
+      "requiredFlagNotSet": "delivered",
+      "when": [],
+      "nudgeText": "You came here to deliver something.",
+      "explicitSolutionText": "Click the postcard to hold it, then click the boatman."
+    }
+  ],
+  "victory": {
+    "title": "The fourteenth, ten to nine",
+    "text": "He looks at the card, and then at you, and doesn't take it. So you ask if he would like to hear it.\n\nYou read it to him. He asks you to read it again, and looks at the river the whole time.\n\nThen he is on board, and Auntie starts at the first shake. He sets the pegs for a jetty he hasn't used in years, without once looking down, and turns the big lamp up as far as it will go.\n\nOn the far bank, somebody stands up and waves."
+  }
+}

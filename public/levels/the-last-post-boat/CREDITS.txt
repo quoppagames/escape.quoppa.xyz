@@ -1,0 +1,73 @@
+The Last Post Boat, by Rishav Raj
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story and puzzles,
+wrote the code that builds and renders the 3D scenes, and synthesised every sound from
+sine waves and noise. No existing art, music or recordings were used, apart from the CC0
+models and textures listed at the end.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images. All but posts.svg are 3D renders. The .svg ones hold the renders and the
+movement of the boat, with no scripts. posts.svg is a drawing.
+  assets/images/cabin-can-empty.svg
+  assets/images/cabin-can.svg
+  assets/images/cabin-clear-empty.svg
+  assets/images/cabin-clear.svg
+  assets/images/cabin-empty.svg
+  assets/images/cabin-lit-empty.svg
+  assets/images/cabin-lit.svg
+  assets/images/cabin-near.webp
+  assets/images/cabin.svg
+  assets/images/cover.webp
+  assets/images/engine-fuel.svg
+  assets/images/engine-fuelopen.svg
+  assets/images/engine-fuelwater.svg
+  assets/images/engine-fuelwateropen.svg
+  assets/images/engine-on.svg
+  assets/images/engine-open.svg
+  assets/images/engine-water.svg
+  assets/images/engine-wateropen.svg
+  assets/images/engine.svg
+  assets/images/items/fuel-can.webp
+  assets/images/items/postcard.webp
+  assets/images/landing-near.svg
+  assets/images/landing.svg
+  assets/images/outside-dusk.svg
+  assets/images/outside-lit.svg
+  assets/images/peg-board.webp
+  assets/images/porthole-dusk.svg
+  assets/images/porthole-lit.svg
+  assets/images/posts.svg
+  assets/images/river-dark.svg
+  assets/images/river-frame.svg
+  assets/images/river-lit.svg
+  assets/images/wheelhouse-near.webp
+  assets/images/wheelhouse-off.svg
+  assets/images/wheelhouse-on.svg
+
+Sound:
+  assets/audio/barrel.mp3
+  assets/audio/can.mp3
+  assets/audio/crank.mp3
+  assets/audio/engine-run.mp3
+  assets/audio/engine-start.mp3
+  assets/audio/music.mp3
+  assets/audio/pour.mp3
+  assets/audio/river.mp3
+  assets/audio/sack.mp3
+  assets/audio/valve.mp3
+
+Third-party, CC0, used inside the 3D renders:
+
+  Poly Haven, https://polyhaven.com
+  Models: Lantern_01, adjustable_wrench, can_rusted, fern_02, lightbulb_01,
+  metal_jerrycan, oil_tin, pipe_wrench, small_oil_can_01, wicker_basket_01,
+  wooden_bucket_01, wooden_crate_02, wooden_stool_01
+  Textures: bark_brown_02, brown_mud_leaves_01, castle_wall_slates, clay_roof_tiles_02,
+  corrugated_iron_03, dark_wooden_planks, green_metal_rust, hessian_230, metal_plate_02,
+  old_sandstone_02, rough_linen, rusty_metal_02, weathered_peeling_timber,
+  wood_floor_worn, wood_table_worn, worn_plaster_wall
+
+  MakeHuman, https://github.com/makehumancommunity/makehuman
+  The body under the boatman's clothes: base mesh, skeleton and shape targets

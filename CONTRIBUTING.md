@@ -6,7 +6,7 @@ Here for Social Winter of Code? Start with [Taking part in SWoC](#taking-part-in
 
 ## Add a room
 
-You don't need to write any code. Look through the [open room briefs](https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3Aroom) and comment on one with your idea, or propose something different with the **Room idea** form. You don't have to be assigned, and several people can build different rooms from one brief.
+You don't need to write any code. Look through the [open room briefs](https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3Aroom) and comment on one with your idea, or propose something different with the **Room idea** form. Once your idea is clear, a maintainer assigns you. Several people can be assigned to one brief, because each of them builds a different room.
 
 Then pick whichever way of building suits you:
 
@@ -155,12 +155,29 @@ Welcome to Social Winter of Code, Season 7. It runs from 1 January to 30 March 2
 
 1. **Play two rooms** at [escape.quoppa.xyz](https://escape.quoppa.xyz). Yours should be able to sit beside them on the shelf.
 2. **Choose a brief** from the [issues labelled `SWoC27`](https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3ASWoC27). Each one is labelled Beginner, Intermediate or Advanced.
-3. **Comment with your idea:** the setting, what the player has to do, and one puzzle you are excited about. If somebody already has the same idea, give yours a different twist. Then start. You don't need to wait for a reply.
-4. **Build it** in any of the [three ways](#add-a-room), and check it against [what every room needs](#what-every-room-needs).
-5. **Watch somebody play it** without helping them. You will learn more from that than from any check.
-6. **Open a pull request** with one new room in it, and fill in the form. Write "For #" and the number of the brief, not "Closes", so that the brief stays open for other people.
+3. **Comment with your idea:** the setting, what the player has to do, and one puzzle you are excited about. If somebody already has the same idea, give yours a different twist. "Please assign me" isn't enough on its own, because we need to know what you want to build.
+4. **Get assigned.** A brief with other people assigned to it is still open to you, because everybody builds a different room. You can take more than one brief.
+5. **Build it** in any of the [three ways](#add-a-room), and check it against [what every room needs](#what-every-room-needs).
+6. **Watch somebody play it** without helping them. You will learn more from that than from any check.
+7. **Open a pull request** with one new room in it, and fill in the form. Write "For #" and the number of the brief, not "Closes", so that the brief stays open for other people.
 
-The maintainer adds the `SWoC27` label and the level to your pull request. Rooms approved before the season starts are labelled `Merge-On-Jan1` and merged on or after 1 January 2027.
+For your points to count, register for SWoC with the same GitHub username that opens the pull request. A maintainer has to merge it between 1 January and 30 March 2027, and adds the `SWoC27` label and the level for you. Rooms approved before the season starts are labelled `Merge-On-Jan1` and merged on or after 1 January 2027.
+
+### Time limits
+
+Once you are assigned, open a pull request within:
+
+| Level | Time | If you tell us why you're late |
+| --- | --- | --- |
+| Beginner | 3 days | up to 7 days in total |
+| Intermediate | 5 days | up to 7 days in total |
+| Advanced | 7 days | up to 10 days in total |
+
+A draft pull request is fine. Once it is open, take the time you need to finish the room well.
+
+Running late? Tell us why in a comment on the brief, and you get the longer time. After that we unassign you, so that others can see who is active. You are welcome to ask again.
+
+These are this project's own rules, not SWoC-wide ones.
 
 Stuck, or not sure about an idea? Ask in a comment on the brief. We would rather help early than turn a room down later.
 
