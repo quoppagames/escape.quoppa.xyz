@@ -1,0 +1,10 @@
+The Missing Breakfast, by Goutham M
+
+AI tools:
+  Room design, writing, level.json and all SVG artwork: made with Claude (Anthropic).
+
+Images (released under CC0):
+  All files in assets/images/
+
+Sounds:
+  None.

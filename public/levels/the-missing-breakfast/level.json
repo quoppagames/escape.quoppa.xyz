@@ -1,0 +1,1553 @@
+{
+ "schemaVersion": 1,
+ "id": "the-missing-breakfast",
+ "title": "The Missing Breakfast",
+ "subtitle": "Sunday. Bengaluru. Nothing is on the leaf.",
+ "description": "The family is on its way and there is no breakfast. Search a South Indian kitchen, follow Ajji's notes, and serve dosas before anyone asks.",
+ "author": "Goutham M",
+ "difficulty": "easy",
+ "estimatedMinutes": 10,
+ "cover": "assets/images/cover.svg",
+ "startView": "kitchen",
+ "intro": "Sunday morning. The filter coffee is dripping, the banana leaf is washed, and breakfast is nowhere. Amma has left a note.",
+ "flags": {
+  "readNote": false,
+  "soaked": false,
+  "opened": false,
+  "dosas": false,
+  "gotScraper": false,
+  "gotCoconut": false,
+  "grated": false,
+  "chutney": false,
+  "served": false
+ },
+ "items": [
+  {
+   "id": "batter",
+   "name": "Dosa batter",
+   "description": "Last night's batter. Risen, bubbly and very pleased with itself.",
+   "icon": "assets/images/item-batter.svg"
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut half",
+   "description": "Fresh. Still wearing its flesh on the inside.",
+   "icon": "assets/images/item-coconut.svg"
+  },
+  {
+   "id": "scraper",
+   "name": "Coconut scraper",
+   "description": "A hand scraper with a toothed blade. Respect the teeth.",
+   "icon": "assets/images/item-scraper.svg"
+  },
+  {
+   "id": "grated",
+   "name": "Grated coconut",
+   "description": "Soft white shreds, ready for the mixer.",
+   "icon": "assets/images/item-grated.svg"
+  },
+  {
+   "id": "chutney",
+   "name": "Coconut chutney",
+   "description": "Ground smooth. The family would notice its absence first.",
+   "icon": "assets/images/item-chutney.svg"
+  }
+ ],
+ "combinations": [
+  {
+   "id": "grate",
+   "ingredients": [
+    "coconut",
+    "scraper"
+   ],
+   "result": "grated",
+   "text": "Scrape, turn, scrape. Knuckles intact.",
+   "actions": [
+    {
+     "type": "setFlag",
+     "flag": "grated",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "note",
+   "title": "Amma's note",
+   "type": "note",
+   "pages": [
+    {
+     "heading": "Sunday, 7 a.m.",
+     "body": "Gone for flowers. Everyone arrives for breakfast soon.\n\nDosas and chutney, served on the banana leaf. The batter is in the warm cupboard (it rose overnight, unlike your father).\n\nHouse rule: soak tomorrow's batch BEFORE you use today's. The labels on the dabbas are fine. My patience is not.\n\n- Amma"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "readNote",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "soak",
+   "title": "Soak tomorrow's batch",
+   "type": "place",
+   "prompt": "Put the right ingredient in each measure.",
+   "notes": [
+    "Ajji's wall chart has the recipe."
+   ],
+   "wrongText": "Ajji would notice. Check her wall chart.",
+   "pieces": [
+    {
+     "id": "rice",
+     "label": "Idli rice"
+    },
+    {
+     "id": "urad",
+     "label": "Urad dal"
+    },
+    {
+     "id": "methi",
+     "label": "Fenugreek seeds"
+    },
+    {
+     "id": "toor",
+     "label": "Toor dal"
+    },
+    {
+     "id": "rava",
+     "label": "Rava"
+    },
+    {
+     "id": "mustard",
+     "label": "Mustard seeds"
+    }
+   ],
+   "places": [
+    {
+     "id": "big",
+     "label": "Two big measures",
+     "x": 20,
+     "y": 50,
+     "answer": "rice"
+    },
+    {
+     "id": "one",
+     "label": "One measure",
+     "x": 50,
+     "y": 50,
+     "answer": "urad"
+    },
+    {
+     "id": "spoon",
+     "label": "Small spoon",
+     "x": 80,
+     "y": 50,
+     "answer": "methi"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "soaked",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "slip"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Soaking, done. Under the last lid is a slip from Ajji: 'Cupboard code = the tin numbers, in the order things go into my oggarane (tempering).' It is in your journal."
+    }
+   ]
+  },
+  {
+   "id": "lock",
+   "title": "Warm cupboard lock",
+   "type": "keypad",
+   "finish": "steel",
+   "solution": "5283",
+   "prompt": "Four digits, in Ajji's tempering order.",
+   "onSolve": [
+    {
+     "type": "giveItem",
+     "itemId": "batter"
+    },
+    {
+     "type": "setFlag",
+     "flag": "opened",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "Click. Inside: a steel vessel of batter, risen to the lid."
+    }
+   ]
+  },
+  {
+   "id": "sequence",
+   "title": "Make the dosas",
+   "type": "place",
+   "prompt": "Put the steps in order.",
+   "notes": [
+    "Ajji's recipe card gives the order."
+   ],
+   "wrongText": "That dosa did not survive. Read the card again.",
+   "pieces": [
+    {
+     "id": "pour",
+     "label": "Pour and spread"
+    },
+    {
+     "id": "heat",
+     "label": "Heat the tawa"
+    },
+    {
+     "id": "fold",
+     "label": "Ghee and fold"
+    },
+    {
+     "id": "stir",
+     "label": "Stir the batter"
+    },
+    {
+     "id": "wipe",
+     "label": "Sprinkle and wipe"
+    }
+   ],
+   "places": [
+    {
+     "id": "s1",
+     "label": "1",
+     "x": 10,
+     "y": 50,
+     "answer": "stir"
+    },
+    {
+     "id": "s2",
+     "label": "2",
+     "x": 30,
+     "y": 50,
+     "answer": "heat"
+    },
+    {
+     "id": "s3",
+     "label": "3",
+     "x": 50,
+     "y": 50,
+     "answer": "wipe"
+    },
+    {
+     "id": "s4",
+     "label": "4",
+     "x": 70,
+     "y": 50,
+     "answer": "pour"
+    },
+    {
+     "id": "s5",
+     "label": "5",
+     "x": 90,
+     "y": 50,
+     "answer": "fold"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "consumeItem",
+     "itemId": "batter"
+    },
+    {
+     "type": "setFlag",
+     "flag": "dosas",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "The first dosa tears. It is tradition. The rest come out golden."
+    }
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "kitchen",
+   "name": "Main kitchen",
+   "kind": "room",
+   "layers": [
+    {
+     "id": "kitchen-bg",
+     "name": "Background",
+     "depth": "background",
+     "src": "assets/images/kitchen.svg",
+     "parallax": 0
+    },
+    {
+     "id": "cupboard-open",
+     "name": "Open cupboard",
+     "depth": "midground",
+     "src": "assets/images/cupboard-open.svg",
+     "parallax": 0,
+     "visible": false,
+     "rect": {
+      "x": 66.875,
+      "y": 14,
+      "w": 28.25,
+      "h": 28
+     },
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "opened",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "dosa-stack",
+     "name": "Dosa stack",
+     "depth": "midground",
+     "src": "assets/images/dosa-stack.svg",
+     "parallax": 0,
+     "visible": false,
+     "rect": {
+      "x": 43,
+      "y": 48,
+      "w": 14,
+      "h": 14
+     },
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "dosas",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "served-leaf",
+     "name": "Served chutney",
+     "depth": "midground",
+     "src": "assets/images/served-leaf.svg",
+     "parallax": 0,
+     "visible": false,
+     "rect": {
+      "x": 70,
+      "y": 62,
+      "w": 14,
+      "h": 12
+     },
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "served",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "amma-note",
+     "label": "Amma's note",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 8,
+       "y": 14
+      },
+      {
+       "x": 20,
+       "y": 14
+      },
+      {
+       "x": 20,
+       "y": 30
+      },
+      {
+       "x": 8,
+       "y": 30
+      }
+     ],
+     "rules": [
+      {
+       "id": "amma-note-0",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "note"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "recipe",
+     "label": "Recipe card",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 23,
+       "y": 14
+      },
+      {
+       "x": 35,
+       "y": 14
+      },
+      {
+       "x": 35,
+       "y": 30
+      },
+      {
+       "x": 23,
+       "y": 30
+      }
+     ],
+     "rules": [
+      {
+       "id": "recipe-0",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "recipe"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Ajji's dosa card: 'Stir the batter gently. THEN light the stove and heat the tawa. Sprinkle water and wipe. Pour one ladle and spread in circles. Last, ghee and fold.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cupboard",
+     "label": "Locked warm cupboard",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 70,
+       "y": 14
+      },
+      {
+       "x": 92,
+       "y": 14
+      },
+      {
+       "x": 92,
+       "y": 42
+      },
+      {
+       "x": 70,
+       "y": 42
+      }
+     ],
+     "rules": [
+      {
+       "id": "cupboard-0",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "opened",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Warm, dark and now empty. Its job is done."
+        }
+       ]
+      },
+      {
+       "id": "cupboard-1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "soaked",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "lock"
+        }
+       ]
+      },
+      {
+       "id": "cupboard-2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A tag: 'Batter inside. Nobody takes today's batter until tomorrow's is soaking. Ingredients are in the storage corner.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stove",
+     "label": "Stove and dosa tawa",
+     "cursor": "gear",
+     "polygon": [
+      {
+       "x": 38,
+       "y": 46
+      },
+      {
+       "x": 62,
+       "y": 46
+      },
+      {
+       "x": 62,
+       "y": 68
+      },
+      {
+       "x": 38,
+       "y": 68
+      }
+     ],
+     "rules": [
+      {
+       "id": "stove-0",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "dosas",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A stack of golden dosas. Do not 'test' another one."
+        }
+       ]
+      },
+      {
+       "id": "stove-1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "batter"
+        },
+        {
+         "type": "clueFound",
+         "clueId": "recipe"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "sequence"
+        }
+       ]
+      },
+      {
+       "id": "stove-2",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "batter"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "You have batter and confidence. You need a recipe. Ajji's card is on the wall."
+        }
+       ]
+      },
+      {
+       "id": "stove-3",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "batter"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Take the batter in hand first, then use it here."
+        }
+       ]
+      },
+      {
+       "id": "stove-4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The tawa is clean and cold. It is waiting for batter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coffee",
+     "label": "Filter coffee set",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 8,
+       "y": 48
+      },
+      {
+       "x": 24,
+       "y": 48
+      },
+      {
+       "x": 24,
+       "y": 66
+      },
+      {
+       "x": 8,
+       "y": 66
+      }
+     ],
+     "rules": [
+      {
+       "id": "coffee-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Steel filter, tumbler and dabarah (the little saucer-bowl). Appa has set the decoction dripping. It is the one job he finished."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "leaf",
+     "label": "Banana leaf",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 66,
+       "y": 60
+      },
+      {
+       "x": 94,
+       "y": 60
+      },
+      {
+       "x": 94,
+       "y": 78
+      },
+      {
+       "x": 66,
+       "y": 78
+      }
+     ],
+     "rules": [
+      {
+       "id": "leaf-0",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "chutney"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "dosas",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "served",
+         "value": true
+        },
+        {
+         "type": "winGame"
+        }
+       ]
+      },
+      {
+       "id": "leaf-1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "chutney"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Chutney with nothing to dip in it. Make the dosas first."
+        }
+       ]
+      },
+      {
+       "id": "leaf-2",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "chutney"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "dosas",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Take the chutney in hand, then serve it on the leaf."
+        }
+       ]
+      },
+      {
+       "id": "leaf-3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "dosas",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The dosas are ready. A leaf without chutney is a complaint waiting to happen."
+        }
+       ]
+      },
+      {
+       "id": "leaf-4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Washed and laid out for serving. It needs dosas and chutney."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.3,
+    "warmth": 0.5,
+    "dust": 0.25
+   },
+   "nav": {
+    "left": "storage",
+    "right": "washing"
+   }
+  },
+  {
+   "id": "storage",
+   "name": "Storage corner",
+   "kind": "room",
+   "layers": [
+    {
+     "id": "storage-bg",
+     "name": "Background",
+     "depth": "background",
+     "src": "assets/images/storage.svg",
+     "parallax": 0
+    },
+    {
+     "id": "coconut-on",
+     "name": "coconut-on",
+     "depth": "midground",
+     "src": "assets/images/coconut-on.svg",
+     "parallax": 0,
+     "rect": {
+      "x": 46,
+      "y": 60,
+      "w": 18,
+      "h": 18
+     },
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "gotCoconut",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "jars",
+     "label": "Steel dabbas",
+     "cursor": "gear",
+     "polygon": [
+      {
+       "x": 8,
+       "y": 30
+      },
+      {
+       "x": 38,
+       "y": 30
+      },
+      {
+       "x": 38,
+       "y": 60
+      },
+      {
+       "x": 8,
+       "y": 60
+      }
+     ],
+     "rules": [
+      {
+       "id": "jars-0",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "soaked",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Tomorrow's batch is soaking. Future you says thanks."
+        }
+       ]
+      },
+      {
+       "id": "jars-1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "readNote",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "soak"
+        }
+       ]
+      },
+      {
+       "id": "jars-2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Six dabbas (steel tins) and no plan. Read Amma's note in the kitchen first."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chart",
+     "label": "Ajji's wall chart",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 42,
+       "y": 14
+      },
+      {
+       "x": 60,
+       "y": 14
+      },
+      {
+       "x": 60,
+       "y": 36
+      },
+      {
+       "x": 42,
+       "y": 36
+      }
+     ],
+     "rules": [
+      {
+       "id": "chart-0",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "ratio"
+        },
+        {
+         "type": "showDialogue",
+         "text": "'Idli-dosa batter: idli rice, TWO big measures. Uddina bele (urad dal), ONE. Menthya (fenugreek), one small spoon. Rice gives body, dal makes it rise, menthya helps it ferment.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spices",
+     "label": "Spice shelf",
+     "cursor": "navigate",
+     "polygon": [
+      {
+       "x": 64,
+       "y": 30
+      },
+      {
+       "x": 92,
+       "y": 30
+      },
+      {
+       "x": 92,
+       "y": 52
+      },
+      {
+       "x": 64,
+       "y": 52
+      }
+     ],
+     "rules": [
+      {
+       "id": "spices-0",
+       "when": [],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "spiceshelf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "basket",
+     "label": "Coconut basket",
+     "cursor": "grab",
+     "polygon": [
+      {
+       "x": 46,
+       "y": 60
+      },
+      {
+       "x": 64,
+       "y": 60
+      },
+      {
+       "x": 64,
+       "y": 78
+      },
+      {
+       "x": 46,
+       "y": 78
+      }
+     ],
+     "rules": [
+      {
+       "id": "basket-0",
+       "when": [],
+       "then": [
+        {
+         "type": "giveItem",
+         "itemId": "coconut"
+        },
+        {
+         "type": "setFlag",
+         "flag": "gotCoconut",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "One coconut half. Whoever broke it left the hard part to you."
+        }
+       ]
+      }
+     ],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "gotCoconut",
+       "value": false
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.3,
+    "warmth": 0.5,
+    "dust": 0.25
+   },
+   "nav": {
+    "left": "washing",
+    "right": "kitchen"
+   }
+  },
+  {
+   "id": "washing",
+   "name": "Washing and preparation area",
+   "kind": "room",
+   "layers": [
+    {
+     "id": "washing-bg",
+     "name": "Background",
+     "depth": "background",
+     "src": "assets/images/washing.svg",
+     "parallax": 0
+    },
+    {
+     "id": "scraper-on",
+     "name": "scraper-on",
+     "depth": "midground",
+     "src": "assets/images/scraper-on.svg",
+     "parallax": 0,
+     "rect": {
+      "x": 38,
+      "y": 18,
+      "w": 18,
+      "h": 18
+     },
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "gotScraper",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "sink",
+     "label": "Sink and water pot",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 8,
+       "y": 32
+      },
+      {
+       "x": 32,
+       "y": 32
+      },
+      {
+       "x": 32,
+       "y": 60
+      },
+      {
+       "x": 8,
+       "y": 60
+      }
+     ],
+     "rules": [
+      {
+       "id": "sink-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The tap drips. A slip of tape on the pot: 'Scraper is drying on the rack. Mixer is for chutney only.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rack",
+     "label": "Drying rack scraper",
+     "cursor": "grab",
+     "polygon": [
+      {
+       "x": 38,
+       "y": 18
+      },
+      {
+       "x": 56,
+       "y": 18
+      },
+      {
+       "x": 56,
+       "y": 36
+      },
+      {
+       "x": 38,
+       "y": 36
+      }
+     ],
+     "rules": [
+      {
+       "id": "rack-0",
+       "when": [],
+       "then": [
+        {
+         "type": "giveItem",
+         "itemId": "scraper"
+        },
+        {
+         "type": "setFlag",
+         "flag": "gotScraper",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "The coconut scraper. Use it on a coconut: combine the two in your inventory."
+        }
+       ]
+      }
+     ],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "gotScraper",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": "idli",
+     "label": "Idli plates and steamer",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 64,
+       "y": 18
+      },
+      {
+       "x": 90,
+       "y": 18
+      },
+      {
+       "x": 90,
+       "y": 38
+      },
+      {
+       "x": 64,
+       "y": 38
+      }
+     ],
+     "rules": [
+      {
+       "id": "idli-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Idli plates, stacked and dry. Today is a dosa day. The steamer takes this personally."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mixer",
+     "label": "Mixer grinder",
+     "cursor": "gear",
+     "polygon": [
+      {
+       "x": 58,
+       "y": 52
+      },
+      {
+       "x": 80,
+       "y": 52
+      },
+      {
+       "x": 80,
+       "y": 76
+      },
+      {
+       "x": 58,
+       "y": 76
+      }
+     ],
+     "rules": [
+      {
+       "id": "mixer-0",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "chutney",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rinsed and resting. It has done enough shouting for one morning."
+        }
+       ]
+      },
+      {
+       "id": "mixer-1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "grated"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "grated"
+        },
+        {
+         "type": "giveItem",
+         "itemId": "chutney"
+        },
+        {
+         "type": "setFlag",
+         "flag": "chutney",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "WHRRRR. Coconut, green chilli, roasted gram and salt become chutney. Neighbours are now awake."
+        }
+       ]
+      },
+      {
+       "id": "mixer-2",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "grated"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Take the grated coconut in hand, then use it here."
+        }
+       ]
+      },
+      {
+       "id": "mixer-3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Chilli, roasted gram and salt are already in the jar. It wants grated coconut."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.3,
+    "warmth": 0.5,
+    "dust": 0.25
+   },
+   "nav": {
+    "left": "kitchen",
+    "right": "storage"
+   }
+  },
+  {
+   "id": "spiceshelf",
+   "name": "Spice shelf",
+   "kind": "closeup",
+   "layers": [
+    {
+     "id": "spiceshelf-bg",
+     "name": "Background",
+     "depth": "background",
+     "src": "assets/images/spiceshelf.svg",
+     "parallax": 0
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "sasive",
+     "label": "Sasive (mustard) tin",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 10,
+       "y": 18
+      },
+      {
+       "x": 30,
+       "y": 18
+      },
+      {
+       "x": 30,
+       "y": 40
+      },
+      {
+       "x": 10,
+       "y": 40
+      }
+     ],
+     "rules": [
+      {
+       "id": "sasive-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Sasive (mustard) tin. A number is painted under the lid: 5."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "jeerige",
+     "label": "Jeerige (cumin) tin",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 40,
+       "y": 18
+      },
+      {
+       "x": 60,
+       "y": 18
+      },
+      {
+       "x": 60,
+       "y": 40
+      },
+      {
+       "x": 40,
+       "y": 40
+      }
+     ],
+     "rules": [
+      {
+       "id": "jeerige-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Jeerige (cumin) tin. A number is painted under the lid: 6."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ingu",
+     "label": "Ingu (asafoetida) tin",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 70,
+       "y": 18
+      },
+      {
+       "x": 90,
+       "y": 18
+      },
+      {
+       "x": 90,
+       "y": 40
+      },
+      {
+       "x": 70,
+       "y": 40
+      }
+     ],
+     "rules": [
+      {
+       "id": "ingu-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Ingu (asafoetida) tin. A number is painted under the lid: 3."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "karibevu",
+     "label": "Karibevu (curry leaf) tin",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 24,
+       "y": 52
+      },
+      {
+       "x": 44,
+       "y": 52
+      },
+      {
+       "x": 44,
+       "y": 74
+      },
+      {
+       "x": 24,
+       "y": 74
+      }
+     ],
+     "rules": [
+      {
+       "id": "karibevu-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Karibevu (curry leaf) tin. A number is painted under the lid: 8."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bele",
+     "label": "Uddina bele (urad dal) tin",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 56,
+       "y": 52
+      },
+      {
+       "x": 76,
+       "y": 52
+      },
+      {
+       "x": 76,
+       "y": 74
+      },
+      {
+       "x": 56,
+       "y": 74
+      }
+     ],
+     "rules": [
+      {
+       "id": "bele-0",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Uddina bele (urad dal) tin. A number is painted under the lid: 2."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.3,
+    "warmth": 0.5,
+    "dust": 0.25
+   },
+   "nav": {
+    "back": "storage"
+   },
+   "parentId": "storage"
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "requiredFlagNotSet": "readNote",
+   "nudgeText": "Mothers leave instructions. Look around the main kitchen.",
+   "explicitSolutionText": "Click Amma's note, top left of the main kitchen, and close it."
+  },
+  {
+   "id": "h2",
+   "requiredFlagNotSet": "soaked",
+   "nudgeText": "The storage corner has both the dabbas and the recipe.",
+   "explicitSolutionText": "Open the steel dabbas: Idli rice in two big measures, Urad dal in one measure, Fenugreek seeds in the small spoon."
+  },
+  {
+   "id": "h3",
+   "requiredFlagNotSet": "opened",
+   "nudgeText": "Ajji's slip is in your journal. The spice tins have numbers.",
+   "explicitSolutionText": "Mustard 5, urad dal 2, curry leaves 8, asafoetida 3. Enter 5283 on the warm cupboard."
+  },
+  {
+   "id": "h4",
+   "requiredFlagNotSet": "dosas",
+   "nudgeText": "Read Ajji's card, then take the batter to the tawa.",
+   "explicitSolutionText": "Click the recipe card, select the batter, click the stove. Order: Stir, Heat, Sprinkle and wipe, Pour, Ghee and fold."
+  },
+  {
+   "id": "h5",
+   "requiredFlagNotSet": "gotScraper",
+   "nudgeText": "Chutney starts at the washing area.",
+   "explicitSolutionText": "Pick up the scraper from the drying rack in the washing area."
+  },
+  {
+   "id": "h6",
+   "requiredFlagNotSet": "gotCoconut",
+   "nudgeText": "The storage corner keeps more than dry goods.",
+   "explicitSolutionText": "Pick up the coconut from the basket in the storage corner."
+  },
+  {
+   "id": "h7",
+   "requiredFlagNotSet": "grated",
+   "nudgeText": "Two things in your inventory belong together.",
+   "explicitSolutionText": "Combine the coconut half with the coconut scraper."
+  },
+  {
+   "id": "h8",
+   "requiredFlagNotSet": "chutney",
+   "nudgeText": "The grated coconut needs grinding.",
+   "explicitSolutionText": "Select the grated coconut and click the mixer grinder in the washing area."
+  },
+  {
+   "id": "h9",
+   "requiredFlagNotSet": "served",
+   "nudgeText": "Where does breakfast go in this house?",
+   "explicitSolutionText": "After making the dosas, select the chutney and click the banana leaf in the main kitchen."
+  }
+ ],
+ "journal": {
+  "people": [],
+  "clues": [
+   {
+    "id": "recipe",
+    "title": "Ajji's dosa card",
+    "text": "Stir batter, heat tawa, sprinkle water and wipe, pour and spread, ghee and fold."
+   },
+   {
+    "id": "ratio",
+    "title": "Batter for tomorrow",
+    "text": "Two big measures idli rice, one measure urad dal, one small spoon fenugreek."
+   },
+   {
+    "id": "slip",
+    "title": "Ajji's slip",
+    "text": "Cupboard code: tin numbers in oggarane order. Oggarane (tempering): first sasive (mustard) until it pops, then uddina bele (urad dal), then karibevu (curry leaves), last a pinch of ingu (asafoetida). No jeerige today."
+   }
+  ]
+ },
+ "victory": {
+  "title": "Breakfast is ready",
+  "text": "The doorbell rings. Dosas on the leaf, chutney beside them, coffee in the tumbler. Amma looks around, nods once, and says the dosas could be crispier. High praise."
+ }
+}
