@@ -793,6 +793,22 @@
               ]
             },
             {
+              "id": "gate-open-again",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_oiled",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "sluice"
+                }
+              ]
+            },
+            {
               "id": "gate-seized",
               "when": [
                 {
