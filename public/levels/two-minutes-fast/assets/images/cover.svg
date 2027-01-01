@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#efe3c9"/>
+    <stop offset="68%" stop-color="#dfcca7"/>
+    <stop offset="100%" stop-color="#c4ab82"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#6e472b"/>
+    <stop offset="30%" stop-color="#53331d"/>
+    <stop offset="100%" stop-color="#351f11"/>
+  </linearGradient>
+  <linearGradient id="walnutDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e301c"/>
+    <stop offset="100%" stop-color="#2a180d"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2cf7c"/>
+    <stop offset="50%" stop-color="#c9953b"/>
+    <stop offset="100%" stop-color="#875d1b"/>
+  </linearGradient>
+  <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#256651"/>
+    <stop offset="100%" stop-color="#133d30"/>
+  </linearGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="35%" r="55%">
+    <stop offset="0%" stop-color="#ffde8a" stop-opacity="0.50"/>
+    <stop offset="55%" stop-color="#f5b84b" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#f5b84b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#fff4cf" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fbf4e2"/>
+    <stop offset="100%" stop-color="#e9d8b3"/>
+  </linearGradient>
+</defs>
+
+  <rect width="1600" height="900" fill="url(#walnutDark)"/>
+  <ellipse cx="800" cy="450" rx="700" ry="420" fill="url(#lampGlow)"/>
+  <rect x="260" y="180" width="1080" height="540" rx="28" fill="url(#velvet)" stroke="url(#brass)" stroke-width="10"/>
+  <circle cx="520.0" cy="254.0" r="28.0" fill="none" stroke="#c9973e" stroke-width="15.8"/>
+<rect x="499.0" y="262.8" width="42.0" height="28.0" rx="3" fill="#c9973e"/>
+<circle cx="520.0" cy="450.0" r="185.5" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="520.0" cy="450.0" r="178.5" fill="#c9973e" stroke="#704f18" stroke-width="7.0"/>
+<circle cx="520.0" cy="450.0" r="155.8" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="520.0" y1="310.0" x2="520.0" y2="292.5" stroke="#2f241c" stroke-width="9.6" stroke-linecap="round"/>
+<line x1="590.0" y1="328.8" x2="598.8" y2="313.6" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="641.2" y1="380.0" x2="656.4" y2="371.2" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="660.0" y1="450.0" x2="677.5" y2="450.0" stroke="#2f241c" stroke-width="9.6" stroke-linecap="round"/>
+<line x1="641.2" y1="520.0" x2="656.4" y2="528.8" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="590.0" y1="571.2" x2="598.8" y2="586.4" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="520.0" y1="590.0" x2="520.0" y2="607.5" stroke="#2f241c" stroke-width="9.6" stroke-linecap="round"/>
+<line x1="450.0" y1="571.2" x2="441.2" y2="586.4" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="398.8" y1="520.0" x2="383.6" y2="528.8" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="380.0" y1="450.0" x2="362.5" y2="450.0" stroke="#2f241c" stroke-width="9.6" stroke-linecap="round"/>
+<line x1="398.8" y1="380.0" x2="383.6" y2="371.2" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="450.0" y1="328.8" x2="441.2" y2="313.6" stroke="#2f241c" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="520.0" y1="450.0" x2="449.7" y2="502.0" stroke="#231912" stroke-width="14.9" stroke-linecap="round"/>
+<line x1="520.0" y1="450.0" x2="396.8" y2="423.8" stroke="#231912" stroke-width="9.6" stroke-linecap="round"/>
+<circle cx="520.0" cy="450.0" r="13.1" fill="#b34432"/>
+  <text x="1030" y="405" font-family="Georgia, serif" font-size="70" font-weight="700" text-anchor="middle" fill="#fbf4e2">Two Minutes</text>
+  <text x="1030" y="485" font-family="Georgia, serif" font-size="70" font-weight="700" text-anchor="middle" fill="#f2cf7c">Fast</text>
+  <text x="1030" y="555" font-family="monospace" font-size="28" text-anchor="middle" fill="#d9c69e" letter-spacing="4">07:45 + 2 = 07:47</text>
+
+</svg>

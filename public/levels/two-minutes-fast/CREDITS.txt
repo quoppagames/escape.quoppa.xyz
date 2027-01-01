@@ -1,0 +1,21 @@
+Two Minutes Fast, by Ghanendra Chakradhari
+
+AI tools used:
+  Gemini (via Antigravity) helped generate the SVG scene/item illustrations and draft level.json and copy.
+  All generated static SVG artwork is original and released under CC0 1.0 Universal (public domain).
+
+My own work and AI-assisted original assets, released under CC0:
+  assets/images/cover.svg
+  assets/images/shop.svg
+  assets/images/shop-open.svg
+  assets/images/rack.svg
+  assets/images/rack-no-frame.svg
+  assets/images/timetable.svg
+  assets/images/tray-closed.svg
+  assets/images/tray-open.svg
+  assets/images/tray-open-no-key.svg
+  assets/images/toolbox.svg
+  assets/images/items/brass-frame.svg
+  assets/images/items/magnifier-lens.svg
+  assets/images/items/loupe.svg
+  assets/images/items/shop-key.svg

@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#efe3c9"/>
+    <stop offset="68%" stop-color="#dfcca7"/>
+    <stop offset="100%" stop-color="#c4ab82"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#6e472b"/>
+    <stop offset="30%" stop-color="#53331d"/>
+    <stop offset="100%" stop-color="#351f11"/>
+  </linearGradient>
+  <linearGradient id="walnutDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e301c"/>
+    <stop offset="100%" stop-color="#2a180d"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2cf7c"/>
+    <stop offset="50%" stop-color="#c9953b"/>
+    <stop offset="100%" stop-color="#875d1b"/>
+  </linearGradient>
+  <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#256651"/>
+    <stop offset="100%" stop-color="#133d30"/>
+  </linearGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="35%" r="55%">
+    <stop offset="0%" stop-color="#ffde8a" stop-opacity="0.50"/>
+    <stop offset="55%" stop-color="#f5b84b" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#f5b84b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#fff4cf" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fbf4e2"/>
+    <stop offset="100%" stop-color="#e9d8b3"/>
+  </linearGradient>
+</defs>
+
+  <!-- Plaster wall & wainscoting -->
+  <rect width="1600" height="580" fill="url(#wall)"/>
+  <rect y="485" width="1600" height="95" fill="#6b4b32"/>
+  <rect y="478" width="1600" height="10" fill="#4d331f"/>
+  <!-- Window light on left -->
+  <polygon points="0,0 240,0 580,580 0,580" fill="url(#sunBeam)"/>
+  <!-- Tall wooden pegboard watch rack (left wall: x 95-455, y 125-445) -->
+  <rect x="95" y="125" width="360" height="320" rx="8" fill="#3a2315" opacity="0.3" transform="translate(5,7)"/>
+  <rect x="95" y="125" width="360" height="320" rx="8" fill="url(#walnutDark)" stroke="#8c6239" stroke-width="5"/>
+  <rect x="115" y="145" width="320" height="280" rx="4" fill="#6d482d"/>
+  <circle cx="175.0" cy="186.9" r="5.4" fill="none" stroke="#c9973e" stroke-width="3.1"/>
+<rect x="170.9" y="188.6" width="8.2" height="5.4" rx="3" fill="#c9973e"/>
+<circle cx="175.0" cy="225.0" r="36.0" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="175.0" cy="225.0" r="34.7" fill="#c9973e" stroke="#704f18" stroke-width="2.0"/>
+<circle cx="175.0" cy="225.0" r="30.3" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="175.0" y1="197.8" x2="175.0" y2="194.4" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="188.6" y1="201.4" x2="190.3" y2="198.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="198.6" y1="211.4" x2="201.5" y2="209.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="202.2" y1="225.0" x2="205.6" y2="225.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="198.6" y1="238.6" x2="201.5" y2="240.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="188.6" y1="248.6" x2="190.3" y2="251.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="175.0" y1="252.2" x2="175.0" y2="255.6" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="161.4" y1="248.6" x2="159.7" y2="251.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="151.4" y1="238.6" x2="148.5" y2="240.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="147.8" y1="225.0" x2="144.4" y2="225.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="151.4" y1="211.4" x2="148.5" y2="209.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="161.4" y1="201.4" x2="159.7" y2="198.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="175.0" y1="225.0" x2="161.1" y2="215.2" stroke="#231912" stroke-width="2.9" stroke-linecap="round"/>
+<line x1="175.0" y1="225.0" x2="196.2" y2="212.8" stroke="#231912" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="175.0" cy="225.0" r="2.5" fill="#b34432"/>
+  <circle cx="275.0" cy="186.9" r="5.4" fill="none" stroke="#b8bdc4" stroke-width="3.1"/>
+<rect x="270.9" y="188.6" width="8.2" height="5.4" rx="3" fill="#b8bdc4"/>
+<circle cx="275.0" cy="225.0" r="36.0" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="275.0" cy="225.0" r="34.7" fill="#b8bdc4" stroke="#704f18" stroke-width="2.0"/>
+<circle cx="275.0" cy="225.0" r="30.3" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="275.0" y1="197.8" x2="275.0" y2="194.4" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="288.6" y1="201.4" x2="290.3" y2="198.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="298.6" y1="211.4" x2="301.5" y2="209.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="302.2" y1="225.0" x2="305.6" y2="225.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="298.6" y1="238.6" x2="301.5" y2="240.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="288.6" y1="248.6" x2="290.3" y2="251.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="275.0" y1="252.2" x2="275.0" y2="255.6" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="261.4" y1="248.6" x2="259.7" y2="251.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="251.4" y1="238.6" x2="248.5" y2="240.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="247.8" y1="225.0" x2="244.4" y2="225.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="251.4" y1="211.4" x2="248.5" y2="209.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="261.4" y1="201.4" x2="259.7" y2="198.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="275.0" y1="225.0" x2="261.1" y2="215.2" stroke="#231912" stroke-width="2.9" stroke-linecap="round"/>
+<line x1="275.0" y1="225.0" x2="296.2" y2="212.8" stroke="#231912" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="275.0" cy="225.0" r="2.5" fill="#b34432"/>
+  <circle cx="375.0" cy="186.9" r="5.4" fill="none" stroke="#c9973e" stroke-width="3.1"/>
+<rect x="370.9" y="188.6" width="8.2" height="5.4" rx="3" fill="#c9973e"/>
+<circle cx="375.0" cy="225.0" r="36.0" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="375.0" cy="225.0" r="34.7" fill="#c9973e" stroke="#704f18" stroke-width="2.0"/>
+<circle cx="375.0" cy="225.0" r="30.3" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="375.0" y1="197.8" x2="375.0" y2="194.4" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="388.6" y1="201.4" x2="390.3" y2="198.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="398.6" y1="211.4" x2="401.5" y2="209.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="402.2" y1="225.0" x2="405.6" y2="225.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="398.6" y1="238.6" x2="401.5" y2="240.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="388.6" y1="248.6" x2="390.3" y2="251.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="375.0" y1="252.2" x2="375.0" y2="255.6" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="361.4" y1="248.6" x2="359.7" y2="251.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="351.4" y1="238.6" x2="348.5" y2="240.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="347.8" y1="225.0" x2="344.4" y2="225.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="351.4" y1="211.4" x2="348.5" y2="209.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="361.4" y1="201.4" x2="359.7" y2="198.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="375.0" y1="225.0" x2="361.1" y2="215.2" stroke="#231912" stroke-width="2.9" stroke-linecap="round"/>
+<line x1="375.0" y1="225.0" x2="396.2" y2="212.8" stroke="#231912" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="375.0" cy="225.0" r="2.5" fill="#b34432"/>
+  <circle cx="225.0" cy="306.9" r="5.4" fill="none" stroke="#b8bdc4" stroke-width="3.1"/>
+<rect x="220.9" y="308.6" width="8.2" height="5.4" rx="3" fill="#b8bdc4"/>
+<circle cx="225.0" cy="345.0" r="36.0" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="225.0" cy="345.0" r="34.7" fill="#b8bdc4" stroke="#704f18" stroke-width="2.0"/>
+<circle cx="225.0" cy="345.0" r="30.3" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="225.0" y1="317.8" x2="225.0" y2="314.4" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="238.6" y1="321.4" x2="240.3" y2="318.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="248.6" y1="331.4" x2="251.5" y2="329.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="252.2" y1="345.0" x2="255.6" y2="345.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="248.6" y1="358.6" x2="251.5" y2="360.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="238.6" y1="368.6" x2="240.3" y2="371.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="225.0" y1="372.2" x2="225.0" y2="375.6" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="211.4" y1="368.6" x2="209.7" y2="371.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="201.4" y1="358.6" x2="198.5" y2="360.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="197.8" y1="345.0" x2="194.4" y2="345.0" stroke="#2f241c" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="201.4" y1="331.4" x2="198.5" y2="329.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="211.4" y1="321.4" x2="209.7" y2="318.5" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="225.0" y1="345.0" x2="211.1" y2="335.2" stroke="#231912" stroke-width="2.9" stroke-linecap="round"/>
+<line x1="225.0" y1="345.0" x2="246.2" y2="332.8" stroke="#231912" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="225.0" cy="345.0" r="2.5" fill="#b34432"/>
+  <rect x="302" y="320" width="54" height="68" rx="4" fill="url(#paper)" stroke="#bfa67a" stroke-width="2"/>
+  <line x1="312" y1="340" x2="346" y2="340" stroke="#5b452f" stroke-width="2"/>
+  <line x1="312" y1="354" x2="340" y2="354" stroke="#5b452f" stroke-width="2"/>
+  <circle cx="385" cy="360" r="18" fill="none" stroke="url(#brass)" stroke-width="5"/>
+
+  <!-- Wall brass regulator clock (center, decorative 10:10 display pose) -->
+  <rect x="655" y="95" width="120" height="210" rx="14" fill="url(#walnutDark)" stroke="url(#brass)" stroke-width="4"/>
+  <circle cx="715.0" cy="118.0" r="6.7" fill="none" stroke="#c9973e" stroke-width="3.8"/>
+<rect x="710.0" y="120.1" width="10.1" height="6.7" rx="3" fill="#c9973e"/>
+<circle cx="715.0" cy="165.0" r="44.5" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="715.0" cy="165.0" r="42.8" fill="#c9973e" stroke="#704f18" stroke-width="2.0"/>
+<circle cx="715.0" cy="165.0" r="37.4" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="715.0" y1="131.4" x2="715.0" y2="127.2" stroke="#2f241c" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="731.8" y1="135.9" x2="733.9" y2="132.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="744.1" y1="148.2" x2="747.7" y2="146.1" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="748.6" y1="165.0" x2="752.8" y2="165.0" stroke="#2f241c" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="744.1" y1="181.8" x2="747.7" y2="183.9" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="731.8" y1="194.1" x2="733.9" y2="197.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="715.0" y1="198.6" x2="715.0" y2="202.8" stroke="#2f241c" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="698.2" y1="194.1" x2="696.1" y2="197.7" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="685.9" y1="181.8" x2="682.3" y2="183.9" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="681.4" y1="165.0" x2="677.2" y2="165.0" stroke="#2f241c" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="685.9" y1="148.2" x2="682.3" y2="146.1" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="698.2" y1="135.9" x2="696.1" y2="132.3" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="715.0" y1="165.0" x2="697.8" y2="153.0" stroke="#231912" stroke-width="3.6" stroke-linecap="round"/>
+<line x1="715.0" y1="165.0" x2="741.2" y2="149.9" stroke="#231912" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="715.0" cy="165.0" r="3.1" fill="#b34432"/>
+  <line x1="715" y1="215" x2="715" y2="270" stroke="url(#brass)" stroke-width="4"/>
+  <circle cx="715" cy="274" r="14" fill="url(#brass)"/>
+
+  <!-- Corkboard with morning bus timetable & pocket watch (right-center: x 865-1215, y 145-445) -->
+  <rect x="865" y="145" width="350" height="300" rx="8" fill="#3a2315" opacity="0.28" transform="translate(5,7)"/>
+  <rect x="865" y="145" width="350" height="300" rx="8" fill="#5b3a22"/>
+  <rect x="881" y="161" width="318" height="268" rx="3" fill="#b4834e"/>
+  <rect x="904" y="185" width="136" height="175" rx="3" fill="url(#paper)" stroke="#bba278" stroke-width="2"/>
+  <rect x="904" y="185" width="136" height="30" fill="#2e5f58"/>
+  <text x="972" y="206" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#fbf4e2">BUS 14</text>
+  <text x="972" y="255" font-family="monospace" font-size="24" font-weight="700" text-anchor="middle" fill="#231912">07:45</text>
+  <line x1="922" y1="278" x2="1022" y2="278" stroke="#9b815b" stroke-width="2"/>
+  <line x1="922" y1="296" x2="1010" y2="296" stroke="#9b815b" stroke-width="2"/>
+  <line x1="922" y1="314" x2="995" y2="314" stroke="#9b815b" stroke-width="2"/>
+  <circle cx="972" cy="192" r="5" fill="#b34432"/>
+  <!-- Yellow sticky note -->
+  <rect x="1062" y="202" width="112" height="96" fill="#f7e38c" stroke="#c9b45b" stroke-width="1.5" transform="rotate(3,1118,250)"/>
+  <line x1="1078" y1="232" x2="1156" y2="235" stroke="#5b452f" stroke-width="2.5"/>
+  <line x1="1078" y1="252" x2="1146" y2="255" stroke="#5b452f" stroke-width="2.5"/>
+  <text x="1118" y="280" font-family="monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#9a2e20">+2 min</text>
+  <!-- Pocket watch pinned below sticky note -->
+  <circle cx="1118.0" cy="332.2" r="5.1" fill="none" stroke="#c9973e" stroke-width="2.9"/>
+<rect x="1114.2" y="333.8" width="7.7" height="5.1" rx="3" fill="#c9973e"/>
+<circle cx="1118.0" cy="368.0" r="33.9" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="1118.0" cy="368.0" r="32.6" fill="#c9973e" stroke="#704f18" stroke-width="2.0"/>
+<circle cx="1118.0" cy="368.0" r="28.5" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="1118.0" y1="342.4" x2="1118.0" y2="339.2" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1130.8" y1="345.8" x2="1132.4" y2="343.1" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1140.2" y1="355.2" x2="1142.9" y2="353.6" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1143.6" y1="368.0" x2="1146.8" y2="368.0" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1140.2" y1="380.8" x2="1142.9" y2="382.4" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1130.8" y1="390.2" x2="1132.4" y2="392.9" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1118.0" y1="393.6" x2="1118.0" y2="396.8" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1105.2" y1="390.2" x2="1103.6" y2="392.9" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1095.8" y1="380.8" x2="1093.1" y2="382.4" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1092.4" y1="368.0" x2="1089.2" y2="368.0" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1095.8" y1="355.2" x2="1093.1" y2="353.6" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1105.2" y1="345.8" x2="1103.6" y2="343.1" stroke="#2f241c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1118.0" y1="368.0" x2="1105.1" y2="377.5" stroke="#231912" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="1118.0" y1="368.0" x2="1095.5" y2="363.2" stroke="#231912" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="1118.0" cy="368.0" r="2.5" fill="#b34432"/>
+
+  <!-- Street door with brass bolt (far right: x 1295-1565, y 85-865) -->
+  <rect x="1295" y="85" width="270" height="780" fill="#3a2315" stroke="#24150c" stroke-width="10"/>
+  <rect x="1318" y="110" width="224" height="310" rx="4" fill="#c7d8db" stroke="#5e4028" stroke-width="8"/>
+  <line x1="1430" y1="110" x2="1430" y2="420" stroke="#5e4028" stroke-width="6"/>
+  <line x1="1318" y1="265" x2="1542" y2="265" stroke="#5e4028" stroke-width="6"/>
+  <rect x="1338" y="458" width="184" height="170" rx="4" fill="#462b19" stroke="#2a180d" stroke-width="4"/>
+  <rect x="1338" y="654" width="184" height="175" rx="4" fill="#462b19" stroke="#2a180d" stroke-width="4"/>
+  <!-- Brass keypad & latch -->
+  <rect x="1328" y="510" width="52" height="82" rx="6" fill="url(#brass)" stroke="#5c3f10" stroke-width="3"/>
+  <circle cx="1354" cy="570" r="10" fill="#2a1a0e"/>
+  <rect x="1340" y="524" width="28" height="28" rx="3" fill="#231912"/>
+
+  <!-- Walnut workbench -->
+  <rect y="540" width="1305" height="360" fill="url(#wood)"/>
+  <rect y="534" width="1305" height="14" fill="#7c5232"/>
+  <line x1="0" y1="620" x2="1305" y2="620" stroke="#2e1b0e" stroke-width="2" opacity="0.45"/>
+  <line x1="0" y1="760" x2="1305" y2="760" stroke="#2e1b0e" stroke-width="2" opacity="0.45"/>
+
+  <!-- Brass toolbox on left of bench (x 115-395, y 595-775) -->
+  <rect x="115" y="618" width="280" height="150" rx="10" fill="#1e1209" opacity="0.4" transform="translate(4,8)"/>
+  <rect x="115" y="618" width="280" height="150" rx="10" fill="#7a4c28" stroke="#3b2211" stroke-width="4"/>
+  <rect x="115" y="618" width="280" height="44" rx="8" fill="#8f5b31" stroke="#3b2211" stroke-width="3"/>
+  <rect x="225" y="650" width="60" height="26" rx="4" fill="url(#brass)" stroke="#5c3f10" stroke-width="2"/>
+  <rect x="200" y="592" width="110" height="28" rx="8" fill="none" stroke="url(#brass)" stroke-width="7"/>
+
+  
+  <!-- Open velvet tray showing heirlooms -->
+  <rect x="492" y="575" width="440" height="175" rx="12" fill="#2a1a10" stroke="url(#brass)" stroke-width="5"/>
+  <rect x="510" y="592" width="404" height="142" rx="8" fill="url(#velvet)"/>
+  <path d="M 498 578 L 535 505 L 915 505 L 928 578 Z" fill="#184738" stroke="url(#brass)" stroke-width="4"/>
+  <circle cx="595" cy="656" r="30" fill="url(#brass)" stroke="#6d4b16" stroke-width="2"/>
+  <circle cx="595" cy="656" r="23" fill="#f7efd9"/>
+  <circle cx="685" cy="656" r="28" fill="#c9ccd1" stroke="#686d75" stroke-width="2"/>
+  <circle cx="685" cy="656" r="21" fill="#f7efd9"/>
+  <rect x="752" y="616" width="126" height="84" rx="4" fill="url(#paper)" stroke="#bfa67a" stroke-width="2"/>
+  <line x1="752" y1="658" x2="878" y2="658" stroke="#a63c2c" stroke-width="4"/>
+  <line x1="815" y1="616" x2="815" y2="700" stroke="#a63c2c" stroke-width="4"/>
+  <circle cx="815" cy="658" r="10" fill="#a63c2c"/>
+  <ellipse cx="712" cy="635" rx="160" ry="70" fill="#ffdf8e" opacity="0.20"/>
+
+
+  <!-- Ceramic tea mug (right side of bench) -->
+  <ellipse cx="1095" cy="705" rx="52" ry="18" fill="#3a2315" opacity="0.45"/>
+  <path d="M 1135 628 Q 1175 628 1175 660 Q 1175 692 1135 692" fill="none" stroke="#e9e0cc" stroke-width="11"/>
+  <rect x="1055" y="608" width="84" height="96" rx="12" fill="#e9e0cc" stroke="#c3b497" stroke-width="2"/>
+  <ellipse cx="1097" cy="608" rx="42" ry="11" fill="#734625" stroke="#c3b497" stroke-width="2"/>
+
+  <!-- Warm brass desk lamp -->
+  <ellipse cx="725" cy="560" rx="460" ry="330" fill="url(#lampGlow)"/>
+  <rect x="520" y="510" width="85" height="20" rx="6" fill="url(#brass)"/>
+  <path d="M 562 510 L 580 390 L 675 370" fill="none" stroke="url(#brass)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 628 386 Q 685 335 742 386 Z" fill="#1c4d3f" stroke="url(#brass)" stroke-width="4"/>
+  <ellipse cx="685" cy="390" rx="52" ry="10" fill="#ffebae"/>
+
+</svg>
