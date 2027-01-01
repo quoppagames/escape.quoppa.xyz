@@ -31,6 +31,9 @@ Images (3D renders):
   assets/images/item-grated.webp
   assets/images/item-chutney.webp
 
+Sound (synthesized with Node.js, CC0):
+  assets/audio/morning.wav
+
 Third-party, CC0, used inside the 3D renders:
 
   Poly Haven, https://polyhaven.com
