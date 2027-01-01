@@ -937,7 +937,7 @@
      "text": "The bank gives way at the culvert. A bell starts. Who is ringing it?",
      "image": "assets/images/map-board.webp",
      "focus": {
-      "x": 20,
+      "x": 23,
       "y": 30,
       "zoom": 2.2
      },
@@ -963,9 +963,9 @@
      "text": "Crane and young Ewan wade out to the sluice house. How do they leave it?",
      "image": "assets/images/rub-back.webp",
      "focus": {
-      "x": 50,
-      "y": 60,
-      "zoom": 1.6
+      "x": 50.6,
+      "y": 64,
+      "zoom": 2.4
      },
      "choices": [
       {
@@ -990,7 +990,7 @@
      "image": "assets/images/map-board.webp",
      "focus": {
       "x": 66,
-      "y": 80,
+      "y": 75,
       "zoom": 2
      },
      "choices": [
@@ -1035,9 +1035,9 @@
      "text": "The village says the keeper deserted his post. Who could have said otherwise, and did not?",
      "image": "assets/images/rub-back.webp",
      "focus": {
-      "x": 47,
-      "y": 56,
-      "zoom": 2.6
+      "x": 50.6,
+      "y": 64,
+      "zoom": 2.5
      },
      "choices": [
       {

@@ -5,6 +5,9 @@ text, wrote the script that draws every picture as vector shapes and saves it as
 synthesised the two sounds with FFmpeg. No image or audio generation model was used, and no
 third-party pictures, photographs or recordings.
 
+The lettering in the pictures is set in Cinzel and EB Garamond, the typefaces the studio itself
+ships, both under the SIL Open Font License.
+
 Wenlow, the river Ame and everybody in the story are invented.
 
 My own work, released under CC0:
