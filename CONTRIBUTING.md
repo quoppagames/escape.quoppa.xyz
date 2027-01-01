@@ -94,6 +94,14 @@ Time means a new player who hasn't seen the answers. The maintainer sets the lev
 
 The level is about how much there is to build. The easy, medium or hard on the cartridge is about how tricky the puzzles are, so a Beginner room can still be a hard one.
 
+**Changes to the studio** use the same three levels:
+
+- **Beginner:** one small fix, a missing test, or clearer instructions.
+- **Intermediate:** several related fixes, or one complete feature with its tests.
+- **Advanced:** a large feature that works in the player, the editor and the AI prompt, with tests for each.
+
+Each merged pull request counts once, at one level. Please don't split one change into pieces to get more points. The maintainer sets the level during review.
+
 ### Art and sound
 
 Only submit files that are one of these:
