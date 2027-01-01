@@ -7738,12 +7738,8 @@
           "label": "Wedding trays",
           "polygon": [
             {
-              "x": 42.09,
-              "y": 76.36
-            },
-            {
-              "x": 43.35,
-              "y": 73.64
+              "x": 49.6,
+              "y": 70.2
             },
             {
               "x": 51.71,
@@ -7776,6 +7772,14 @@
             {
               "x": 42.12,
               "y": 85.76
+            },
+            {
+              "x": 42.1,
+              "y": 80.6
+            },
+            {
+              "x": 49.6,
+              "y": 80.6
             }
           ],
           "cursor": "inspect",
@@ -15135,7 +15139,7 @@
         }
       ],
       "nudgeText": "One clock in the hall depends on electricity. You carry one that does not.",
-      "explicitSolutionText": "In the great hall, click the pocket watch at the bottom of the screen to hold it, then click the wall clock. The answer is 4. Press Enter."
+      "explicitSolutionText": "In the great hall, hold the pocket watch and select the wall clock. If this hint covers the clock on a small screen, close it first. Enter 4 and press Enter."
     },
     {
       "id": "hint-foot",

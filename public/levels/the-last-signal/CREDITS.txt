@@ -1,0 +1,38 @@
+The Last Signal, by Arjun Verma (GitHub: Arjun2066)
+
+All scenes, item icons, audio, and story assets in this folder are original works created for this project and released under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Made with AI & procedural tools:
+- Gemini (image generation for the six 16:9 scene backdrops)
+- Original SVG artwork (item icons, reactive overlays, and the route board)
+- Python + FFmpeg (synthesized calm background music, mechanical SFX, and victory train/musical resolution)
+
+Images:
+  assets/images/cover.jpg
+  assets/images/signal-box.jpg
+  assets/images/signal-box-clear.svg
+  assets/images/signal-box-fg.svg
+  assets/images/operator-desk.jpg
+  assets/images/desk-handle-base.svg
+  assets/images/railway-map.jpg
+  assets/images/route-board.svg
+  assets/images/relay-cabinet.jpg
+  assets/images/maintenance-slip.svg
+  assets/images/cabinet-pin.svg
+  assets/images/control-panel.jpg
+  assets/images/control-panel-pulled.svg
+  assets/images/exit-door.jpg
+  assets/images/exit-door-open.svg
+  assets/images/items/brass-handle-base.svg
+  assets/images/items/steel-locking-pin.svg
+  assets/images/items/signal-handle.svg
+
+Audio:
+  assets/audio/calm-music.mp3
+  assets/audio/paper-rustle.mp3
+  assets/audio/brass-pickup.mp3
+  assets/audio/steel-pin.mp3
+  assets/audio/combine-latch.mp3
+  assets/audio/lever-throw.mp3
+  assets/audio/train-victory.mp3

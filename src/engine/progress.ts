@@ -23,7 +23,8 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
   const flags = Object.fromEntries(Object.entries(obj(p.flags)).filter(([, v]) => ['boolean', 'number', 'string'].includes(typeof v))) as PlayState['flags'];
   const found = Object.entries(obj(p.found)).flatMap(([id, ids]) => {
     const z = puzzles.get(id);
-    return z?.type === 'clutter' ? [[id, list(ids).filter((t) => z.targets.some((x) => x.id === t))] as const] : [];
+    const parts = z?.type === 'clutter' ? z.targets : z?.type === 'rub' ? z.spots : z?.type === 'tell' ? z.steps : null;
+    return parts ? [[id, list(ids).filter((t) => parts.some((x) => x.id === t))] as const] : [];
   });
   const placed = Object.entries(obj(p.placed)).flatMap(([id, board]) => {
     const z = puzzles.get(id);
@@ -31,6 +32,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
   });
   const viewId = level.views.some((v) => v.id === p.viewId) ? p.viewId : level.startView;
   const journal = list(p.journal).filter((id) => level.journal.clues.some((c) => c.id === id));
+  const hintIds = new Set(level.hints.map((hint) => hint.id));
   return {
     play: {
       viewId, visited: [...new Set([level.startView, ...list(p.visited).filter((id) => level.views.some((v) => v.id === id)), viewId])],
@@ -41,7 +43,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
       placed: Object.fromEntries(placed) as PlayState['placed'], chapter: level.chapters.some((c) => c.id === p.chapter) ? (p.chapter as string) : null,
     },
     elapsed: typeof saved.elapsed === 'number' && saved.elapsed >= 0 ? saved.elapsed : 0,
-    hintsUsed: Object.fromEntries(Object.entries(obj(saved.hintsUsed)).filter(([, v]) => v === 1 || v === 2)) as Progress['hintsUsed'],
+    hintsUsed: Object.fromEntries(Object.entries(obj(saved.hintsUsed)).filter(([id, v]) => hintIds.has(id) && (v === 1 || v === 2))) as Progress['hintsUsed'],
     unread: list(saved.unread).filter((id) => journal.includes(id)),
   };
 }

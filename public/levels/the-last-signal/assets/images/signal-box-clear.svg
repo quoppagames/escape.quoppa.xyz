@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="signalGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a8ffbe" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#2ecc71" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#146b38" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Green clear signal lamp glowing outside the storm window -->
+  <circle cx="520" cy="470" r="85" fill="url(#signalGreen)"/>
+  <circle cx="520" cy="470" r="12" fill="#d4ffe0"/>
+  <!-- Subtle green indicator glow above the lever frame -->
+  <circle cx="1235" cy="545" r="42" fill="url(#signalGreen)"/>
+</svg>

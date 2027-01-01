@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
@@ -23,7 +24,7 @@ export async function playthrough({ page, shot, expect }) {
   expect((await page.getByTestId('victory').locator('xpath=..').textContent()).includes('3 of 3'), 'all three puzzles counted');
   const [card] = await Promise.all([page.waitForEvent('download'), page.getByText('Save card').click()]);
   expect(card.suggestedFilename() === 'clockmakers-study-scorecard.png', 'scorecard downloads');
-  await card.saveAs(new URL('./shots/scorecard.png', import.meta.url).pathname);
+  await card.saveAs(path.join(path.dirname(fileURLToPath(import.meta.url)), 'shots', 'scorecard.png'));
   await page.getByText('Play again').click();
   await page.getByText('Things you pick up are kept here').waitFor();
 }
@@ -406,7 +407,7 @@ export async function waterAndLight({ page, shot, expect }) {
   const view = (id, name, hotspots) => ({ id, name, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: `assets/images/${id}.svg` }], hotspots });
   const room = {
     schemaVersion: 1, id: 'water', title: 'Water and light', startView: 'hall',
-    victory: { title: 'Out', endings: [{ id: 'kept', when: [is('kept')], title: 'You kept the lamp' }] },
+    victory: { title: 'Out', endings: [{ id: 'kept', when: [is('kept')], title: 'You kept the lamp' }], report: { title: 'The whole story', pages: [{ id: 'one', heading: 'The water', text: 'Somebody shut the wheels.' }, { id: 'no', heading: 'Never', when: [is('never')], text: 'Not this time.' }, { id: 'two', heading: 'The lamp', when: [is('kept')], text: 'And you kept it.' }] } },
     map: { title: 'The plan', rooms: [{ id: 'a', name: 'Hall', polygon: box(20), viewIds: ['hall'] }, { id: 'b', name: 'Cellar', polygon: box(60), viewIds: ['cellar'], secret: true }] },
     puzzles: [
       { id: 'water', type: 'sluice', title: 'The wheels', start: 5, max: 5, goal: 4, gates: [{ id: 'out', label: 'Out', change: -3 }, { id: 'in', label: 'In', change: 2 }], onSolve: [set('dry')] },
@@ -430,6 +431,54 @@ export async function waterAndLight({ page, shot, expect }) {
   const light = page.getByTestId('mirrors-puzzle'); await light.waitFor(); await page.locator('[data-mirror="one"]').click(); await shot('light', 500); await page.locator('[data-mirror="two"]').click();
   await light.waitFor({ state: 'detached' }); expect((await name('b')) === 'Cellar', 'a secret room has its name once you have been in it');
   await hot(page, 'mirror'); await page.getByText('You kept the lamp').first().waitFor(); await shot('ending', 900);
+  // The whole story waits behind a button, and only tells what happened this time.
+  expect((await page.getByTestId('report').count()) === 0, 'nobody is made to read the story');
+  await page.getByText('The whole story').click(); const report = page.getByTestId('report'); await report.getByText('Somebody shut the wheels.').waitFor(); await shot('report', 700);
+  await report.getByText('1 of 2').waitFor(); await report.getByRole('button', { name: 'Next page' }).click(); await report.getByText('And you kept it.').waitFor();
+  await report.getByRole('button', { name: 'Close the file' }).click(); await page.getByTestId('victory').waitFor();
+  await page.getByText('The whole story').click(); await report.waitFor(); await page.keyboard.press('Escape'); await page.getByTestId('victory').waitFor();
+}
+/** The four puzzles played with the hands, the sign on a way out, and somebody who is suddenly there. */
+export async function handsOn({ page, shot, expect }) {
+  const box = (x, y = 40) => [{ x, y }, { x: x + 12, y }, { x: x + 12, y: y + 18 }, { x, y: y + 18 }], set = (flag) => ({ type: 'setFlag', flag, value: true }), is = (flag) => ({ type: 'flagEquals', flag, value: true });
+  const art = 'assets/images/hall.svg', open = (id, x, y) => ({ id: `go-${id}`, label: id, polygon: box(x, y), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: id }] }] });
+  const room = {
+    schemaVersion: 1, id: 'hands', title: 'By hand', startView: 'hall', journal: { look: 'casefile', story: [{ id: 'one', text: 'Somebody was here.' }, { id: 'two', when: [is('told')], text: 'It was the cook.' }], clues: [{ id: 'c', title: 'Mud', text: 'On the floor.' }] },
+    tasks: [{ id: 'all', text: 'Do all four.', viewIds: ['hall'], done: [is('turned'), is('rubbed'), is('tuned'), is('told')] }, { id: 'leave', text: 'Go through the arch.', viewIds: ['yard'], when: [is('told')], done: [is('out')] }],
+    puzzles: [
+      { id: 'turn', type: 'turn', title: 'Turned', image: art, cols: 2, rows: 2, crop: { x: 20, y: 5, w: 40 }, onSolve: [set('turned')] },
+      { id: 'rub', type: 'rub', title: 'Rubbed', image: art, under: art, spots: [{ id: 'a', x: 30, y: 40, rx: 7, ry: 9, text: 'Gone.' }], onSolve: [set('rubbed'), { type: 'dread', seconds: 2 }] },
+      { id: 'tune', type: 'tune', title: 'Tuned', knobs: [{ id: 'k', label: 'Speed', start: 10, answer: 60 }], lines: ['Hello'], onSolve: [set('tuned')] },
+      { id: 'tell', type: 'tell', title: 'Told', steps: [{ id: 's1', text: 'Who?', choices: [{ text: 'Nobody', reply: 'There is mud.' }, { text: 'The cook', right: true }] }, { id: 's2', text: 'Why?', choices: [{ text: 'Hunger', right: true, reply: 'Yes.' }, { text: 'Spite' }] }], onSolve: [set('told'), { type: 'addClue', clueId: 'c' }] },
+      { id: 'word', type: 'keypad', mode: 'alphanumeric', finish: 'voice', title: 'Say it', solution: 'MOON', onSolve: [set('said')] },
+    ],
+    views: [{ id: 'hall', name: 'Hall', nav: { right: 'yard' }, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots: [open('turn', 25), open('rub', 42), open('tune', 59), open('tell', 42, 66)] },
+      { id: 'yard', name: 'Yard', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/yard.svg' }], hotspots: [{ id: 'arch', label: 'Arch', signpost: 'Way out', polygon: box(43), rules: [{ id: 'r', when: [is('said')], then: [{ type: 'winGame' }] }, { id: 'q', then: [{ type: 'openPuzzle', puzzleId: 'word' }] }] }] }],
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'By hand', exact: true }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
+  const gone = (id) => page.getByTestId(id).waitFor({ state: 'detached', timeout: 9000 });
+  await hot(page, 'go-turn'); await page.getByTestId('turn-puzzle').waitFor(); await shot('turn', 600);
+  expect(await page.locator('[data-piece="0"] img').evaluate((i) => i.naturalWidth > 0), 'there is a picture to turn, even in a room without art of its own');
+  for (let i = 0; i < 4; i++) { const q = page.locator(`[data-piece="${i}"]`); for (let n = 0; n < 4 && (await q.getAttribute('data-right')) === 'false'; n++) await q.click(); expect((await q.getAttribute('data-right')) === 'true', 'every piece comes right'); }
+  await gone('turn-puzzle');
+  await hot(page, 'go-rub'); const rub = page.locator('[data-testid="rub-puzzle"] canvas'); await rub.waitFor(); await page.waitForTimeout(700); await settle(page, '[data-testid="rub-puzzle"]');
+  const b = await rub.boundingBox(), at = (x, y) => page.mouse.move(b.x + (b.width * x) / 100, b.y + (b.height * y) / 100, { steps: 6 });
+  await at(70, 70); await page.mouse.down(); await at(80, 80); expect((await page.getByTestId('rub-puzzle').innerText()).includes('0 of 1'), 'rubbing somewhere else does nothing');
+  await page.mouse.up(); await at(22, 30); await page.mouse.down(); for (let y = 30; y <= 50 && !(await page.getByText('Gone.').count()); y += 5) { await at(38, y); await at(22, y + 2); } await page.mouse.up();
+  await page.getByText('Gone.').waitFor(); await shot('rub', 300); await gone('rub-puzzle');
+  await page.getByTestId('dread').waitFor(); await gone('dread');
+  await hot(page, 'go-tune'); await page.getByTestId('tune-puzzle').waitFor(); await shot('tune', 500);
+  const knob = page.locator('[data-knob="k"]'); await knob.focus(); for (let i = 0; i < 47; i++) await page.keyboard.press('ArrowRight');
+  await page.getByText('Hello').waitFor(); await gone('tune-puzzle');
+  await hot(page, 'go-tell'); await page.locator('[data-choice="0"]').click(); await page.getByText('There is mud.').waitFor(); expect(!(await page.getByTestId('tell-next').count()), 'a wrong answer goes nowhere');
+  await page.locator('[data-choice="1"]').click(); await shot('tell', 600); await page.getByTestId('tell-next').click(); await page.locator('[data-choice="0"]').click(); await page.getByTestId('tell-next').click(); await gone('tell-puzzle');
+  await page.keyboard.press('j'); await page.getByRole('tab', { name: 'So far' }).click(); expect((await page.locator('[data-story]').count()) === 2, 'the story so far has grown'); await shot('story', 500); await page.keyboard.press('Escape'); await gone('journal');
+  expect(await page.getByTestId('nav-right').locator('.signpost').count(), 'the arrow to the next place is lit');
+  await page.getByTestId('nav-right').click(); await page.getByText('Way out').waitFor(); await shot('sign', 900);
+  await hot(page, 'arch'); await page.locator('.plate-voice').waitFor(); expect(!(await page.locator('.plate-voice .screw').count()), 'a word said aloud has no lock'); await page.keyboard.type('moon'); await shot('voice', 500); await page.keyboard.press('Enter'); await page.locator('.plate-voice').waitFor({ state: 'detached' });
+  await hot(page, 'arch'); await page.getByTestId('victory').waitFor();
 }
 export { clickShape };
 
@@ -496,6 +545,74 @@ export async function phone({ page, shot, expect }) {
   await page.getByLabel('Close', { exact: true }).tap();
   await page.getByLabel('More').tap(); await page.getByText('Start again').tap(); await page.getByRole('button', { name: 'Start again' }).last().tap(); await page.waitForTimeout(600);
   await solveStudy(page, shot);
+}
+
+/** Required interactions and the timer in The House of Forty Doors. */
+export async function fortyDoors({ page, shot, expect }) {
+  await page.addInitScript(() => {
+    localStorage.setItem('quoppa-progress:/levels/house-of-forty-doors', JSON.stringify({
+      v: 1, elapsed: 60_000,
+      play: {
+        viewId: 'stage', inventory: ['pocket-watch'],
+        flags: {
+          bag_open: true, heard_kasi: true, heard_alam: true, heard_mya: true, heard_somu: true,
+          heard_muth: true, heard_nat: true, seats_done: true, foot_seen: true,
+        },
+      },
+    }));
+  });
+  await page.goto(new URL('/room/house-of-forty-doors/', URL_).href);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  const bride = page.getByRole('button', { name: 'Valli, the bride', exact: true });
+  await bride.click();
+  await page.getByTestId('dialogue').getByText('Valli:', { exact: true }).waitFor();
+  await shot('valli', 400);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await page.getByTestId('dialogue').first().waitFor({ state: 'detached' });
+
+  await hot(page, 'trays');
+  const dialog = page.getByRole('dialog');
+  const targets = dialog.locator('[data-target]');
+  const count = await targets.count();
+  expect(count === 12, 'the trays puzzle starts with twelve targets');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await shot('wedding-trays-keyboard', 400);
+  for (let i = 0; i < count; i++) {
+    const focused = dialog.locator('[data-target]:focus');
+    expect(await focused.count() === 1, 'focus stays on an unfound object');
+    expect(Boolean(await focused.getAttribute('aria-label')), 'the object has an accessible name');
+    await page.keyboard.press(i % 2 === 0 ? 'Enter' : 'Space');
+    await targets.first().waitFor({ state: i === count - 1 ? 'detached' : 'attached' });
+    expect(await targets.count() === count - i - 1, 'keyboard activation collects exactly one object');
+  }
+  await dialog.waitFor({ state: 'detached' });
+
+  await page.getByRole('button', { name: 'Go to Great hall', exact: true }).click();
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  await page.getByRole('button', { name: 'Show me the answer', exact: true }).click();
+  await page.getByTestId('hint').getByText(/select the wall clock/).waitFor();
+  await page.getByRole('button', { name: 'Hold Pocket watch', exact: true }).click();
+  await shot('clock-hint', 400);
+  await hot(page, 'clock');
+  const clock = page.getByRole('dialog', { name: 'The hall clock' });
+  await clock.getByRole('button', { name: '4', exact: true }).click();
+  await clock.getByRole('button', { name: 'Enter', exact: true }).click();
+  await clock.waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Go to Wedding stage', exact: true }).click();
+  await hot(page, 'passage');
+  await page.getByRole('button', { name: 'Go on', exact: true }).click();
+
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  await hot(page, 'fuses');
+  const fuses = page.getByRole('dialog', { name: 'The fuse box' });
+  await fuses.waitFor();
+  await page.getByTestId('hint').waitFor({ state: 'detached' });
+  const timer = await page.getByTestId('timer').textContent();
+  await page.waitForFunction((before) => document.querySelector('[data-testid="timer"]').textContent !== before, timer);
+  expect(await fuses.isVisible(), 'the timer advances while the fuse box stays open');
+  await shot('active-fuse-box', 400);
 }
 
 /** The welcome must be possible to close on a phone held sideways. */
