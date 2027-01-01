@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#263b3a"/><stop offset="1" stop-color="#111f22"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#684b31"/><stop offset="1" stop-color="#241d1b"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#e7b66b" stop-opacity=".65"/><stop offset="1" stop-color="#c8793d" stop-opacity=".08"/></linearGradient>
+  <linearGradient id="iron" x2="1" y2="1"><stop stop-color="#819087"/><stop offset=".5" stop-color="#364544"/><stop offset="1" stop-color="#1d2b2d"/></linearGradient>
+  <pattern id="brick" width="138" height="72" patternUnits="userSpaceOnUse"><path d="M0 71H138M0 0H138M69 0v35M0 36h138M0 36v35M138 36v35" fill="none" stroke="#b18a61" stroke-opacity=".13" stroke-width="3"/></pattern>
+  <pattern id="planks" width="190" height="58" patternUnits="userSpaceOnUse"><path d="M0 1h190M12 4v52M0 57h190" fill="none" stroke="#dbad6f" stroke-opacity=".2" stroke-width="3"/></pattern>
+</defs>
+<rect width="1920" height="1080" fill="url(#wall)"/><rect width="1920" height="735" fill="url(#brick)"/>
+<path d="M0 735 1920 675v405H0Z" fill="url(#floor)"/><path d="M0 735 1920 675v405H0Z" fill="url(#planks)"/>
+<path d="M90 90h1740v62H90zM116 152v568M1804 152v568" fill="#182628" stroke="#9a754e" stroke-width="12"/>
+<path d="M213 148V72h190v648H213zM1520 148V72h190v587h-190z" fill="#14272a" stroke="#876445" stroke-width="18"/>
+<path d="M239 170h139v470H239zM1546 170h139v428h-139z" fill="url(#glass)"/>
+<path d="M309 170v470M239 408h139M1615 170v428M1546 386h139" stroke="#72533d" stroke-width="12"/>
+<path d="M455 186h996v505H455z" fill="#172325" stroke="#8b694b" stroke-width="18"/>
+<path d="M477 208h952v460H477z" fill="#091314"/>
+<path d="M498 229h910v420H498z" fill="#202a27"/>
+<path d="M498 337h910M498 440h910M498 543h910" stroke="#a47a4d" stroke-width="12"/>
+<path d="M534 242v92m70-92v92m80-92v92m73-92v92m86-92v92m92-92v92m86-92v92m78-92v92m-565 111v86m78-86v86m78-86v86m78-86v86m78-86v86m78-86v86m78-86v86m-500 111v90m84-90v90m82-90v90m88-90v90m84-90v90m85-90v90m80-90v90" stroke="#d2a36a" stroke-opacity=".55" stroke-width="7"/>
+<path d="M118 752h286v207H118z" fill="#473323" stroke="#bd8c54" stroke-width="12"/><path d="M146 779h229v150H146z" fill="#87613d" stroke="#241d1a" stroke-width="10"/><path d="M158 794h204v120H158z" fill="#ad7944"/>
+<path d="M146 842h229" stroke="#33251d" stroke-width="13"/><path d="M198 779v150m128-150v150" stroke="#33251d" stroke-width="10"/>
+<path d="M1445 719h330v262h-330z" fill="#4b3526" stroke="#bc8d59" stroke-width="13"/><path d="M1470 743h280v210h-280z" fill="#855b37"/><path d="M1470 846h280m-220-103v210m140-210v210" stroke="#3d2b21" stroke-width="12"/><path d="M1530 814h150v65h-150z" fill="#d7bd86"/><path d="M1550 831h110" stroke="#63553e" stroke-width="5"/>
+<path d="M1475 250h218v285h-218z" fill="#243131" stroke="#bd925e" stroke-width="11"/><path d="M1495 270h178v244h-178z" fill="#6c4b2f" stroke="#38291e" stroke-width="7"/><circle cx="1584" cy="383" r="77" fill="#1d2929" stroke="#d5aa69" stroke-width="12"/><circle cx="1584" cy="383" r="49" fill="#b7894f" stroke="#443020" stroke-width="8"/><circle cx="1584" cy="383" r="10" fill="#34251d"/><path d="M1584 383 1614 348" stroke="#35261b" stroke-width="8" stroke-linecap="round"/><path d="M1584 319v14m64 50h-14m-50 65v-14m-64-51h14" stroke="#f0cf91" stroke-width="7"/>
+<path d="M1150 724h190v18h-190zm22 18v221m145-221v221" fill="#1c2727" stroke="#a17b52" stroke-width="9"/><path d="M1195 726v-82h100v82" fill="#9c6a3d" stroke="#e0b775" stroke-width="8"/><path d="M1245 644v-90" stroke="#d0a45e" stroke-width="9"/><path d="M1205 554h80l-40-42z" fill="#e8b96e"/>
+<path d="M0 1010h1920" stroke="#e0b16d" stroke-opacity=".26" stroke-width="7"/>
+<text x="960" y="120" text-anchor="middle" fill="#e6c58f" font-family="Georgia,serif" font-size="40" letter-spacing="12">SAFFRON WAREHOUSE · RECEIVING BAY</text>
+<rect width="1920" height="1080" fill="#071012" opacity=".12"/>
+</svg>
