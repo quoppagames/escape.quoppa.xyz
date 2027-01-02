@@ -1,0 +1,71 @@
+The Ninth Cup, by Kanneboinashivakumar
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story, the puzzles and
+the hints, and wrote the code that models and lights the 3D rooms, draws the flat pictures
+and makes the sounds. No image generator was used. No existing art, photographs, music,
+recordings, models or textures were used: everything here was made for this room. The town,
+the firm, the estates and the people are all made up.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+If you use this art or sound, please credit Kanneboinashivakumar. This is a friendly request,
+not a condition.
+
+Pictures: 3D renders. Every room, cup, tin and leaf was modelled in code and rendered with
+Blender (Cycles), https://www.blender.org
+  assets/images/cover.webp
+  assets/images/cup-1.webp
+  assets/images/cup-2.webp
+  assets/images/cup-3.webp
+  assets/images/cup-4.webp
+  assets/images/cup-5.webp
+  assets/images/cup-6.webp
+  assets/images/cup-7.webp
+  assets/images/cup-8.webp
+  assets/images/cup-9.webp
+  assets/images/cups-done.webp
+  assets/images/cups-hot.webp
+  assets/images/cups-tins.webp
+  assets/images/cups.webp
+  assets/images/desk.webp
+  assets/images/items/rack.webp
+  assets/images/ninth.webp
+  assets/images/pantry-nothermo.webp
+  assets/images/pantry.webp
+  assets/images/sale.webp
+  assets/images/tasting-done.webp
+  assets/images/tasting.webp
+  assets/images/tinrack.webp
+  assets/images/tins-taken.webp
+  assets/images/tins-thomas.webp
+  assets/images/tins.webp
+
+Pictures: two of our own 3D renders, set side by side as a newspaper photograph and tonight
+  assets/images/pegs.webp
+
+Pictures: drawn as vector shapes in code, and saved as pictures. The lettering uses fonts
+that come with the studio: Cinzel and EB Garamond (SIL Open Font License), and Domestic
+Manners by Dustin Norlander (GPL). No font file is in this folder.
+  assets/images/board.webp
+  assets/images/chart.webp
+  assets/images/cool.webp
+  assets/images/evening.webp
+  assets/images/items/thermometer.webp
+  assets/images/near-board.webp
+  assets/images/near-chart.webp
+  assets/images/near-cool.webp
+  assets/images/near-heat.webp
+  assets/images/people/cherian.webp
+  assets/images/people/furtado.webp
+  assets/images/people/koya.webp
+  assets/images/people/mathen.webp
+  assets/images/people/varkey.webp
+  assets/images/plan.webp
+  assets/images/thermometer.webp
+
+Sound: made from sine waves and noise in code. The music is an original piece.
+  assets/audio/china.mp3
+  assets/audio/music.mp3
+  assets/audio/rain.mp3
+  assets/audio/tin.mp3
