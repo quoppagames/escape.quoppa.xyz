@@ -617,11 +617,27 @@
       },
       {
        "id": "r-open",
-       "when": [],
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "opened",
+         "value": true
+        }
+       ],
        "then": [
         {
          "type": "openPuzzle",
          "puzzleId": "sequence"
+        }
+       ]
+      },
+      {
+       "id": "r-locked",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "First see whether the batter is still in the cupboard."
         }
        ]
       }
