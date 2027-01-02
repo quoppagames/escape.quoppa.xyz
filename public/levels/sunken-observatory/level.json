@@ -42,7 +42,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "482",
-      "prompt": "The keeper's three-step sequence, top to bottom.",
+      "prompt": "Count the three rows on the dry tally slate, from top to bottom.",
       "onSolve": [
         {
           "type": "setFlag",
@@ -60,11 +60,6 @@
       "paper": "aged",
       "showScore": true,
       "wrongText": "The marker and the chart's bearing do not match.",
-      "notes": [
-        "Two parallel wave cuts mark WEST.",
-        "The three-point crown marks NORTH.",
-        "The open ring marks EAST."
-      ],
       "pieces": [
         {
           "id": "twin-wake",
@@ -148,6 +143,14 @@
           "name": "Dome and keeper's desk",
           "depth": "background",
           "src": "assets/images/dome.svg",
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "power_restored", "value": true }
+              ],
+              "src": "assets/images/dome-lit.svg"
+            }
+          ],
           "parallax": 0
         }
       ],
@@ -174,7 +177,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Keeper's log",
-                  "text": "The ninth storm tide flooded the lower gallery. Water reached the copper bus; I cut the dome lights before it could arc and start a fire. The emergency breaker code is 482, written here in top-to-bottom order.\n\nI cut three permanent marks into the star wall before the lamps failed. Two parallel waves mean WEST; the three-point crown means NORTH; the open ring means EAST. Match the chart to those cuts.\n\nAt the telescope, read WEST, NORTH, EAST. Set each ring to the number of stars at that bearing. The buoy above us has a lamp. If the scope catches it, send the signal."
+                  "text": "The ninth storm tide flooded the lower gallery. Water reached the copper bus; I cut the dome lights before it could arc and start a fire. Beside the breaker, a dry slate holds three rows of tally marks. Read them from top to bottom.\n\nI cut three permanent shapes into the star wall before the lamps failed. The marks are still there in the dark; compare their positions with the bearings on the chart.\n\nAt the telescope, read the bearings from left to right and count the stars at each. The buoy above us has a lamp. If the scope catches it, send the signal."
                 }
               ]
             },
@@ -185,7 +188,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Keeper's log",
-                  "text": "Breaker code: 482, written top to bottom. Star-wall marks: twin waves at WEST, three-point crown at NORTH, open ring at EAST. Set the telescope WEST, NORTH, EAST to the star counts."
+                  "text": "The keeper cut the dome lights to protect the flooded copper bus. A three-row tally slate sits beside the emergency breaker. The star wall holds three permanent shapes whose positions match the chart's bearings."
                 }
               ]
             }
@@ -568,8 +571,8 @@
       "id": "hint-breaker",
       "requiredFlagNotSet": "breaker_open",
       "viewIds": ["power-gallery"],
-      "nudgeText": "The keeper wrote the emergency breaker code in the logbook.",
-      "explicitSolutionText": "Enter 482 on the emergency breaker keypad. The logbook gives the code in top-to-bottom order."
+      "nudgeText": "Look for the three-row tally slate beside the emergency breaker.",
+      "explicitSolutionText": "Enter 482 on the emergency breaker keypad. Count the tally slate's rows from top to bottom."
     },
     {
       "id": "hint-fuse",
@@ -588,7 +591,7 @@
         { "type": "flagEquals", "flag": "power_restored", "value": true }
       ],
       "viewIds": ["star-wall"],
-      "nudgeText": "The brass cuts were made before the lamps failed. Match each star marker to the cut named in the log.",
+      "nudgeText": "The brass cuts were made before the lamps failed. Compare the cuts' positions with the bearings on the chart.",
       "explicitSolutionText": "Place Twin wake — two waves at WEST, Three-point crown at NORTH, and Open ring at EAST."
     },
     {
@@ -638,7 +641,7 @@
       {
         "id": "keeper-log",
         "title": "The keeper's last log",
-        "text": "Storm water reached the lower gallery's copper bus. The keeper cut the lights to prevent an electrical fire. Breaker code 482. The twin waves mark WEST, the three-point crown NORTH, and the open ring EAST. At the telescope, set WEST, NORTH, EAST to the number of stars at each bearing."
+        "text": "Storm water reached the lower gallery's copper bus, so the keeper cut the lights to prevent an electrical fire. A tally slate beside the breaker records a three-row sequence. Three carved shapes remain on the star wall and line up with the chart's bearings. At the telescope, read the bearings from left to right and count the stars at each."
       }
     ]
   },

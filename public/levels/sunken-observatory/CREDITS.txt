@@ -4,6 +4,7 @@ Room author: Rudraksh Singroul (GitHub: Rudraksh-wq).
 My own original work, released under CC0:
   level.json
   assets/images/dome.svg
+  assets/images/dome-lit.svg
   assets/images/power-gallery.svg
   assets/images/star-wall-dark.svg
   assets/images/star-wall-lit.svg
@@ -15,5 +16,5 @@ My own original work, released under CC0:
 Audio, released under CC0 1.0 Universal:
   assets/audio/observatory-drone.wav
 
-The original vector artwork was created for this room using Copilot SDK in VS Code. The background drone was synthesized procedurally with Python's standard library; it uses no samples. No third-party art, sound, fonts, or other assets are used. The room's original artwork and audio are released under CC0 1.0 Universal:
+The original vector artwork was created for this room with Copilot SDK in VS Code. OpenAI Codex assisted with room text and logic edits and the powered dome illustration. The background drone was synthesized procedurally with Python's standard library; it uses no samples. No third-party art, sound, fonts, or other assets are used. The room's original artwork and audio are released under CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/

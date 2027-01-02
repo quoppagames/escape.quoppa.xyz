@@ -42,7 +42,7 @@
   <path d="M1188 741l43-53 40 31 50-58 45 42 46-28" fill="none" stroke="#687e7f" stroke-width="5"/>
   <path d="M1185 711l15-15 15 15-15 15zm193-51l15-15 15 15-15 15z" fill="none" stroke="#c1a669" stroke-width="4"/>
   <path d="M0 870h1600" stroke="#0a1116" stroke-width="58"/>
-  <text x="146" y="157" fill="#d8caa5" fill-opacity=".72" font-family="Georgia,serif" font-size="24" letter-spacing="5">PELAGIC OBSERVATORY</text>
+  <text x="800" y="240" fill="#d8caa5" fill-opacity=".72" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="5">PELAGIC OBSERVATORY</text>
   <text x="349" y="837" fill="#ceb886" fill-opacity=".75" font-family="Georgia,serif" font-size="20" letter-spacing="3">KEEPER'S DESK</text>
   <text x="1191" y="802" fill="#d5c7a2" fill-opacity=".64" font-family="Georgia,serif" font-size="18" letter-spacing="4">STAR WALL</text>
   <g fill="#e1cf9f" opacity=".68"><circle cx="279" cy="239" r="3"/><circle cx="447" cy="177" r="2"/><circle cx="1095" cy="202" r="3"/><circle cx="1398" cy="297" r="2"/></g>

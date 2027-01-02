@@ -35,7 +35,7 @@
   <text x="1301" y="402" fill="#fff1c5" font-family="Georgia,serif" font-size="17" letter-spacing="4">CROWN</text>
   <text x="1092" y="672" fill="#f5d88e" font-family="Georgia,serif" font-size="21" letter-spacing="5">ETCHED SIGHT MARKS</text>
   <path d="M211 204q77-49 140 0t140 0m-280 28q77-49 140 0t140 0" fill="none" stroke="#a6c8ba" stroke-opacity=".55" stroke-width="4"/>
-  <text x="212" y="159" fill="#f1deb2" font-family="Georgia,serif" font-size="20" letter-spacing="4">BLACK WATER ABOVE</text>
+  <text x="800" y="235" fill="#f1deb2" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="4">BLACK WATER ABOVE</text>
   <path d="M808 365l-47 242m128-319 128 223" stroke="#edd28b" stroke-opacity=".72" stroke-width="6"/>
   <circle cx="1180" cy="436" r="56" fill="#ffe1a0" opacity=".08"/><circle cx="1313" cy="338" r="45" fill="#ffe1a0" opacity=".08"/>
 </svg>

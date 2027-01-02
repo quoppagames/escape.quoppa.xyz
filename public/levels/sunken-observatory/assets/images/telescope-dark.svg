@@ -31,6 +31,6 @@
   <text x="1301" y="402" fill="#d0bf96" font-family="Georgia,serif" font-size="17" letter-spacing="4">CROWN</text>
   <text x="1092" y="672" fill="#d3c39f" font-family="Georgia,serif" font-size="21" letter-spacing="5">ETCHED SIGHT MARKS</text>
   <path d="M211 204q77-49 140 0t140 0m-280 28q77-49 140 0t140 0" fill="none" stroke="#6f8985" stroke-opacity=".37" stroke-width="4"/>
-  <text x="212" y="159" fill="#c5b58d" font-family="Georgia,serif" font-size="20" letter-spacing="4">BLACK WATER ABOVE</text>
+  <text x="800" y="235" fill="#c5b58d" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="4">BLACK WATER ABOVE</text>
   <path d="M808 365l-47 242m128-319 128 223" stroke="#c4aa71" stroke-opacity=".45" stroke-width="6"/>
 </svg>
