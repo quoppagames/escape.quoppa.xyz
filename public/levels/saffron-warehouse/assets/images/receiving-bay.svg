@@ -24,6 +24,6 @@
 <path d="M1475 250h218v285h-218z" fill="#243131" stroke="#bd925e" stroke-width="11"/><path d="M1495 270h178v244h-178z" fill="#6c4b2f" stroke="#38291e" stroke-width="7"/><circle cx="1584" cy="383" r="77" fill="#1d2929" stroke="#d5aa69" stroke-width="12"/><circle cx="1584" cy="383" r="49" fill="#b7894f" stroke="#443020" stroke-width="8"/><circle cx="1584" cy="383" r="10" fill="#34251d"/><path d="M1584 383 1614 348" stroke="#35261b" stroke-width="8" stroke-linecap="round"/><path d="M1584 319v14m64 50h-14m-50 65v-14m-64-51h14" stroke="#f0cf91" stroke-width="7"/>
 <path d="M1150 724h190v18h-190zm22 18v221m145-221v221" fill="#1c2727" stroke="#a17b52" stroke-width="9"/><path d="M1195 726v-82h100v82" fill="#9c6a3d" stroke="#e0b775" stroke-width="8"/><path d="M1245 644v-90" stroke="#d0a45e" stroke-width="9"/><path d="M1205 554h80l-40-42z" fill="#e8b96e"/>
 <path d="M0 1010h1920" stroke="#e0b16d" stroke-opacity=".26" stroke-width="7"/>
-<text x="960" y="120" text-anchor="middle" fill="#e6c58f" font-family="Georgia,serif" font-size="40" letter-spacing="12">SAFFRON WAREHOUSE · RECEIVING BAY</text>
+<text x="960" y="150" text-anchor="middle" fill="#e6c58f" font-family="Georgia,serif" font-size="40" letter-spacing="12">SAFFRON WAREHOUSE · RECEIVING BAY</text>
 <rect width="1920" height="1080" fill="#071012" opacity=".12"/>
 </svg>

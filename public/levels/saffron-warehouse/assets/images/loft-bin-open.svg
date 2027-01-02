@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<!-- Open loft bin overlay - shows lid swung open -->
+<path d="M821 732h316v232H821z" fill="#493323" stroke="#c39a65" stroke-width="13"/>
+<path d="M845 757h268v174H845z" fill="#1d2422"/>
+<!-- Lid opened to the side -->
+<path d="M780 750h50v180h-50z" fill="#493323" stroke="#c39a65" stroke-width="10" transform="rotate(-25 805 840)"/>
+<!-- Inner compartment visible -->
+<path d="M874 785h208v116H874z" fill="#c7a978"/>
+<path d="M902 807h150v65H902z" fill="#3d2a20" stroke="#34251c" stroke-width="7"/>
+<!-- Revealed false bottom -->
+<path d="M920 830h115v30H920z" fill="#5a402b" stroke="#2a1f18" stroke-width="3"/>
+<text x="977" y="852" text-anchor="middle" fill="#c4a36c" font-family="Georgia,serif" font-size="16">FALSE BOTTOM</text>
+</svg>

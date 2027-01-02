@@ -2,28 +2,31 @@
   "schemaVersion": 1,
   "id": "saffron-warehouse",
   "title": "The Saffron Warehouse",
-  "subtitle": "One crate is empty on paper, and the shutter is down until dawn.",
-  "description": "The night clerk has gone, the loading shutter is jammed, and the handover ledger disagrees with the crates. Reconcile the weights, find the hidden lot slip and raise the old cargo lift before the inspector arrives.",
+  "subtitle": "Two records disagree, and the shutter is down until dawn.",
+  "description": "The night clerk has gone, the loading shutter is jammed, and two ledgers tell different stories. Work out which record is true, find the hidden lot slip and raise the old cargo lift before the inspector arrives.",
   "author": "Arunhere1907",
   "difficulty": "medium",
   "estimatedMinutes": 20,
   "cover": "assets/images/cover.svg",
   "startView": "receiving-bay",
-  "intro": "At quarter to dawn, you arrive at the Saffron Warehouse to take the incoming tally. The street shutter is down, its guide swollen tight. The only way out is the loading bay, but the old cargo lift has stopped halfway up.\n\nNila, the night clerk, is gone. Her ledger says the smallest crate weighs four kilos. The tag on the crate says twelve. Somewhere in the warehouse, somebody has counted the crate twice.\n\nThe inspector will be here at first light. You have one night to find out what the numbers mean, get the lift moving, and leave the handover true.",
+  "intro": "At quarter to dawn, you arrive at the Saffron Warehouse to take the incoming tally. The street shutter is down, its guide swollen tight. The only way out is the loading bay, but the old cargo lift has stopped halfway up.\n\nNila, the night clerk, is gone. Her handwritten ledger sits on the desk beside the official warehouse book. The two records disagree. Somewhere in these walls, somebody has been counting containers as cargo.\n\nThe inspector will be here at first light. You have one night to find out which record tells the truth, get the lift moving, and leave the handover clean.",
   "flags": {
     "ledger_read": false,
+    "warehouse_book_read": false,
     "weights_sorted": false,
     "bin_open": false,
     "slip_found": false,
     "dispatch_checked": false,
+    "chain_cabinet_open": false,
     "chain_ready": false,
+    "safe_open": false,
     "handover_verified": false,
     "lift_running": false
   },
   "items": [
     {
       "id": "keeper-key",
-      "name": "Keeper’s key",
+      "name": "Keeper's key",
       "description": "A long brass key from the weighing rack. The tag reads LOFT BIN.",
       "lore": "Nila has scratched a small mark into the bow: a line with four dots below it.",
       "icon": "assets/images/items/keeper-key.svg"
@@ -32,13 +35,13 @@
       "id": "lot-slip",
       "name": "Lot slip",
       "description": "A damp copy of the final handover tally, folded into the false bottom of a crate.",
-      "lore": "The first and last net weights open the desk safe. The chain drum takes the net weights from lightest to heaviest. Return the lightest lot to market, keep the sack in the warehouse, and send the crate to the growers.",
+      "lore": "Use Nila's TRUE net weights. The first and last TRUE net weights open the desk safe. The chain drum takes all three TRUE net weights from lightest to heaviest. Return the lightest lot to market, keep the sack in the warehouse, and send the crate to the growers.",
       "icon": "assets/images/items/lot-slip.svg"
     },
     {
       "id": "lift-crank",
       "name": "Cargo-lift crank",
-      "description": "A heavy iron handwheel with a square socket. It fits the lift’s exposed axle.",
+      "description": "A heavy iron handwheel with a square socket. It fits the lift's exposed axle.",
       "lore": "The wood grip is polished by years of hands turning it. The axle is marked with a tiny upward arrow.",
       "icon": "assets/images/items/lift-crank.svg"
     }
@@ -46,14 +49,30 @@
   "combinations": [],
   "puzzles": [
     {
+      "id": "warehouse-book",
+      "type": "note",
+      "title": "Official warehouse book",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Recorded tare weights",
+          "body": "PEPPER TIN: Container tare 02 kg\nGINGER SACK: Container tare 04 kg\nSAFFRON CRATE: Container tare 08 kg\n\nGross weight as marked on each container. Net weight is gross minus tare.\n\nThese tare values have been used for all warehouse inventory calculations since the weighing room was built. They are recorded in every dispatch log and invoice."
+        }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "warehouse_book_read", "value": true },
+        { "type": "addClue", "clueId": "warehouse-book-tares", "quiet": true }
+      ]
+    },
+    {
       "id": "night-ledger",
       "type": "note",
-      "title": "Nila’s night ledger",
+      "title": "Nila's night ledger",
       "style": "parchment",
       "pages": [
         {
           "heading": "Before the tally",
-          "body": "If the shutter sticks, use the cargo lift. The crank is in the chain cabinet.\n\nI have not gone home. I am taking the clean copy to the growers before the inspector arrives. The warehouse book has been counting the packing crates as spice. The net weights are the gross weight minus the tare written under each rack.\n\nTin: tare 04 kg. Sack: tare 02 kg. Crate: tare 06 kg.\n\nThe desk safe uses the lightest and heaviest net weights, in that order, without a space. Keep the first tally. It is the only one that tells the truth."
+          "body": "If the shutter sticks, use the cargo lift. The crank is in the chain cabinet.\n\nI have not gone home. I am taking the clean copy to the growers before the inspector arrives. The warehouse book has been counting the packing containers as cargo. The net weights must use the ACTUAL tare of each container, not what the book says.\n\nPepper tin: ACTUAL tare 04 kg. Ginger sack: ACTUAL tare 02 kg. Saffron crate: ACTUAL tare 06 kg.\n\nThe desk safe uses the lightest and heaviest TRUE net weights, in that order, without a space. The chain drum takes all three TRUE net weights from lightest to heaviest. Keep the first tally. It is the only one that tells the truth."
         }
       ],
       "onSolve": [
@@ -65,25 +84,25 @@
       "id": "net-weights",
       "type": "place",
       "title": "Net weight rack",
-      "prompt": "Subtract each tare from its gross weight. Put the three lots in order from lightest to heaviest.",
+      "prompt": "Subtract the TRUE tare from each gross weight. Place the three lots in order from lightest to heaviest.",
       "image": "assets/images/scale-board.svg",
       "showScore": true,
-      "wrongText": "The totals do not agree with Nila’s tare notes.",
+      "wrongText": "These totals do not match Nila's actual tare weights.",
       "pieces": [
         { "id": "pepper-tin", "label": "Pepper tin · gross 08 kg" },
         { "id": "ginger-sack", "label": "Ginger sack · gross 10 kg" },
         { "id": "saffron-crate", "label": "Saffron crate · gross 18 kg" }
       ],
       "places": [
-        { "id": "lightest", "label": "Lightest · 04 kg net", "x": 16.7, "y": 56, "answer": "pepper-tin" },
-        { "id": "middle", "label": "Middle · 08 kg net", "x": 50, "y": 56, "answer": "ginger-sack" },
-        { "id": "heaviest", "label": "Heaviest · 12 kg net", "x": 83.3, "y": 56, "answer": "saffron-crate" }
+        { "id": "lightest", "label": "Lightest", "x": 16.7, "y": 56, "answer": "pepper-tin" },
+        { "id": "middle", "label": "Middle", "x": 50, "y": 56, "answer": "ginger-sack" },
+        { "id": "heaviest", "label": "Heaviest", "x": 83.3, "y": 56, "answer": "saffron-crate" }
       ],
       "onSolve": [
         { "type": "setFlag", "flag": "weights_sorted", "value": true },
         { "type": "giveItem", "itemId": "keeper-key" },
         { "type": "addClue", "clueId": "net-order", "quiet": true },
-        { "type": "showDialogue", "text": "The net weights fall into place: four, eight, twelve. The rack gives up a long brass key." }
+        { "type": "showDialogue", "text": "Using Nila's actual tares: tin 04 kg net, sack 08 kg net, crate 12 kg net. The rack gives up a long brass key." }
       ]
     },
     {
@@ -101,34 +120,35 @@
         { "type": "setFlag", "flag": "slip_found", "value": true },
         { "type": "giveItem", "itemId": "lot-slip" },
         { "type": "addClue", "clueId": "false-bottom", "quiet": true },
-        { "type": "showDialogue", "text": "The old seal is intact. The replacement tag was written after the crate was weighed." }
+        { "type": "showDialogue", "text": "The old seal is intact. The replacement tag was written after the crate was weighed. Nila's slip confirms: use the TRUE net weights." }
       ]
     },
     {
       "id": "chain-drum",
       "type": "dial",
       "title": "Cargo-lift chain drum",
-      "prompt": "Set the chain drum to the three net weights, lightest first.",
-      "rings": [["04", "08", "12"], ["04", "08", "12"], ["04", "08", "12"]],
+      "prompt": "Set the chain drum to the three TRUE net weights, lightest first.",
+      "rings": [["02", "04", "06", "08", "10", "12"], ["02", "04", "06", "08", "10", "12"], ["02", "04", "06", "08", "10", "12"]],
       "solution": ["04", "08", "12"],
       "onSolve": [
+        { "type": "setFlag", "flag": "chain_cabinet_open", "value": true },
         { "type": "setFlag", "flag": "chain_ready", "value": true },
         { "type": "giveItem", "itemId": "lift-crank" },
-        { "type": "showDialogue", "text": "The drum turns once and frees its handwheel. The lift chain is ready to take the load." }
+        { "type": "showDialogue", "text": "The drum clicks into place: 04, 08, 12. The mechanism releases its handwheel. The lift chain is ready to take the load." }
       ]
     },
     {
       "id": "dispatch-route",
       "type": "place",
       "title": "Morning dispatch board",
-      "prompt": "Route each lot according to Nila’s slip: return the lightest, keep the middle lot, and send the heaviest to the growers.",
+      "prompt": "Route each lot by its TRUE net weight: return the lightest, keep the middle lot, and send the heaviest to the growers.",
       "image": "assets/images/dispatch-board.svg",
       "showScore": true,
-      "wrongText": "The growers’ copy and the warehouse tally still disagree.",
+      "wrongText": "The growers' copy and the warehouse tally still disagree.",
       "pieces": [
-        { "id": "pepper-tin", "label": "Pepper tin · 04 kg" },
-        { "id": "ginger-sack", "label": "Ginger sack · 08 kg" },
-        { "id": "saffron-crate", "label": "Saffron crate · 12 kg" }
+        { "id": "pepper-tin", "label": "Pepper tin" },
+        { "id": "ginger-sack", "label": "Ginger sack" },
+        { "id": "saffron-crate", "label": "Saffron crate" }
       ],
       "places": [
         { "id": "market", "label": "Return to market", "x": 18.4, "y": 67, "answer": "pepper-tin" },
@@ -138,7 +158,7 @@
       "onSolve": [
         { "type": "setFlag", "flag": "dispatch_checked", "value": true },
         { "type": "addClue", "clueId": "dispatch-route", "quiet": true },
-        { "type": "showDialogue", "text": "The three lots are routed by their true net weights. Nila’s copy will reach the growers before the duplicate tally can be sold." }
+        { "type": "showDialogue", "text": "The three lots are routed by their true net weights: 04 kg to market, 08 kg stays, 12 kg to the growers. Nila's copy will arrive first." }
       ]
     },
     {
@@ -148,11 +168,12 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "0412",
-      "prompt": "Use the lightest and heaviest net weights, in that order, with no space.",
+      "prompt": "Use the lightest and heaviest TRUE net weights, in that order, with no space.",
       "onSolve": [
+        { "type": "setFlag", "flag": "safe_open", "value": true },
         { "type": "setFlag", "flag": "handover_verified", "value": true },
         { "type": "addClue", "clueId": "true-handover", "quiet": true },
-        { "type": "showDialogue", "text": "The safe opens. Beneath the duplicate tally is Nila’s note: she left with the growers’ copy so the missing harvest would not be sold twice." }
+        { "type": "showDialogue", "text": "The safe opens: 04, then 12. Inside, beneath the duplicate tally, is Nila's final note. She left with the growers' copy so the missing harvest would not be sold twice." }
       ]
     }
   ],
@@ -163,6 +184,7 @@
       "nav": { "left": "clerk-office", "right": "weighing-room" },
       "layers": [
         { "id": "bay", "name": "The locked receiving bay", "depth": "background", "src": "assets/images/receiving-bay.svg", "parallax": 5 },
+        { "id": "chain-cabinet-open", "name": "Chain cabinet open", "depth": "midground", "src": "assets/images/chain-cabinet-open.svg", "parallax": 5, "visible": false, "states": [{ "when": [{ "type": "flagEquals", "flag": "chain_cabinet_open", "value": true }], "visible": true }] },
         { "id": "raised-lift", "name": "The lift has risen", "depth": "midground", "src": "assets/images/raised-lift-overlay.svg", "parallax": 5, "visible": false, "states": [{ "when": [{ "type": "flagEquals", "flag": "lift_running", "value": true }], "visible": true }] }
       ],
       "hotspots": [
@@ -201,6 +223,13 @@
       "layers": [{ "id": "scale-room", "name": "Rack and balance", "depth": "background", "src": "assets/images/weighing-room.svg", "parallax": 5 }],
       "hotspots": [
         {
+          "id": "warehouse-book",
+          "label": "Official warehouse book",
+          "cursor": "inspect",
+          "polygon": [{ "x": 72, "y": 20 }, { "x": 92, "y": 20 }, { "x": 92, "y": 48 }, { "x": 72, "y": 48 }],
+          "rules": [{ "id": "read-warehouse-book", "then": [{ "type": "openPuzzle", "puzzleId": "warehouse-book" }] }]
+        },
+        {
           "id": "net-rack",
           "label": "Net-weight rack",
           "cursor": "gear",
@@ -214,16 +243,19 @@
       "id": "storage-loft",
       "name": "Storage loft",
       "nav": { "left": "weighing-room", "right": "clerk-office" },
-      "layers": [{ "id": "loft", "name": "Stacked spice crates", "depth": "background", "src": "assets/images/storage-loft.svg", "parallax": 5 }],
+      "layers": [
+        { "id": "loft", "name": "Stacked spice crates", "depth": "background", "src": "assets/images/storage-loft.svg", "parallax": 5 },
+        { "id": "loft-bin-open", "name": "Loft bin opened", "depth": "midground", "src": "assets/images/loft-bin-open.svg", "parallax": 5, "visible": false, "states": [{ "when": [{ "type": "flagEquals", "flag": "bin_open", "value": true }], "visible": true }] }
+      ],
       "hotspots": [
         {
           "id": "loft-bin-lock",
           "label": "Brass lock on the loft bin",
           "cursor": "gear",
           "polygon": [{ "x": 42, "y": 54 }, { "x": 60, "y": 54 }, { "x": 60, "y": 72 }, { "x": 42, "y": 72 }],
-          "visibleWhen": [{ "type": "flagEquals", "flag": "weights_sorted", "value": true }],
+          "visibleWhen": [{ "type": "flagEquals", "flag": "weights_sorted", "value": true }, { "type": "flagEquals", "flag": "bin_open", "value": false }],
           "rules": [
-            { "id": "unlock-loft-bin", "when": [{ "type": "itemEquipped", "itemId": "keeper-key" }], "then": [{ "type": "setFlag", "flag": "bin_open", "value": true }, { "type": "showDialogue", "text": "The key turns. A shallow false bottom has been fitted inside the bin." }] },
+            { "id": "unlock-loft-bin", "when": [{ "type": "itemEquipped", "itemId": "keeper-key" }], "then": [{ "type": "setFlag", "flag": "bin_open", "value": true }, { "type": "showDialogue", "text": "The key turns. The lid swings open, revealing a shallow false bottom fitted inside the bin." }] },
             { "id": "key-needed", "then": [{ "type": "showDialogue", "text": "A long brass key is needed for this lock." }] }
           ]
         },
@@ -239,13 +271,16 @@
     },
     {
       "id": "clerk-office",
-      "name": "Clerk’s office",
+      "name": "Clerk's office",
       "nav": { "left": "storage-loft", "right": "receiving-bay" },
-      "layers": [{ "id": "office", "name": "Ledger desk and handover safe", "depth": "background", "src": "assets/images/clerk-office.svg", "parallax": 5 }],
+      "layers": [
+        { "id": "office", "name": "Ledger desk and handover safe", "depth": "background", "src": "assets/images/clerk-office.svg", "parallax": 5 },
+        { "id": "safe-open", "name": "Safe opened", "depth": "midground", "src": "assets/images/safe-open.svg", "parallax": 5, "visible": false, "states": [{ "when": [{ "type": "flagEquals", "flag": "safe_open", "value": true }], "visible": true }] }
+      ],
       "hotspots": [
         {
           "id": "ledger-desk",
-          "label": "Nila’s ledger",
+          "label": "Nila's ledger",
           "cursor": "inspect",
           "polygon": [{ "x": 25, "y": 56 }, { "x": 52, "y": 56 }, { "x": 52, "y": 80 }, { "x": 25, "y": 80 }],
           "rules": [{ "id": "read-ledger", "then": [{ "type": "openPuzzle", "puzzleId": "night-ledger" }] }]
@@ -271,24 +306,24 @@
   ],
   "hints": [
     {
-      "id": "read-ledger",
+      "id": "read-both-records",
       "requiredFlagNotSet": "ledger_read",
-      "nudgeText": "Nila’s desk is the only place where the scattered figures are explained. Read her note before you try to sort anything.",
-      "explicitSolutionText": "Open the ledger on the clerk’s desk. It gives the tare weights for the tin, sack and crate, and explains how the safe and chain drum use the net weights."
+      "nudgeText": "Two records sit on the desk: the official warehouse book and Nila's handwritten ledger. Read both to see what disagrees.",
+      "explicitSolutionText": "Read Nila's ledger on the clerk's desk for the ACTUAL tare weights. The warehouse book in the weighing room has the wrong tares."
     },
     {
       "id": "sort-weights",
       "requiredFlagNotSet": "weights_sorted",
       "when": [{ "type": "flagEquals", "flag": "ledger_read", "value": true }],
-      "nudgeText": "The scale tags show gross weights. Remove each container’s tare before comparing the lots.",
-      "explicitSolutionText": "The tin is 08−04=04 kg net, the sack is 10−02=08 kg net, and the crate is 18−06=12 kg net. Place tin, sack, crate from lightest to heaviest."
+      "nudgeText": "The warehouse book and Nila's ledger give different tare weights. Nila says hers are the ACTUAL tares. Use those.",
+      "explicitSolutionText": "Using Nila's ACTUAL tares: tin is 08−04=04 kg net, sack is 10−02=08 kg net, crate is 18−06=12 kg net. Place tin, sack, crate from lightest to heaviest."
     },
     {
       "id": "open-bin",
       "requiredFlagNotSet": "bin_open",
       "when": [{ "type": "flagEquals", "flag": "weights_sorted", "value": true }],
       "nudgeText": "The rack released a key. Its tag says where it belongs.",
-      "explicitSolutionText": "Equip the Keeper’s key and use it on the brass lock in the storage loft."
+      "explicitSolutionText": "Equip the Keeper's key and use it on the brass lock in the storage loft."
     },
     {
       "id": "find-slip",
@@ -301,22 +336,22 @@
       "id": "route-dispatch",
       "requiredFlagNotSet": "dispatch_checked",
       "when": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
-      "nudgeText": "The slip describes three destinations for the lots, using their true weights.",
-      "explicitSolutionText": "Route the 04 kg pepper tin to market, keep the 08 kg ginger sack in the warehouse, and send the 12 kg saffron crate to the growers."
+      "nudgeText": "The slip describes three destinations for the lots, using the TRUE net weights from Nila's ledger.",
+      "explicitSolutionText": "Route the tin (04 kg TRUE net) to market, keep the sack (08 kg TRUE net) in the warehouse, and send the crate (12 kg TRUE net) to the growers."
     },
     {
       "id": "turn-chain",
       "requiredFlagNotSet": "chain_ready",
       "when": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
-      "nudgeText": "The slip says the chain drum takes the net weights in ascending order.",
-      "explicitSolutionText": "Set the chain drum to 04, 08, 12. It releases the cargo-lift crank."
+      "nudgeText": "The slip says the chain drum takes the TRUE net weights in ascending order.",
+      "explicitSolutionText": "Set the chain drum to 04, 08, 12 using the TRUE net weights. It releases the cargo-lift crank."
     },
     {
       "id": "verify-handover",
       "requiredFlagNotSet": "handover_verified",
       "when": [{ "type": "flagEquals", "flag": "slip_found", "value": true }],
-      "nudgeText": "The safe takes the first and last net weights with no space between them.",
-      "explicitSolutionText": "Enter 0412 in the handover safe: 04 kg, then 12 kg."
+      "nudgeText": "The safe takes the first and last TRUE net weights with no space between them.",
+      "explicitSolutionText": "Enter 0412 in the handover safe: 04 kg, then 12 kg, using the TRUE net weights."
     },
     {
       "id": "start-lift",
@@ -327,17 +362,18 @@
     }
   ],
   "journal": {
-    "people": [{ "id": "nila", "name": "Nila", "role": "Night clerk", "about": "Her careful notes use net weights, not the larger gross weights printed on the crate tags." }],
+    "people": [{ "id": "nila", "name": "Nila", "role": "Night clerk", "about": "Her handwritten ledger gives the ACTUAL container tares. The warehouse book has been recording wrong tares for years, counting containers as cargo." }],
     "clues": [
-      { "id": "tare-note", "title": "Nila’s tare notes", "text": "Tin tare 04 kg, sack tare 02 kg, crate tare 06 kg. The safe uses the smallest and largest net weights; the chain drum uses all three in order.", "personId": "nila" },
-      { "id": "net-order", "title": "The true net weights", "text": "Tin 04 kg, sack 08 kg, crate 12 kg. The brass key came from the weighing rack." },
-      { "id": "false-bottom", "title": "The false bottom", "text": "The old seal is intact but the replacement tag was written later. Nila hid the correct handover slip inside the loft bin.", "personId": "nila" },
-      { "id": "dispatch-route", "title": "Nila’s dispatch route", "text": "Return the 04 kg pepper tin to market, keep the 08 kg ginger sack in the warehouse, and send the 12 kg saffron crate to the growers.", "personId": "nila" },
-      { "id": "true-handover", "title": "Nila’s clean copy", "text": "Nila left to take the growers’ copy of the accurate tally. The missing harvest was counted twice in the warehouse book, but only once in the safe copy.", "personId": "nila" }
+      { "id": "warehouse-book-tares", "title": "Warehouse book tares", "text": "Official book says: tin 02 kg, sack 04 kg, crate 08 kg. But Nila says these are wrong—they count containers as cargo." },
+      { "id": "tare-note", "title": "Nila's ACTUAL tares", "text": "Tin ACTUAL tare 04 kg, sack ACTUAL tare 02 kg, crate ACTUAL tare 06 kg. The safe and chain drum need the TRUE net weights using these actual tares.", "personId": "nila" },
+      { "id": "net-order", "title": "The TRUE net weights", "text": "Using Nila's actual tares: tin 04 kg, sack 08 kg, crate 12 kg. The brass key came from the weighing rack." },
+      { "id": "false-bottom", "title": "The false bottom", "text": "The old seal is intact but the replacement tag was written later. Nila hid the correct handover slip inside the loft bin, reminding me to use the TRUE weights.", "personId": "nila" },
+      { "id": "dispatch-route", "title": "Nila's dispatch route", "text": "Using TRUE net weights: return the 04 kg pepper tin to market, keep the 08 kg ginger sack in the warehouse, and send the 12 kg saffron crate to the growers.", "personId": "nila" },
+      { "id": "true-handover", "title": "Nila's clean copy", "text": "Nila left to take the growers' copy of the accurate tally. The missing harvest was counted twice in the warehouse book, but only once in the safe copy.", "personId": "nila" }
     ]
   },
   "victory": {
     "title": "The shutter rises",
-    "text": "The cargo lift draws the shutter up. Behind you, the duplicate tally stays in the safe and the true weights travel with you. Nila has already taken the growers’ copy toward the market. By the time the inspector arrives, there will be two honest records and no missing harvest to sell twice."
+    "text": "The cargo lift draws the shutter up. Behind you, the duplicate tally stays in the safe and the true weights travel with you. Nila has already taken the growers' copy toward the market. By the time the inspector arrives, there will be two honest records and no missing harvest to sell twice."
   }
 }
