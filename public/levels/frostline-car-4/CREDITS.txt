@@ -1,0 +1,34 @@
+Frostline Car No. 4, by srisai-murari
+
+Made with an AI tool: Google Gemini All SVG artwork was created
+as original vector illustrations without scripts, and all WAV sound effects were
+synthesised from sine waves and filtered noise. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images:
+  assets/images/cabin-front-dark.svg
+  assets/images/cabin-front-departed.svg
+  assets/images/cabin-front-lit.svg
+  assets/images/cabin-front-released.svg
+  assets/images/cabin-rear-dark.svg
+  assets/images/cabin-rear-lit.svg
+  assets/images/console-dark.svg
+  assets/images/console-departed.svg
+  assets/images/console-powered.svg
+  assets/images/console-ready.svg
+  assets/images/console-released.svg
+  assets/images/cover.svg
+  assets/images/gorge-sky.svg
+  assets/images/satchel-clutter.svg
+  assets/images/summit-station.svg
+  assets/images/window-closeup.svg
+  assets/images/items/brass-cap.svg
+  assets/images/items/copper-coil.svg
+  assets/images/items/repaired-fuse.svg
+
+Sound:
+  assets/audio/chime.wav
+  assets/audio/click.wav
+  assets/audio/hum.wav
+  assets/audio/latch.wav
+  assets/audio/wind-ambience.wav
