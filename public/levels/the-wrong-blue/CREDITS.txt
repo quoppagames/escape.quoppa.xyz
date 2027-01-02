@@ -1,0 +1,61 @@
+The Wrong Blue, by chinmayvaghela96-hub
+
+All characters and places are made up. The pictures were drawn with an AI tool (Claude).
+
+Original artwork, released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/):
+  assets/images/card.svg
+  assets/images/cloth.svg
+  assets/images/court-cloth.svg
+  assets/images/court-gate-open.svg
+  assets/images/court-gate.svg
+  assets/images/court-store-open.svg
+  assets/images/court-store.svg
+  assets/images/court-strip.svg
+  assets/images/court-things-full.svg
+  assets/images/court-things.svg
+  assets/images/court.svg
+  assets/images/cover.svg
+  assets/images/crate.svg
+  assets/images/items/dipped-cloth.svg
+  assets/images/items/gate-key.svg
+  assets/images/items/jaggery.svg
+  assets/images/items/last-cloth.svg
+  assets/images/items/new-cake.svg
+  assets/images/items/old-cake.svg
+  assets/images/items/wet-strip.svg
+  assets/images/items/white-strip.svg
+  assets/images/lump-blue.svg
+  assets/images/lump-clay.svg
+  assets/images/near-court.svg
+  assets/images/near-print.svg
+  assets/images/near-shed.svg
+  assets/images/near-store.svg
+  assets/images/pattern.svg
+  assets/images/people/devji.svg
+  assets/images/people/kanu.svg
+  assets/images/people/meera.svg
+  assets/images/people/rukhi.svg
+  assets/images/plan.svg
+  assets/images/print-things-open.svg
+  assets/images/print-things.svg
+  assets/images/print.svg
+  assets/images/scene-card.svg
+  assets/images/scene-court.svg
+  assets/images/scene-strip.svg
+  assets/images/store-things.svg
+  assets/images/store.svg
+  assets/images/strips/a.svg
+  assets/images/strips/b.svg
+  assets/images/strips/c.svg
+  assets/images/strips/d.svg
+  assets/images/strips/e.svg
+  assets/images/trough-full.svg
+  assets/images/trough-lump.svg
+  assets/images/trough-new.svg
+  assets/images/trough-old.svg
+  assets/images/trough.svg
+  assets/images/vatshed-things-card.svg
+  assets/images/vatshed-things.svg
+  assets/images/vatshed.svg
+
+No outside artwork, sound or fonts are included.

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <pattern id="lining" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#3a2318"/>
+      <path d="M0,24 L24,0 L48,24 L24,48 Z" fill="none" stroke="#4a2e20" stroke-width="2"/>
+    </pattern>
+    <filter id="drop" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#0d0704" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#17100b"/>
+  <!-- Open leather satchel with quilted lining -->
+  <rect x="200" y="110" width="1520" height="860" rx="52" fill="#5e3a22" stroke="#241309" stroke-width="14"/>
+  <rect x="255" y="165" width="1410" height="750" rx="34" fill="url(#lining)" stroke="#382012" stroke-width="6"/>
+
+  <!-- 1. Folded Woollen Scarf (top-left) -->
+  <g transform="translate(310, 210) rotate(-4)" filter="url(#drop)">
+    <rect x="0" y="0" width="320" height="170" rx="14" fill="#2c445e"/>
+    <rect x="35" y="0" width="28" height="170" fill="#b5493a"/>
+    <rect x="85" y="0" width="14" height="170" fill="#d8b66c"/>
+    <rect x="210" y="0" width="28" height="170" fill="#b5493a"/>
+    <rect x="260" y="0" width="14" height="170" fill="#d8b66c"/>
+    <g stroke="#d8cdb8" stroke-width="5" stroke-linecap="round">
+      <line x1="320" y1="16" x2="345" y2="16"/><line x1="320" y1="42" x2="345" y2="42"/>
+      <line x1="320" y1="68" x2="345" y2="68"/><line x1="320" y1="94" x2="345" y2="94"/>
+      <line x1="320" y1="120" x2="345" y2="120"/><line x1="320" y1="146" x2="345" y2="146"/>
+    </g>
+  </g>
+
+  <!-- 2. Claw Hammer + 3 Iron Nails (top-center) -->
+  <g transform="translate(720, 200) rotate(6)" filter="url(#drop)">
+    <rect x="55" y="34" width="235" height="24" rx="8" fill="#8b552b"/>
+    <path d="M22,12 L78,12 L78,66 L46,66 L40,46 L22,46 Z" fill="#8a96a6"/>
+    <path d="M22,12 Q4,20 8,36 L26,32 Q22,22 32,18 Z" fill="#8a96a6"/>
+  </g>
+  <g fill="#aeb8c4" filter="url(#drop)">
+    <g transform="translate(680, 315) rotate(18)"><rect x="0" y="4" width="66" height="6"/><rect x="-4" y="0" width="8" height="14" rx="2"/><polygon points="66,4 76,7 66,10"/></g>
+    <g transform="translate(745, 340) rotate(-14)"><rect x="0" y="4" width="66" height="6"/><rect x="-4" y="0" width="8" height="14" rx="2"/><polygon points="66,4 76,7 66,10"/></g>
+    <g transform="translate(825, 318) rotate(9)"><rect x="0" y="4" width="66" height="6"/><rect x="-4" y="0" width="8" height="14" rx="2"/><polygon points="66,4 76,7 66,10"/></g>
+  </g>
+
+  <!-- 3. Personal Letter / Envelope to Ramudu (top-right) -->
+  <g transform="translate(1280, 205) rotate(7)" filter="url(#drop)">
+    <rect x="0" y="0" width="265" height="160" rx="8" fill="#e5d9bf" stroke="#a69374" stroke-width="3"/>
+    <polyline points="0,0 132,88 265,0" fill="none" stroke="#b3a182" stroke-width="4"/>
+    <rect x="200" y="18" width="44" height="52" rx="4" fill="#a83d2f"/>
+    <text x="28" y="130" fill="#4a3927" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="bold">For Ramudu</text>
+  </g>
+
+  <!-- 4. Brass Pocket Watch (left-center) -->
+  <g transform="translate(320, 440)" filter="url(#drop)">
+    <circle cx="62" cy="18" r="14" fill="none" stroke="#d8a248" stroke-width="6"/>
+    <circle cx="62" cy="82" r="56" fill="#c7953c" stroke="#855d1c" stroke-width="5"/>
+    <circle cx="62" cy="82" r="42" fill="#f3ebd6"/>
+    <line x1="62" y1="82" x2="62" y2="52" stroke="#231c14" stroke-width="4" stroke-linecap="round"/>
+    <line x1="62" y1="82" x2="84" y2="88" stroke="#231c14" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 5. Brass Spectacles (bottom-left) -->
+  <g transform="translate(310, 690) rotate(-14)" filter="url(#drop)">
+    <circle cx="48" cy="48" r="36" fill="#c2a37a" fill-opacity="0.25" stroke="#d8a248" stroke-width="6"/>
+    <circle cx="144" cy="48" r="36" fill="#c2a37a" fill-opacity="0.25" stroke="#d8a248" stroke-width="6"/>
+    <path d="M84,48 Q96,36 108,48" fill="none" stroke="#d8a248" stroke-width="6"/>
+  </g>
+
+  <!-- 6. Hardcover Haulage Manual (center) -->
+  <g transform="translate(800, 455) rotate(-5)" filter="url(#drop)">
+    <rect x="0" y="0" width="330" height="230" rx="10" fill="#243a47" stroke="#d8a248" stroke-width="4"/>
+    <rect x="16" y="16" width="298" height="198" rx="6" fill="none" stroke="#b9832c" stroke-width="2"/>
+    <text x="165" y="102" text-anchor="middle" fill="#f0d9a8" font-family="'Cinzel', Georgia, serif" font-size="28" font-weight="bold">Gorge Haulage</text>
+    <text x="165" y="142" text-anchor="middle" fill="#d8b97c" font-family="'Cinzel', Georgia, serif" font-size="18" font-style="italic">Winter Roster &amp; Signals</text>
+  </g>
+
+  <!-- 7. Notched Cable-Car Ticket (bottom-center) -->
+  <g transform="translate(765, 735) rotate(-4)" filter="url(#drop)">
+    <path d="M0,0 H190 V22 A10,10 0 0,0 190,42 V64 A10,10 0 0,0 190,84 V105 H0 V84 A10,10 0 0,0 0,64 V42 A10,10 0 0,0 0,22 Z" fill="#e5d4a6"/>
+    <text x="95" y="45" text-anchor="middle" fill="#463622" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="bold">Single</text>
+    <text x="95" y="78" text-anchor="middle" fill="#463622" font-family="'JetBrains Mono', monospace" font-size="20">Car No. 4</text>
+  </g>
+
+  <!-- 8. Matchbox (right-center) -->
+  <g transform="translate(1060, 695) rotate(14)" filter="url(#drop)">
+    <rect x="0" y="0" width="165" height="72" rx="6" fill="#d9cca8" stroke="#8a795d" stroke-width="3"/>
+    <rect x="0" y="0" width="165" height="14" fill="#6b3428"/>
+    <text x="82" y="48" text-anchor="middle" fill="#463622" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="bold">matches</text>
+  </g>
+
+  <!-- 9. Wooden-handle Screwdriver (bottom-right) -->
+  <g transform="translate(1310, 650) rotate(18)" filter="url(#drop)">
+    <rect x="0" y="0" width="115" height="32" rx="12" fill="#8f3929"/>
+    <rect x="115" y="10" width="155" height="12" rx="4" fill="#9aa5b4"/>
+  </g>
+
+  <!-- 10. Steel Wrench (bottom-right) -->
+  <g transform="translate(1280, 775) rotate(-10)" filter="url(#drop)">
+    <rect x="20" y="8" width="220" height="24" rx="10" fill="#7c8798"/>
+    <circle cx="20" cy="20" r="22" fill="#7c8798"/><circle cx="14" cy="20" r="9" fill="#3a2318"/>
+  </g>
+
+  <!-- Target 1: Copper Coil (no frame, x: 520..710 -> 27..37%, y: 540..680 -> 50..63%) -->
+  <g transform="translate(520, 540)" filter="url(#drop)">
+    <ellipse cx="95" cy="70" rx="58" ry="44" fill="none" stroke="#d97b3e" stroke-width="14"/>
+    <ellipse cx="95" cy="70" rx="38" ry="26" fill="none" stroke="#e89458" stroke-width="10"/>
+    <line x1="20" y1="95" x2="50" y2="85" stroke="#d97b3e" stroke-width="8" stroke-linecap="round"/>
+    <line x1="140" y1="55" x2="172" y2="45" stroke="#d97b3e" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Target 2: Brass Fuse Cap (no frame, x: 1230..1410 -> 64..73%, y: 410..550 -> 38..51%) -->
+  <g transform="translate(1230, 410)" filter="url(#drop)">
+    <rect x="48" y="28" width="84" height="84" rx="14" fill="#d8a248" stroke="#875c1d" stroke-width="6"/>
+    <circle cx="90" cy="70" r="22" fill="#241c12"/>
+  </g>
+</svg>

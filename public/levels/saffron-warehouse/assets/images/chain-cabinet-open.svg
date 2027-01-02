@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<!-- Open chain cabinet overlay showing the drum mechanism revealed -->
+<!-- Cabinet frame (position from receiving-bay.svg) -->
+<path d="M1475 250h218v285h-218z" fill="#243131" stroke="#bd925e" stroke-width="11"/>
+<!-- Inner cabinet (door open, mechanism visible) -->
+<path d="M1495 270h178v244h-178z" fill="#3a2820" stroke="#38291e" stroke-width="7"/>
+<!-- Chain drum visible inside -->
+<circle cx="1584" cy="383" r="77" fill="#1d2929" stroke="#d5aa69" stroke-width="12"/>
+<circle cx="1584" cy="383" r="49" fill="#b7894f" stroke="#443020" stroke-width="8"/>
+<circle cx="1584" cy="383" r="10" fill="#34251d"/>
+<!-- Drum is now accessible -->
+<path d="M1584 383 1614 348" stroke="#35261b" stroke-width="8" stroke-linecap="round"/>
+<path d="M1584 319v14m64 50h-14m-50 65v-14m-64-51h14" stroke="#f0cf91" stroke-width="7"/>
+<!-- Cabinet door swung to side -->
+<g transform="translate(-150, 0)">
+  <path d="M1345 270h50v244h-50z" fill="#4a3828" stroke="#bd925e" stroke-width="8"/>
+  <circle cx="1360" cy="383" r="8" fill="#30261e"/>
+</g>
+</svg>
