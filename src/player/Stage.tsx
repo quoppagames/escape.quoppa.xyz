@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import type { Hotspot, Layer, View } from '../types/level.schema';
 import { isHotspotActive, resolveLayer, type PlayState } from '../engine/logic';
 import type { AssetStore } from '../engine/assets';
+import { DoorOpen } from 'lucide-react';
 import { audio } from '../audio/AudioManager';
 import { isTouch, nearest } from '../ui/phone';
 import { Dust } from './Dust';
@@ -24,6 +25,8 @@ export interface StageProps {
   frozen?: boolean;
   /** Fill the container and crop, instead of fitting inside it. For backdrops only. */
   cover?: boolean;
+  /** Take the signs away for a moment. */
+  hushed?: boolean;
   /** Make the scene wider than the container and swipe to look around. For phones held upright. */
   pan?: boolean;
   lantern?: boolean;
@@ -59,7 +62,7 @@ const variants = {
   exit: (z: Zoom) => ({ opacity: 0, x: z.dir === 'pan-left' ? '7%' : z.dir === 'pan-right' ? '-7%' : 0, scale: z.dir === 'in' ? 1.7 : z.dir === 'out' ? 0.88 : 1 }),
 };
 
-export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
+export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, hushed, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
   const { ref, box } = useStageBox(cover, pan);
   const px = useMotionValue(0), py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 }), sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
@@ -99,7 +102,7 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
             className="absolute inset-0" style={{ transformOrigin: `${zoom.x}% ${zoom.y}%` }}>
             <div className="absolute inset-0" style={{ transform: frozen ? undefined : `scale(${OVERSCAN})` }}>
-              <ViewContents {...{ view, play, assets, box, sx, sy, frozen, hiddenLayers, onHotspot }} hoverId={live?.id} onHover={setHover} />
+              <ViewContents {...{ view, play, assets, box, sx, sy, frozen, hushed, hiddenLayers, onHotspot }} hoverId={live?.id} onHover={setHover} />
             </div>
           </motion.div>
         </AnimatePresence>
@@ -114,20 +117,35 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
 
 interface ContentsProps {
   view: View; play: PlayState; assets: AssetStore; box: { w: number; h: number };
-  sx: MotionValue<number>; sy: MotionValue<number>; frozen?: boolean; hiddenLayers?: Set<string>;
+  sx: MotionValue<number>; sy: MotionValue<number>; frozen?: boolean; hushed?: boolean; hiddenLayers?: Set<string>;
   hoverId?: string; onHover: (h: Hotspot | null) => void; onHotspot?: StageProps['onHotspot'];
 }
 
-function ViewContents({ view, play, assets, box, sx, sy, frozen, hiddenLayers, hoverId, onHover, onHotspot }: ContentsProps) {
+function ViewContents({ view, play, assets, box, sx, sy, frozen, hushed, hiddenLayers, hoverId, onHover, onHotspot }: ContentsProps) {
   const layers = useMemo(() => [...view.layers].sort((a, b) => DEPTH[a.depth] - DEPTH[b.depth]), [view.layers]);
+  // Retry a failed layer once with its original artwork, including on phones
+  // where the first request may have been for an optimized copy.
+  const [failures, setFailures] = useState<Record<string, number>>({});
+  const pictures = layers.filter((l) => !hiddenLayers?.has(l.id)).map((layer) => ({ layer, ...resolveLayer(layer, play) }));
+  const unavailable = pictures.some(({ visible, src }) => visible && failures[src] >= 2);
   const scale = box.w / 1920;
   return (
     <>
-      {layers.map((l) => (
-        <ParallaxGroup key={l.id} amount={frozen ? 0 : l.parallax * scale} sx={sx} sy={sy}>
-          {!hiddenLayers?.has(l.id) && <LayerImage layer={l} play={play} assets={assets} />}
-        </ParallaxGroup>
-      ))}
+      {pictures.map(({ layer, visible, opacity, src }) => {
+        const attempt = failures[src] ?? 0;
+        return (
+          <ParallaxGroup key={layer.id} amount={frozen ? 0 : layer.parallax * scale} sx={sx} sy={sy}>
+            <LayerImage layer={layer} visible={visible} opacity={opacity} url={attempt ? assets.resolve(src) : assets.picture(src)}
+              attempt={attempt} onError={() => setFailures((old) => ({ ...old, [src]: attempt + 1 }))} />
+          </ParallaxGroup>
+        );
+      })}
+      {unavailable && !frozen && (
+        <div role="alert" className="glass absolute top-1/2 left-1/2 z-10 flex -translate-1/2 flex-col items-center gap-2 rounded-lg p-3 text-sm text-ivory">
+          Part of this scene couldn't load.
+          <button className="btn-brass" onClick={() => setFailures({})}>Retry scene</button>
+        </div>
+      )}
       {!frozen && view.hotspots.filter((h) => isHotspotActive(h, play)).map((h) => {
         const layer = view.layers.find((l) => l.id === h.layerId) ?? layers[0];
         const act = (origin: { x: number; y: number }) => { audio.unlock(); onHotspot?.(h.id, origin); };
@@ -144,6 +162,9 @@ function ViewContents({ view, play, assets, box, sx, sy, frozen, hiddenLayers, h
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act({ x: cx, y: cy }); } }}
               />
             </svg>
+            {h.signpost && hoverId !== h.id && !hushed && <span aria-hidden data-signpost={h.id} className="pointer-events-none absolute flex -translate-1/2 flex-col items-center gap-1.5" style={{ left: `${Math.min(86, Math.max(14, cx))}%`, top: `${cy}%` }}>
+              <i className="signpost grid size-10 place-items-center rounded-full border border-brass-lit/70 bg-[#0b0c10b8] text-brass-lit"><DoorOpen size={19} /></i>
+              <span className="caption relative text-[13px] font-medium whitespace-nowrap text-ivory">{h.signpost}</span></span>}
           </ParallaxGroup>
         );
       })}
@@ -156,14 +177,15 @@ function ParallaxGroup({ amount, sx, sy, passThrough, children }: { amount: numb
   return <motion.div className={`absolute inset-0 ${passThrough ? 'pointer-events-none' : ''}`} style={{ x, y }}>{children}</motion.div>;
 }
 
-function LayerImage({ layer, play, assets }: { layer: Layer; play: PlayState; assets: AssetStore }) {
-  const { src, opacity, visible } = resolveLayer(layer, play);
+function LayerImage({ layer, visible, opacity, url, attempt, onError }: {
+  layer: Layer; visible: boolean; opacity: number; url: string; attempt: number; onError: () => void;
+}) {
   const r = layer.rect;
   const style = r ? { left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%` } : { inset: 0, width: '100%', height: '100%' };
   return (
     <AnimatePresence initial={false}>
-      {visible && (
-        <motion.img key={src} src={assets.picture(src)} alt="" draggable={false} data-layer={layer.id}
+      {visible && attempt < 2 && (
+        <motion.img key={`${url}:${attempt}`} src={url} onError={onError} alt="" draggable={false} data-layer={layer.id}
           initial={{ opacity: 0 }} animate={{ opacity }} exit={{ opacity: 0, transition: { duration: 0.9, delay: 0.25 } }} transition={{ duration: 0.7 }}
           className="pointer-events-none absolute object-fill" style={style} />
       )}

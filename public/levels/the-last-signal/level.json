@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "id": "the-last-signal",
+  "title": "The Last Signal",
+  "subtitle": "The kettle is still warm. The 23:40 express is already past the points.",
+  "description": "You step out of the storm into an isolated railway signal box and find it newly abandoned. Reconstruct Thomas Reed's diverted route, restore the dismantled lever, and unlock the cabin before the night express passes.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/cover.jpg",
+  "startView": "signal-box",
+  "intro": "You are the relief inspector, stepping out of the storm to take over the night shift from Thomas Reed. The kettle on the stove is still warm, but the cabin is empty.\n\nBehind you, a sudden gust slams the heavy iron-latched door shut, engaging its automatic security keypad. Its indicator light is dark—the door lock draws power from the main signal circuit, and Thomas left the final lever unpinned and unthrown.\n\nWith the 23:40 express bearing down on the junction, you must reconstruct the route Thomas set in motion, restore the missing lever mechanism to power the lock, and unlock your way out into the storm.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/calm-music.mp3",
+      "volume": 0.14
+    },
+    "ambience": []
+  },
+  "flags": {
+    "ledger_read": false,
+    "telegram_read": false,
+    "route_reconstructed": false,
+    "maintenance_read": false,
+    "relay_calibrated": false,
+    "base_found": false,
+    "pin_found": false,
+    "handle_restored": false,
+    "lever_pulled": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "brass-handle-base",
+      "name": "Brass Handle Base",
+      "description": "The weighted brass grip of a signal lever, missing its locking pin.",
+      "lore": "Polished bright by years of gloved hands. A drilled steel collar at its base waits for a matching pin to lock it onto the frame.",
+      "icon": "assets/images/items/brass-handle-base.svg"
+    },
+    {
+      "id": "steel-locking-pin",
+      "name": "Steel Locking Pin",
+      "description": "A machined steel pin with a knurled head.",
+      "lore": "Tucked inside the relay tray so nobody would spot it at a glance. Sized to seat through a brass lever collar.",
+      "icon": "assets/images/items/steel-locking-pin.svg"
+    },
+    {
+      "id": "signal-handle",
+      "name": "Signal Lever Handle",
+      "description": "Brass grip and steel pin, joined into a working lever handle.",
+      "lore": "Solid and balanced. Ready to fit onto an empty socket on the main lever frame.",
+      "icon": "assets/images/items/signal-handle.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "combine-signal-handle",
+      "ingredients": [
+        "brass-handle-base",
+        "steel-locking-pin"
+      ],
+      "result": "signal-handle",
+      "text": "The steel pin slides cleanly through the brass collar. You have restored a complete signal lever handle.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "handle_restored",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/combine-latch.mp3",
+          "volume": 0.55
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "thomas-reed",
+        "name": "Thomas Reed",
+        "role": "Night Signalman",
+        "about": "The operator you came to relieve. His tea is still warm on the stove, and his coat is gone.",
+        "known": true,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "telegram_read",
+                "value": true
+              },
+              {
+                "type": "flagEquals",
+                "flag": "route_reconstructed",
+                "value": true
+              }
+            ],
+            "about": "Ordered to hold Train 47 for an unjust dawn arrest, Thomas secretly diverted the express onto the Old Coast Spur and dismantled Lever 2 before walking out into the rain."
+          }
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue-notation",
+        "title": "Thomas's Logbook Entries",
+        "text": "Standard memo: LEVER-TRACK.\nThomas's pencil note: \"A train meets the rail before it meets the iron in my hands.\"\nEarlier entries: 09:15 (1-5), 10:30 (2-6), 14:00 (4-5). Only 4 tracks exist on the line.",
+        "personId": "thomas-reed",
+        "said": false
+      },
+      {
+        "id": "clue-route",
+        "title": "23:40 Diversion Route",
+        "text": "Thomas's final route entries: 1-3, 3-6, 4-2.\nDoor lock note: Express number followed by the final pair logged.",
+        "personId": "thomas-reed",
+        "said": false
+      },
+      {
+        "id": "clue-telegram",
+        "title": "Police Telegram",
+        "text": "URGENT: HOLD SPECIAL EXPRESS 47 AT JUNCTION FOR DAWN ARREST.",
+        "said": false
+      },
+      {
+        "id": "clue-maintenance-slip",
+        "title": "Relay Maintenance Slip",
+        "text": "Approach relay: two steps below its assigned lever.\nJunction relay: one step above its assigned lever.\nCoast relay: three steps below its assigned lever.\nKeep the coils in the order the train travels.",
+        "personId": "thomas-reed",
+        "said": false
+      },
+      {
+        "id": "clue-relay-calibrated",
+        "title": "Relay Calibration",
+        "text": "Relay bank calibrated for Tracks 1, 3, and 4 using Thomas's delay rules: 1-1-5.",
+        "personId": "thomas-reed",
+        "said": false
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "dispatch-ledger",
+      "type": "note",
+      "title": "Dispatch Ledger",
+      "style": "typewriter",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ledger_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-notation",
+          "quiet": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-route",
+          "quiet": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "GREAT NORTHERN RAILWAY — LOGBOOK STANDARD",
+          "body": "CIRCULAR 14: All signalmen must record movements in LEVER – TRACK order (for example, pulling Lever 2 for Track 1 is written 2-1).\n\n[Handwritten in pencil below the stamp:]\n\"A train meets the rail before it meets the iron in my hands. I write what comes first, not what the book asks.\n— T.R.\""
+        },
+        {
+          "heading": "Earlier Shift Entries (4-Track Junction)",
+          "body": "09:15  Local Goods (Main Line) ........... 1-5\n10:30  Mail Train (Down Loop) ............ 2-6\n14:00  Quarry Shunt (Coast Spur) ......... 4-5\n\n[Margin note: Inspect the wall diagram—only Tracks 1 through 4 exist at this box, while the frame carries Levers 1 through 6.]"
+        },
+        {
+          "heading": "23:40 — Final Entry",
+          "body": "Police wired orders to hold tonight's Special Express at the junction for a dawn arrest. The warrant is a lie. I will not be their jailer.\n\nDiverting them onto the Old Coast Spur. My last route:\n  1-3,  3-6,  4-2\n\nPulled the locking pin from the final lever so nobody reverses it before they're clear. Emergency door lock: the Express number, followed by the final pair I logged.\n\n— Thomas Reed"
+        }
+      ]
+    },
+    {
+      "id": "reconstruct-route",
+      "type": "place",
+      "title": "Reconstruct the Route",
+      "prompt": "Place the correct lever marker on each track of Thomas's 23:40 diversion.",
+      "image": "assets/images/route-board.svg",
+      "notes": [
+        "Thomas's 23:40 route: 1-3, 3-6, 4-2",
+        "Earlier shift entries: 1-5, 2-6, 4-5",
+        "This junction has 4 tracks and 6 levers."
+      ],
+      "showScore": true,
+      "wrongText": "Not quite. Check Thomas's earlier entries against the 4-track layout.",
+      "pieces": [
+        {
+          "id": "lever-1",
+          "label": "Lever 1"
+        },
+        {
+          "id": "lever-2",
+          "label": "Lever 2"
+        },
+        {
+          "id": "lever-3",
+          "label": "Lever 3"
+        },
+        {
+          "id": "lever-6",
+          "label": "Lever 6"
+        }
+      ],
+      "places": [
+        {
+          "id": "track-1",
+          "label": "Track 1",
+          "x": 20,
+          "y": 54,
+          "answer": "lever-3",
+          "accepts": []
+        },
+        {
+          "id": "track-3",
+          "label": "Track 3",
+          "x": 50,
+          "y": 54,
+          "answer": "lever-6",
+          "accepts": []
+        },
+        {
+          "id": "track-4",
+          "label": "Track 4",
+          "x": 80,
+          "y": 54,
+          "answer": "lever-2",
+          "accepts": []
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "route_reconstructed",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The diversion is clear: Track 1 (Lever 3), Track 3 (Lever 6), and finally Track 4 (Lever 2) to clear the Coast Spur."
+        }
+      ]
+    },
+    {
+      "id": "maintenance-slip",
+      "type": "note",
+      "title": "Relay Maintenance Slip",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "maintenance_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-maintenance-slip",
+          "quiet": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "RELAY MAINTENANCE — NIGHT SHIFT",
+          "body": "The diversion is set. Before energising the circuit, check the relay delays.\n\n• Approach relay: two steps below its assigned lever.\n• Junction relay: one step above its assigned lever.\n• Coast relay: three steps below its assigned lever.\n\nKeep the coils in the order the train travels.\n\n(Each ring runs 1 to 6 and wraps around.)\n\n— T. Reed"
+        }
+      ]
+    },
+    {
+      "id": "relay-calibration",
+      "type": "dial",
+      "title": "Relay Calibration Dial",
+      "prompt": "Set each 1–6 relay ring using Thomas's delay rules (rings wrap around: 6→1, 1→6).",
+      "rings": [
+        ["1", "2", "3", "4", "5", "6"],
+        ["1", "2", "3", "4", "5", "6"],
+        ["1", "2", "3", "4", "5", "6"]
+      ],
+      "solution": ["1", "1", "5"],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "relay_calibrated",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-relay-calibrated",
+          "quiet": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/combine-latch.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "The relay coils click into alignment (1-1-5). The diversion circuit is calibrated and ready for Lever 2."
+        }
+      ]
+    },
+    {
+      "id": "last-dispatch-keypad",
+      "type": "keypad",
+      "title": "Emergency Door Lock",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "4742",
+      "prompt": "Express Train No. + Final Track & Lever",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/train-victory.mp3",
+          "volume": 0.55
+        },
+        {
+          "type": "showDialogue",
+          "text": "The bolt slides back. Rain-soaked air rushes in—and down the valley, Train 47's whistle echoes safely past the junction."
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "signal-box",
+      "name": "Signal Box",
+      "kind": "room",
+      "nav": {
+        "left": "exit-door",
+        "right": "control-panel"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.35,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "bg-cabin",
+          "name": "Signal box interior",
+          "depth": "background",
+          "src": "assets/images/signal-box.jpg",
+          "parallax": 5
+        },
+        {
+          "id": "mid-clear",
+          "name": "Green clear signal glow",
+          "depth": "midground",
+          "src": "assets/images/signal-box-clear.svg",
+          "parallax": 5,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lever_pulled",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "fg-beams",
+          "name": "Foreground vignette",
+          "depth": "foreground",
+          "src": "assets/images/signal-box-fg.svg",
+          "parallax": 12
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to-desk",
+          "label": "Operator's Desk",
+          "cursor": "inspect",
+          "layerId": "bg-cabin",
+          "polygon": [
+            { "x": 22, "y": 56 },
+            { "x": 48, "y": 56 },
+            { "x": 48, "y": 86 },
+            { "x": 22, "y": 86 }
+          ],
+          "rules": [
+            {
+              "id": "go-desk",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "operator-desk" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to-map",
+          "label": "Railway Map",
+          "cursor": "inspect",
+          "layerId": "bg-cabin",
+          "polygon": [
+            { "x": 44, "y": 36 },
+            { "x": 60, "y": 36 },
+            { "x": 60, "y": 55 },
+            { "x": 44, "y": 55 }
+          ],
+          "rules": [
+            {
+              "id": "go-map",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "railway-map" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to-cabinet",
+          "label": "Relay Cabinet",
+          "cursor": "inspect",
+          "layerId": "bg-cabin",
+          "polygon": [
+            { "x": 80, "y": 35 },
+            { "x": 98, "y": 35 },
+            { "x": 98, "y": 94 },
+            { "x": 80, "y": 94 }
+          ],
+          "rules": [
+            {
+              "id": "go-cabinet",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "relay-cabinet" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to-panel",
+          "label": "Lever Frame",
+          "cursor": "gear",
+          "layerId": "bg-cabin",
+          "polygon": [
+            { "x": 52, "y": 58 },
+            { "x": 79, "y": 58 },
+            { "x": 79, "y": 90 },
+            { "x": 52, "y": 90 }
+          ],
+          "rules": [
+            {
+              "id": "go-panel",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "control-panel" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to-door",
+          "label": "Exit Door",
+          "cursor": "navigate",
+          "layerId": "bg-cabin",
+          "polygon": [
+            { "x": 4, "y": 24 },
+            { "x": 18, "y": 24 },
+            { "x": 18, "y": 86 },
+            { "x": 4, "y": 86 }
+          ],
+          "rules": [
+            {
+              "id": "go-door",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "exit-door" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operator-desk",
+      "name": "Operator's Desk",
+      "kind": "closeup",
+      "parentId": "signal-box",
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.45,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "bg-desk",
+          "name": "Operator desk surface",
+          "depth": "background",
+          "src": "assets/images/operator-desk.jpg",
+          "parallax": 4
+        },
+        {
+          "id": "mid-handle-base",
+          "name": "Brass handle base on desk",
+          "depth": "midground",
+          "src": "assets/images/desk-handle-base.svg",
+          "parallax": 7,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "base_found",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "ledger-hotspot",
+          "label": "Dispatch Ledger",
+          "cursor": "inspect",
+          "layerId": "bg-desk",
+          "polygon": [
+            { "x": 18, "y": 38 },
+            { "x": 62, "y": 38 },
+            { "x": 62, "y": 76 },
+            { "x": 18, "y": 76 }
+          ],
+          "rules": [
+            {
+              "id": "open-ledger",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/paper-rustle.mp3", "volume": 0.45 },
+                { "type": "openPuzzle", "puzzleId": "dispatch-ledger" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mug-hotspot",
+          "label": "Warm Mug of Tea",
+          "cursor": "inspect",
+          "layerId": "bg-desk",
+          "polygon": [
+            { "x": 69, "y": 31 },
+            { "x": 82, "y": 31 },
+            { "x": 82, "y": 53 },
+            { "x": 69, "y": 53 }
+          ],
+          "rules": [
+            {
+              "id": "check-mug",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "Still hot. Thomas Reed left this cabin only minutes ago." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pickup-base",
+          "label": "Brass Handle Base",
+          "cursor": "grab",
+          "layerId": "mid-handle-base",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "base_found", "value": false }
+          ],
+          "polygon": [
+            { "x": 66, "y": 58 },
+            { "x": 81, "y": 58 },
+            { "x": 81, "y": 82 },
+            { "x": 66, "y": 82 }
+          ],
+          "rules": [
+            {
+              "id": "take-base",
+              "when": [],
+              "then": [
+                { "type": "giveItem", "itemId": "brass-handle-base" },
+                { "type": "setFlag", "flag": "base_found", "value": true },
+                { "type": "playSound", "src": "assets/audio/brass-pickup.mp3", "volume": 0.5 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "railway-map",
+      "name": "Railway Map",
+      "kind": "closeup",
+      "parentId": "signal-box",
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.3,
+        "dust": 0.25
+      },
+      "layers": [
+        {
+          "id": "bg-map",
+          "name": "Track diagram and route board",
+          "depth": "background",
+          "src": "assets/images/railway-map.jpg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "route-board-hotspot",
+          "label": "Route Marker Board",
+          "cursor": "gear",
+          "layerId": "bg-map",
+          "polygon": [
+            { "x": 26, "y": 65 },
+            { "x": 72, "y": 65 },
+            { "x": 72, "y": 94 },
+            { "x": 26, "y": 94 }
+          ],
+          "rules": [
+            {
+              "id": "already-reconstructed",
+              "when": [
+                { "type": "flagEquals", "flag": "route_reconstructed", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The markers are set: Track 1 (Lever 3), Track 3 (Lever 6), and Track 4 (Lever 2)." }
+              ]
+            },
+            {
+              "id": "open-route",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "reconstruct-route" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relay-cabinet",
+      "name": "Relay Cabinet",
+      "kind": "closeup",
+      "parentId": "signal-box",
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.25,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "bg-cabinet",
+          "name": "Relay cabinet interior",
+          "depth": "background",
+          "src": "assets/images/relay-cabinet.jpg",
+          "parallax": 4
+        },
+        {
+          "id": "mid-maintenance-slip",
+          "name": "Relay maintenance slip on cabinet door",
+          "depth": "midground",
+          "src": "assets/images/maintenance-slip.svg",
+          "parallax": 4
+        },
+        {
+          "id": "mid-pin",
+          "name": "Steel locking pin",
+          "depth": "midground",
+          "src": "assets/images/cabinet-pin.svg",
+          "parallax": 7,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "pin_found", "value": true }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "maintenance-slip-hotspot",
+          "label": "Relay Maintenance Slip",
+          "cursor": "inspect",
+          "layerId": "mid-maintenance-slip",
+          "polygon": [
+            { "x": 16, "y": 33 },
+            { "x": 28, "y": 33 },
+            { "x": 28, "y": 62 },
+            { "x": 16, "y": 62 }
+          ],
+          "rules": [
+            {
+              "id": "open-maintenance-slip",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/paper-rustle.mp3", "volume": 0.45 },
+                { "type": "openPuzzle", "puzzleId": "maintenance-slip" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "relay-calibration-hotspot",
+          "label": "Relay Calibration Dial",
+          "cursor": "gear",
+          "layerId": "bg-cabinet",
+          "polygon": [
+            { "x": 49, "y": 20 },
+            { "x": 78, "y": 20 },
+            { "x": 78, "y": 56 },
+            { "x": 49, "y": 56 }
+          ],
+          "rules": [
+            {
+              "id": "relay-already-calibrated",
+              "when": [
+                { "type": "flagEquals", "flag": "relay_calibrated", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The relay bank is calibrated and ready for Lever 2 (1-1-5)." }
+              ]
+            },
+            {
+              "id": "open-relay-calibration",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "relay-calibration" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "telegram-hotspot",
+          "label": "Police Telegram",
+          "cursor": "inspect",
+          "layerId": "bg-cabinet",
+          "polygon": [
+            { "x": 36, "y": 45 },
+            { "x": 48, "y": 45 },
+            { "x": 48, "y": 70 },
+            { "x": 36, "y": 70 }
+          ],
+          "rules": [
+            {
+              "id": "read-telegram",
+              "when": [],
+              "then": [
+                { "type": "setFlag", "flag": "telegram_read", "value": true },
+                { "type": "addClue", "clueId": "clue-telegram", "quiet": true },
+                { "type": "playSound", "src": "assets/audio/paper-rustle.mp3", "volume": 0.45 },
+                { "type": "showDialogue", "text": "URGENT TELEGRAM: HOLD SPECIAL EXPRESS 47 AT JUNCTION FOR DAWN ARREST." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pickup-pin",
+          "label": "Steel Locking Pin",
+          "cursor": "grab",
+          "layerId": "mid-pin",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "pin_found", "value": false }
+          ],
+          "polygon": [
+            { "x": 58, "y": 74 },
+            { "x": 76, "y": 74 },
+            { "x": 76, "y": 90 },
+            { "x": 58, "y": 90 }
+          ],
+          "rules": [
+            {
+              "id": "take-pin",
+              "when": [],
+              "then": [
+                { "type": "giveItem", "itemId": "steel-locking-pin" },
+                { "type": "setFlag", "flag": "pin_found", "value": true },
+                { "type": "playSound", "src": "assets/audio/steel-pin.mp3", "volume": 0.5 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-panel",
+      "name": "Control Panel",
+      "kind": "closeup",
+      "parentId": "signal-box",
+      "nav": {
+        "left": "signal-box"
+      },
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.35,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "bg-panel",
+          "name": "Signal lever frame",
+          "depth": "background",
+          "src": "assets/images/control-panel.jpg",
+          "parallax": 4
+        },
+        {
+          "id": "mid-panel-pulled",
+          "name": "Pulled Lever 2 and green signal lamp",
+          "depth": "midground",
+          "src": "assets/images/control-panel-pulled.svg",
+          "parallax": 4,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "lever_pulled", "value": true }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "lever-2-socket",
+          "label": "Lever 2 Socket",
+          "cursor": "gear",
+          "layerId": "bg-panel",
+          "polygon": [
+            { "x": 28, "y": 35 },
+            { "x": 38, "y": 35 },
+            { "x": 38, "y": 88 },
+            { "x": 28, "y": 88 }
+          ],
+          "rules": [
+            {
+              "id": "already-pulled",
+              "when": [
+                { "type": "flagEquals", "flag": "lever_pulled", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Lever 2 is thrown. The green signal lamp burns steady outside, and power is restored to the door." }
+              ]
+            },
+            {
+              "id": "pull-lever",
+              "when": [
+                { "type": "flagEquals", "flag": "route_reconstructed", "value": true },
+                { "type": "flagEquals", "flag": "relay_calibrated", "value": true },
+                { "type": "itemEquipped", "itemId": "signal-handle" }
+              ],
+              "then": [
+                { "type": "consumeItem", "itemId": "signal-handle" },
+                { "type": "setFlag", "flag": "lever_pulled", "value": true },
+                { "type": "playSound", "src": "assets/audio/lever-throw.mp3", "volume": 0.65 },
+                { "type": "showDialogue", "text": "You fit the handle and haul Lever 2 back. Outside, the semaphore arm drops to clear, and power hums back to the door lock." }
+              ]
+            },
+            {
+              "id": "need-calibration-first",
+              "when": [
+                { "type": "flagEquals", "flag": "route_reconstructed", "value": true },
+                { "type": "flagEquals", "flag": "relay_calibrated", "value": false }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The relay bank needs calibration before Lever 2 can energise the circuit. Check the Relay Cabinet for the maintenance slip and dial." }
+              ]
+            },
+            {
+              "id": "need-handle",
+              "when": [
+                { "type": "flagEquals", "flag": "route_reconstructed", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Lever 2 is missing its handle. Combine the brass base and steel pin, then equip the handle to pull it." }
+              ]
+            },
+            {
+              "id": "need-route-first",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "Lever 2's handle is missing—and you shouldn't touch the frame before reconstructing the route on the wall map." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-door",
+      "name": "Exit Door",
+      "kind": "closeup",
+      "parentId": "signal-box",
+      "nav": {
+        "right": "signal-box"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.2,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "bg-door",
+          "name": "Cabin exit door",
+          "depth": "background",
+          "src": "assets/images/exit-door.jpg",
+          "parallax": 4
+        },
+        {
+          "id": "mid-door-open",
+          "name": "Unlocked door gap and green LED",
+          "depth": "midground",
+          "src": "assets/images/exit-door-open.svg",
+          "parallax": 4,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "door_open", "value": true }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "door-keypad-hotspot",
+          "label": "Door Keypad",
+          "cursor": "gear",
+          "layerId": "bg-door",
+          "polygon": [
+            { "x": 70, "y": 35 },
+            { "x": 79, "y": 35 },
+            { "x": 79, "y": 67 },
+            { "x": 70, "y": 67 }
+          ],
+          "rules": [
+            {
+              "id": "door-already-open",
+              "when": [
+                { "type": "flagEquals", "flag": "door_open", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The iron door stands open to the storm." }
+              ]
+            },
+            {
+              "id": "open-keypad",
+              "when": [
+                { "type": "flagEquals", "flag": "lever_pulled", "value": true }
+              ],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "last-dispatch-keypad" }
+              ]
+            },
+            {
+              "id": "keypad-unpowered",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "The keypad is dead. The main signal circuit on the control panel must be thrown first to power the door lock." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-ledger",
+      "requiredFlagNotSet": "ledger_read",
+      "when": [],
+      "nudgeText": "Thomas left his desk in a hurry. Check the open ledger to see what happened tonight.",
+      "explicitSolutionText": "Inspect the Operator's Desk and read all three pages of the Dispatch Ledger."
+    },
+    {
+      "id": "hint-route",
+      "requiredFlagNotSet": "route_reconstructed",
+      "when": [],
+      "nudgeText": "The wall map has a route board below it. Compare Thomas's earlier shift numbers against the 4-track line to see how he orders them.",
+      "explicitSolutionText": "Open the Route Marker Board on the Railway Map. Because Thomas logs Track before Lever, place Lever 3 on Track 1, Lever 6 on Track 3, and Lever 2 on Track 4."
+    },
+    {
+      "id": "hint-maintenance",
+      "requiredFlagNotSet": "maintenance_read",
+      "when": [
+        { "type": "flagEquals", "flag": "route_reconstructed", "value": true }
+      ],
+      "nudgeText": "Before energising Lever 2, check inside the Relay Cabinet. Thomas taped a handwritten note to the open steel door.",
+      "explicitSolutionText": "Open the Relay Cabinet and inspect the Relay Maintenance Slip taped to the inside of the open door."
+    },
+    {
+      "id": "hint-relay-calibration",
+      "requiredFlagNotSet": "relay_calibrated",
+      "when": [
+        { "type": "flagEquals", "flag": "route_reconstructed", "value": true },
+        { "type": "flagEquals", "flag": "maintenance_read", "value": true }
+      ],
+      "nudgeText": "The Relay Calibration Dial values are derived from the assigned lever numbers for Tracks 1, 3, and 4 using Thomas's delay rules on the maintenance slip.",
+      "explicitSolutionText": "On the 1–6 wrap-around rings: Approach (Lever 3 − 2 = 1), Junction (Lever 6 + 1 = 1), Coast (Lever 2 − 3 = 5). Set the Relay Calibration Dial to 1, 1, 5."
+    },
+    {
+      "id": "hint-handle",
+      "requiredFlagNotSet": "handle_restored",
+      "when": [
+        { "type": "flagEquals", "flag": "relay_calibrated", "value": true }
+      ],
+      "nudgeText": "Now that the relay bank is calibrated, restore Lever 2's missing handle. Search the desk and the relay cabinet for two parts that fit together.",
+      "explicitSolutionText": "Pick up the Brass Handle Base on the Operator's Desk and the Steel Locking Pin in the Relay Cabinet, then combine them in your inventory."
+    },
+    {
+      "id": "hint-lever",
+      "requiredFlagNotSet": "lever_pulled",
+      "when": [
+        { "type": "flagEquals", "flag": "relay_calibrated", "value": true },
+        { "type": "flagEquals", "flag": "handle_restored", "value": true }
+      ],
+      "nudgeText": "The relays are calibrated and you have the restored handle. Equip it and pull Lever 2 on the control panel.",
+      "explicitSolutionText": "Equip the Signal Lever Handle, go to the Control Panel, and click Lever 2's empty socket to pull it."
+    },
+    {
+      "id": "hint-telegram",
+      "requiredFlagNotSet": "telegram_read",
+      "when": [
+        { "type": "flagEquals", "flag": "lever_pulled", "value": true }
+      ],
+      "nudgeText": "Power is back at the exit door, but the keypad needs the Express train's number. Check the relay cabinet.",
+      "explicitSolutionText": "Open the Relay Cabinet and read the Police Telegram to find the train number (47)."
+    },
+    {
+      "id": "hint-keypad",
+      "requiredFlagNotSet": "door_open",
+      "when": [
+        { "type": "flagEquals", "flag": "lever_pulled", "value": true }
+      ],
+      "nudgeText": "The door lock combines the Express train's number with the final Track and Lever from tonight's diversion.",
+      "explicitSolutionText": "Enter 4742 on the Exit Door keypad (Train 47 + Track 4 + Lever 2)."
+    }
+  ],
+  "victory": {
+    "title": "Train 47 Runs Clear",
+    "text": "The iron door swings wide to the storm. Down in the valley, the red tail-lamps of Train 47 curve safely onto the Old Coast Spur, miles beyond the junction.\n\nThomas Reed's mug is still warm on the desk, and his ledger lies open—a quiet proof that when the law was wrong, the signalman chose the track."
+  }
+}

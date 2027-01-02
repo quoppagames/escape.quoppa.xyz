@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#071019"/>
+    <stop offset="55%" stop-color="#112436"/>
+    <stop offset="100%" stop-color="#1c3547"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1b262d"/>
+    <stop offset="100%" stop-color="#0e161b"/>
+  </linearGradient>
+  <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#28231e"/>
+    <stop offset="100%" stop-color="#13100d"/>
+  </linearGradient>
+  <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#263138"/>
+    <stop offset="100%" stop-color="#10181d"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0c3240"/>
+    <stop offset="100%" stop-color="#05171f"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f0c869"/>
+    <stop offset="50%" stop-color="#b58129"/>
+    <stop offset="100%" stop-color="#694612"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#533722"/>
+    <stop offset="100%" stop-color="#27180e"/>
+  </linearGradient>
+  <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.85"/>
+    <stop offset="45%" stop-color="#e39d2f" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#7ef2e2" stop-opacity="0.75"/>
+    <stop offset="50%" stop-color="#2a9d92" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#0f4742" stop-opacity="0"/>
+  </radialGradient>
+</defs><rect width="160" height="160" rx="20" fill="#1c2429" stroke="#9e7429" stroke-width="6"/><rect x="54" y="46" width="52" height="72" rx="8" fill="#2c353a" stroke="url(#brass)" stroke-width="6"/><rect x="46" y="114" width="68" height="16" rx="4" fill="url(#brass)"/><path d="M58 46 Q80 18 102 46" fill="none" stroke="#c7953c" stroke-width="5"/><line x1="64" y1="62" x2="96" y2="104" stroke="#854a42" stroke-width="4"/></svg>

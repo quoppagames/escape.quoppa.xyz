@@ -5,8 +5,9 @@ import { useGameStore } from '../store/useGameStore';
 import type { Door, HousePlan, MapRoom, Point } from '../types/level.schema';
 import { ask } from '../ui/Ask';
 import { Plan } from '../player/HouseMap';
-import { AddButton, DeleteButton, Field, ImageField, Num, Section, Text, UploadButton } from './controls';
+import { AddButton, DeleteButton, Field, ImageField, Num, Section, Select, Text, UploadButton } from './controls';
 import { PolygonCanvas } from './PolygonCanvas';
+import { ConditionList } from './Logic';
 import { ListRow } from './SceneTab';
 import { useStageBox } from '../player/Stage';
 
@@ -18,7 +19,7 @@ export function MapList() {
   if (!map) return (
     <Section title="Map">
       <p className="mb-3 text-[13px] text-mist">A plan of the building that players can open. Doors appear on it as they are found.</p>
-      <button className="btn-line w-full" onClick={() => edit((l) => { l.map = { title: 'The plan', rooms: [], travel: false, doors: [] }; })}>Add a map</button>
+      <button className="btn-line w-full" onClick={() => edit((l) => { l.map = { title: 'The plan', paper: 'aged', rooms: [], travel: false, doors: [] }; })}>Add a map</button>
     </Section>
   );
   const addDoor = () => { const id = uniqueId('door', map.doors.map((d) => d.id)); editMap((m) => { m.doors.push({ id, name: 'New door', x: 50, y: 50 }); }); select({ kind: 'door', id }); };
@@ -42,7 +43,7 @@ export function MapCanvas() {
     const r = e.currentTarget.getBoundingClientRect(), at = (v: number, from: number, size: number) => Math.round(Math.min(100, Math.max(0, ((v - from) / size) * 100)) * 10) / 10;
     editMap((m) => { const d = m.doors.find((x) => x.id === door); if (d) { d.x = at(e.clientX, r.left, r.width); d.y = at(e.clientY, r.top, r.height); } });
   };
-  const drawn = (polygon: Point[]) => { const id = uniqueId('room', map!.rooms.map((r) => r.id)); editMap((m) => { m.rooms.push({ id, name: 'New room', polygon, viewIds: [], secret: false }); }); select({ kind: 'map-room', id }); };
+  const drawn = (polygon: Point[]) => { const id = uniqueId('room', map!.rooms.map((r) => r.id)); editMap((m) => { m.rooms.push({ id, name: 'New room', when: [], polygon, viewIds: [], secret: false }); }); select({ kind: 'map-room', id }); };
   return (
     <div ref={ref} className="absolute inset-0 grid place-items-center">
       {map ? (
@@ -86,6 +87,7 @@ export function MapInspector() {
           <fieldset><legend className="mb-1.5 text-xs font-medium text-mist">The player is here in</legend>
             {level.views.map((v) => <label key={v.id} className="flex items-center gap-2 py-0.5 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={room.viewIds.includes(v.id)} onChange={(e) => set((r) => { r.viewIds = e.target.checked ? [...r.viewIds, v.id] : r.viewIds.filter((x) => x !== v.id); })} />{v.name}</label>)}
           </fieldset>
+          <div><p className="mb-1.5 text-xs font-medium text-mist">On the plan while</p><ConditionList value={room.when} onChange={(when) => set((r) => { r.when = when; })} /></div>
         </div></Section>
         <div className="p-4"><DeleteButton label="Delete room from the plan" onClick={() => { editMap((m) => { m.rooms = m.rooms.filter((r) => r.id !== room.id); }); select(null); }} /></div>
       </>
@@ -95,6 +97,7 @@ export function MapInspector() {
     <>
       <Section title="Map"><div className="space-y-3">
         <Field label="Title"><Text value={map.title} maxLength={60} onChange={(v) => editMap((m) => { m.title = v; }, 'map-title')} /></Field>
+        <Field label="Paper"><Select value={map.paper} options={[['aged', 'Old parchment'], ['spiral', 'Torn from a spiral notebook']]} onChange={(v) => editMap((m) => { m.paper = v; })} /></Field>
         <Field label="Doors people say there are" hint="Leave it empty to use the real number"><input type="number" min={1} max={200} className="field font-mono" value={map.doorTotal ?? ''} onChange={(e) => { const n = Math.round(e.target.valueAsNumber); editMap((m) => { if (n >= 1 && n <= 200) m.doorTotal = n; else delete m.doorTotal; }, 'map-total'); }} /></Field>
         <label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={map.travel} onChange={(e) => editMap((m) => { m.travel = e.target.checked; })} />Players can click a room they have been in to go there</label>
         {map.image ? <ImageField label="Drawing" src={map.image} onChange={(p) => editMap((m) => { m.image = p; })} /> : <UploadButton kind="image" label="Use my own drawing" onUploaded={(p) => editMap((m) => { m.image = p; })} />}

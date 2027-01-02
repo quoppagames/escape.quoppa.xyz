@@ -66,7 +66,7 @@ export function fillMissingArt(source: LevelDefinition, assets: AssetStore, miss
   const level = structuredClone(source);
   const put = (name: string, body: string) => { const path = `assets/images/placeholder-${name}.svg`; assets.add(path, blob(body)); report.drawn.push(path); return path; };
 
-  const quiet = (list: Action[]) => list.filter((a) => a.type !== 'playSound' || !isMissing(a.src) || (report.dropped.push(a.src), false));
+  const quiet = (list: Action[]) => list.filter((a) => a.type !== 'playSound' || !isMissing(a.src) || (report.dropped.push(a.src), false)).map((a) => { if (a.type === 'dread' && a.sound && isMissing(a.sound)) { report.dropped.push(a.sound); delete a.sound; } return a; });
   if (level.audio.music && isMissing(level.audio.music.src)) { report.dropped.push(level.audio.music.src); delete level.audio.music; }
   level.audio.ambience = level.audio.ambience.filter((a) => !isMissing(a.src) || (report.dropped.push(a.src), false));
   level.combinations.forEach((c) => (c.actions = quiet(c.actions)));
@@ -85,12 +85,13 @@ export function fillMissingArt(source: LevelDefinition, assets: AssetStore, miss
     if (p.type === 'tell') p.steps.forEach((x) => { if (x.image && isMissing(x.image)) { delete x.image; delete x.focus; } });
     if (p.type === 'note') p.pages.forEach((g) => { if (g.image && isMissing(g.image)) delete g.image; });
   });
+  level.victory.report?.pages.forEach((g) => { if (g.image && isMissing(g.image)) delete g.image; });
   level.items.forEach((i) => {
     if (isMissing(i.icon)) i.icon = put(`item-${i.id}`, itemIconSvg(i.name));
     if (i.spin && isMissing(i.spin.src)) delete i.spin;
   });
   level.views.forEach((v) => {
-    v.hotspots.forEach((h) => h.rules.forEach((r) => (r.then = quiet(r.then))));
+    [...v.onEnter, ...v.hotspots.flatMap((h) => h.rules)].forEach((r) => (r.then = quiet(r.then)));
     const base = v.layers.find((l) => l.depth === 'background') ?? v.layers[0];
     const drawScene = isMissing(base.src);
     if (drawScene) {

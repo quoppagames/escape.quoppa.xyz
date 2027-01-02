@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#050c14"/>
+    <stop offset="48%" stop-color="#0f2335"/>
+    <stop offset="100%" stop-color="#1f3b4f"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#223039"/>
+    <stop offset="55%" stop-color="#162127"/>
+    <stop offset="100%" stop-color="#0c1317"/>
+  </linearGradient>
+  <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#332b24"/>
+    <stop offset="55%" stop-color="#211c17"/>
+    <stop offset="100%" stop-color="#120f0c"/>
+  </linearGradient>
+  <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2d3b43"/>
+    <stop offset="60%" stop-color="#1b252b"/>
+    <stop offset="100%" stop-color="#0e1418"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e616d"/>
+    <stop offset="45%" stop-color="#2b3840"/>
+    <stop offset="100%" stop-color="#161f24"/>
+  </linearGradient>
+  <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#5d7480"/>
+    <stop offset="30%" stop-color="#354650"/>
+    <stop offset="80%" stop-color="#182228"/>
+    <stop offset="100%" stop-color="#0e151a"/>
+  </linearGradient>
+  <linearGradient id="pipeV" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#5d7480"/>
+    <stop offset="30%" stop-color="#354650"/>
+    <stop offset="85%" stop-color="#151f24"/>
+    <stop offset="100%" stop-color="#0d1317"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f7d883"/>
+    <stop offset="40%" stop-color="#c99335"/>
+    <stop offset="78%" stop-color="#875c18"/>
+    <stop offset="100%" stop-color="#54360a"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#614027"/>
+    <stop offset="50%" stop-color="#422a18"/>
+    <stop offset="100%" stop-color="#24160c"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2e6c8"/>
+    <stop offset="100%" stop-color="#cfb989"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#165163"/>
+    <stop offset="40%" stop-color="#0c3442"/>
+    <stop offset="100%" stop-color="#04151c"/>
+  </linearGradient>
+  <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffdd8c" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe6a8" stop-opacity="0.88"/>
+    <stop offset="40%" stop-color="#e39d2f" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#9cf7eb" stop-opacity="0.78"/>
+    <stop offset="45%" stop-color="#2ea69b" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#0f4742" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#020609" stop-opacity="0.62"/>
+  </radialGradient>
+  <linearGradient id="dampStain" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0b151a" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#0b151a" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="winGate"><rect x="528" y="138" width="544" height="294"/></clipPath>
+  <clipPath id="winRadio"><rect x="178" y="158" width="1244" height="314"/></clipPath>
+  <clipPath id="winDesk"><rect x="148" y="98" width="1304" height="344"/></clipPath>
+</defs>
+  <rect width="1600" height="900" fill="url(#wallWarm)"/>
+  <line x1="0" y1="69.0" x2="1600" y2="69.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="71.0" x2="1600" y2="71.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="138.0" x2="1600" y2="138.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="140.0" x2="1600" y2="140.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="207.0" x2="1600" y2="207.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="209.0" x2="1600" y2="209.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="276.0" x2="1600" y2="276.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="278.0" x2="1600" y2="278.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="345.0" x2="1600" y2="345.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="347.0" x2="1600" y2="347.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="414.0" x2="1600" y2="414.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="416.0" x2="1600" y2="416.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="483.0" x2="1600" y2="483.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="485.0" x2="1600" y2="485.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="552.0" x2="1600" y2="552.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="554.0" x2="1600" y2="554.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="0" y1="621.0" x2="1600" y2="621.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="0" y1="623.0" x2="1600" y2="623.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><path d="M12 31.1 Q560 27.1 1088 31.1 T1588 32.0" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 100.0 Q560 104.0 1088 100.0 T1588 101.0" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 169.1 Q560 165.1 1088 169.1 T1588 170.1" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 238.1 Q560 242.1 1088 238.1 T1588 239.1" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 307.1 Q560 303.1 1088 307.1 T1588 308.1" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 376.1 Q560 380.1 1088 376.1 T1588 377.1" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 445.1 Q560 441.1 1088 445.1 T1588 446.1" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 514.1 Q560 518.1 1088 514.1 T1588 515.1" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 583.0 Q560 579.0 1088 583.0 T1588 584.0" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M12 652.0 Q560 656.0 1088 652.0 T1588 653.0" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/>
+  <polygon points="940,180 1290,690 590,690" fill="url(#lampCone)" opacity="0.48"/>
+  <!-- Bunk left -->
+  <rect x="108" y="420" width="464" height="244" rx="10" fill="url(#wood)" stroke="#7d5935" stroke-width="7"/>
+  <rect x="134" y="454" width="412" height="84" rx="14" fill="#355261"/>
+  <rect x="150" y="436" width="116" height="46" rx="12" fill="url(#paper)"/>
+  <!-- Framed photo -->
+  <rect x="256" y="156" width="228" height="172" rx="8" fill="#2e241b" stroke="url(#brass)" stroke-width="7"/>
+  <rect x="276" y="176" width="188" height="132" fill="#284859"/>
+  <path d="M276 266 Q340 245 400 264 T464 252 L464 308 L276 308 Z" fill="#132833"/>
+  <!-- Desk & Lockbox -->
+  <rect x="686" y="438" width="608" height="262" rx="10" fill="url(#wood)" stroke="#7d5935" stroke-width="7"/>
+  <line x1="696" y1="508.5" x2="1284" y2="508.5" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="696" y1="510.5" x2="1284" y2="510.5" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="696" y1="569.0" x2="1284" y2="569.0" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="696" y1="571.0" x2="1284" y2="571.0" stroke="#7a5332" stroke-width="1" opacity="0.22"/><line x1="696" y1="629.5" x2="1284" y2="629.5" stroke="#160c05" stroke-width="2" opacity="0.55"/><line x1="696" y1="631.5" x2="1284" y2="631.5" stroke="#7a5332" stroke-width="1" opacity="0.22"/><path d="M708 475.2 Q901.8 471.2 1095.8400000000001 475.2 T1272 476.2" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M708 535.7 Q901.8 539.7 1095.8400000000001 535.7 T1272 536.7" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M708 596.2 Q901.8 592.2 1095.8400000000001 596.2 T1272 597.2" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/><path d="M708 656.7 Q901.8 660.7 1095.8400000000001 656.7 T1272 657.7" fill="none" stroke="#1b0e06" stroke-width="1.2" opacity="0.28"/>
+  <rect x="818" y="338" width="244" height="108" rx="10" fill="url(#steel)" stroke="url(#brass)" stroke-width="9"/>
+  <rect x="908" y="376" width="64" height="34" rx="4" fill="url(#brass)"/>
+  <!-- Warm wall lamp -->
+  <circle cx="940" cy="240" r="210" fill="url(#amberGlow)" opacity="0.72"/>
+  <polygon points="898,188 982,188 1008,246 872,246" fill="url(#brass)" stroke="#593c11" stroke-width="4"/>
+  <!-- Door to Control Desk -->
+  <rect x="1356" y="156" width="186" height="538" rx="8" fill="url(#steel)" stroke="url(#brass)" stroke-width="10"/>
+  <text x="1449" y="420" text-anchor="middle" fill="#f0d599" font-family="serif" font-size="18" letter-spacing="2">DESK</text>
+  <rect x="0" y="690" width="1600" height="210" fill="#140f0b"/>
+  <line x1="360" y1="690" x2="-520" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="415" y1="690" x2="-355" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="470" y1="690" x2="-190" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="525" y1="690" x2="-25" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="580" y1="690" x2="140" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="635" y1="690" x2="305" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="690" y1="690" x2="470" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="745" y1="690" x2="635" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="800" y1="690" x2="800" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="855" y1="690" x2="965" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="910" y1="690" x2="1130" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="965" y1="690" x2="1295" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="1020" y1="690" x2="1460" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="1075" y1="690" x2="1625" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="1130" y1="690" x2="1790" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="1185" y1="690" x2="1955" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="1240" y1="690" x2="2120" y2="900" stroke="#06090c" stroke-width="2" opacity="0.45"/><line x1="0" y1="726" x2="1600" y2="726" stroke="#06090c" stroke-width="2" opacity="0.38"/><line x1="0" y1="772" x2="1600" y2="772" stroke="#06090c" stroke-width="2" opacity="0.38"/><line x1="0" y1="828" x2="1600" y2="828" stroke="#06090c" stroke-width="2" opacity="0.38"/><line x1="0" y1="895" x2="1600" y2="895" stroke="#06090c" stroke-width="2" opacity="0.38"/>
+  <text x="940" y="492" text-anchor="middle" fill="#f5d99d" font-family="serif" font-size="22" letter-spacing="2">DUAL-SCHEDULE LOCKBOX</text>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

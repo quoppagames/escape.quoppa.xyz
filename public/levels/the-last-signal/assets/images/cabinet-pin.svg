@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4dde7"/>
+      <stop offset="45%" stop-color="#76818e"/>
+      <stop offset="100%" stop-color="#282f38"/>
+    </linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)" transform="translate(1275, 890) rotate(-11) scale(1.65)">
+    <rect x="-52" y="-11" width="76" height="22" rx="5" fill="url(#pin)" stroke="#171b20" stroke-width="2"/>
+    <rect x="-46" y="-7" width="64" height="4" rx="2" fill="#eef4fa" opacity="0.45"/>
+    <rect x="22" y="-19" width="24" height="38" rx="6" fill="url(#pin)" stroke="#171b20" stroke-width="2.2"/>
+    <line x1="29" y1="-13" x2="29" y2="13" stroke="#1e242c" stroke-width="2"/>
+    <line x1="35" y1="-13" x2="35" y2="13" stroke="#1e242c" stroke-width="2"/>
+    <line x1="41" y1="-13" x2="41" y2="13" stroke="#1e242c" stroke-width="2"/>
+    <circle cx="-40" cy="0" r="3.5" fill="#171b20"/>
+  </g>
+</svg>

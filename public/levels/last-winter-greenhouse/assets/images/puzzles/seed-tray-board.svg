@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="woodBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2618"/>
+      <stop offset="50%" stop-color="#4e3422"/>
+      <stop offset="100%" stop-color="#2c1c12"/>
+    </linearGradient>
+    <linearGradient id="trayWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#69462d"/>
+      <stop offset="50%" stop-color="#7c5437"/>
+      <stop offset="100%" stop-color="#624129"/>
+    </linearGradient>
+    <radialGradient id="frostSide" cx="10%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#9ad4eb" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9ad4eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampSide" cx="90%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#f5b851" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f5b851" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#woodBg)"/>
+  <rect width="1600" height="900" fill="url(#frostSide)"/>
+  <rect width="1600" height="900" fill="url(#lampSide)"/>
+
+  <!-- Plank lines -->
+  <g stroke="#24160d" stroke-width="3" opacity="0.5">
+    <line x1="0" y1="180" x2="1600" y2="180"/>
+    <line x1="0" y1="360" x2="1600" y2="360"/>
+    <line x1="0" y1="540" x2="1600" y2="540"/>
+    <line x1="0" y1="720" x2="1600" y2="720"/>
+  </g>
+
+  <!-- Left: Frosted North Glass Emblem -->
+  <g transform="translate(96,430)">
+    <rect x="-46" y="-145" width="92" height="270" rx="46" fill="#cce7f2" fill-opacity="0.22" stroke="#9acbe0" stroke-width="4.5"/>
+    <line x1="0" y1="-140" x2="0" y2="120" stroke="#9acbe0" stroke-width="3"/>
+    <line x1="-44" y1="-10" x2="44" y2="-10" stroke="#9acbe0" stroke-width="3"/>
+    <path d="M-20 -70 l40 0 M0 -90 l0 40 M-15 -85 l30 30 M15 -85 l-30 30" stroke="#e4f6fd" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="0" y="168" text-anchor="middle" fill="#cde8f5" font-family="Georgia, serif" font-size="21" font-weight="bold">NORTH</text>
+    <text x="0" y="196" text-anchor="middle" fill="#cde8f5" font-family="Georgia, serif" font-size="21" font-weight="bold">GLASS</text>
+  </g>
+
+  <!-- Right: Brass Lamp Emblem -->
+  <g transform="translate(1504,430)">
+    <circle cx="0" cy="-20" r="62" fill="#f7c86d" fill-opacity="0.22"/>
+    <path d="M-34 25 L34 25 L22 -35 L-22 -35 Z" fill="#d99b38" stroke="#ffe19c" stroke-width="4"/>
+    <ellipse cx="0" cy="45" rx="30" ry="11" fill="#8b5d21" stroke="#d99b38" stroke-width="3"/>
+    <rect x="-9" y="25" width="18" height="20" fill="#a8732a"/>
+    <circle cx="0" cy="-5" r="13" fill="#fff2c2"/>
+    <text x="0" y="168" text-anchor="middle" fill="#f7d58b" font-family="Georgia, serif" font-size="21" font-weight="bold">BRASS</text>
+    <text x="0" y="196" text-anchor="middle" fill="#f7d58b" font-family="Georgia, serif" font-size="21" font-weight="bold">LAMP</text>
+  </g>
+
+  <!-- Center Wooden Germination Tray -->
+  <rect x="190" y="210" width="1220" height="480" rx="22" fill="url(#trayWood)" stroke="#23140b" stroke-width="8"/>
+  <rect x="216" y="238" width="1168" height="424" rx="14" fill="#2c1d13" stroke="#8f6343" stroke-width="3"/>
+
+  <!-- 4 Planting Bays at x = 21.25%, 40%, 60%, 78.75% -> 340, 640, 960, 1260 -->
+  <g fill="#422d1f" stroke="#a67a53" stroke-width="3">
+    <rect x="232" y="265" width="216" height="370" rx="16"/>
+    <rect x="532" y="265" width="216" height="370" rx="16"/>
+    <rect x="852" y="265" width="216" height="370" rx="16"/>
+    <rect x="1152" y="265" width="216" height="370" rx="16"/>
+  </g>
+
+  <!-- Terracotta Pot Circles centered around y=500 -->
+  <g fill="#6d3a24" stroke="#b56a45" stroke-width="5">
+    <circle cx="340" cy="495" r="88"/>
+    <circle cx="640" cy="495" r="88"/>
+    <circle cx="960" cy="495" r="88"/>
+    <circle cx="1260" cy="495" r="88"/>
+  </g>
+  <g fill="#221710">
+    <circle cx="340" cy="495" r="72"/>
+    <circle cx="640" cy="495" r="72"/>
+    <circle cx="960" cy="495" r="72"/>
+    <circle cx="1260" cy="495" r="72"/>
+  </g>
+
+  <!-- Copper channel marker under Bay III -->
+  <path d="M875 612 H1045" stroke="#5ea294" stroke-width="8" stroke-linecap="round"/>
+</svg>
