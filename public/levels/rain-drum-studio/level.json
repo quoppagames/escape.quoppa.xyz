@@ -1,0 +1,1583 @@
+{
+  "schemaVersion": 1,
+  "id": "rain-drum-studio",
+  "title": "The Rain-Drum Studio",
+  "subtitle": "Five clay bowls under the eaves. A quiet song left for someone who reads the rain.",
+  "description": "Before retiring to the valley, old village potter Master Dev asked you to fetch a locked keepsake from his hillside shed for his granddaughter Meera. A monsoon slams the swollen storm-bar shut behind you. Balance the roof trough, mend the fifth clay bowl, read the visual rain-drum song in the ripples, and carry that silent pattern to Dev's chest to uncover his farewell gift and escape.",
+  "author": "Amit Chandra",
+  "difficulty": "medium",
+  "estimatedMinutes": 22,
+  "cover": "assets/images/cover.webp",
+  "startView": "workbench",
+  "intro": "Before moving down to the valley to live with his granddaughter Meera, old village potter Master Dev asked you for one last favour: climb up to his hillside clay shed before the monsoon floods the lane, and bring back a small keepsake locked inside his teak chest.\n\nYou had barely stepped inside when a sharp gust slammed the timber door shut behind you, dropping the swollen storm-bar hard into its iron brackets. The spare latch key is locked inside the very chest you came to open.\n\nOut under the dripping window eaves, four clay bowls catch the storm in steady rings. One wet circle in the middle sits empty — part of a quiet visual song Dev built for Meera's eyes.",
+  "audio": {
+    "ambience": [
+      {
+        "src": "assets/audio/rain-soft.mp3",
+        "volume": 0.32
+      }
+    ]
+  },
+  "flags": {
+    "ledger_read": false,
+    "postcard_read": false,
+    "shelf_searched": false,
+    "bowl_mended": false,
+    "slate_cleaned": false,
+    "order_deduced": false,
+    "bowls_complete": false,
+    "cistern_balanced": false,
+    "tones_solved": false,
+    "pin_inserted": false,
+    "chest_open": false,
+    "keepsake_unlocked": false,
+    "key_taken": false,
+    "door_unlocked": false
+  },
+  "items": [
+    {
+      "id": "cracked-bowl",
+      "name": "Cracked Bell Bowl",
+      "description": "A medium flared terracotta bowl with a hairline split down the rim.",
+      "lore": "Master Dev's middle firing-test bowl from the summer of 1998. A crack ruins its steady ring pattern and leaks rainwater across the sill. Something warm and sticky should seal it.",
+      "icon": "assets/images/items/cracked-bowl.webp"
+    },
+    {
+      "id": "resin-wax",
+      "name": "Pine Resin Wax",
+      "description": "A chunky lump of translucent amber pine resin.",
+      "lore": "Soft enough to press straight into fired clay. Dev kept it high on the shelf for mending leaky test bowls before every monsoon.",
+      "icon": "assets/images/items/resin-wax.webp"
+    },
+    {
+      "id": "sea-sponge",
+      "name": "Damp Sea Sponge",
+      "description": "A plump, wet throwing sponge for wiping clay slip.",
+      "lore": "Still cool and damp in its shallow dish. Just the thing for clearing dried pale clay off the glaze slate on the bench.",
+      "icon": "assets/images/items/sea-sponge.webp"
+    },
+    {
+      "id": "mended-bowl",
+      "name": "Mended Bell Bowl",
+      "description": "The bell bowl sealed tight with a thin amber line of pine resin.",
+      "lore": "Not a drop will leak through now. The golden seam glints like a memory — ready for the empty wet ring on the window sill under the eaves.",
+      "icon": "assets/images/items/mended-bowl.webp"
+    },
+    {
+      "id": "brass-pin",
+      "name": "Brass Lock-Pin",
+      "description": "A small machined brass pin freed from the window drip-box.",
+      "lore": "Scratched neatly along its collar: \"Same song, no sound — turn the chest rings to match.\"",
+      "icon": "assets/images/items/brass-pin.webp"
+    },
+    {
+      "id": "latch-key",
+      "name": "Iron Latch Key",
+      "description": "Master Dev's heavy hand-forged spare key for the shed door.",
+      "lore": "Cool, oiled black iron wrapped in a folded strip of linen with Dev's farewell note for Meera. It lifts the bolt on the shed's storm-bar box-latch.",
+      "icon": "assets/images/items/latch-key.webp"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "mend-bowl",
+      "ingredients": [
+        "cracked-bowl",
+        "resin-wax"
+      ],
+      "result": "mended-bowl",
+      "text": "You press the warm pine resin cleanly along the crack. It seals the Bell Bowl watertight with a thin amber seam — just as Dev used to mend it for Meera.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "bowl_mended",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/clay-set.mp3",
+          "volume": 0.45
+        },
+        {
+          "type": "addClue",
+          "clueId": "bowl-repaired"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "kiln-ledger",
+      "type": "note",
+      "title": "Master Dev's Kiln Ledger",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "July 1998 — The Night of Five Bowls",
+          "body": "Five-year-old Meera sat on the low wooden stool tonight with both palms pressed against the wet shutter. She has never heard the monsoon drum on clay tiles, and it broke my heart watching her guess when a storm grew loud or soft.\n\nSo I lit the brass lantern and stayed at the wheel until dawn. In 1998 I shaped five uneven firing-test bowls of five widths — so the rain could write its song on water for her eyes."
+        },
+        {
+          "heading": "Reading the Five Voices",
+          "body": "When the monsoon begins, I line the five bowls along the outer window sill. Even with the shutters pulled tight and zero sound, every drop leaves its exact voice on the surface:\n\n- Flat Basin (widest): 2 wide slow rings\n- Wide Jar (broad): 3 rings\n- Bell Bowl (medium): 4 rings\n- Narrow Jug (slim): 5 rings\n- Tall Cup (slimmest): 6 tight fast rings"
+        },
+        {
+          "heading": "The Cracked Bell Bowl and the Silent Jar",
+          "body": "My middle Bell Bowl split in last week's firing, so I lifted it off the sill. Whoever fetches Meera's keepsake should check the tall dusty shelf by the door for three things:\n\n1. The cracked Bell Bowl\n2. A lump of amber pine resin wax to seal it\n3. My damp sea sponge to wipe dried slip off the glaze slate\n\nAs for the Wide Jar — I filled its belly with dry ash from my very last ridge firing. It sits silent in tonight's song."
+        },
+        {
+          "heading": "The Roof Eave Cistern",
+          "body": "In a heavy squall, rainwater sheets off the clay tiles too wildly for clear ripples. Before playing the five bowls, lift the levers on the wooden roof trough above the window.\n\nUsing the Roof Spout (+5) and Spill Gate (-3), settle the storm cistern to exactly 6 measures. Once steady, every tile drips one clean beat straight into the bowls."
+        },
+        {
+          "heading": "The Silent Cylinder and Keepsake Strap",
+          "body": "Tap the five bowls in tonight's Firing Tally order. The counterweighted drip-box under the sill pops open and frees the Brass Lock-Pin for my teak chest.\n\nWithout sound, carry that same four-bowl order straight to the chest's cylinder lock using the clean Glaze Slate chart. Inside, the keepsake strap guarding my spare latch key opens to the four-digit monsoon year I first shaped the five bowls for Meera."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ledger_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "bowl-sizes"
+        }
+      ]
+    },
+    {
+      "id": "meera-postcard",
+      "type": "note",
+      "title": "Meera's Folded Note",
+      "style": "parchment",
+      "paper": "spiral",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "Thank you for climbing the ridge",
+          "body": "If you are reading this on my old stool under the window, the storm beat you to the lane. Don't worry — Grandfather never locked that shed in anger.\n\nEvery monsoon since 1998, I sat right here watching the rain draw slow circles in the Flat Basin and quick tight ones in the Tall Cup. I never needed to hear a note to know when the rain was singing."
+        },
+        {
+          "heading": "Before you head back down",
+          "body": "Grandfather keeps his kiln ledger open on the workbench and his spare mending tools on the tall shelf by the door.\n\nIf the rain pours too hard off the roof tiles to read the ripples, check the wooden roof trough right above this window — he always steadied the cistern at 6 measures before letting me tap the bowls."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "postcard_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "meera-year"
+        }
+      ]
+    },
+    {
+      "id": "shelf-clutter",
+      "type": "clutter",
+      "title": "Dusty Clay Shelf",
+      "image": "assets/images/clutter-shelf.webp",
+      "prompt": "Find the three things Master Dev left among the tools and pots.",
+      "targets": [
+        {
+          "id": "cracked-bowl",
+          "label": "Cracked Bell Bowl",
+          "polygon": [
+            { "x": 18, "y": 45 },
+            { "x": 32, "y": 45 },
+            { "x": 32, "y": 64 },
+            { "x": 18, "y": 64 }
+          ]
+        },
+        {
+          "id": "resin-wax",
+          "label": "Pine Resin Wax",
+          "polygon": [
+            { "x": 71, "y": 15 },
+            { "x": 81, "y": 15 },
+            { "x": 81, "y": 31 },
+            { "x": 71, "y": 31 }
+          ]
+        },
+        {
+          "id": "sea-sponge",
+          "label": "Damp Sea Sponge",
+          "polygon": [
+            { "x": 49, "y": 74 },
+            { "x": 64, "y": 74 },
+            { "x": 64, "y": 93 },
+            { "x": 49, "y": 93 }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "shelf_searched",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "cracked-bowl"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "resin-wax"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "sea-sponge"
+        },
+        {
+          "type": "addClue",
+          "clueId": "tools-found"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Got all three: the Cracked Bell Bowl, a lump of Pine Resin Wax, and the Damp Sea Sponge. Combine the bowl and wax in your tray to seal it."
+        }
+      ]
+    },
+    {
+      "id": "slate-rub",
+      "type": "rub",
+      "title": "Wipe the Glaze Slate",
+      "prompt": "Rub away the dried pale clay slip with the damp sponge.",
+      "image": "assets/images/slate-dirty.webp",
+      "under": "assets/images/slate-clean.webp",
+      "brush": 7,
+      "spots": [
+        {
+          "id": "left-marks",
+          "x": 22,
+          "y": 48,
+          "rx": 13,
+          "ry": 26,
+          "text": "Flat Basin (2 rings) = Moon. Wide Jar (3 rings) = Anchor."
+        },
+        {
+          "id": "center-marks",
+          "x": 50,
+          "y": 48,
+          "rx": 13,
+          "ry": 26,
+          "text": "Bell Bowl (4 rings) = Lotus."
+        },
+        {
+          "id": "right-marks",
+          "x": 78,
+          "y": 48,
+          "rx": 13,
+          "ry": 26,
+          "text": "Narrow Jug (5 rings) = Feather. Tall Cup (6 rings) = Sun."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "consumeItem",
+          "itemId": "sea-sponge"
+        },
+        {
+          "type": "setFlag",
+          "flag": "slate_cleaned",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "kiln-marks"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The slate comes clean! Each clay bowl maps to a carved kiln mark: Flat Basin = Moon, Wide Jar = Anchor, Bell Bowl = Lotus, Narrow Jug = Feather, Tall Cup = Sun."
+        }
+      ]
+    },
+    {
+      "id": "slate-chart-note",
+      "type": "note",
+      "title": "Master Dev's Glaze Slate",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Bowls and Engraved Kiln Marks",
+          "image": "assets/images/slate-clean.webp",
+          "body": "Flat Basin (widest, 2 wide rings)  —  Moon\nWide Jar (broad, 3 rings)  —  Anchor\nBell Bowl (medium, 4 rings)  —  Lotus\nNarrow Jug (slim, 5 rings)  —  Feather\nTall Cup (slimmest, 6 tight rings)  —  Sun"
+        }
+      ],
+      "onSolve": []
+    },
+    {
+      "id": "firing-order-place",
+      "type": "place",
+      "title": "Monsoon Firing Tally",
+      "prompt": "Hang the four clay-bowl tags in order from left to right. One bowl sits out.",
+      "image": "assets/images/tally-board.webp",
+      "paper": "aged",
+      "showScore": true,
+      "bigPictures": false,
+      "wrongText": "A tag is on the wrong peg.",
+      "notes": [
+        "The storm song opens on the deepest voice — the widest bowl of all.",
+        "The Tall Cup (slimmest) never sits first or last; it sounds right after the Flat Basin.",
+        "The Wide Jar sits out of tonight's song — leave it resting in the tray.",
+        "The song closes on the middle voice, broader than the Narrow Jug."
+      ],
+      "pieces": [
+        {
+          "id": "basin",
+          "label": "Flat Basin",
+          "image": "assets/images/items/piece-basin.webp"
+        },
+        {
+          "id": "jar",
+          "label": "Wide Jar",
+          "image": "assets/images/items/piece-jar.webp"
+        },
+        {
+          "id": "bell",
+          "label": "Bell Bowl",
+          "image": "assets/images/items/piece-bell.webp"
+        },
+        {
+          "id": "pitcher",
+          "label": "Narrow Jug",
+          "image": "assets/images/items/piece-pitcher.webp"
+        },
+        {
+          "id": "cup",
+          "label": "Tall Cup",
+          "image": "assets/images/items/piece-cup.webp"
+        }
+      ],
+      "places": [
+        { "id": "first", "label": "", "x": 28, "y": 44, "answer": "basin", "accepts": [] },
+        { "id": "second", "label": "", "x": 72, "y": 44, "answer": "cup", "accepts": [] },
+        { "id": "third", "label": "", "x": 28, "y": 80, "answer": "pitcher", "accepts": [] },
+        { "id": "fourth", "label": "", "x": 72, "y": 80, "answer": "bell", "accepts": [] }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "order_deduced",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/pin-click.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "addClue",
+          "clueId": "rain-tune-order"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Every peg fits: Flat Basin, Tall Cup, Narrow Jug, Bell Bowl. That is the order Dev left for Meera on the five clay bowls outside the window."
+        }
+      ]
+    },
+    {
+      "id": "eave-cistern-sluice",
+      "type": "sluice",
+      "title": "Roof Eave Cistern",
+      "prompt": "Balance the storm cistern to exactly 6 measures so steady drops fall onto the five clay bowls.",
+      "start": 0,
+      "max": 11,
+      "goal": 6,
+      "gates": [
+        { "id": "spout", "label": "Roof Spout (+5)", "change": 5 },
+        { "id": "drain", "label": "Spill Gate (-3)", "change": -3 }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cistern_balanced",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/clay-set.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "addClue",
+          "clueId": "cistern-steady"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The torrential overflow slows at once. Clear, rhythmic drops fall from the clay roof tiles straight toward the five bowls on the sill."
+        }
+      ]
+    },
+    {
+      "id": "rain-bowls-tones",
+      "type": "tones",
+      "title": "The Five Rain Bowls",
+      "prompt": "Tap the bowls in Master Dev's monsoon order. Watch the bowl widths and water ripples if playing with sound off.",
+      "pillars": [
+        { "id": "bell", "label": "Bell Bowl", "hz": 294, "size": 0.56 },
+        { "id": "basin", "label": "Flat Basin", "hz": 196, "size": 1.0 },
+        { "id": "cup", "label": "Tall Cup", "hz": 440, "size": 0.14 },
+        { "id": "jar", "label": "Wide Jar", "hz": 247, "size": 0.78 },
+        { "id": "pitcher", "label": "Narrow Jug", "hz": 370, "size": 0.34 }
+      ],
+      "solution": [
+        "basin",
+        "cup",
+        "pitcher",
+        "bell"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tones_solved",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass-pin"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/chest-open.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "addClue",
+          "clueId": "pin-released"
+        },
+        {
+          "type": "showDialogue",
+          "text": "A soft wooden clack echoes under the sill. The drip-box swings open and frees the Brass Lock-Pin. Scratched along its side: \"Same song, no sound — turn the chest rings to match.\""
+        }
+      ]
+    },
+    {
+      "id": "glaze-dial",
+      "type": "dial",
+      "title": "Potter's Glaze Cylinder Lock",
+      "prompt": "Turn the four brass rings to spell Master Dev's rain song silently in kiln marks.",
+      "rings": [
+        [ "moon", "anchor", "lotus", "feather", "sun" ],
+        [ "moon", "anchor", "lotus", "feather", "sun" ],
+        [ "moon", "anchor", "lotus", "feather", "sun" ],
+        [ "moon", "anchor", "lotus", "feather", "sun" ]
+      ],
+      "solution": [
+        "moon",
+        "sun",
+        "feather",
+        "lotus"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "chest_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/chest-open.mp3",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "All four rings lock into place with a heavy brass click. The teak lid swings open — inside, a small brass keepsake clasp guards the Iron Latch Key."
+        }
+      ]
+    },
+    {
+      "id": "keepsake-seal-keypad",
+      "type": "keypad",
+      "mode": "numeric",
+      "finish": "brass",
+      "title": "Meera's Keepsake Clasp",
+      "prompt": "Enter the four-digit monsoon year Master Dev first shaped the five rain bowls for Meera.",
+      "solution": "1998",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "keepsake_unlocked",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "flag": "key_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "latch-key"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/pin-click.mp3",
+          "volume": 0.65
+        },
+        {
+          "type": "addClue",
+          "clueId": "dev-farewell"
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Master Dev's Note",
+          "text": "\"For Meera — the ridge is quieter without us, but every monsoon still plays your song. Take the spare latch key and keep the resin-mended bowl on your valley sill.\""
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "workbench",
+      "name": "Potter's Workbench",
+      "kind": "room",
+      "nav": {
+        "left": "window-wall",
+        "right": "shelf-wall"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Workbench Wall",
+          "depth": "background",
+          "src": "assets/images/workbench.webp",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "chest_open", "value": true }
+              ],
+              "src": "assets/images/workbench-open.webp"
+            },
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "slate_cleaned", "value": true }
+              ],
+              "src": "assets/images/workbench-clean.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "lantern-spot",
+          "label": "Inspect the hanging brass lantern",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 24, "y": 8 },
+            { "x": 34, "y": 8 },
+            { "x": 34, "y": 34 },
+            { "x": 24, "y": 34 }
+          ],
+          "rules": [
+            {
+              "id": "look-lantern",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "The brass oil lantern is still warm and brimming with fuel. Master Dev trimmed the wick high before heading down to the valley so no one caught in the storm would sit in the dark." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ledger-spot",
+          "label": "Read Master Dev's Kiln Ledger",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 19, "y": 53 },
+            { "x": 38, "y": 53 },
+            { "x": 38, "y": 66 },
+            { "x": 19, "y": 66 }
+          ],
+          "rules": [
+            {
+              "id": "read-ledger",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "kiln-ledger" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slate-spot",
+          "label": "Inspect the glaze slate",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 41, "y": 41 },
+            { "x": 60, "y": 41 },
+            { "x": 60, "y": 65 },
+            { "x": 41, "y": 65 }
+          ],
+          "rules": [
+            {
+              "id": "slate-already-clean",
+              "when": [
+                { "type": "flagEquals", "flag": "slate_cleaned", "value": true }
+              ],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "slate-chart-note" }
+              ]
+            },
+            {
+              "id": "wipe-slate",
+              "when": [
+                { "type": "itemEquipped", "itemId": "sea-sponge" }
+              ],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "slate-rub" }
+              ]
+            },
+            {
+              "id": "need-equip-sponge",
+              "when": [
+                { "type": "hasItem", "itemId": "sea-sponge" }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Dried pale clay slip covers the firing marks. Equip your Damp Sea Sponge from the bottom tray and click the slate again to wipe it clean." }
+              ]
+            },
+            {
+              "id": "slate-crusty",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "A dark firing slate sits propped on the bench, crusted over with pale dried clay slip. A damp sponge would wipe it clean." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tally-spot",
+          "label": "Inspect Monsoon Firing Tally",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "polygon": [
+            { "x": 55, "y": 21 },
+            { "x": 78, "y": 21 },
+            { "x": 78, "y": 40 },
+            { "x": 55, "y": 40 }
+          ],
+          "rules": [
+            {
+              "id": "tally-already-done",
+              "when": [
+                { "type": "flagEquals", "flag": "order_deduced", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "You already worked out tonight's order: Flat Basin, Tall Cup, Narrow Jug, Bell Bowl. Check your notebook anytime." }
+              ]
+            },
+            {
+              "id": "open-tally",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "firing-order-place" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chest-spot",
+          "label": "Examine Potter's Chest",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "signpost": "Chest",
+          "polygon": [
+            { "x": 60, "y": 73 },
+            { "x": 84, "y": 73 },
+            { "x": 84, "y": 96 },
+            { "x": 60, "y": 96 }
+          ],
+          "rules": [
+            {
+              "id": "go-chest",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "chest-closeup" }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": { "vignette": 0.48, "warmth": 0.28, "dust": 0.45 }
+    },
+    {
+      "id": "window-wall",
+      "name": "Rain Window Wall",
+      "kind": "room",
+      "nav": {
+        "left": "shelf-wall",
+        "right": "workbench"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Window Wall",
+          "depth": "background",
+          "src": "assets/images/window-wall.webp",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "bowls_complete", "value": true }
+              ],
+              "src": "assets/images/window-wall-full.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "eaves-spot",
+          "label": "Look closer at the window eaves",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "signpost": "Rain Bowls",
+          "polygon": [
+            { "x": 18, "y": 20 },
+            { "x": 82, "y": 20 },
+            { "x": 82, "y": 72 },
+            { "x": 18, "y": 72 }
+          ],
+          "rules": [
+            {
+              "id": "go-eaves",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "eaves-closeup" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stool-note-spot",
+          "label": "Read the folded note on the stool",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "signpost": "Meera's Note",
+          "polygon": [
+            { "x": 32, "y": 72 },
+            { "x": 44, "y": 72 },
+            { "x": 44, "y": 87 },
+            { "x": 32, "y": 87 }
+          ],
+          "rules": [
+            {
+              "id": "read-meera-note",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "meera-postcard" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wheel-spot",
+          "label": "Inspect the potter's wheel",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 84, "y": 74 },
+            { "x": 100, "y": 74 },
+            { "x": 100, "y": 99 },
+            { "x": 84, "y": 99 }
+          ],
+          "rules": [
+            {
+              "id": "look-wheel",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "A fresh lump of river clay sits centered on Dev's kick wheel under a damp cloth, smoothed flat and waiting for Meera's hands." }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": { "vignette": 0.45, "warmth": 0.16, "dust": 0.3 }
+    },
+    {
+      "id": "shelf-wall",
+      "name": "Shelf & Exit Door",
+      "kind": "room",
+      "nav": {
+        "left": "workbench",
+        "right": "window-wall"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Shelf and Door Wall",
+          "depth": "background",
+          "src": "assets/images/shelf-wall.webp",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "door_unlocked", "value": true }
+              ],
+              "src": "assets/images/shelf-wall-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "clay-shelf-spot",
+          "label": "Search the dusty clay shelf",
+          "layerId": "backdrop",
+          "cursor": "inspect",
+          "signpost": "Clay Shelf",
+          "polygon": [
+            { "x": 6, "y": 14 },
+            { "x": 44, "y": 14 },
+            { "x": 44, "y": 91 },
+            { "x": 6, "y": 91 }
+          ],
+          "rules": [
+            {
+              "id": "shelf-done",
+              "when": [
+                { "type": "flagEquals", "flag": "shelf_searched", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "You already gathered the Cracked Bell Bowl, Pine Resin Wax, and Damp Sea Sponge from these shelves." }
+              ]
+            },
+            {
+              "id": "open-shelf",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "shelf-clutter" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door-spot",
+          "label": "Inspect the jammed shed door",
+          "layerId": "backdrop",
+          "cursor": "navigate",
+          "signpost": "Shed Door",
+          "polygon": [
+            { "x": 59, "y": 17 },
+            { "x": 88, "y": 17 },
+            { "x": 88, "y": 87 },
+            { "x": 59, "y": 87 }
+          ],
+          "rules": [
+            {
+              "id": "go-door",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "door-closeup" }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": { "vignette": 0.48, "warmth": 0.24, "dust": 0.4 }
+    },
+    {
+      "id": "eaves-closeup",
+      "name": "Window Eaves & Rain Bowls",
+      "kind": "closeup",
+      "parentId": "window-wall",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Window Sill Close-Up",
+          "depth": "background",
+          "src": "assets/images/eaves-4bowls.webp",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "tones_solved", "value": true }
+              ],
+              "src": "assets/images/eaves-solved.webp"
+            },
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "bowls_complete", "value": true }
+              ],
+              "src": "assets/images/eaves-5bowls.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "roof-trough-spot",
+          "label": "Adjust the roof eave cistern",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "signpost": "Roof Trough",
+          "polygon": [
+            { "x": 12, "y": 0 },
+            { "x": 88, "y": 0 },
+            { "x": 88, "y": 20 },
+            { "x": 12, "y": 20 }
+          ],
+          "rules": [
+            {
+              "id": "cistern-already-steady",
+              "when": [
+                { "type": "flagEquals", "flag": "cistern_balanced", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The roof cistern holds steady at 6 measures, sending clean, rhythmic drops straight into the five clay bowls." }
+              ]
+            },
+            {
+              "id": "open-cistern",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "eave-cistern-sluice" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "empty-ring-spot",
+          "label": "Empty wet ring on the sill",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "bowls_complete", "value": false }
+          ],
+          "polygon": [
+            { "x": 45, "y": 55 },
+            { "x": 64, "y": 55 },
+            { "x": 64, "y": 78 },
+            { "x": 45, "y": 78 }
+          ],
+          "rules": [
+            {
+              "id": "place-mended-bowl",
+              "when": [
+                { "type": "itemEquipped", "itemId": "mended-bowl" }
+              ],
+              "then": [
+                { "type": "consumeItem", "itemId": "mended-bowl" },
+                { "type": "setFlag", "flag": "bowls_complete", "value": true },
+                { "type": "playSound", "src": "assets/audio/clay-set.mp3", "volume": 0.65 },
+                { "type": "showDialogue", "text": "The mended Bell Bowl settles neatly into its wet ring. Raindrops splash right into its center. All five clay bowls are in place under the eaves." }
+              ]
+            },
+            {
+              "id": "need-equip-mended",
+              "when": [
+                { "type": "hasItem", "itemId": "mended-bowl" }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Equip the Mended Bell Bowl from your tray, then click the wet ring to set it down." }
+              ]
+            },
+            {
+              "id": "bowl-still-cracked",
+              "when": [
+                { "type": "hasItem", "itemId": "cracked-bowl" }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The Bell Bowl is still cracked. Combine it with the Pine Resin Wax inside your inventory first to seal it." }
+              ]
+            },
+            {
+              "id": "missing-fifth-bowl",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "Four clay bowls catch the rain: Flat Basin, Wide Jar, Narrow Jug, and Tall Cup. One wet ring in the middle sits empty where the Bell Bowl belongs." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rain-bowls-spot",
+          "label": "Tap the five clay rain bowls",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "bowls_complete", "value": true }
+          ],
+          "polygon": [
+            { "x": 10, "y": 44 },
+            { "x": 87, "y": 44 },
+            { "x": 87, "y": 77 },
+            { "x": 10, "y": 77 }
+          ],
+          "rules": [
+            {
+              "id": "bowls-already-solved",
+              "when": [
+                { "type": "flagEquals", "flag": "tones_solved", "value": true }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "The drip-box beneath the sill already popped open and gave up the Brass Lock-Pin. Carry that same order silently to the chest lock." }
+              ]
+            },
+            {
+              "id": "need-steady-cistern",
+              "when": [
+                { "type": "flagEquals", "flag": "cistern_balanced", "value": false }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Heavy rain is flooding off the choked roof tiles in sheets instead of clean drops. Balance the Roof Trough above the window to 6 measures first." }
+              ]
+            },
+            {
+              "id": "open-tones",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "rain-bowls-tones" }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": { "vignette": 0.36, "warmth": 0.1, "dust": 0.18 }
+    },
+    {
+      "id": "chest-closeup",
+      "name": "Potter's Chest",
+      "kind": "closeup",
+      "parentId": "workbench",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Teak Chest Close-Up",
+          "depth": "background",
+          "src": "assets/images/chest-closed.webp",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "key_taken", "value": true }
+              ],
+              "src": "assets/images/chest-empty.webp"
+            },
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "chest_open", "value": true }
+              ],
+              "src": "assets/images/chest-open.webp"
+            },
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "pin_inserted", "value": true }
+              ],
+              "src": "assets/images/chest-pinned.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "dial-lock-spot",
+          "label": "Potter's Glaze Cylinder Lock",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "chest_open", "value": false }
+          ],
+          "polygon": [
+            { "x": 34, "y": 48 },
+            { "x": 66, "y": 48 },
+            { "x": 66, "y": 76 },
+            { "x": 34, "y": 76 }
+          ],
+          "rules": [
+            {
+              "id": "open-dial",
+              "when": [
+                { "type": "flagEquals", "flag": "pin_inserted", "value": true }
+              ],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "glaze-dial" }
+              ]
+            },
+            {
+              "id": "insert-pin",
+              "when": [
+                { "type": "itemEquipped", "itemId": "brass-pin" }
+              ],
+              "then": [
+                { "type": "consumeItem", "itemId": "brass-pin" },
+                { "type": "setFlag", "flag": "pin_inserted", "value": true },
+                { "type": "playSound", "src": "assets/audio/pin-click.mp3", "volume": 0.7 },
+                { "type": "showDialogue", "text": "The Brass Lock-Pin clicks snugly into the right collar. Now the four kiln-mark rings catch properly — click the cylinder to turn them." }
+              ]
+            },
+            {
+              "id": "need-equip-pin",
+              "when": [
+                { "type": "hasItem", "itemId": "brass-pin" }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Equip the Brass Lock-Pin from your tray and click the empty brass collar hole to slide it in." }
+              ]
+            },
+            {
+              "id": "missing-pin",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "The four brass rings spin freely without catching. A small round socket on the right collar is missing its Brass Lock-Pin." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "latch-key-spot",
+          "label": "Unfasten Meera's keepsake clasp & key",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "chest_open", "value": true },
+            { "type": "flagEquals", "flag": "key_taken", "value": false }
+          ],
+          "polygon": [
+            { "x": 38, "y": 35 },
+            { "x": 62, "y": 35 },
+            { "x": 62, "y": 65 },
+            { "x": 38, "y": 65 }
+          ],
+          "rules": [
+            {
+              "id": "open-keepsake-clasp",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "keepsake-seal-keypad" }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": { "vignette": 0.45, "warmth": 0.25, "dust": 0.3 }
+    },
+    {
+      "id": "door-closeup",
+      "name": "Jammed Shed Door",
+      "kind": "closeup",
+      "parentId": "shelf-wall",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Exit Door Close-Up",
+          "depth": "background",
+          "src": "assets/images/door-jammed.webp",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "door_unlocked", "value": true }
+              ],
+              "src": "assets/images/door-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "door-lock-spot",
+          "label": "Iron Box-Latch",
+          "layerId": "backdrop",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "door_unlocked", "value": false }
+          ],
+          "polygon": [
+            { "x": 62, "y": 64 },
+            { "x": 79, "y": 64 },
+            { "x": 79, "y": 82 },
+            { "x": 62, "y": 82 }
+          ],
+          "rules": [
+            {
+              "id": "unlock-door",
+              "when": [
+                { "type": "itemEquipped", "itemId": "latch-key" }
+              ],
+              "then": [
+                { "type": "consumeItem", "itemId": "latch-key" },
+                { "type": "setFlag", "flag": "door_unlocked", "value": true },
+                { "type": "playSound", "src": "assets/audio/door-unlock.mp3", "volume": 0.8 },
+                { "type": "showDialogue", "text": "The iron bolt slides clear, the swollen storm-bar lifts free, and the heavy door swings open to cool monsoon air." }
+              ]
+            },
+            {
+              "id": "need-equip-key",
+              "when": [
+                { "type": "hasItem", "itemId": "latch-key" }
+              ],
+              "then": [
+                { "type": "showDialogue", "text": "Equip the Iron Latch Key from your tray, then click the iron keyhole to unlock the door." }
+              ]
+            },
+            {
+              "id": "door-still-locked",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "The heavy iron box-latch keeps the swollen storm-bar jammed fast. Master Dev's spare Iron Latch Key is locked inside his teak chest." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-outside-spot",
+          "label": "Step out into the rainy village lane",
+          "layerId": "backdrop",
+          "cursor": "navigate",
+          "signpost": "Leave the Shed",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "door_unlocked", "value": true }
+          ],
+          "polygon": [
+            { "x": 24, "y": 8 },
+            { "x": 78, "y": 8 },
+            { "x": 78, "y": 94 },
+            { "x": 24, "y": 94 }
+          ],
+          "rules": [
+            {
+              "id": "escape-now",
+              "when": [],
+              "then": [
+                { "type": "winGame" }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": { "vignette": 0.42, "warmth": 0.14, "dust": 0.2 }
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-shelf",
+      "requiredFlagNotSet": "shelf_searched",
+      "when": [],
+      "viewIds": [ "shelf-wall", "workbench" ],
+      "nudgeText": "Master Dev's Kiln Ledger says three missing things are on the tall dusty clay shelf next to the exit door.",
+      "explicitSolutionText": "Go right to the Shelf & Exit Door wall, click the Clay Shelf, and find the Cracked Bell Bowl (middle left), Pine Resin Wax (top right), and Damp Sea Sponge (bottom center)."
+    },
+    {
+      "id": "hint-mend",
+      "requiredFlagNotSet": "bowl_mended",
+      "when": [
+        { "type": "flagEquals", "flag": "shelf_searched", "value": true }
+      ],
+      "viewIds": [ "workbench", "window-wall", "eaves-closeup", "shelf-wall" ],
+      "nudgeText": "The Bell Bowl has a split rim. Use something sticky from your tray to seal it watertight.",
+      "explicitSolutionText": "Combine the Cracked Bell Bowl and the Pine Resin Wax in your inventory tray to make the Mended Bell Bowl."
+    },
+    {
+      "id": "hint-slate",
+      "requiredFlagNotSet": "slate_cleaned",
+      "when": [
+        { "type": "flagEquals", "flag": "shelf_searched", "value": true }
+      ],
+      "viewIds": [ "workbench" ],
+      "nudgeText": "The dark firing slate on the workbench is hidden under dried pale clay slip. Try using your wet sponge on it.",
+      "explicitSolutionText": "Equip the Damp Sea Sponge, click the glaze slate in the center of the workbench, and rub all three clay patches away to reveal the bowl-to-symbol chart."
+    },
+    {
+      "id": "hint-order",
+      "requiredFlagNotSet": "order_deduced",
+      "when": [],
+      "viewIds": [ "workbench" ],
+      "nudgeText": "Check the hanging wooden Monsoon Firing Tally board above the right side of the workbench. Its four notes uniquely fix tonight's bowl order.",
+      "explicitSolutionText": "Open the Monsoon Firing Tally and hang the tags in order: 1st Drip Flat Basin, 2nd Drip Tall Cup, 3rd Drip Narrow Jug, 4th Drip Bell Bowl. Leave the Wide Jar in the tray."
+    },
+    {
+      "id": "hint-place-bowl",
+      "requiredFlagNotSet": "bowls_complete",
+      "when": [
+        { "type": "flagEquals", "flag": "bowl_mended", "value": true }
+      ],
+      "viewIds": [ "window-wall", "eaves-closeup" ],
+      "nudgeText": "Look closer at the rain window sill — one wet ring in the middle is still waiting for the fifth bowl.",
+      "explicitSolutionText": "Go to the Rain Window Wall, open the Window Eaves close-up, equip the Mended Bell Bowl, and click the empty wet ring in the middle."
+    },
+    {
+      "id": "hint-cistern",
+      "requiredFlagNotSet": "cistern_balanced",
+      "when": [
+        { "type": "flagEquals", "flag": "bowls_complete", "value": true }
+      ],
+      "viewIds": [ "eaves-closeup", "window-wall" ],
+      "nudgeText": "Rain is flooding off the tiles too hard to read clean ripples. Adjust the Roof Trough levers above the window to settle the cistern at 6 measures.",
+      "explicitSolutionText": "Click Roof Trough at the top of the Window Eaves close-up and turn the gates in order: Roof Spout (+5), Roof Spout (+5), Spill Gate (-3), Spill Gate (-3), Roof Spout (+5), Spill Gate (-3)."
+    },
+    {
+      "id": "hint-tones",
+      "requiredFlagNotSet": "tones_solved",
+      "when": [
+        { "type": "flagEquals", "flag": "bowls_complete", "value": true },
+        { "type": "flagEquals", "flag": "cistern_balanced", "value": true }
+      ],
+      "viewIds": [ "eaves-closeup", "window-wall" ],
+      "nudgeText": "With all five bowls under the eaves and steady rain falling, tap them in the Monsoon Firing Tally order. Watch the bowl widths and ripple rings if your sound is off.",
+      "explicitSolutionText": "Tap the five clay bowls in this exact order: Flat Basin (widest, 2 rings) → Tall Cup (slimmest, 6 rings) → Narrow Jug (slim, 5 rings) → Bell Bowl (medium, 4 rings)."
+    },
+    {
+      "id": "hint-pin",
+      "requiredFlagNotSet": "pin_inserted",
+      "when": [
+        { "type": "flagEquals", "flag": "tones_solved", "value": true }
+      ],
+      "viewIds": [ "chest-closeup", "workbench" ],
+      "nudgeText": "The teak chest's cylinder lock is missing the piece that popped out of the window drip-box.",
+      "explicitSolutionText": "Go to the Potter's Workbench, click the Chest underneath, equip the Brass Lock-Pin, and click the cylinder lock to slide it into the empty collar hole."
+    },
+    {
+      "id": "hint-dial",
+      "requiredFlagNotSet": "chest_open",
+      "when": [
+        { "type": "flagEquals", "flag": "pin_inserted", "value": true }
+      ],
+      "viewIds": [ "chest-closeup" ],
+      "nudgeText": "Translate the same four-bowl rain song silently into the engraved kiln marks shown on the clean Glaze Slate.",
+      "explicitSolutionText": "Click the cylinder lock and align the four rings from left to right: Moon (Flat Basin), Sun (Tall Cup), Feather (Narrow Jug), Lotus (Bell Bowl), then pull the cylinder."
+    },
+    {
+      "id": "hint-take-key",
+      "requiredFlagNotSet": "key_taken",
+      "when": [
+        { "type": "flagEquals", "flag": "chest_open", "value": true }
+      ],
+      "viewIds": [ "chest-closeup", "workbench" ],
+      "nudgeText": "The spare latch key inside the open chest is secured by a 4-digit keepsake clasp. Check the monsoon year mentioned in Master Dev's Kiln Ledger or Meera's note on the stool.",
+      "explicitSolutionText": "Click the keepsake clasp & key inside the open Potter's Chest and enter 1998 on the brass keypad."
+    },
+    {
+      "id": "hint-unlock-door",
+      "requiredFlagNotSet": "door_unlocked",
+      "when": [
+        { "type": "flagEquals", "flag": "key_taken", "value": true }
+      ],
+      "viewIds": [ "door-closeup", "shelf-wall" ],
+      "nudgeText": "You have the spare key! Bring it to the jammed exit door beside the clay shelf.",
+      "explicitSolutionText": "Go to the Shelf & Exit Door wall, click the Shed Door, equip the Iron Latch Key, and click the iron box-latch keyhole. Then click the open doorway to step outside."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-shelf",
+      "text": "Search the dusty clay shelf for Master Dev's missing things",
+      "viewIds": [ "shelf-wall", "workbench" ],
+      "when": [],
+      "done": [ { "type": "flagEquals", "flag": "shelf_searched", "value": true } ]
+    },
+    {
+      "id": "task-mend",
+      "text": "Mend the cracked Bell Bowl and set it under the window eaves",
+      "viewIds": [ "window-wall", "eaves-closeup", "shelf-wall" ],
+      "when": [ { "type": "flagEquals", "flag": "shelf_searched", "value": true } ],
+      "done": [ { "type": "flagEquals", "flag": "bowls_complete", "value": true } ]
+    },
+    {
+      "id": "task-cistern",
+      "text": "Balance the roof trough above the window to 6 measures",
+      "viewIds": [ "window-wall", "eaves-closeup" ],
+      "when": [ { "type": "flagEquals", "flag": "bowls_complete", "value": true } ],
+      "done": [ { "type": "flagEquals", "flag": "cistern_balanced", "value": true } ]
+    },
+    {
+      "id": "task-slate",
+      "text": "Wipe the dried clay slip off the glaze slate",
+      "viewIds": [ "workbench" ],
+      "when": [],
+      "done": [ { "type": "flagEquals", "flag": "slate_cleaned", "value": true } ]
+    },
+    {
+      "id": "task-tally",
+      "text": "Work out tonight's four-bowl order on the firing tally",
+      "viewIds": [ "workbench" ],
+      "when": [],
+      "done": [ { "type": "flagEquals", "flag": "order_deduced", "value": true } ]
+    },
+    {
+      "id": "task-bowls",
+      "text": "Tap the five clay rain bowls in the right order",
+      "viewIds": [ "window-wall", "eaves-closeup" ],
+      "when": [ { "type": "flagEquals", "flag": "cistern_balanced", "value": true } ],
+      "done": [ { "type": "flagEquals", "flag": "tones_solved", "value": true } ]
+    },
+    {
+      "id": "task-chest",
+      "text": "Unlock the potter's chest, unfasten the keepsake clasp, and take the key",
+      "viewIds": [ "workbench", "chest-closeup" ],
+      "when": [],
+      "done": [ { "type": "flagEquals", "flag": "key_taken", "value": true } ]
+    },
+    {
+      "id": "task-door",
+      "text": "Unlock the jammed shed door and step outside",
+      "viewIds": [ "shelf-wall", "door-closeup" ],
+      "when": [],
+      "done": [ { "type": "flagEquals", "flag": "door_unlocked", "value": true } ]
+    }
+  ],
+  "journal": {
+    "look": "notebook",
+    "people": [
+      {
+        "id": "master-dev",
+        "name": "Master Dev",
+        "role": "Hillside Potter",
+        "about": "Worked this ridge shed for forty years before moving down to the valley to live with his granddaughter Meera. In July 1998 he shaped five uneven firing-test bowls so she could watch the rain play music.",
+        "known": true,
+        "later": []
+      },
+      {
+        "id": "meera",
+        "name": "Meera",
+        "role": "Master Dev's Granddaughter",
+        "about": "Born unable to hear, she grew up sitting on the wooden stool beneath the shed window watching monsoon ripples dance in her grandfather's five clay bowls.",
+        "known": true,
+        "later": [
+          {
+            "when": [
+              { "type": "flagEquals", "flag": "keepsake_unlocked", "value": true }
+            ],
+            "about": "The entire trail inside the shed — the visual ripples, the silent kiln marks, and the brass keepsake clasp — was Master Dev's final quiet gift for her."
+          }
+        ]
+      }
+    ],
+    "story": [
+      {
+        "id": "s-start",
+        "when": [],
+        "text": "You hiked up to retrieve a locked keepsake for Master Dev's granddaughter Meera. A monsoon gust dropped the storm-bar behind you, locking you in with the spare latch key still inside Dev's teak chest."
+      },
+      {
+        "id": "s-postcard",
+        "when": [ { "type": "flagEquals", "flag": "postcard_read", "value": true } ],
+        "text": "Found Meera's folded note on the stool beneath the window. She remembers watching Dev's rain bowls every monsoon since 1998, and steadying the roof trough at 6 measures."
+      },
+      {
+        "id": "s-shelf",
+        "when": [ { "type": "flagEquals", "flag": "shelf_searched", "value": true } ],
+        "text": "Found the cracked Bell Bowl, amber pine resin wax, and a damp sea sponge on the dusty shelf."
+      },
+      {
+        "id": "s-order",
+        "when": [ { "type": "flagEquals", "flag": "order_deduced", "value": true } ],
+        "text": "Worked out tonight's rain-drum order: Flat Basin, Tall Cup, Narrow Jug, Bell Bowl. The Wide Jar holds Dev's last kiln ash and sits silent."
+      },
+      {
+        "id": "s-cistern",
+        "when": [ { "type": "flagEquals", "flag": "cistern_balanced", "value": true } ],
+        "text": "Balanced the roof eave cistern to 6 measures. Steady raindrops fall clearly onto the five clay bowls."
+      },
+      {
+        "id": "s-pin",
+        "when": [ { "type": "flagEquals", "flag": "tones_solved", "value": true } ],
+        "text": "The window drip-box released the Brass Lock-Pin. The same four-bowl order unlocks the chest silently in kiln marks."
+      },
+      {
+        "id": "s-keepsake",
+        "when": [ { "type": "flagEquals", "flag": "keepsake_unlocked", "value": true } ],
+        "text": "Entered 1998 on the brass keepsake clasp and freed Master Dev's farewell note and spare Iron Latch Key."
+      }
+    ],
+    "clues": [
+      {
+        "id": "bowl-sizes",
+        "title": "The five eave bowls (1998)",
+        "text": "Shaped for Meera in July 1998. Widest to slimmest: Flat Basin (2 wide rings), Wide Jar (3 rings — filled with kiln ash tonight), Bell Bowl (4 rings), Narrow Jug (5 rings), Tall Cup (6 tight rings).",
+        "personId": "master-dev"
+      },
+      {
+        "id": "meera-year",
+        "title": "Meera's monsoon memory",
+        "text": "Meera has watched the five rain bowls from the window stool every monsoon since 1998. Before tapping them, Grandfather always steadies the roof trough at 6 measures.",
+        "personId": "meera",
+        "said": true
+      },
+      {
+        "id": "tools-found",
+        "title": "Shelf tools gathered",
+        "text": "Cracked Bell Bowl, Pine Resin Wax, and Damp Sea Sponge found on the dusty clay shelf."
+      },
+      {
+        "id": "bowl-repaired",
+        "title": "Bell Bowl sealed",
+        "text": "Amber pine resin sealed the crack watertight. Ready for the empty wet ring on the window sill."
+      },
+      {
+        "id": "kiln-marks",
+        "title": "Glaze Slate kiln marks",
+        "text": "Flat Basin = Moon. Wide Jar = Anchor. Bell Bowl = Lotus. Narrow Jug = Feather. Tall Cup = Sun.",
+        "personId": "master-dev"
+      },
+      {
+        "id": "rain-tune-order",
+        "title": "Tonight's rain-drum order",
+        "text": "1st: Flat Basin → 2nd: Tall Cup → 3rd: Narrow Jug → 4th: Bell Bowl. (The Wide Jar holds Dev's last kiln ash and sits out.)",
+        "personId": "master-dev"
+      },
+      {
+        "id": "cistern-steady",
+        "title": "Roof cistern steady at 6",
+        "text": "The storm trough above the window now sends crisp, rhythmic drops down into all five bowls."
+      },
+      {
+        "id": "pin-released",
+        "title": "Scratch on the Brass Lock-Pin",
+        "text": "\"Same song, no sound — turn the chest rings to match.\" Moon, Sun, Feather, Lotus.",
+        "personId": "master-dev"
+      },
+      {
+        "id": "dev-farewell",
+        "title": "Master Dev's farewell note",
+        "text": "For Meera — the ridge is quieter without us, but every monsoon still plays your song. Take the spare latch key and keep the resin-mended bowl on your valley sill.",
+        "personId": "master-dev",
+        "said": true
+      },
+      {
+        "id": "key-found",
+        "title": "Spare Iron Latch Key",
+        "text": "Taken from Meera's keepsake chest. Fits the jammed iron box-latch on the shed door."
+      }
+    ]
+  },
+  "victory": {
+    "title": "Out in the Monsoon Lane",
+    "text": "The swollen storm-bar lifts clear and cool silver rain hits your face. Tucked safely inside your coat sits Master Dev's farewell note for Meera, alongside the quiet memory of five clay bowls ticking out their steady storm song beneath the eaves.\n\nYou pull the latch softly shut behind you and head down the shining ridge path toward the valley.",
+    "toBeContinued": false,
+    "endings": [],
+    "report": {
+      "title": "Master Dev's Postscript",
+      "pages": [
+        {
+          "id": "postscript-1",
+          "heading": "Monsoon of 1998",
+          "when": [],
+          "text": "When Meera was five, she pressed both palms to this wooden shutter while the July rain roared across the valley. She could feel the thrum in the beams, never the melody. So I stayed up through one storm throwing five bowls of five widths — a low flat basin for two wide slow rings, up to a tall slender cup for six quick tight ones."
+        },
+        {
+          "id": "postscript-2",
+          "heading": "Why the Wide Jar Sat Silent",
+          "when": [],
+          "text": "Before locking up the ridge shed for good, I emptied the cold white ash of my final kiln firing into the belly of the Wide Jar. The other four bowls still have their part to play under the roof tiles. That one earned its quiet rest."
+        },
+        {
+          "id": "postscript-3",
+          "heading": "Down the Ridge Path",
+          "when": [],
+          "text": "People in the valley always ask why an old potter kept a slate, a trough, and a silent dial all spelling the same four-note tune. Truth is, a good ear fades long before a good eye does. Carried on water and brass, Meera's rain song never needed sound to find its way home."
+        }
+      ]
+    }
+  }
+}
