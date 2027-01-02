@@ -1,0 +1,4175 @@
+{
+ "schemaVersion": 1,
+ "id": "the-blank-line",
+ "title": "The Blank Line",
+ "subtitle": "Eleven names are cut. Twelve lines are ruled.",
+ "description": "A stonemason has died the week his village unveils its flood memorial, with one line still uncut. Finish the stone by morning, once you know what belongs on it.",
+ "author": "Raunak Saha",
+ "difficulty": "medium",
+ "estimatedMinutes": 45,
+ "cover": "assets/images/cover.webp",
+ "startView": "workshop",
+ "contentNote": "Deaths by drowning in a past flood, told without detail.",
+ "intro": "Thirty-one years ago the river Ame broke its bank at Wenlow. Tomorrow at eight the village unveils a memorial to those it lost.\n\nYour master, Ewan Garside, was cutting it. He died on Saturday. The stone stands in his workshop with the chisel put down, and you are the only other person in the county who knows how to hold it.",
+ "flags": {
+  "got_letter": false,
+  "bench_done": false,
+  "dust_off": false,
+  "sketch_done": false,
+  "tin_done": false,
+  "ruth_done": false,
+  "showed": false,
+  "shed_open": false,
+  "in_shed": false,
+  "paper_taken": false,
+  "charcoal_taken": false,
+  "slate_read": false,
+  "order_done": false,
+  "boat_seen": false,
+  "store_open": false,
+  "in_store": false,
+  "lamp_taken": false,
+  "lamp_set": false,
+  "lit": false,
+  "ledger_read": false,
+  "model_done": false,
+  "chest_open": false,
+  "map_done": false,
+  "truth_known": false,
+  "sheet_taken": false,
+  "end_rang": false,
+  "end_name": false,
+  "end_blank": false
+ },
+ "items": [
+  {
+   "id": "letter",
+   "name": "Unfinished letter",
+   "description": "To Ruth, in Ewan's writing. It stops mid-line.",
+   "lore": "\"...there is a thing about that night, and about your father, that you should have from me and not from the stone. I held the other\"",
+   "icon": "assets/images/items/letter.webp"
+  },
+  {
+   "id": "chisel",
+   "name": "Letter chisel",
+   "description": "Ewan's finest. Useless without something to strike it.",
+   "lore": "",
+   "icon": "assets/images/items/chisel.webp"
+  },
+  {
+   "id": "mallet",
+   "name": "Mallet",
+   "description": "A round beech mallet, worn to his hand.",
+   "lore": "",
+   "icon": "assets/images/items/mallet.webp"
+  },
+  {
+   "id": "tools",
+   "name": "Mallet and chisel",
+   "description": "Everything needed to cut a line. Cutting cannot be undone.",
+   "lore": "",
+   "icon": "assets/images/items/tools.webp"
+  },
+  {
+   "id": "matches",
+   "name": "Matches",
+   "description": "A few left.",
+   "lore": "",
+   "icon": "assets/images/items/matches.webp"
+  },
+  {
+   "id": "brush",
+   "name": "Soft brush",
+   "description": "For dust, and for dust only.",
+   "lore": "",
+   "icon": "assets/images/items/brush.webp"
+  },
+  {
+   "id": "paper",
+   "name": "Thin paper",
+   "description": "Thin enough to feel a groove through.",
+   "lore": "",
+   "icon": "assets/images/items/paper.webp"
+  },
+  {
+   "id": "charcoal",
+   "name": "Charcoal stick",
+   "description": "Warm from the stove.",
+   "lore": "",
+   "icon": "assets/images/items/charcoal.webp"
+  },
+  {
+   "id": "rubkit",
+   "name": "Rubbing paper",
+   "description": "Paper and charcoal. Lay it on a groove and rub.",
+   "lore": "",
+   "icon": "assets/images/items/rubkit.webp"
+  },
+  {
+   "id": "storekey",
+   "name": "Parish store key",
+   "description": "The tag says PARISH STORE. Ewan had no business with it.",
+   "lore": "",
+   "icon": "assets/images/items/storekey.webp"
+  },
+  {
+   "id": "lamp",
+   "name": "Storm lamp",
+   "description": "Full of oil, not lit.",
+   "lore": "",
+   "icon": "assets/images/items/lamp.webp"
+  },
+  {
+   "id": "litlamp",
+   "name": "Lit lamp",
+   "description": "A good steady flame.",
+   "lore": "",
+   "icon": "assets/images/items/litlamp.webp"
+  },
+  {
+   "id": "sheet",
+   "name": "Dust sheet",
+   "description": "The cloth the stone has waited under.",
+   "lore": "",
+   "icon": "assets/images/items/sheet.webp"
+  }
+ ],
+ "combinations": [
+  {
+   "id": "rubbing",
+   "ingredients": [
+    "paper",
+    "charcoal"
+   ],
+   "result": "rubkit",
+   "text": "Paper and charcoal: enough for a rubbing."
+  },
+  {
+   "id": "cutting",
+   "ingredients": [
+    "chisel",
+    "mallet"
+   ],
+   "result": "tools",
+   "text": "Chisel and mallet together."
+  },
+  {
+   "id": "light",
+   "ingredients": [
+    "lamp",
+    "matches"
+   ],
+   "result": "litlamp",
+   "text": "The wick takes."
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "card",
+   "type": "note",
+   "title": "Parish card",
+   "pages": [
+    {
+     "heading": "Parish of Wenlow. Those lost in the water, 3rd November",
+     "body": "T. Abbott\nJ. Birch\nM. Crane, who rang the bell and brought five to safety\nA. Dunn\nR. Fairley\nS. Gale\nP. Hobb\nW. Lister\nE. Noakes\nH. Rudd\nC. Sayer\n\nEleven souls. The memorial, by E. Garside, will be unveiled thirty-one years on."
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "letter",
+   "type": "note",
+   "title": "An unfinished letter",
+   "pages": [
+    {
+     "heading": "Ruth,",
+     "body": "You were seven weeks old that night, so all you have of it is what you were told.\n\nBefore they pull the cloth off this stone there is a thing about that night, and about your father, that you should have from me and not from the stone. I held the other"
+    }
+   ]
+  },
+  {
+   "id": "bench",
+   "type": "clutter",
+   "title": "Ewan's bench",
+   "image": "assets/images/bench-top.webp",
+   "prompt": "Find what you will need tonight.",
+   "targets": [
+    {
+     "id": "chisel",
+     "label": "Chisel",
+     "polygon": [
+      {
+       "x": 10.63,
+       "y": 17.78
+      },
+      {
+       "x": 34.38,
+       "y": 17.78
+      },
+      {
+       "x": 34.38,
+       "y": 40
+      },
+      {
+       "x": 10.63,
+       "y": 40
+      }
+     ]
+    },
+    {
+     "id": "mallet",
+     "label": "Mallet",
+     "polygon": [
+      {
+       "x": 65,
+       "y": 20
+      },
+      {
+       "x": 85.63,
+       "y": 20
+      },
+      {
+       "x": 85.63,
+       "y": 37.78
+      },
+      {
+       "x": 65,
+       "y": 37.78
+      }
+     ]
+    },
+    {
+     "id": "matches",
+     "label": "Matches",
+     "polygon": [
+      {
+       "x": 30,
+       "y": 66.67
+      },
+      {
+       "x": 45,
+       "y": 66.67
+      },
+      {
+       "x": 45,
+       "y": 81.11
+      },
+      {
+       "x": 30,
+       "y": 81.11
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "label": "Soft brush",
+     "polygon": [
+      {
+       "x": 66.88,
+       "y": 62.22
+      },
+      {
+       "x": 83.75,
+       "y": 62.22
+      },
+      {
+       "x": 83.75,
+       "y": 84.44
+      },
+      {
+       "x": 66.88,
+       "y": 84.44
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "bench_done",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "chisel"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "mallet"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "matches"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "brush"
+    },
+    {
+     "type": "showDialogue",
+     "text": "A chisel and a mallet are no use one without the other."
+    }
+   ]
+  },
+  {
+   "id": "sketch",
+   "type": "turn",
+   "title": "The setting-out drawing",
+   "prompt": "Damp has made him cut it up and pin it back any old how. Turn the pieces until it reads.",
+   "image": "assets/images/setting.webp",
+   "crop": {
+    "x": 20,
+    "y": 10,
+    "w": 60
+   },
+   "cols": 4,
+   "rows": 3,
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "sketch_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_sketch"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Twelve lines ruled. And in the margin: \"The tin: first the lines I ruled, then the names I was given.\""
+    }
+   ]
+  },
+  {
+   "id": "tin",
+   "type": "keypad",
+   "title": "Ewan's tin",
+   "prompt": "Four figures",
+   "solution": "1211",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "tin_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_daybook"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/latch.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "showDialogue",
+     "text": "The lid comes up on a daybook. As you lift it out there is a knock: Ruth Crane is standing in the room, rain on her shawl."
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "daybook"
+    }
+   ]
+  },
+  {
+   "id": "daybook",
+   "type": "note",
+   "title": "Ewan's daybook",
+   "pages": [
+    {
+     "heading": "Monday",
+     "body": "The parish has sent the names. Eleven. I have ruled twelve.\n\nI took the work because I could not bear another man to cut it. Now I cannot finish it."
+    },
+    {
+     "heading": "Friday",
+     "body": "If it falls to you, apprentice, I am sorry. Do not cut the last line on my say-so, nor on the parish's. Find out.\n\nWhat I tried is on the slates in the drying shed. The shed wheels want the order of the work, as it is chalked over the bench, first to last."
+    }
+   ]
+  },
+  {
+   "id": "shed-lock",
+   "type": "dial",
+   "title": "The shed lock",
+   "prompt": "Four wheels, each with the words of the trade",
+   "rings": [
+    [
+     "CUT",
+     "GILD",
+     "BRUSH",
+     "RULE",
+     "DRAW"
+    ],
+    [
+     "CUT",
+     "GILD",
+     "BRUSH",
+     "RULE",
+     "DRAW"
+    ],
+    [
+     "CUT",
+     "GILD",
+     "BRUSH",
+     "RULE",
+     "DRAW"
+    ],
+    [
+     "CUT",
+     "GILD",
+     "BRUSH",
+     "RULE",
+     "DRAW"
+    ]
+   ],
+   "solution": [
+    "RULE",
+    "DRAW",
+    "CUT",
+    "BRUSH"
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "shed_open",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "The bar drops. The shed door stands open."
+    }
+   ]
+  },
+  {
+   "id": "rub-face",
+   "type": "rub",
+   "title": "Rubbing the face of the slate",
+   "prompt": "Rub the paper with your charcoal. Only the grooves stay white.",
+   "image": "assets/images/rub-face-top.webp",
+   "under": "assets/images/rub-face.webp",
+   "brush": 7,
+   "spots": [
+    {
+     "id": "deserted",
+     "x": 29.4,
+     "y": 29.4,
+     "rx": 16.9,
+     "ry": 8.9,
+     "text": "DESERTED, ground almost flat. Another stroke, a great V, is cut right across it."
+    },
+    {
+     "id": "vell",
+     "x": 70,
+     "y": 29.4,
+     "rx": 14.4,
+     "ry": 8.9,
+     "text": "I. VELL. Its V is the one that crosses DESERTED."
+    },
+    {
+     "id": "rang",
+     "x": 30,
+     "y": 66.7,
+     "rx": 17.5,
+     "ry": 8.9,
+     "text": "WHO RANG. A long stroke left over from VELL lies under it, broken where these letters were cut."
+    },
+    {
+     "id": "left",
+     "x": 68.8,
+     "y": 68.3,
+     "rx": 18.1,
+     "ry": 8.9,
+     "text": "AND WAS LEFT. The crispest of all. Nothing crosses it."
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "slate_read",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_slate"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Four things, cut at four different times, each ground away to make room for the next. Which did he cut first?"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "place",
+   "title": "In what order did he cut them?",
+   "prompt": "A later cut runs unbroken across an earlier one.",
+   "image": "assets/images/order-board.webp",
+   "notes": [
+    "The great V of VELL runs unbroken across DESERTED.",
+    "WHO RANG breaks a long stroke that was left from VELL.",
+    "Nothing at all crosses AND WAS LEFT, and its edges are still sharp.",
+    "AND WAS LEFT begins with \"and\": it was added to words already there."
+   ],
+   "pieces": [
+    {
+     "id": "c",
+     "label": "WHO RANG"
+    },
+    {
+     "id": "a",
+     "label": "AND WAS LEFT"
+    },
+    {
+     "id": "d",
+     "label": "DESERTED"
+    },
+    {
+     "id": "b",
+     "label": "I. VELL"
+    }
+   ],
+   "places": [
+    {
+     "id": "p1",
+     "label": "",
+     "x": 19,
+     "y": 52,
+     "answer": "d"
+    },
+    {
+     "id": "p2",
+     "label": "",
+     "x": 40,
+     "y": 52,
+     "answer": "b"
+    },
+    {
+     "id": "p3",
+     "label": "",
+     "x": 61,
+     "y": 52,
+     "answer": "c"
+    },
+    {
+     "id": "p4",
+     "label": "",
+     "x": 81,
+     "y": 52,
+     "answer": "a"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "order_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_order"
+    },
+    {
+     "type": "showDialogue",
+     "text": "He began with the village's word for the man, and ground it off. By the end he was saying the opposite. You turn the slate over. There is more scratched on the back."
+    }
+   ]
+  },
+  {
+   "id": "rub-back",
+   "type": "rub",
+   "title": "Rubbing the back of the slate",
+   "prompt": "There is a picture here. Bring it up.",
+   "image": "assets/images/rub-back-top.webp",
+   "under": "assets/images/rub-back.webp",
+   "brush": 7,
+   "spots": [
+    {
+     "id": "roof",
+     "x": 23.8,
+     "y": 36.7,
+     "rx": 12.5,
+     "ry": 17.8,
+     "text": "A house with a bell. A man on the roof, pulling the rope: I.V."
+    },
+    {
+     "id": "punt",
+     "x": 50.9,
+     "y": 64.4,
+     "rx": 13.8,
+     "ry": 16.7,
+     "text": "One punt, rowing away from him. At the oars, E.G. and M.C."
+    },
+    {
+     "id": "house",
+     "x": 77.5,
+     "y": 37.8,
+     "rx": 9.4,
+     "ry": 15.6,
+     "text": "They are making for a lit window marked R."
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "boat_seen",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "storekey"
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_boat"
+    },
+    {
+     "type": "showDialogue",
+     "text": "E.G. is Ewan Garside. He was there. Taped to the frame of the slate is a key with a parish tag."
+    }
+   ]
+  },
+  {
+   "id": "mirrors",
+   "type": "mirrors",
+   "light": "lamp",
+   "title": "The pier glasses",
+   "prompt": "Turn the glasses until the lamp reaches the far wall.",
+   "litText": "The light finds the far wall, and somebody is standing in the doorway.",
+   "cols": 6,
+   "rows": 4,
+   "source": {
+    "col": 0,
+    "row": 3,
+    "dir": "right"
+   },
+   "target": {
+    "col": 5,
+    "row": 0,
+    "label": "far wall"
+   },
+   "mirrors": [
+    {
+     "id": "m1",
+     "col": 2,
+     "row": 3,
+     "turned": true
+    },
+    {
+     "id": "m2",
+     "col": 2,
+     "row": 1,
+     "turned": true
+    },
+    {
+     "id": "m3",
+     "col": 4,
+     "row": 1,
+     "turned": false
+    },
+    {
+     "id": "m4",
+     "col": 4,
+     "row": 0,
+     "turned": true
+    },
+    {
+     "id": "m5",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "m6",
+     "col": 3,
+     "row": 2
+    }
+   ],
+   "walls": [
+    {
+     "col": 3,
+     "row": 0
+    },
+    {
+     "col": 1,
+     "row": 2
+    },
+    {
+     "col": 5,
+     "row": 2
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "lit",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "\"Don't jump. I'm Hester. Isaac Vell was my brother.\"",
+     "speaker": "Hester Vell"
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "type": "note",
+   "title": "Sexton's ledger",
+   "pages": [
+    {
+     "heading": "October",
+     "body": "Bell rope of St Anne's taken down, rotten. New rope ordered. No ringing till it comes."
+    },
+    {
+     "heading": "6th November",
+     "body": "Rope arrived and hung. First ringing since September.\n\n(In a later hand, Bet Orme's: \"Then what did we all hear on the 3rd? The chest is shut to the name of the bell we heard. Six letters.\")"
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "type": "sluice",
+   "title": "The flood model",
+   "prompt": "Bring the water in Mill Row to where it stood at half past one.",
+   "start": 1,
+   "max": 9,
+   "goal": 7,
+   "gates": [
+    {
+     "id": "river",
+     "label": "River",
+     "change": 4
+    },
+    {
+     "id": "culvert",
+     "label": "Culvert",
+     "change": 3
+    },
+    {
+     "id": "drain",
+     "label": "Drain",
+     "change": -2
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "model_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_water"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Seven feet in Mill Row. From the sluice house there was no walking anywhere: only a boat."
+    }
+   ]
+  },
+  {
+   "id": "chest-lock",
+   "type": "keypad",
+   "mode": "alphanumeric",
+   "finish": "brass",
+   "title": "The parish chest",
+   "prompt": "The name of the bell that was heard",
+   "solution": "SLUICE",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "chest_open",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/latch.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_statements"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Inside: statements taken that winter, never read out."
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "statements"
+    }
+   ]
+  },
+  {
+   "id": "statements",
+   "type": "note",
+   "title": "Statements, never read out",
+   "pages": [
+    {
+     "heading": "Mrs Crane",
+     "body": "\"Matthew came in a punt about a quarter past one, with young Ewan at the other oar. He set the baby and me and Ewan down on the Chapel Hill steps and went back alone for the Noakes. I took her into the chapel hall. Ewan would not come in. He stood on the steps.\""
+    },
+    {
+     "heading": "Bet Orme, aged nine",
+     "body": "\"I was up the church tower with my dad. The bell I heard was not ours, ours had no rope. There was a lantern on the sluice house roof and it was swinging.\""
+    },
+    {
+     "heading": "Hester Vell",
+     "body": "\"I was in the school loft. I heard Isaac ringing till near three. I know his ring. Then it stopped.\""
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "map",
+   "type": "place",
+   "title": "Where was everybody at half past one?",
+   "prompt": "Put each of them where they were.",
+   "image": "assets/images/map-board.webp",
+   "bigPictures": false,
+   "notes": [
+    "Read the statements on the chest lid again.",
+    "The sluice keeper never left his bell.",
+    "By half past one the punt had already been to Chapel Hill once.",
+    "A baby of seven weeks did not stay out in the rain."
+   ],
+   "pieces": [
+    {
+     "id": "crane",
+     "label": "Matthew Crane",
+     "image": "assets/images/people/crane.webp"
+    },
+    {
+     "id": "ewan",
+     "label": "Ewan Garside",
+     "image": "assets/images/people/ewan.webp"
+    },
+    {
+     "id": "vell",
+     "label": "Isaac Vell",
+     "image": "assets/images/people/vell.webp"
+    },
+    {
+     "id": "ruth",
+     "label": "Baby Ruth",
+     "image": "assets/images/people/ruth.webp"
+    },
+    {
+     "id": "bet",
+     "label": "Bet Orme",
+     "image": "assets/images/people/bet.webp"
+    },
+    {
+     "id": "hester",
+     "label": "Hester Vell",
+     "image": "assets/images/people/hester.webp"
+    }
+   ],
+   "places": [
+    {
+     "id": "sluice",
+     "label": "Sluice house",
+     "x": 19,
+     "y": 33,
+     "answer": "vell"
+    },
+    {
+     "id": "punt",
+     "label": "Punt, off Mill Row",
+     "x": 42,
+     "y": 55,
+     "answer": "crane"
+    },
+    {
+     "id": "steps",
+     "label": "Chapel Hill steps",
+     "x": 64,
+     "y": 89,
+     "answer": "ewan"
+    },
+    {
+     "id": "hall",
+     "label": "Chapel hall",
+     "x": 77,
+     "y": 72,
+     "answer": "ruth"
+    },
+    {
+     "id": "tower",
+     "label": "Church tower",
+     "x": 86,
+     "y": 37,
+     "answer": "bet"
+    },
+    {
+     "id": "school",
+     "label": "School loft",
+     "x": 15,
+     "y": 80,
+     "answer": "hester"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "map_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_map"
+    },
+    {
+     "type": "showDialogue",
+     "text": "There it is. The man with the boat was not the man with the bell. Now put the night in order."
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "type": "tell",
+   "title": "The night of the water",
+   "prompt": "Say what happened, one thing at a time.",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "1 o'clock",
+     "text": "The bank gives way at the culvert. A bell starts. Who is ringing it?",
+     "image": "assets/images/map-board.webp",
+     "focus": {
+      "x": 23,
+      "y": 30,
+      "zoom": 2.2
+     },
+     "choices": [
+      {
+       "text": "Isaac Vell, on the sluice house bell",
+       "right": true,
+       "reply": "The keeper, at his post."
+      },
+      {
+       "text": "Matthew Crane, on the church bell",
+       "reply": "St Anne's had no rope until the 6th."
+      },
+      {
+       "text": "Bet's father, from the church tower",
+       "reply": "Bet says the bell she heard was not theirs."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Soon after",
+     "text": "Crane and young Ewan wade out to the sluice house. How do they leave it?",
+     "image": "assets/images/rub-back.webp",
+     "focus": {
+      "x": 50.6,
+      "y": 64,
+      "zoom": 2.4
+     },
+     "choices": [
+      {
+       "text": "They walk back along the lane",
+       "reply": "Mill Row went under seven feet."
+      },
+      {
+       "text": "In the keeper's punt, the two of them, without him",
+       "right": true,
+       "reply": "One punt, two oars."
+      },
+      {
+       "text": "The three of them together in the punt",
+       "reply": "Vell was heard ringing until near three."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Quarter past",
+     "text": "Where does the punt go first?",
+     "image": "assets/images/map-board.webp",
+     "focus": {
+      "x": 66,
+      "y": 75,
+      "zoom": 2
+     },
+     "choices": [
+      {
+       "text": "To Crane's own house, for his wife and the baby",
+       "right": true,
+       "reply": "Seven weeks old. Then up to the Chapel Hill steps."
+      },
+      {
+       "text": "Straight to the Noakes",
+       "reply": "Mrs Crane says he went for the Noakes afterwards."
+      },
+      {
+       "text": "Back to the sluice house",
+       "reply": "Nobody ever says it went back."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "label": "Until three",
+     "text": "And after that?",
+     "choices": [
+      {
+       "text": "Crane goes back for his neighbours, and drowns doing it",
+       "right": true,
+       "reply": "Five people, on top of his own. Both things are true of him."
+      },
+      {
+       "text": "Crane stays dry on the hill",
+       "reply": "He is on the stone. He never came back."
+      },
+      {
+       "text": "Crane rows to the sluice and saves the keeper",
+       "reply": "The bell stopped, and Vell was not seen again."
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "label": "Afterwards",
+     "text": "The village says the keeper deserted his post. Who could have said otherwise, and did not?",
+     "image": "assets/images/rub-back.webp",
+     "focus": {
+      "x": 50.6,
+      "y": 64,
+      "zoom": 2.5
+     },
+     "choices": [
+      {
+       "text": "Ewan Garside",
+       "right": true,
+       "reply": "He held the other oar. He stood on those steps and heard the bell."
+      },
+      {
+       "text": "Nobody alive saw it",
+       "reply": "Somebody scratched it on the back of a slate."
+      },
+      {
+       "text": "Ruth Crane",
+       "reply": "She was seven weeks old."
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "truth_known",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_truth"
+    },
+    {
+     "type": "startChapter",
+     "chapterId": "ch4"
+    },
+    {
+     "type": "navigateToView",
+     "viewId": "workshop"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Three sheets lie beside the stone now: three things Ewan might have done and never did. Go to the stone."
+    }
+   ]
+  },
+  {
+   "id": "cut-rang",
+   "type": "keypad",
+   "mode": "alphanumeric",
+   "finish": "steel",
+   "title": "Cut what happened to him",
+   "prompt": "His name is drawn. Cut the last word yourself, as Ewan finally had it.",
+   "solution": "LEFT",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "end_rang",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/chisel.mp3",
+     "volume": 0.7
+    },
+    {
+     "type": "winGame"
+    }
+   ]
+  },
+  {
+   "id": "cut-name",
+   "type": "keypad",
+   "mode": "alphanumeric",
+   "finish": "steel",
+   "title": "Cut his name",
+   "prompt": "Cut the twelfth man's surname.",
+   "solution": "VELL",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "end_name",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/chisel.mp3",
+     "volume": 0.7
+    },
+    {
+     "type": "winGame"
+    }
+   ]
+  },
+  {
+   "id": "cover",
+   "type": "tell",
+   "title": "The sheet in your hands",
+   "prompt": "Nothing is done until you say so.",
+   "steps": [
+    {
+     "id": "sure",
+     "text": "Lay the sheet over the stone and leave the twelfth line empty? Nobody will be lied about. Hester will go home without his name.",
+     "choices": [
+      {
+       "text": "Yes. Leave it blank.",
+       "right": true,
+       "reply": "The sheet settles over the stone."
+      },
+      {
+       "text": "Yes, I am sure.",
+       "right": true,
+       "reply": "The sheet settles over the stone."
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "end_blank",
+     "value": true
+    },
+    {
+     "type": "winGame"
+    }
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "workshop",
+   "name": "Ewan's workshop",
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/workshop-bg.webp",
+     "parallax": 5,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/workshop-things.webp",
+     "parallax": 12,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        }
+       ],
+       "src": "assets/images/workshop-things-open.webp"
+      }
+     ]
+    },
+    {
+     "id": "easel",
+     "name": "easel",
+     "depth": "midground",
+     "src": "assets/images/easel-dusty.webp",
+     "parallax": 14,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "dust_off",
+         "value": true
+        }
+       ],
+       "src": "assets/images/easel-clean.webp"
+      }
+     ]
+    },
+    {
+     "id": "hook",
+     "name": "hook",
+     "depth": "midground",
+     "src": "assets/images/hook-sheet.webp",
+     "parallax": 12,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "sheet_taken",
+         "value": true
+        }
+       ],
+       "src": "assets/images/hook-bare.webp"
+      }
+     ]
+    },
+    {
+     "id": "ruth",
+     "name": "ruth",
+     "depth": "midground",
+     "src": "assets/images/ruth-here.webp",
+     "parallax": 18,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "ruth_done",
+         "value": false
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "fg",
+     "name": "fg",
+     "depth": "foreground",
+     "src": "assets/images/workshop-fg.webp",
+     "parallax": 30,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "board",
+     "label": "Chalk board",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 16.38,
+       "y": 21.11
+      },
+      {
+       "x": 29.63,
+       "y": 21.11
+      },
+      {
+       "x": 29.63,
+       "y": 39.78
+      },
+      {
+       "x": 16.38,
+       "y": 39.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Ewan's rules, chalked where an apprentice could not miss them. \"Rule before anything. Never cut what is not drawn. Brush last of all.\""
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_board",
+         "quiet": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "card",
+     "label": "Printed card",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 30.75,
+       "y": 24.44
+      },
+      {
+       "x": 37.38,
+       "y": 24.44
+      },
+      {
+       "x": 37.38,
+       "y": 39.56
+      },
+      {
+       "x": 30.75,
+       "y": 39.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_card",
+         "quiet": true
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "card"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sketch",
+     "label": "Pinned drawing",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 57.75,
+       "y": 21.11
+      },
+      {
+       "x": 67.25,
+       "y": 21.11
+      },
+      {
+       "x": 67.25,
+       "y": 37.11
+      },
+      {
+       "x": 57.75,
+       "y": 37.11
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "sketch_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Ewan's setting-out drawing. Twelve ruled lines. In the margin: \"The tin: first the lines I ruled, then the names I was given.\""
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "sketch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coat",
+     "label": "Ewan's coat",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 14.5,
+       "y": 44.44
+      },
+      {
+       "x": 22.63,
+       "y": 44.44
+      },
+      {
+       "x": 22.63,
+       "y": 70.89
+      },
+      {
+       "x": 14.5,
+       "y": 70.89
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "got_letter",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "got_letter",
+         "value": true
+        },
+        {
+         "type": "giveItem",
+         "itemId": "letter"
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_letter",
+         "quiet": true
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "letter"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "His coat still smells of stone dust and peppermint. The pockets are empty now."
+        }
+       ]
+      }
+     ],
+     "cursor": "grab"
+    },
+    {
+     "id": "bench",
+     "label": "Work bench",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 23.5,
+       "y": 55.56
+      },
+      {
+       "x": 43.5,
+       "y": 55.56
+      },
+      {
+       "x": 43.5,
+       "y": 66.22
+      },
+      {
+       "x": 23.5,
+       "y": 66.22
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "bench_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "bench"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Nothing else on the bench that you need."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tin",
+     "label": "Locked tin",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 70.63,
+       "y": 48.44
+      },
+      {
+       "x": 79.38,
+       "y": 48.44
+      },
+      {
+       "x": 79.38,
+       "y": 60.22
+      },
+      {
+       "x": 70.63,
+       "y": 60.22
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "daybook"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tin"
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "stone",
+     "label": "The memorial stone",
+     "layerId": "easel",
+     "polygon": [
+      {
+       "x": 45.13,
+       "y": 36.67
+      },
+      {
+       "x": 60.5,
+       "y": 36.67
+      },
+      {
+       "x": 60.5,
+       "y": 78.44
+      },
+      {
+       "x": 45.13,
+       "y": 78.44
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "stone"
+        }
+       ]
+      }
+     ],
+     "cursor": "inspect"
+    },
+    {
+     "id": "hook",
+     "label": "Dust sheet",
+     "layerId": "hook",
+     "polygon": [
+      {
+       "x": 79.5,
+       "y": 38.67
+      },
+      {
+       "x": 85,
+       "y": 38.67
+      },
+      {
+       "x": 85,
+       "y": 57.78
+      },
+      {
+       "x": 79.5,
+       "y": 57.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth_known",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "sheet_taken",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "sheet_taken",
+         "value": true
+        },
+        {
+         "type": "giveItem",
+         "itemId": "sheet"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "sheet_taken",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A bare hook."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The dust sheet. The stone has been under it long enough tonight; leave it on the hook."
+        }
+       ]
+      }
+     ],
+     "cursor": "grab"
+    },
+    {
+     "id": "ruth",
+     "label": "Ruth Crane",
+     "layerId": "ruth",
+     "polygon": [
+      {
+       "x": 30.63,
+       "y": 42.22
+      },
+      {
+       "x": 39.38,
+       "y": 42.22
+      },
+      {
+       "x": 39.38,
+       "y": 86.67
+      },
+      {
+       "x": 30.63,
+       "y": 86.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "letter"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "letter"
+        },
+        {
+         "type": "setFlag",
+         "flag": "showed",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "ruth_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_ruth_shown"
+        },
+        {
+         "type": "showDialogue",
+         "text": "She reads it under the lamp, then reads it again. \"About my father. He didn't finish.\" She folds it very small and puts it in her glove. \"Then you finish it, if you can. Goodnight.\"",
+         "speaker": "Ruth Crane"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_ruth"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"I couldn't sleep. I wanted to see it before the crowd does. My father rang the bell, you know. Mam said you could hear it right across the valley. Did Ewan leave anything for me?\"",
+         "speaker": "Ruth Crane"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Your choice. To give her Ewan's unfinished letter, pick it up below and click her. To keep it from her, say goodnight to her at the front door."
+        }
+       ]
+      }
+     ],
+     "cursor": "talk",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tin_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "ruth_done",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": "front",
+     "label": "Front door",
+     "layerId": "bg",
+     "polygon": [
+      {
+       "x": 2.88,
+       "y": 19.56
+      },
+      {
+       "x": 14.38,
+       "y": 19.56
+      },
+      {
+       "x": 14.38,
+       "y": 75.11
+      },
+      {
+       "x": 2.88,
+       "y": 75.11
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "ruth_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "ruth_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_ruth_kept"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You tell her he left nothing she needs tonight. \"All right,\" says Ruth. \"Make him proud of you.\" You hold the door, and what Ewan wrote stays this side of it."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The lane is black and wet. The stone is due on the green at eight, and it is not finished."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shed-door",
+     "label": "Shed door",
+     "layerId": "bg",
+     "polygon": [
+      {
+       "x": 84.75,
+       "y": 19.56
+      },
+      {
+       "x": 97.13,
+       "y": 19.56
+      },
+      {
+       "x": 97.13,
+       "y": 75.11
+      },
+      {
+       "x": 84.75,
+       "y": 75.11
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "ruth_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Ruth is still standing there. Answer her before you leave the room."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "shed_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "shed"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "shed-lock"
+        }
+       ]
+      }
+     ],
+     "cursor": "navigate",
+     "signpost": "Drying shed"
+    }
+   ],
+   "onEnter": []
+  },
+  {
+   "id": "stone",
+   "name": "The stone",
+   "kind": "closeup",
+   "parentId": "workshop",
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/stone-bg.webp",
+     "parallax": 4,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "face",
+     "name": "face",
+     "depth": "midground",
+     "src": "assets/images/stone-face.webp",
+     "parallax": 8,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "dust",
+     "name": "dust",
+     "depth": "midground",
+     "src": "assets/images/stone-dust.webp",
+     "parallax": 8,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "dust_off",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    },
+    {
+     "id": "templates",
+     "name": "templates",
+     "depth": "midground",
+     "src": "assets/images/stone-templates.webp",
+     "parallax": 10,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth_known",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "face",
+     "label": "The foot of the stone",
+     "layerId": "face",
+     "polygon": [
+      {
+       "x": 33.75,
+       "y": 63.33
+      },
+      {
+       "x": 66.25,
+       "y": 63.33
+      },
+      {
+       "x": 66.25,
+       "y": 77.78
+      },
+      {
+       "x": 33.75,
+       "y": 77.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "brush"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "dust_off",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "dust_off",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_lines"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Under the dust are ruled lines, one for each name. Eleven are cut. Under C. SAYER there is a twelfth line, ruled as carefully as the rest, and empty."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "dust_off",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Stone dust lies thick over the foot of the stone. Your sleeve would scratch it. It wants a soft brush."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth_known",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The twelfth line. What goes there is on one of the three sheets beside the stone, or on none of them."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The twelfth line. Not yet: you do not know enough to put a chisel to it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cut-rang",
+     "label": "Sheet: his name and what happened",
+     "layerId": "templates",
+     "polygon": [
+      {
+       "x": 5.63,
+       "y": 25.11
+      },
+      {
+       "x": 25.75,
+       "y": 25.11
+      },
+      {
+       "x": 25.75,
+       "y": 46.89
+      },
+      {
+       "x": 5.63,
+       "y": 46.89
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "tools"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "cut-rang"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"I. VELL, WHO RANG AND WAS LEFT.\" The village will know that Matthew Crane left him there. So will Ruth. Hold your mallet and chisel if this is the line."
+        }
+       ]
+      }
+     ],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_known",
+       "value": true
+      }
+     ],
+     "cursor": "grab"
+    },
+    {
+     "id": "cut-name",
+     "label": "Sheet: his name alone",
+     "layerId": "templates",
+     "polygon": [
+      {
+       "x": 6.63,
+       "y": 57.33
+      },
+      {
+       "x": 25.88,
+       "y": 57.33
+      },
+      {
+       "x": 25.88,
+       "y": 73.78
+      },
+      {
+       "x": 6.63,
+       "y": 73.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "tools"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "cut-name"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"I. VELL\". He is on the stone with the others, and Crane still rang the bell. Hester will know that you knew. Hold your mallet and chisel if this is the line."
+        }
+       ]
+      }
+     ],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_known",
+       "value": true
+      }
+     ],
+     "cursor": "grab"
+    },
+    {
+     "id": "cut-blank",
+     "label": "No line at all",
+     "layerId": "templates",
+     "polygon": [
+      {
+       "x": 74.38,
+       "y": 38.89
+      },
+      {
+       "x": 93.13,
+       "y": 38.89
+      },
+      {
+       "x": 93.13,
+       "y": 64.44
+      },
+      {
+       "x": 74.38,
+       "y": 64.44
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "sheet"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "cover"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Leave it blank. Nobody is lied about, and Hester goes home without his name. If that is the way, take the dust sheet from its hook and lay it over the stone here."
+        }
+       ]
+      }
+     ],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_known",
+       "value": true
+      }
+     ],
+     "cursor": "grab"
+    }
+   ],
+   "onEnter": []
+  },
+  {
+   "id": "shed",
+   "name": "The drying shed",
+   "nav": {
+    "back": "workshop"
+   },
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/shed-bg.webp",
+     "parallax": 5,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/shed-things.webp",
+     "parallax": 13,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "paper",
+     "name": "paper",
+     "depth": "midground",
+     "src": "assets/images/shed-paper.webp",
+     "parallax": 13,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "paper_taken",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    },
+    {
+     "id": "charcoal",
+     "name": "charcoal",
+     "depth": "midground",
+     "src": "assets/images/shed-charcoal.webp",
+     "parallax": 13,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "charcoal_taken",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    },
+    {
+     "id": "fg",
+     "name": "fg",
+     "depth": "foreground",
+     "src": "assets/images/shed-fg.webp",
+     "parallax": 30,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "paper",
+     "label": "Thin paper",
+     "layerId": "paper",
+     "polygon": [
+      {
+       "x": 27.13,
+       "y": 27.78
+      },
+      {
+       "x": 35.88,
+       "y": 27.78
+      },
+      {
+       "x": 35.88,
+       "y": 34
+      },
+      {
+       "x": 27.13,
+       "y": 34
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "paper_taken",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "paper_taken",
+         "value": true
+        },
+        {
+         "type": "giveItem",
+         "itemId": "paper"
+        }
+       ]
+      }
+     ],
+     "cursor": "grab",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "paper_taken",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": "charcoal",
+     "label": "Charcoal on the stove",
+     "layerId": "charcoal",
+     "polygon": [
+      {
+       "x": 66.88,
+       "y": 54.44
+      },
+      {
+       "x": 71.88,
+       "y": 54.44
+      },
+      {
+       "x": 71.88,
+       "y": 59.78
+      },
+      {
+       "x": 66.88,
+       "y": 59.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "charcoal_taken",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "charcoal_taken",
+         "value": true
+        },
+        {
+         "type": "giveItem",
+         "itemId": "charcoal"
+        }
+       ]
+      }
+     ],
+     "cursor": "grab",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "charcoal_taken",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": "slate",
+     "label": "The slate he kept",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 44.5,
+       "y": 44.67
+      },
+      {
+       "x": 59.25,
+       "y": 44.67
+      },
+      {
+       "x": 59.25,
+       "y": 61.78
+      },
+      {
+       "x": 44.5,
+       "y": 61.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "order_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "boat_seen",
+         "value": false
+        },
+        {
+         "type": "itemEquipped",
+         "itemId": "rubkit"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "rub-back"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "order_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "boat_seen",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Something is scratched on the back as well. Take a rubbing of that side too."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "boat_seen",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Two men in one punt, and a third on the roof."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "slate_read",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "order"
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "rubkit"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "rub-face"
+        }
+       ]
+      },
+      {
+       "id": "r6",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A practice slate, ground smooth again and again. In the lamplight you can almost see letters under the grinding. Paper and charcoal would bring them up."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "slates",
+     "label": "Stacked slates",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 20.13,
+       "y": 56.11
+      },
+      {
+       "x": 38.88,
+       "y": 56.11
+      },
+      {
+       "x": 38.88,
+       "y": 71.67
+      },
+      {
+       "x": 20.13,
+       "y": 71.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Practice alphabets, a dog's name, half an angel. He never threw a slate away. The one he cared about is on the table."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "store-door",
+     "label": "Parish store",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 83.13,
+       "y": 42.22
+      },
+      {
+       "x": 94.38,
+       "y": 42.22
+      },
+      {
+       "x": 94.38,
+       "y": 83.33
+      },
+      {
+       "x": 83.13,
+       "y": 83.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "store_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "store"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "storekey"
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "store_open",
+         "value": true
+        },
+        {
+         "type": "consumeItem",
+         "itemId": "storekey"
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "store"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The parish store, where the sexton keeps what nobody wants to look at. Locked."
+        }
+       ]
+      }
+     ],
+     "cursor": "navigate",
+     "signpost": "Parish store"
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "r1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "in_shed",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "in_shed",
+       "value": true
+      },
+      {
+       "type": "startChapter",
+       "chapterId": "ch2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "name": "The parish store",
+   "nav": {
+    "back": "shed"
+   },
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/store-bg.webp",
+     "parallax": 5,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": true
+        }
+       ],
+       "src": "assets/images/store-bg-lit.webp"
+      }
+     ]
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/store-things.webp",
+     "parallax": 12,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "lamp-hook",
+     "name": "lamp-hook",
+     "depth": "midground",
+     "src": "assets/images/store-lamp-hook.webp",
+     "parallax": 12,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_taken",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    },
+    {
+     "id": "lamp",
+     "name": "lamp",
+     "depth": "midground",
+     "src": "assets/images/store-lamp.webp",
+     "parallax": 12,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_set",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "hester",
+     "name": "hester",
+     "depth": "midground",
+     "src": "assets/images/hester-here.webp",
+     "parallax": 18,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "dark",
+     "name": "dark",
+     "depth": "foreground",
+     "src": "assets/images/store-dark.webp",
+     "parallax": 0,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": true
+        }
+       ],
+       "visible": false
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_set",
+         "value": true
+        }
+       ],
+       "opacity": 0.6
+      }
+     ]
+    },
+    {
+     "id": "fg",
+     "name": "fg",
+     "depth": "foreground",
+     "src": "assets/images/store-fg.webp",
+     "parallax": 30,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "lamp-hook",
+     "label": "Lamp on a nail",
+     "layerId": "lamp-hook",
+     "polygon": [
+      {
+       "x": 85.63,
+       "y": 39.11
+      },
+      {
+       "x": 90,
+       "y": 39.11
+      },
+      {
+       "x": 90,
+       "y": 50.22
+      },
+      {
+       "x": 85.63,
+       "y": 50.22
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_taken",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp_taken",
+         "value": true
+        },
+        {
+         "type": "giveItem",
+         "itemId": "lamp"
+        }
+       ]
+      }
+     ],
+     "cursor": "grab",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp_taken",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": "bracket",
+     "label": "Lamp bracket",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 33.75,
+       "y": 36.67
+      },
+      {
+       "x": 40.63,
+       "y": 36.67
+      },
+      {
+       "x": 40.63,
+       "y": 46.67
+      },
+      {
+       "x": 33.75,
+       "y": 46.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The lamp sits in its bracket, and its light finds every corner."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_set",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "mirrors"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "litlamp"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "litlamp"
+        },
+        {
+         "type": "setFlag",
+         "flag": "lamp_set",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "The flame settles. The sexton hung old pier glasses about the place to throw light to the far wall, and they are all askew."
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "mirrors"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "An iron bracket with an old pier glass beside it. It wants a lit lamp."
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "bell",
+     "label": "A small bell",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 10,
+       "y": 42.22
+      },
+      {
+       "x": 23.75,
+       "y": 42.22
+      },
+      {
+       "x": 23.75,
+       "y": 63.33
+      },
+      {
+       "x": 10,
+       "y": 63.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A painted label: SLUICE HOUSE BELL. FOUND IN THE SILT BELOW THE MILL. Its clapper is tied up with a bootlace, and the knot is old."
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_bell_object"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Something heavy and curved on a trestle. You cannot read its label in this dark."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "model",
+     "label": "Flood model",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 26.25,
+       "y": 56.22
+      },
+      {
+       "x": 45.63,
+       "y": 56.22
+      },
+      {
+       "x": 45.63,
+       "y": 69.33
+      },
+      {
+       "x": 26.25,
+       "y": 69.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A table with a tin tank on it. Too dark to make out."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "model_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Seven steps of water. Mill Row is a lake to the bedroom sills. Nobody walked out of the sluice house that night."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "ledger_read",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "model"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A model of the river, the sluice and Mill Row, made for some inquiry. Find out first what it was made to show."
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "ledger",
+     "label": "Sexton's ledger",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 50,
+       "y": 58.44
+      },
+      {
+       "x": 60.5,
+       "y": 58.44
+      },
+      {
+       "x": 60.5,
+       "y": 67.33
+      },
+      {
+       "x": 50,
+       "y": 67.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A book on a stand. You cannot read a word of it in this light."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "ledger_read",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_rope"
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "ledger"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chest",
+     "label": "Parish chest",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 62.5,
+       "y": 61.78
+      },
+      {
+       "x": 78.75,
+       "y": 61.78
+      },
+      {
+       "x": 78.75,
+       "y": 82.44
+      },
+      {
+       "x": 62.5,
+       "y": 82.44
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A long chest with a lettered lock."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "chest_open",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "map_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tell"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "chest_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "map"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "model_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "chest-lock"
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Six letter wheels. Somebody has chalked on the lid: \"Not until you have seen what the water did.\""
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "statements",
+     "label": "Statements on the lid",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 62.5,
+       "y": 52.22
+      },
+      {
+       "x": 78.75,
+       "y": 52.22
+      },
+      {
+       "x": 78.75,
+       "y": 61.33
+      },
+      {
+       "x": 62.5,
+       "y": 61.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "statements"
+        }
+       ]
+      }
+     ],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "chest_open",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": "hester",
+     "label": "Hester Vell",
+     "layerId": "hester",
+     "polygon": [
+      {
+       "x": 84.38,
+       "y": 43.33
+      },
+      {
+       "x": 93.13,
+       "y": 43.33
+      },
+      {
+       "x": 93.13,
+       "y": 87.78
+      },
+      {
+       "x": 84.38,
+       "y": 87.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "showed",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_hester"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"Ruth Crane knocked on my door an hour ago with a bit of Ewan's letter in her glove, asking what he meant. Thirty-one years, and that's the first time a Crane has knocked. My brother did not run.\"",
+         "speaker": "Hester Vell"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_hester"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"I saw the lamp in your window. Ruth Crane went by smiling, so you've told her nothing. Maybe that's kind. My brother did not run.\"",
+         "speaker": "Hester Vell"
+        }
+       ]
+      }
+     ],
+     "cursor": "talk",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lit",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "r1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "in_store",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "in_store",
+       "value": true
+      },
+      {
+       "type": "startChapter",
+       "chapterId": "ch3"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hints": [
+  {
+   "id": "h-bench",
+   "requiredFlagNotSet": "bench_done",
+   "when": [],
+   "viewIds": [
+    "workshop"
+   ],
+   "nudgeText": "A mason keeps what he needs where he works.",
+   "explicitSolutionText": "Click the work bench and find the chisel, the mallet, the matches and the soft brush."
+  },
+  {
+   "id": "h-brush",
+   "requiredFlagNotSet": "dust_off",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "bench_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stone",
+    "workshop"
+   ],
+   "nudgeText": "There is dust on the foot of the stone, and you have something for dust.",
+   "explicitSolutionText": "Hold the soft brush, click the stone to look closely, then click its foot."
+  },
+  {
+   "id": "h-sketch",
+   "requiredFlagNotSet": "sketch_done",
+   "when": [],
+   "viewIds": [
+    "workshop"
+   ],
+   "nudgeText": "The drawing pinned on the wall is in no state to be read.",
+   "explicitSolutionText": "Click the pinned drawing and turn each piece until the whole picture is upright."
+  },
+  {
+   "id": "h-tin",
+   "requiredFlagNotSet": "tin_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "sketch_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "workshop"
+   ],
+   "nudgeText": "Two numbers: what he ruled, and what the parish gave him. Count both.",
+   "explicitSolutionText": "He ruled 12 lines and was given 11 names. The tin opens on 1211."
+  },
+  {
+   "id": "h-letter",
+   "requiredFlagNotSet": "got_letter",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tin_done",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "ruth_done",
+     "value": false
+    }
+   ],
+   "viewIds": [
+    "workshop"
+   ],
+   "nudgeText": "Before you answer Ruth, did you look in his coat?",
+   "explicitSolutionText": "Click the coat hanging by the front door."
+  },
+  {
+   "id": "h-ruth",
+   "requiredFlagNotSet": "ruth_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tin_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "workshop"
+   ],
+   "nudgeText": "Ruth is waiting. Either she gets the letter tonight or she does not.",
+   "explicitSolutionText": "Hold the letter and click Ruth to show her. Or click the front door to keep it from her."
+  },
+  {
+   "id": "h-shed",
+   "requiredFlagNotSet": "shed_open",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "ruth_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "workshop"
+   ],
+   "nudgeText": "The shed lock wants the order of the work. It is chalked above the bench.",
+   "explicitSolutionText": "Set the wheels on the shed door to RULE, DRAW, CUT, BRUSH."
+  },
+  {
+   "id": "h-paper",
+   "requiredFlagNotSet": "paper_taken",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "shed_open",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "shed"
+   ],
+   "nudgeText": "To read a ground-away letter you need something thin to lay on it.",
+   "explicitSolutionText": "Take the thin paper from the shelf in the drying shed."
+  },
+  {
+   "id": "h-charcoal",
+   "requiredFlagNotSet": "charcoal_taken",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "shed_open",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "shed"
+   ],
+   "nudgeText": "And something black to rub with. Look by the fire.",
+   "explicitSolutionText": "Take the charcoal lying on top of the stove."
+  },
+  {
+   "id": "h-rub",
+   "requiredFlagNotSet": "slate_read",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "paper_taken",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "charcoal_taken",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "shed"
+   ],
+   "nudgeText": "Put the two together and try the slate on the table.",
+   "explicitSolutionText": "Combine the paper with the charcoal, hold the rubbing paper and click the slate. Rub all four words."
+  },
+  {
+   "id": "h-order",
+   "requiredFlagNotSet": "order_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "slate_read",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "shed"
+   ],
+   "nudgeText": "A later cut goes through an earlier one. Start with the word nothing was cut before.",
+   "explicitSolutionText": "Click the slate. First DESERTED, then I. VELL, then WHO RANG, last AND WAS LEFT."
+  },
+  {
+   "id": "h-back",
+   "requiredFlagNotSet": "boat_seen",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "order_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "shed"
+   ],
+   "nudgeText": "A slate has two sides.",
+   "explicitSolutionText": "Hold the rubbing paper, click the slate again and rub the three drawings."
+  },
+  {
+   "id": "h-door",
+   "requiredFlagNotSet": "store_open",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "boat_seen",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "shed"
+   ],
+   "nudgeText": "You found a key on that slate.",
+   "explicitSolutionText": "Hold the parish store key and click the parish store door."
+  },
+  {
+   "id": "h-lamp",
+   "requiredFlagNotSet": "lamp_set",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "store_open",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "You cannot read in the dark. There is a lamp, you have matches, and there is a bracket for it.",
+   "explicitSolutionText": "Take the lamp from its nail, combine it with the matches, hold the lit lamp and click the bracket."
+  },
+  {
+   "id": "h-mirrors",
+   "requiredFlagNotSet": "lit",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "lamp_set",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "Follow the light from the bottom left and turn the glass it meets.",
+   "explicitSolutionText": "Click the bracket. Turn the bottom glass, the glass above it, and the top right glass: the light should go up, right, up, right."
+  },
+  {
+   "id": "h-ledger",
+   "requiredFlagNotSet": "ledger_read",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "lit",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "The sexton wrote things down.",
+   "explicitSolutionText": "Read the ledger on the stand."
+  },
+  {
+   "id": "h-model",
+   "requiredFlagNotSet": "model_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "ledger_read",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "How high was the water? It is painted on the wall. Then try the model.",
+   "explicitSolutionText": "Bring the water to 7: turn River, then River again, then Drain."
+  },
+  {
+   "id": "h-chest",
+   "requiredFlagNotSet": "chest_open",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "model_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "The ledger asks which bell was heard. St Anne's had no rope. What other bell is here?",
+   "explicitSolutionText": "Click the chest and spell SLUICE."
+  },
+  {
+   "id": "h-map",
+   "requiredFlagNotSet": "map_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "chest_open",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "The three statements place nearly everybody. Work out where the punt had already been.",
+   "explicitSolutionText": "Sluice house: Isaac. Punt: Matthew Crane. Chapel Hill steps: Ewan. Chapel hall: baby Ruth. Church tower: Bet. School loft: Hester."
+  },
+  {
+   "id": "h-tell",
+   "requiredFlagNotSet": "truth_known",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "map_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "store"
+   ],
+   "nudgeText": "Open the chest again and tell it from one o'clock. A wrong answer says why.",
+   "explicitSolutionText": "Isaac Vell rang; the two of them took the punt without him; Crane went for his own family first; he went back for neighbours and drowned; Ewan could have spoken."
+  },
+  {
+   "id": "h-choose",
+   "requiredFlagNotSet": "end_any",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "truth_known",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stone",
+    "workshop"
+   ],
+   "nudgeText": "Nothing here is a wrong answer. Look at the stone and decide what it should say.",
+   "explicitSolutionText": "For his name and what happened, or his name alone: combine chisel and mallet, hold them, click that sheet and cut LEFT or VELL. For no line: take the dust sheet from the hook, hold it and click \"no line\"."
+  }
+ ],
+ "journal": {
+  "look": "notebook",
+  "people": [
+   {
+    "id": "ewan",
+    "name": "Ewan Garside",
+    "role": "Stonemason, your master",
+    "about": "Died three days ago with the memorial one line short.",
+    "portrait": "assets/images/people/ewan.webp",
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "boat_seen",
+        "value": true
+       }
+      ],
+      "about": "Your master. He was in the punt that night, at the second oar, and said nothing for thirty-one years."
+     }
+    ]
+   },
+   {
+    "id": "crane",
+    "name": "Matthew Crane",
+    "role": "The man who rang the bell",
+    "about": "Lost in the water. Brought five people to safety. The village calls him its hero.",
+    "portrait": "assets/images/people/crane.webp",
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "truth_known",
+        "value": true
+       }
+      ],
+      "role": "Brave, and not with clean hands",
+      "about": "He took the keeper's boat to save his own child, then went back out for five neighbours and drowned. He did not ring the bell."
+     }
+    ]
+   },
+   {
+    "id": "ruth",
+    "name": "Ruth Crane",
+    "role": "His daughter, 31",
+    "about": "Seven weeks old on the night of the water. Proud of her father.",
+    "portrait": "assets/images/people/ruth.webp"
+   },
+   {
+    "id": "vell",
+    "name": "Isaac Vell",
+    "role": "Sluice keeper",
+    "about": "Not on the parish list. The village said he deserted his post.",
+    "portrait": "assets/images/people/vell.webp",
+    "known": false,
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "truth_known",
+        "value": true
+       }
+      ],
+      "role": "The man who rang the bell",
+      "about": "He stayed and rang until near three, after his boat was taken."
+     }
+    ]
+   },
+   {
+    "id": "hester",
+    "name": "Hester Vell",
+    "role": "His sister",
+    "about": "Has waited thirty-one years to be told he did not run.",
+    "portrait": "assets/images/people/hester.webp",
+    "known": false
+   },
+   {
+    "id": "bet",
+    "name": "Bet Orme",
+    "role": "Sexton",
+    "about": "A girl of nine that night. Keeps the parish store.",
+    "portrait": "assets/images/people/bet.webp",
+    "known": false
+   }
+  ],
+  "story": [
+   {
+    "id": "now",
+    "when": [],
+    "text": "Ewan is dead and the stone is due on the green at eight. The parish says eleven names. Finish it."
+   },
+   {
+    "id": "twelve",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "dust_off",
+      "value": true
+     }
+    ],
+    "text": "There is a twelfth line ruled on the stone, and nothing on it. Find out why."
+   },
+   {
+    "id": "shed",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "tin_done",
+      "value": true
+     }
+    ],
+    "text": "Ewan says: do not cut it on anybody's say-so. His slates are in the drying shed."
+   },
+   {
+    "id": "store",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "boat_seen",
+      "value": true
+     }
+    ],
+    "text": "Ewan and Crane took a punt and left a man on the sluice house roof. The parish store may say whether that is so."
+   },
+   {
+    "id": "stone",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "truth_known",
+      "value": true
+     }
+    ],
+    "text": "You know the night now. The stone is waiting: his name and what happened, his name alone, or no line at all."
+   }
+  ],
+  "clues": [
+   {
+    "id": "c_card",
+    "title": "Eleven names",
+    "text": "The parish card lists eleven lost, and says Matthew Crane rang the bell.",
+    "personId": "crane"
+   },
+   {
+    "id": "c_board",
+    "title": "The order of the work",
+    "text": "Chalked over the bench: rule before anything, never cut what is not drawn, brush last of all.",
+    "personId": "ewan"
+   },
+   {
+    "id": "c_lines",
+    "title": "A twelfth line",
+    "text": "Eleven names cut. Twelve lines ruled."
+   },
+   {
+    "id": "c_letter",
+    "title": "The letter to Ruth",
+    "text": "Ewan began telling Ruth something about her father, and stopped at \"I held the other\".",
+    "personId": "ewan"
+   },
+   {
+    "id": "c_sketch",
+    "title": "The setting-out drawing",
+    "text": "\"The tin: first the lines I ruled, then the names I was given.\"",
+    "personId": "ewan"
+   },
+   {
+    "id": "c_daybook",
+    "title": "Twelve, not eleven",
+    "text": "The parish sent eleven names. I have ruled twelve.",
+    "personId": "ewan",
+    "said": true
+   },
+   {
+    "id": "c_ruth",
+    "title": "What Ruth was told",
+    "text": "My father rang the bell. Mam said you could hear it right across the valley.",
+    "personId": "ruth",
+    "said": true
+   },
+   {
+    "id": "c_ruth_shown",
+    "title": "You showed her the letter",
+    "text": "Ruth has read that there is something about her father still to be told. She took the letter with her.",
+    "personId": "ruth"
+   },
+   {
+    "id": "c_ruth_kept",
+    "title": "You told her nothing",
+    "text": "Ruth went home knowing nothing new.",
+    "personId": "ruth"
+   },
+   {
+    "id": "c_slate",
+    "title": "The ground-away words",
+    "text": "DESERTED. I. VELL. WHO RANG. AND WAS LEFT.",
+    "personId": "vell"
+   },
+   {
+    "id": "c_order",
+    "title": "How his mind changed",
+    "text": "First DESERTED, then the name, then WHO RANG, and last AND WAS LEFT.",
+    "personId": "ewan"
+   },
+   {
+    "id": "c_boat",
+    "title": "Two in the punt",
+    "text": "Scratched on the slate: E.G. and M.C. rowing away; I.V. on the roof, ringing.",
+    "personId": "vell"
+   },
+   {
+    "id": "c_hester",
+    "title": "What Hester says",
+    "text": "My brother did not run.",
+    "personId": "hester",
+    "said": true
+   },
+   {
+    "id": "c_rope",
+    "title": "No church bell",
+    "text": "St Anne's bell had no rope on the night of the 3rd.",
+    "personId": "bet"
+   },
+   {
+    "id": "c_bell_object",
+    "title": "The sluice bell",
+    "text": "The sluice house bell was found in the silt below the mill.",
+    "personId": "vell"
+   },
+   {
+    "id": "c_water",
+    "title": "Seven feet",
+    "text": "At half past one Mill Row was under seven feet of water. Only a boat could leave the sluice house."
+   },
+   {
+    "id": "c_statements",
+    "title": "Three statements",
+    "text": "Mrs Crane puts Ewan in the punt. Bet saw a lantern on the sluice roof. Hester heard her brother ring till near three.",
+    "personId": "bet"
+   },
+   {
+    "id": "c_map",
+    "title": "Half past one",
+    "text": "Vell at his bell. Crane in the punt. Ewan on the Chapel Hill steps. The baby in the chapel hall."
+   },
+   {
+    "id": "c_truth",
+    "title": "What happened",
+    "text": "Crane took Vell's punt to save his daughter, then five others. Vell stayed and rang. Ewan knew, and let the village say he ran.",
+    "personId": "vell"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "ch1",
+   "title": "The bench",
+   "above": "Ten at night",
+   "image": "assets/images/cover.webp"
+  },
+  {
+   "id": "ch2",
+   "title": "The slates",
+   "above": "Midnight",
+   "text": "The shed is where he dried stone and kept his mistakes.",
+   "image": "assets/images/ch-shed.webp"
+  },
+  {
+   "id": "ch3",
+   "title": "What the parish kept",
+   "above": "Three in the morning",
+   "text": "Nobody has lit a lamp in here for a long while.",
+   "image": "assets/images/ch-store.webp"
+  },
+  {
+   "id": "ch4",
+   "title": "Before the cloth comes off",
+   "above": "Six in the morning",
+   "text": "You know what happened. The stone does not, yet.\n\nWhatever you leave on that line, somebody pays for it.",
+   "image": "assets/images/ch-dawn.webp"
+  }
+ ],
+ "victory": {
+  "title": "The stone is on the green",
+  "text": "Eight o'clock.",
+  "endings": [
+   {
+    "id": "rang-shown",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_rang",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "showed",
+      "value": true
+     }
+    ],
+    "title": "Who Rang",
+    "image": "assets/images/end-rang.webp",
+    "text": "The cloth comes off at eight. People read down to the bottom line, and then read it again, and look at the line that says M. CRANE, WHO RANG THE BELL. Hester Vell lays her open hand on her brother's name and does not take it away for a long time.\n\nSomebody says a dead man cannot answer. Somebody else says neither could Isaac.\n\nRuth had your warning, such as it was. \"I asked you to finish it,\" she says. \"I didn't ask you to finish him.\" Then, after a while: \"I was the baby, wasn't I. It was me in the boat.\" You cannot tell her no."
+   },
+   {
+    "id": "rang-kept",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_rang",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "showed",
+      "value": false
+     }
+    ],
+    "title": "Who Rang",
+    "image": "assets/images/end-rang.webp",
+    "text": "The cloth comes off at eight. People read down to the bottom line, and then read it again, and look at the line that says M. CRANE, WHO RANG THE BELL. Hester Vell lays her open hand on her brother's name and does not take it away for a long time.\n\nSomebody says a dead man cannot answer. Somebody else says neither could Isaac.\n\nRuth had no warning. She finds you by the wall. \"You held the door for me,\" she says, \"and you knew, and you let me come and stand in front of it.\" She does not wait for an answer."
+   },
+   {
+    "id": "name-shown",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_name",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "showed",
+      "value": true
+     }
+    ],
+    "title": "Twelve Names",
+    "image": "assets/images/end-name.webp",
+    "text": "The cloth comes off at eight on twelve names. The vicar reads them all, and stumbles at the last because it is not on his card. Nobody walks out. Under C. SAYER the village now has I. VELL, among its dead, where nobody can say he ran.\n\nTwo lines above him the stone still says that Matthew Crane rang the bell. Hester reads both. \"You know who rang it,\" she says quietly. You do.\n\nRuth comes to stand beside her, your letter still in her glove. \"He was going to tell me something,\" she says. \"Will you?\" Hester looks at you over her head, and waits to hear what you are."
+   },
+   {
+    "id": "name-kept",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_name",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "showed",
+      "value": false
+     }
+    ],
+    "title": "Twelve Names",
+    "image": "assets/images/end-name.webp",
+    "text": "The cloth comes off at eight on twelve names. The vicar reads them all, and stumbles at the last because it is not on his card. Nobody walks out. Under C. SAYER the village now has I. VELL, among its dead, where nobody can say he ran.\n\nTwo lines above him the stone still says that Matthew Crane rang the bell. Hester reads both. \"You know who rang it,\" she says quietly. You do.\n\nRuth, who knows nothing, takes Hester's arm. \"My father would have been glad to see your brother here,\" she says. Hester lets her hold on. It costs her something to do it."
+   },
+   {
+    "id": "blank-shown",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_blank",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "showed",
+      "value": true
+     }
+    ],
+    "title": "The Clean Line",
+    "image": "assets/images/end-blank.webp",
+    "text": "The cloth comes off at eight on eleven names and a smooth line. Most people do not notice it. You have cut nothing false and named nobody for what he did in the worst hour of his life.\n\nHester Vell notices. She stands at the back until the crowd has gone, looks at the place where he should be, and goes home.\n\nRuth stays on. \"There was something about my father,\" she says, \"and you've left a hole where it goes. Is that for me? So I can ask, or not?\" She has not decided yet. The line will wait for her."
+   },
+   {
+    "id": "blank-kept",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_blank",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "showed",
+      "value": false
+     }
+    ],
+    "title": "The Clean Line",
+    "image": "assets/images/end-blank.webp",
+    "text": "The cloth comes off at eight on eleven names and a smooth line. Most people do not notice it. You have cut nothing false and named nobody for what he did in the worst hour of his life.\n\nHester Vell notices. She stands at the back until the crowd has gone, looks at the place where he should be, and goes home.\n\nRuth stays on to admire the work. \"That last bit's so clean,\" she says, \"as if he meant to add something.\" She will never wonder what."
+   }
+  ]
+ }
+}

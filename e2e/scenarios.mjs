@@ -533,6 +533,22 @@ async function tryOut(page, puzzles) {
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
 }
 
+/** What people say waits for a click, a key or Escape, and never leaves by itself. */
+export async function captions({ page, shot, expect }) {
+  const art = 'assets/images/hall.svg', say = (...lines) => [{ id: 'r', then: lines.map((text) => ({ type: 'showDialogue', text })) }];
+  const room = { schemaVersion: 1, id: 'try', title: 'Try out', startView: 'hall', views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots: [{ id: 'bell', label: 'Bell', polygon: [[40, 40], [60, 40], [60, 60], [40, 60]].map(([x, y]) => ({ x, y })), rules: say('One.', 'Two.', 'Three.') }] }] };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
+  const line = (text) => page.getByTestId('dialogue').getByText(text);
+  await hot(page, 'bell'); await line('One.').waitFor();
+  await page.waitForTimeout(6000);
+  expect(await line('One.').isVisible(), 'a short line is still there after six seconds'); await shot('waiting');
+  await line('One.').click(); await line('Two.').waitFor(); await line('One.').waitFor({ state: 'detached' });
+  await page.getByTestId('dialogue').focus(); await page.keyboard.press('Enter'); await line('Three.').waitFor(); await line('Two.').waitFor({ state: 'detached' });
+  await page.keyboard.press('Escape'); await page.getByTestId('dialogue').waitFor({ state: 'detached' });
+}
+
 /** Tab stays in a puzzle after the focused button is disabled or removed. */
 export async function trappedFocus({ page, expect }) {
   await tryOut(page, [
@@ -614,6 +630,60 @@ export async function phone({ page, shot, expect }) {
   await solveStudy(page, shot);
 }
 
+const house = new URL('/room/house-of-forty-doors/', URL_).href;
+async function diningHall(page) {
+  await page.goto(house);
+  await page.evaluate(() => {
+    localStorage.setItem('quoppa-progress:/levels/house-of-forty-doors', JSON.stringify({
+      v: 1, play: { viewId: 'dining', inventory: ['pocket-watch'] },
+    }));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Go to Kitchen').waitFor();
+}
+
+export async function sharedSave({ page, shot }) {
+  await diningHall(page);
+  const other = await page.context().newPage();
+  await other.goto(house);
+  await other.getByRole('button', { name: 'Continue', exact: true }).click();
+  await other.getByLabel('Go to Kitchen').waitFor();
+  await page.getByLabel('Go to Kitchen').click();
+  await page.getByLabel('Go to Store room').waitFor();
+  await page.getByLabel('Back to all rooms').click();
+  await page.getByText('Continue', { exact: true }).waitFor();
+  // An old tab flushing on hide or exit must not put us back in the dining hall.
+  await other.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await other.getByRole('alert').filter({ hasText: 'Another tab' }).waitFor();
+  await other.getByLabel('Back to all rooms').click();
+  await other.getByText('Continue', { exact: true }).waitFor();
+  await page.reload();
+  await page.getByText('Continue', { exact: true }).click();
+  await page.getByLabel('Go to Store room').waitFor();
+  await shot('resumed', 800);
+}
+
+export async function sceneRecovery({ page, shot, expect }) {
+  let broken = true, requests = 0;
+  await page.route('**/dining-mid.webp*', (route) => {
+    requests++;
+    return broken ? route.fulfill({ contentType: 'image/webp', body: 'incomplete' }) : route.continue();
+  });
+  await diningHall(page);
+  const retry = page.getByRole('button', { name: 'Retry scene' });
+  await retry.waitFor();
+  expect(requests >= 2, 'the furniture was retried automatically');
+  await shot('unavailable', 800);
+  broken = false;
+  await retry.click();
+  await retry.waitFor({ state: 'detached' });
+  await page.waitForFunction(() => document.querySelector('img[data-layer="things"]')?.naturalWidth > 0);
+  await shot('recovered', 900);
+  await page.getByLabel('Kitchen ledger').press('Enter');
+  await page.getByText('Page 1 of 2').waitFor();
+}
+
 /** Required interactions and the timer in The House of Forty Doors. */
 export async function fortyDoors({ page, shot, expect }) {
   await page.addInitScript(() => {
@@ -632,7 +702,7 @@ export async function fortyDoors({ page, shot, expect }) {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   const bride = page.getByRole('button', { name: 'Valli, the bride', exact: true });
   await bride.click();
-  await page.getByTestId('dialogue').getByText('Valli:', { exact: true }).waitFor();
+  await page.getByTestId('dialogue').getByText('Valli', { exact: true }).waitFor();
   await shot('valli', 400);
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');

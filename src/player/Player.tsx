@@ -2,11 +2,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal, hasPlan, scareWord, speakerFace, taskList, wayTo } from '../engine/logic';
+import { doorTotal, hasJournal, hasPlan, resolveLayer, scareWord, speakerFace, taskList, wayTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
 import { TopBar } from '../ui/TopBar';
+import { Caption } from './Caption';
 import { ChapterCard } from './ChapterCard';
 import { HintPanel } from './HintPanel';
 import { HouseMap } from './HouseMap';
@@ -94,35 +95,32 @@ export function Player() {
   });
   return (
     <div className="relative h-full overflow-hidden">
-      {/* On a phone the scene sits between the controls, so nothing covers it. */}
-      <div className={`absolute inset-0 wide:right-[66px] wide:left-[58px] tall:top-[60px] tall:bottom-[82px] ${dockHint ? 'right-[min(352px,35vw)]' : ''}`}>
-      <Stage hushed={!!g.dread} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      <img src={assets.picture(resolveLayer(view.layers.find((l) => l.depth === 'background') ?? view.layers[0], play).src)} alt="" aria-hidden className={`absolute inset-0 size-full object-cover ${phone ? 'scale-110 opacity-30 blur-3xl' : 'scale-105 opacity-75 blur-2xl'}`} />
+      {/* On a computer the scene is as large as the window allows and its sides melt into the dark. On a phone it sits between the controls. */}
+      <div className={`absolute wide:inset-y-0 wide:right-[66px] wide:left-[58px] tall:inset-x-0 tall:top-[60px] tall:bottom-[82px] ${phone ? '' : 'inset-0'} ${dockHint ? 'right-[min(352px,35vw)]' : ''}`}>
+      <Stage framed={phone && !tall} soft={!phone} hushed={!!g.dread} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+        <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-6 phone:px-2 ${g.captionHigh ? `top-[76px] phone:top-2 ${back ? 'tall:top-14' : ''}` : 'bottom-6 phone:bottom-2'}`} aria-live="polite">
+          <AnimatePresence mode="popLayout">{line && <Caption key={line.text} text={line.text} speaker={line.speaker} face={face ? assets.resolve(face) : undefined} more={g.dialogue.length > 1} high={g.captionHigh} />}</AnimatePresence>
+        </div>
       </div>
       <Dread />
       <Tasks />
       <TopBar />
+      {g.saveConflict && <p role="alert" className="glass pointer-events-none absolute top-16 left-1/2 z-30 w-max max-w-[90%] -translate-x-1/2 rounded-lg px-4 py-2 text-sm text-ivory">
+        Another tab changed this save. Saving here is paused. Go back to all rooms to load the latest progress.
+      </p>}
       {view.nav.left && <Arrow side="left" next={way === 'left'} label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
       {view.nav.right && <Arrow side="right" inset={dockHint} next={way === 'right'} label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
-            className={`glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2 ${way === 'back' ? 'signpost !text-brass-lit' : ''}`}><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className={`text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw] tall:truncate'}`}>to {nameOf(back)}</span></motion.button>
+            className={`group glass btn absolute bottom-4 left-3 z-30 h-11 hover:text-brass-lit w-11 px-0 phone:w-auto phone:px-4 wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2 ${way === 'back' ? 'signpost !text-brass-lit' : ''}`}><Undo2 size={18} className="shrink-0" />{phone ? <><span className="wide:sr-only">Step back</span><span className={`truncate text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw]'}`}>to {nameOf(back)}</span></>
+            : <span className={`glass pointer-events-none absolute left-full ml-2 rounded-md whitespace-nowrap px-2.5 py-1 text-[13px] ${way === 'back' ? '' : 'opacity-0'} transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100`}>Step back to {nameOf(back)}</span>}</motion.button>
         )}
       </AnimatePresence>
       {/* On a phone news arrives at the top, clear of the floor and of what people say. */}
       {phone && <div className="pointer-events-none absolute inset-x-0 z-30 flex flex-col items-center gap-2 px-2 wide:top-2 wide:right-[66px] wide:left-[58px] tall:top-[118px]" aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[100px] z-30 flex flex-col items-center gap-3 px-6 wide:right-[66px] wide:bottom-2 wide:left-[58px] wide:gap-2 wide:px-3 tall:bottom-[90px] tall:px-2" aria-live="polite">
-        <AnimatePresence mode="popLayout">
-          {!phone && toasts}
-          {line && (
-            <motion.button key={line.text} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={g.dismissDialogue} data-testid="dialogue"
-              className={`glass pointer-events-auto flex max-w-2xl items-center gap-4 rounded-lg py-3.5 font-note text-[19px] leading-snug text-ivory phone:gap-3 phone:py-2.5 phone:text-[17px] ${face ? 'pr-6 pl-4 text-left' : 'px-6 text-center'}`}>
-              {face && <img src={assets.resolve(face)} alt="" className="size-20 phone:size-14 shrink-0 rounded-md border border-brass/50 object-cover" />}
-              <span>{line.speaker && <b className="mr-2 text-brass-lit">{line.speaker}:</b>}{line.text}</span>
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
+      {!phone && <div className={`pointer-events-none absolute top-[72px] z-30 flex flex-col items-end gap-2 ${dockHint ? 'right-[calc(min(352px,35vw)+12px)]' : 'right-3'}`} aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
       <InventoryDock />
       <HintPanel />
       <PuzzleHost />
@@ -134,11 +132,12 @@ export function Player() {
       <Scare />
       <AnimatePresence>
         {g.introOpen && (
-          <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(560px,calc(100vw-3rem))] overflow-y-auto px-10 py-9 text-center max-md:px-6">
+          <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(660px,calc(100vw-3rem))] overflow-y-auto px-10 py-7 text-center max-md:px-6">
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
-            <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
-            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{scareWord(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off {scareWord(level)}</label>}</div>}
-            <button className="btn-brass mt-8 mb-1 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
+            <div className="mt-4 space-y-3 font-note text-xl leading-snug whitespace-pre-line text-ivory/85">{level.intro.split(/\n\s*\n/).map((t, i) => <p key={i}>{t}</p>)}</div>
+            {level.contentNote && <div className="mt-5 rounded-lg border border-line bg-obsidian/60 px-5 py-3 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{scareWord(level) && <label className="mt-1.5 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off {scareWord(level)}</label>}</div>}
+            {/* Always in sight, however long the story above it is. */}
+            <div className="pointer-events-none sticky -bottom-7 -mx-10 -mb-7 bg-gradient-to-t from-obsidian from-65% to-transparent pt-7 pb-5 max-md:-mx-6"><button className="btn-brass pointer-events-auto h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button></div>
           </Modal>
         )}
       </AnimatePresence>
