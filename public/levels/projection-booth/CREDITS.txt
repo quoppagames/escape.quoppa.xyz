@@ -1,0 +1,26 @@
+The Projection Booth, by Sohail Mulla
+
+Every image in this room was drawn as vector art for this project, by the
+contributor, with an AI coding agent (Claude, via Instinct). The drawings are
+released under CC0.
+
+My own work, released under CC0:
+ assets/images/booth.svg
+ assets/images/booth-near.svg
+ assets/images/projector.svg
+ assets/images/projector-lit.svg
+ assets/images/corridor.svg
+ assets/images/corridor-near.svg
+ assets/images/bench.svg
+ assets/images/bench-drawer.svg
+ assets/images/lightbox.svg
+ assets/images/still.svg
+ assets/images/poster.svg
+ assets/images/poster-under.svg
+ assets/images/tape-deck.svg
+ assets/images/cabinet.svg
+ assets/images/tape-spool.svg
+ assets/images/last-reel.svg
+
+No third-party art, fonts or sound is used. All lettering is drawn with the
+system serif family in SVG text elements.
