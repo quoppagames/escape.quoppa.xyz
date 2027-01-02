@@ -30,7 +30,7 @@ describe('house map', () => {
   it('changes the plan with the story', () => {
     const l = levelSchema.parse({ ...raw, map: { ...raw.map, rooms: [{ ...raw.map.rooms[0], when: [{ type: 'doorFound', doorId: 'side' }] }] } }), later = applyActions([{ type: 'markDoor', doorId: 'side' }], initialPlay(l)).state;
     expect([planRooms(l, initialPlay(l)).length, hasPlan(l, initialPlay(l)), planRooms(l, later).length, hasPlan(l, later), hasPlan(level, start)]).toEqual([0, false, 1, true, true]);
-    expect(pruneReferences({ ...structuredClone(l), map: { ...structuredClone(l.map!), doors: [] } }).map!.rooms[0].when).toEqual([]);
+    expect(pruneReferences({ ...structuredClone(l), map: { ...structuredClone(l.map!), doors: [] } }).map!.rooms).toEqual([]);
     expect(parseLevel({ ...raw, map: { ...raw.map, rooms: [{ ...raw.map.rooms[0], when: [{ type: 'doorFound', doorId: 'gone' }] }] } }).ok).toBe(false);
   });
   it('explains broken references', () => {
