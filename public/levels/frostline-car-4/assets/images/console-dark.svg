@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8a248"/>
+      <stop offset="100%" stop-color="#875c1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#151921"/>
+  <rect x="90" y="110" width="1740" height="860" rx="26" fill="#202631" stroke="url(#brass)" stroke-width="12"/>
+  <!-- 1. Fuse Panel (x:230..575) -->
+  <rect x="230" y="240" width="345" height="460" rx="14" fill="#141820" stroke="#5b667a" stroke-width="5"/>
+  <text x="402" y="295" text-anchor="middle" fill="#b7c2d4" font-family="'Cinzel', Georgia, serif" font-size="24" font-weight="bold" letter-spacing="2">MAIN FUSE</text>
+  <circle cx="402" cy="345" r="20" fill="#353d4a"/>
+  <rect x="330" y="395" width="144" height="220" rx="10" fill="#0b0e13" stroke="url(#brass)" stroke-width="5"/>
+  <text x="402" y="515" text-anchor="middle" fill="#4f5a6d" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22">EMPTY</text>
+  <!-- 2. Haulage Regulator (x:650..1075) -->
+  <rect x="650" y="240" width="425" height="460" rx="14" fill="#141820" stroke="#5b667a" stroke-width="5"/>
+  <text x="862" y="295" text-anchor="middle" fill="#b7c2d4" font-family="'Cinzel', Georgia, serif" font-size="24" font-weight="bold" letter-spacing="2">REGULATOR</text>
+  <circle cx="862" cy="360" r="36" fill="#353d4a"/>
+  <circle cx="862" cy="525" r="115" fill="#2a2117" stroke="url(#brass)" stroke-width="10"/>
+  <circle cx="862" cy="525" r="70" fill="#161a22" stroke="#9b7029" stroke-width="5"/>
+  <text x="862" y="534" text-anchor="middle" fill="#d8a248" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24" font-weight="bold">DIAL</text>
+  <!-- 3. Brake Override Keypad (x:1150..1535, 4 rows of keys) -->
+  <rect x="1150" y="240" width="385" height="480" rx="14" fill="#141820" stroke="#5b667a" stroke-width="5"/>
+  <text x="1342" y="292" text-anchor="middle" fill="#b7c2d4" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="bold" letter-spacing="1.5">BRAKE OVERRIDE</text>
+  <rect x="1205" y="320" width="275" height="64" rx="8" fill="#0b1016" stroke="#5b667a" stroke-width="3"/>
+  <text x="1342" y="361" text-anchor="middle" fill="#647082" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24" font-weight="bold">LOCKED</text>
+  <g fill="#7c6334" stroke="#d8a248" stroke-width="3">
+    <rect x="1215" y="405" width="75" height="54" rx="8"/><rect x="1305" y="405" width="75" height="54" rx="8"/><rect x="1395" y="405" width="75" height="54" rx="8"/>
+    <rect x="1215" y="473" width="75" height="54" rx="8"/><rect x="1305" y="473" width="75" height="54" rx="8"/><rect x="1395" y="473" width="75" height="54" rx="8"/>
+    <rect x="1215" y="541" width="75" height="54" rx="8"/><rect x="1305" y="541" width="75" height="54" rx="8"/><rect x="1395" y="541" width="75" height="54" rx="8"/>
+    <rect x="1215" y="609" width="75" height="54" rx="8"/><rect x="1305" y="609" width="75" height="54" rx="8"/><rect x="1395" y="609" width="75" height="54" rx="8"/>
+  </g>
+  <g fill="#f2e6cf" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="22" font-weight="bold" text-anchor="middle">
+    <text x="1252" y="440">1</text><text x="1342" y="440">2</text><text x="1432" y="440">3</text>
+    <text x="1252" y="508">4</text><text x="1342" y="508">5</text><text x="1432" y="508">6</text>
+    <text x="1252" y="576">7</text><text x="1342" y="576">8</text><text x="1432" y="576">9</text>
+    <text x="1252" y="644" font-size="18">CLR</text><text x="1342" y="644">0</text><text x="1432" y="644" font-size="18">OK</text>
+  </g>
+  <!-- 4. Departure Brake Lever (x:1580..1800) -->
+  <rect x="1580" y="240" width="210" height="580" rx="14" fill="#231a15" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="1685" cy="300" r="24" fill="#c04838"/>
+  <text x="1685" y="355" text-anchor="middle" fill="#dce5f0" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="20" font-weight="bold">CLAMPED</text>
+  <g transform="rotate(-25 1685 575)">
+    <rect x="1670" y="395" width="30" height="190" rx="10" fill="#8b96a8"/>
+    <circle cx="1685" cy="390" r="34" fill="#b84232" stroke="#d8a248" stroke-width="5"/>
+  </g>
+  <circle cx="1685" cy="575" r="30" fill="#4f5866" stroke="#b9832c" stroke-width="5"/>
+</svg>

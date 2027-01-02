@@ -28,7 +28,7 @@ export function Tune({ puzzle: p, assets, onSolve }: { puzzle: TunePuzzle; asset
   const order = useMemo(() => p.lines.map((l, j) => [...l].map((_, i) => { const n = Math.sin((i + 1) * 78.233 + j * 37.7) * 43758.5453; return n - Math.floor(n); })), [p.lines]);
   const heard = clear < 0.25 ? 0 : (clear - 0.25) / 0.75;
   return (
-    <div className="glass w-[min(860px,calc(100vw-60px))] rounded-xl p-6 phone:w-[calc(100vw-16px)] phone:p-3" data-testid="tune-puzzle">
+    <div className="glass max-h-[calc(100dvh-48px)] w-[min(860px,calc(100vw-60px))] overflow-y-auto rounded-xl p-6 phone:max-h-[calc(100dvh-16px)] phone:w-[calc(100vw-16px)] phone:p-3" data-testid="tune-puzzle">
       <h2 className="font-display text-xl font-bold text-ivory phone:pr-12 phone:text-base">{p.title}</h2>
       <p className="mt-1 text-[14px] text-mist">{p.prompt || 'Slide the controls until the bright line lies on the pale one.'}</p>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full rounded-md bg-[#07090c] shadow-[inset_0_0_30px_#000] phone:mt-2 wide:h-[24dvh]" preserveAspectRatio="none" aria-hidden>
