@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1020"/>
+      <stop offset="45%" stop-color="#192844"/>
+      <stop offset="80%" stop-color="#364a66"/>
+      <stop offset="100%" stop-color="#607185"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8da3ba" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#9cb2c9" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd57a" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e59a28" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#e59a28" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <!-- Stars -->
+  <g fill="#e8eff7" opacity="0.75">
+    <circle cx="220" cy="110" r="2.2"/><circle cx="480" cy="85" r="1.8"/><circle cx="710" cy="140" r="2.5"/>
+    <circle cx="960" cy="70" r="2"/><circle cx="1220" cy="120" r="2.4"/><circle cx="1490" cy="95" r="1.8"/>
+    <circle cx="1710" cy="150" r="2.2"/><circle cx="340" cy="210" r="1.5"/><circle cx="1360" cy="195" r="1.6"/>
+  </g>
+  <!-- Far peaks -->
+  <polygon points="0,580 180,380 390,490 620,310 880,470 1120,290 1390,440 1640,260 1920,420 1920,1080 0,1080" fill="#131f33"/>
+  <!-- Mid ridge -->
+  <polygon points="0,680 240,480 510,590 790,420 1050,550 1310,390 1580,510 1920,360 1920,1080 0,1080" fill="#1b2b40"/>
+  <!-- Mist -->
+  <rect y="480" width="1920" height="600" fill="url(#mist)"/>
+  <!-- Haulage cable -->
+  <line x1="0" y1="290" x2="1920" y2="120" stroke="#0d131d" stroke-width="5"/>
+  <line x1="0" y1="304" x2="1920" y2="134" stroke="#182233" stroke-width="3"/>
+  <!-- 3 distant pylons -->
+  <g stroke="#2a3a4f" stroke-width="4" fill="none">
+    <!-- Pylon I -->
+    <polygon points="450,520 480,310 500,310 530,520" fill="#1c2738"/>
+    <circle cx="490" cy="295" r="22" fill="url(#beaconGlow)" stroke="none"/>
+    <circle cx="490" cy="295" r="7" fill="#ffd57a" stroke="none"/>
+    <!-- Pylon II -->
+    <polygon points="920,480 950,270 970,270 1000,480" fill="#1c2738"/>
+    <circle cx="960" cy="255" r="22" fill="url(#beaconGlow)" stroke="none"/>
+    <circle cx="960" cy="255" r="7" fill="#ffd57a" stroke="none"/>
+    <!-- Pylon III -->
+    <polygon points="1390,435 1420,225 1440,225 1470,435" fill="#1c2738"/>
+    <circle cx="1430" cy="210" r="22" fill="url(#beaconGlow)" stroke="none"/>
+    <circle cx="1430" cy="210" r="7" fill="#ffd57a" stroke="none"/>
+  </g>
+</svg>
