@@ -1,0 +1,19 @@
+Room 204: The Night Before Finals
+Room by Dev Saxena (@Dev-saxena11)
+
+Original room artwork generated for this project using Google Antigravity image generation (Nano Banana):
+  assets/images/cover.webp
+  assets/images/room-dark.webp
+  assets/images/room-lit.webp
+  assets/images/study-desk.webp
+  assets/images/almirah-closed.webp
+  assets/images/almirah-open.webp
+
+Original SVG item icons created for this project:
+  assets/images/items/tiffin-slip.svg
+  assets/images/items/admit-card.svg
+
+Google Antigravity assisted with story text, puzzle design, room assembly, and validation.
+No custom audio files or third-party artwork are included.
+All original room assets are released under CC0 1.0 upon submission.
+https://creativecommons.org/publicdomain/zero/1.0/
