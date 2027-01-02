@@ -2201,7 +2201,7 @@
   "ambience": [
    {
     "src": "assets/audio/morning.wav",
-    "volume": 0.35
+    "volume": 0.75
    }
   ]
  }
