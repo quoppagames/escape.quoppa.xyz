@@ -156,6 +156,11 @@
    ],
    "onSolve": [
     {
+     "type": "playSound",
+     "src": "assets/audio/temple-chime.wav",
+     "volume": 0.65
+    },
+    {
      "type": "setFlag",
      "flag": "soaked",
      "value": true
@@ -168,7 +173,8 @@
      "type": "showDialogue",
      "text": "Tomorrow's batch is soaking. Under the lid lies Ajji's oggarane slip (5:30 a.m.)."
     }
-   ]
+   ],
+   "wrongSound": "assets/audio/thud-wrong.wav"
   },
   {
    "id": "lock",
@@ -178,6 +184,16 @@
    "prompt": "Four spice-tin numbers, in oggarane order.",
    "solution": "5283",
    "onSolve": [
+    {
+     "type": "playSound",
+     "src": "assets/audio/temple-chime.wav",
+     "volume": 0.55
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/cupboard-creak.wav",
+     "volume": 0.65
+    },
     {
      "type": "setFlag",
      "flag": "opened",
@@ -256,6 +272,11 @@
    ],
    "onSolve": [
     {
+     "type": "playSound",
+     "src": "assets/audio/temple-chime.wav",
+     "volume": 0.65
+    },
+    {
      "type": "setFlag",
      "flag": "solvedTimeline",
      "value": true
@@ -268,7 +289,8 @@
      "type": "showDialogue",
      "text": "That settles it: Appa moved the batter at 6:25 a.m. to the coolest shaded spot—behind the copper water pot in the washing area!"
     }
-   ]
+   ],
+   "wrongSound": "assets/audio/thud-wrong.wav"
   }
  ],
  "views": [
@@ -679,6 +701,11 @@
        ],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/dosa-sizzle.wav",
+         "volume": 0.7
+        },
+        {
          "type": "consumeItem",
          "itemId": "batter"
         },
@@ -712,6 +739,11 @@
        "id": "st-empty",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
         {
          "type": "showDialogue",
          "text": "The cast-iron tawa is clean and waiting for dosa batter."
@@ -772,6 +804,11 @@
        "id": "cf-1",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/copper-ring.wav",
+         "volume": 0.5
+        },
         {
          "type": "addClue",
          "clueId": "coffee-clue"
@@ -846,6 +883,11 @@
         }
        ],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/temple-chime.wav",
+         "volume": 0.7
+        },
         {
          "type": "setFlag",
          "flag": "served",
@@ -1042,6 +1084,11 @@
        ],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
+        {
          "type": "showDialogue",
          "text": "Tomorrow's batch is soaking. Future you says thanks."
         }
@@ -1058,6 +1105,11 @@
        ],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
+        {
          "type": "openPuzzle",
          "puzzleId": "soak"
         }
@@ -1067,6 +1119,11 @@
        "id": "jars-2",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
         {
          "type": "showDialogue",
          "text": "Six dabbas (steel tins) and no plan. Read Amma's note in the kitchen first."
@@ -1398,6 +1455,11 @@
        ],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/copper-ring.wav",
+         "volume": 0.5
+        },
+        {
          "type": "showDialogue",
          "text": "The copper water pot keeps this corner cool and shaded."
         }
@@ -1413,6 +1475,11 @@
         }
        ],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/tap-water.wav",
+         "volume": 0.55
+        },
         {
          "type": "giveItem",
          "itemId": "batter"
@@ -1432,6 +1499,11 @@
        "id": "sk-clue",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/copper-ring.wav",
+         "volume": 0.55
+        },
         {
          "type": "addClue",
          "clueId": "sink-clue"
@@ -1496,6 +1568,11 @@
        "id": "rack-0",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
         {
          "type": "giveItem",
          "itemId": "scraper"
@@ -1572,6 +1649,11 @@
        "id": "idli-0",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
         {
          "type": "showDialogue",
          "text": "Idli plates, stacked and dry. Today is a dosa day. The steamer takes this personally."
@@ -1653,6 +1735,11 @@
         }
        ],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/mixer-whirr.wav",
+         "volume": 0.65
+        },
         {
          "type": "consumeItem",
          "itemId": "grated"
@@ -1791,6 +1878,11 @@
        "when": [],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
+        {
          "type": "showDialogue",
          "text": "Sasive (mustard) tin. A number is painted under the lid: 5."
         }
@@ -1850,6 +1942,11 @@
        "id": "jeerige-0",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
         {
          "type": "showDialogue",
          "text": "Jeerige (cumin) tin. A number is painted under the lid: 6."
@@ -1911,6 +2008,11 @@
        "when": [],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
+        {
          "type": "showDialogue",
          "text": "Ingu (asafoetida) tin. A number is painted under the lid: 3."
         }
@@ -1971,6 +2073,11 @@
        "when": [],
        "then": [
         {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
+        {
          "type": "showDialogue",
          "text": "Karibevu (curry leaf) tin. A number is painted under the lid: 8."
         }
@@ -2030,6 +2137,11 @@
        "id": "bele-0",
        "when": [],
        "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/steel-clink.wav",
+         "volume": 0.45
+        },
         {
          "type": "showDialogue",
          "text": "Uddina bele (urad dal) tin. A number is painted under the lid: 2."
@@ -2201,7 +2313,11 @@
   "ambience": [
    {
     "src": "assets/audio/morning.wav",
-    "volume": 0.75
+    "volume": 0.45
+   },
+   {
+    "src": "assets/audio/tap-drip.wav",
+    "volume": 0.25
    }
   ]
  }

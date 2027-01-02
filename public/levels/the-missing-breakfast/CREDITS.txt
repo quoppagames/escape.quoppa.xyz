@@ -33,6 +33,15 @@ Images (3D renders):
 
 Sound (synthesized with Node.js, CC0):
   assets/audio/morning.wav
+  assets/audio/tap-drip.wav
+  assets/audio/steel-clink.wav
+  assets/audio/copper-ring.wav
+  assets/audio/tap-water.wav
+  assets/audio/mixer-whirr.wav
+  assets/audio/dosa-sizzle.wav
+  assets/audio/cupboard-creak.wav
+  assets/audio/temple-chime.wav
+  assets/audio/thud-wrong.wav
 
 Third-party, CC0, used inside the 3D renders:
 
