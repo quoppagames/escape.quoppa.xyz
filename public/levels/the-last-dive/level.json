@@ -1,0 +1,626 @@
+{
+  "generator": "Quoppa Escape Studio",
+  "schemaVersion": 1,
+  "id": "my-room",
+  "title": "The Last Dive",
+  "subtitle": "",
+  "description": "",
+  "author": "",
+  "difficulty": "medium",
+  "estimatedMinutes": 10,
+  "startView": "room-1",
+  "intro": "",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "item-2",
+      "name": "Control Key",
+      "description": "",
+      "lore": "",
+      "icon": "assets/images/item-2-icon.svg"
+    },
+    {
+      "id": "item",
+      "name": "Power Cell",
+      "description": "",
+      "lore": "",
+      "icon": "assets/images/item-icon.svg"
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "tones",
+      "title": "Sonar Console",
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "item-2"
+        }
+      ],
+      "type": "tones",
+      "prompt": "Repeat the echo sequence shown on the sonar screen",
+      "pillars": [
+        {
+          "id": "stone-1",
+          "label": "Stone 1",
+          "hz": 660,
+          "size": 0.1
+        },
+        {
+          "id": "stone-2",
+          "label": "Stone 2",
+          "hz": 220,
+          "size": 0.9
+        },
+        {
+          "id": "stone-3",
+          "label": "Stone 3",
+          "hz": 438,
+          "size": 0.5545454545454546
+        }
+      ],
+      "solution": [
+        "stone-2",
+        "stone-1",
+        "stone-3"
+      ]
+    },
+    {
+      "id": "note",
+      "title": "Sonar Screen",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "A note",
+          "body": "Echo 1: ▇▇▇ (heavy)\nEcho 2: ▁▁▁ (faint)\nEcho 3: ▅▅▅ (medium)"
+        }
+      ]
+    },
+    {
+      "id": "keypad",
+      "title": "Engine Restart",
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "item"
+        }
+      ],
+      "type": "keypad",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "472",
+      "prompt": ""
+    },
+    {
+      "id": "note-2",
+      "title": "Engineer's Log",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "A note",
+          "body": "Restart order: battery cells, then coolant pumps, then air tanks.\nCount today: 2 air tanks, 4 battery cells, 7 coolant pumps."
+        }
+      ]
+    },
+    {
+      "id": "dial",
+      "title": "Ballast Valves",
+      "onSolve": [
+        {
+          "type": "winGame"
+        }
+      ],
+      "type": "dial",
+      "rings": [
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "solution": [
+        "3",
+        "5",
+        "8"
+      ],
+      "prompt": "Set the valves: Forward, Middle, Aft."
+    },
+    {
+      "id": "note-3",
+      "title": "Ballast Card",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "A note",
+          "body": "Emergency valve settings: Forward 3, Middle 5, Aft 8."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "room-1",
+      "name": "Control Room",
+      "kind": "room",
+      "nav": {
+        "left": "view-2",
+        "right": "view",
+        "back": "view-3"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/placeholder-view-room-1.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "door",
+          "label": "Door",
+          "polygon": [
+            {
+              "x": 63.65,
+              "y": 33.38
+            },
+            {
+              "x": 79.65,
+              "y": 33.38
+            },
+            {
+              "x": 79.65,
+              "y": 82.38
+            },
+            {
+              "x": 63.65,
+              "y": 82.38
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "door_open",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot",
+          "label": "Log",
+          "polygon": [
+            {
+              "x": 5.52,
+              "y": 12.56
+            },
+            {
+              "x": 4.98,
+              "y": 45.65
+            },
+            {
+              "x": 24.35,
+              "y": 46.23
+            },
+            {
+              "x": 24.68,
+              "y": 12.94
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note-2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "view",
+      "name": "Sonar Station ",
+      "kind": "room",
+      "nav": {
+        "left": "room-1"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/placeholder-view-room-1.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot",
+          "label": "Screen",
+          "polygon": [
+            {
+              "x": 2.27,
+              "y": 8.52
+            },
+            {
+              "x": 2.16,
+              "y": 58.35
+            },
+            {
+              "x": 24.68,
+              "y": 58.35
+            },
+            {
+              "x": 25.11,
+              "y": 8.71
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot-2",
+          "label": "Console",
+          "polygon": [
+            {
+              "x": 67.64,
+              "y": 7.56
+            },
+            {
+              "x": 68.18,
+              "y": 56.62
+            },
+            {
+              "x": 95.24,
+              "y": 57
+            },
+            {
+              "x": 95.02,
+              "y": 7.56
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot-3",
+          "label": "New hotspot",
+          "polygon": [
+            {
+              "x": 32.03,
+              "y": 9.87
+            },
+            {
+              "x": 32.03,
+              "y": 22.95
+            },
+            {
+              "x": 50.65,
+              "y": 22.18
+            },
+            {
+              "x": 50.65,
+              "y": 10.06
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note-3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "view-2",
+      "name": "Engine Room",
+      "kind": "room",
+      "nav": {
+        "right": "room-1"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/placeholder-view-room-1.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot",
+          "label": "Engine Panel",
+          "polygon": [
+            {
+              "x": 4.98,
+              "y": 37.38
+            },
+            {
+              "x": 4.76,
+              "y": 62.58
+            },
+            {
+              "x": 23.38,
+              "y": 62.58
+            },
+            {
+              "x": 23.38,
+              "y": 37.19
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "hasItem",
+              "itemId": "item-2"
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "item-2"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "keypad"
+                }
+              ]
+            },
+            {
+              "id": "rule",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "No response. The console needs its control key"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "view-3",
+      "name": "Ballast Controls",
+      "kind": "room",
+      "nav": {
+        "back": "room-1"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/placeholder-view-room-1.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot",
+          "label": "Valves",
+          "polygon": [
+            {
+              "x": 5.63,
+              "y": 20.45
+            },
+            {
+              "x": 24.78,
+              "y": 20.45
+            },
+            {
+              "x": 24.89,
+              "y": 45.46
+            },
+            {
+              "x": 5.3,
+              "y": 44.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "item"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "dial"
+                }
+              ]
+            },
+            {
+              "id": "rule",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The valves have no power. Hold the power cell and try again."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-1",
+      "requiredFlagNotSet": "door_open",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "It is not locked yet.",
+      "explicitSolutionText": "Click the door."
+    }
+  ],
+  "tasks": [],
+  "journal": {
+    "look": "notebook",
+    "people": [],
+    "story": [],
+    "clues": []
+  },
+  "chapters": [],
+  "victory": {
+    "title": "You escaped",
+    "text": "",
+    "toBeContinued": false,
+    "endings": []
+  }
+}
