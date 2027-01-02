@@ -1,0 +1,52 @@
+The Last Bell, by ThatKJ
+
+Made with an AI tool: Claude, by Anthropic. It wrote the story and puzzles, drew every image as
+SVG code, and synthesised every sound from sine waves and noise. No existing art, music or
+recordings were used. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images:
+  assets/images/beam-drawing.svg
+  assets/images/belfry.svg
+  assets/images/bells-right.svg
+  assets/images/bells-wrong.svg
+  assets/images/chamber.svg
+  assets/images/cover.svg
+  assets/images/cupboard-open.svg
+  assets/images/cupboard-shut.svg
+  assets/images/door-open.svg
+  assets/images/door-shut.svg
+  assets/images/items/cord.svg
+  assets/images/items/mended-rope.svg
+  assets/images/items/mirror.svg
+  assets/images/items/rope-end.svg
+  assets/images/ladder-down.svg
+  assets/images/ladder-up.svg
+  assets/images/lodging.svg
+  assets/images/mirrors-empty.svg
+  assets/images/mirrors-full.svg
+  assets/images/near-belfry.svg
+  assets/images/near-chamber.svg
+  assets/images/near-lodging.svg
+  assets/images/photograph.svg
+  assets/images/register.svg
+  assets/images/rope-floor.svg
+  assets/images/ropes-broken.svg
+  assets/images/ropes-mended.svg
+  assets/images/shelf.svg
+  assets/images/timetable.svg
+  assets/images/trunk-open.svg
+  assets/images/trunk-shut.svg
+  assets/images/wall-lit.svg
+  assets/images/wall.svg
+
+Sound:
+  assets/audio/bell-low.mp3
+  assets/audio/chime.mp3
+  assets/audio/click.mp3
+  assets/audio/creak.mp3
+  assets/audio/door.mp3
+  assets/audio/ladder.mp3
+  assets/audio/latch.mp3
+  assets/audio/rope.mp3
+  assets/audio/wind.mp3
