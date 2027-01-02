@@ -1,4 +1,5 @@
 import { applyActions, checkAll, findCombination, goTo, initialPlay, matchRule, planRooms, travelTo, type PlayState } from './logic';
+import { endingId } from './endings';
 import type { Action, LevelDefinition } from '../types/level.schema';
 
 const MAX_STATES = 20_000, GAMES = 300, MIN_GAMES = 25, MAX_LOOKS = 60_000, MAX_STEPS = 2000;
@@ -11,7 +12,7 @@ export type SearchResult =
 /** Plays a room without a screen, to find out whether it can be won and whether a player can get stuck. */
 export function roomSearch(level: LevelDefinition) {
   // What no rule reads cannot change what is possible, so it need not multiply the states.
-  const rules = JSON.stringify([level.views, level.puzzles.map((p) => p.onSolve), level.combinations]);
+  const rules = JSON.stringify([level.views, level.puzzles.map((p) => p.onSolve), level.combinations, level.victory.endings.map((e) => e.when)]);
   const reads = (type: string, field: string) => new Set([...rules.matchAll(new RegExp(`"type":"${type}","${field}":"([^"]+)"`, 'g'))].map((m) => m[1]));
   const clues = reads('clueFound', 'clueId'), doors = reads('doorFound', 'doorId'), flags = reads('flagEquals', 'flag'), counted = rules.includes('"doorsFound"'), held = reads('itemEquipped', 'itemId');
   /** How far a player has got, wherever they are standing. */
@@ -33,13 +34,16 @@ export function roomSearch(level: LevelDefinition) {
   };
   const key = (s: PlayState) => `${s.viewId} ${s.equipped} ${progress(s)}`;
 
+  /** The endings that somebody got, filled by the search. */
+  const ended = new Set<string>();
+
   /** Everything a player could do next. */
   const next = (s: PlayState) => {
     const states: PlayState[] = [], view = level.views.find((v) => v.id === s.viewId)!;
     let won = false;
     const act = (actions: Action[], base: PlayState) => {
       const { state, effects } = applyActions(actions, base, level);
-      if (effects.won) { won = true; return; }
+      if (effects.won) { won = true; ended.add(endingId(level, state)); return; }
       const p = level.puzzles.find((x) => x.id === effects.openPuzzle);
       if (p && !state.solved.includes(p.id)) act(p.onSolve, { ...state, solved: [...state.solved, p.id] });
       states.push(state);
@@ -96,5 +100,5 @@ export function roomSearch(level: LevelDefinition) {
     return { complete: false };
   };
 
-  return { run, key };
+  return { run, key, ended };
 }

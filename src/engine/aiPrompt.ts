@@ -23,7 +23,8 @@ HOW THE ENGINE WORKS
 - "map" is optional and suits buildings with several rooms. Draw each room as a polygon, link it to its views, and mark doors with {"type":"markDoor","doorId":"..."}. Give a room "secret": true to show a question mark until the player has been in it, and "when" conditions if it is only on the plan in one part of the story.
 - "onEnter" on a view runs each time the player walks in. Use it with flags and layer states for things that change while they were away.
 - {"type":"scare"} turns the screen black for a moment. Use it once or twice at most, and say what the room is about in "contentNote".
-- A person in the journal can have "later": pages that replace theirs once some conditions pass. "victory" can have "endings" in the same way.
+- A person in the journal can have "later": pages that replace theirs once some conditions pass.
+- "victory.endings" is optional and suits a room where the player decides something: a list of { id, when, title, text }. At winGame the first one whose "when" conditions all pass is shown, so put the most specific one first. The title and text of "victory" itself are the ending that is left over when none of them passes, so do not add a condition for that one. Something the player can do before the end, or in the same rule as winGame, must set the flag each ending asks for. The player is told how many endings there are.
 - "victory.report" is optional and suits a room with a real plot. It tells the whole story page by page after the end, for players who choose to open it, so nothing in it may be needed to finish.
 - Declare every flag in "flags" with its starting value.
 

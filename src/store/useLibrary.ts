@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import builtIn from 'virtual:rooms';
 import { AssetStore } from '../engine/assets';
 import { listRooms, readFiles, removeRoom, writeRoom, type SavedRoom } from '../engine/db';
-import { clearProgress, openProgress } from '../engine/progress';
+import { clearEndings, clearProgress, openProgress } from '../engine/progress';
 import { loadBundledLevel } from '../engine/library';
 import { mapAssets } from '../engine/refs';
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
@@ -125,7 +125,7 @@ export const useLibrary = create<Library>((set, get) => ({
     void navigator.storage?.persist?.();
     return job;
   },
-  remove: async (key) => { await removeRoom(key); clearProgress(key); await get().refresh(); },
+  remove: async (key) => { await removeRoom(key); clearProgress(key); clearEndings(key); await get().refresh(); },
 }));
 
 export async function loadCartridge(key: string): Promise<Loaded> {

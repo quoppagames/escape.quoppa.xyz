@@ -474,6 +474,49 @@ export async function toBeContinued({ page, shot, expect }) {
     await page.reload(); await page.getByRole('button', { name: title, exact: true }).click(); await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
   }
 }
+/** A room with two ways out: the first one somebody finds says that there is another. */
+async function twoEndings({ page, shot, expect }) {
+  const box = (x) => [{ x, y: 40 }, { x: x + 14, y: 40 }, { x: x + 14, y: 64 }, { x, y: 64 }], lit = { flag: 'lit', value: true };
+  const room = {
+    schemaVersion: 1, id: 'lamp', title: 'The Lamp Room', startView: 'hall', flags: { lit: false },
+    victory: { title: 'Out in the dark', text: 'You feel your way along the wall.', endings: [{ id: 'light', when: [{ type: 'flagEquals', ...lit }], title: 'Out with a light', text: 'You see every step.' }] },
+    views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [
+      { id: 'lamp', label: 'Lamp', polygon: box(30), rules: [{ id: 'r', then: [{ type: 'setFlag', ...lit }] }] }, { id: 'way-out', label: 'Way out', polygon: box(56), rules: [{ id: 'r', then: [{ type: 'winGame' }] }] }] }],
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: room.title, exact: true }).waitFor();
+  const play = page.getByRole('button', { name: 'Play', exact: true }), card = page.getByTestId('endings');
+  await play.click(); await hot(page, 'way-out'); await card.waitFor(); await shot('first', 900);
+  expect((await card.textContent()).includes('You have found 1 of 2 endings') && (await card.textContent()).includes('Not found yet'), 'the card says that there is another ending');
+  expect(!(await page.content()).includes('Out with a light'), 'the headline of the other one stays a secret');
+  await page.getByRole('button', { name: 'Play again' }).click(); await hot(page, 'lamp'); await hot(page, 'way-out');
+  await page.getByRole('heading', { name: 'Out with a light' }).waitFor(); await shot('both', 900);
+  expect((await card.textContent()).includes('You have found all 2 endings') && (await card.textContent()).includes('Out in the dark'), 'the first one is remembered');
+  await page.reload(); await page.getByRole('button', { name: room.title, exact: true }).click(); await play.click(); await hot(page, 'way-out'); await card.waitFor();
+  expect((await card.textContent()).includes('You have found all 2 endings'), 'both are still there after a reload');
+}
+export const endingsOnPhone = twoEndings;
+/** The same, and then the endings in the editor: add one, see why it is never shown, put it right, look at it, and move it. */
+export async function endings(t) {
+  const { page, shot, expect } = t;
+  await twoEndings(t);
+  await page.getByRole('button', { name: 'All rooms', exact: true }).click(); await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('tab', { name: 'Room' }).click();
+  const main = page.locator('[data-ending="*"]'), light = page.locator('[data-ending="light"]'), added = page.locator('[data-ending="ending"]');
+  await main.scrollIntoViewIfNeeded(); await page.getByRole('button', { name: 'Ending', exact: true }).click(); await added.waitFor();
+  await added.getByText('an ending above it always fits first').waitFor(); await added.scrollIntoViewIfNeeded(); await shot('hidden', 300);
+  await added.getByLabel('Flag name').fill('never_set'); await added.getByText('nothing in the room makes this true').waitFor();
+  await added.getByLabel('Flag name').fill('lit'); await added.getByLabel('Flag value').selectOption('false');
+  await main.getByText('one of the endings below always fits').waitFor(); expect(!(await page.getByText(/Never shown/).count() - 1), 'only the main one is never shown now');
+  await added.getByLabel('Headline').fill('Out, and lost'); await added.getByRole('button', { name: 'See it on the scorecard' }).click();
+  await page.getByTestId('victory').getByText('Out, and lost').waitFor(); await shot('preview', 900);
+  expect((await page.getByTestId('endings').textContent()).includes('1 of 2'), 'the preview shows what a player would see first');
+  await page.getByRole('button', { name: 'Back to the editor' }).click(); await page.getByTestId('victory').waitFor({ state: 'detached' });
+  await added.getByRole('button', { name: 'Move ending up' }).click(); await added.getByText('First, check').waitFor(); await light.getByText('Otherwise, check').waitFor();
+  await added.getByRole('button', { name: 'Remove ending' }).click(); await added.waitFor({ state: 'detached' });
+  expect((await page.getByTestId('issues').textContent()).includes('No problems'), 'the room is still valid');
+}
 /** Wheels that move water, mirrors that turn light, a map that keeps a secret, and an ending that depends on a choice. */
 export async function waterAndLight({ page, shot, expect }) {
   const box = (x) => [{ x, y: 40 }, { x: x + 14, y: 40 }, { x: x + 14, y: 64 }, { x, y: 64 }], rule = (when, ...then) => ({ id: `r${when.length}`, when, then });
