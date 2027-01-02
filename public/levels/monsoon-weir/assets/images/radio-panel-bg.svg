@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#050c14"/>
+    <stop offset="48%" stop-color="#0f2335"/>
+    <stop offset="100%" stop-color="#1f3b4f"/>
+  </linearGradient>
+  <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2d3b43"/>
+    <stop offset="60%" stop-color="#1b252b"/>
+    <stop offset="100%" stop-color="#0e1418"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e616d"/>
+    <stop offset="45%" stop-color="#2b3840"/>
+    <stop offset="100%" stop-color="#161f24"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f7d883"/>
+    <stop offset="40%" stop-color="#c99335"/>
+    <stop offset="78%" stop-color="#875c18"/>
+    <stop offset="100%" stop-color="#54360a"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#614027"/>
+    <stop offset="50%" stop-color="#422a18"/>
+    <stop offset="100%" stop-color="#24160c"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2e6c8"/>
+    <stop offset="100%" stop-color="#cfb989"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#165163"/>
+    <stop offset="45%" stop-color="#0c3442"/>
+    <stop offset="100%" stop-color="#04151c"/>
+  </linearGradient>
+  <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffdd8c" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe6a8" stop-opacity="0.88"/>
+    <stop offset="40%" stop-color="#e39d2f" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#9cf7eb" stop-opacity="0.78"/>
+    <stop offset="45%" stop-color="#2ea69b" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#0f4742" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#020609" stop-opacity="0.62"/>
+  </radialGradient>
+  <clipPath id="winRadio"><rect x="178" y="158" width="1244" height="314"/></clipPath>
+</defs>
+  <rect width="1600" height="900" fill="#11181c"/>
+  <rect x="184" y="114" width="1232" height="672" rx="18" fill="url(#steel)" stroke="#708794" stroke-width="14"/>
+  <circle cx="214" cy="144" r="7.2" fill="#0a0e12" opacity="0.55"/><circle cx="214" cy="144" r="6" fill="#9cb0ba"/><circle cx="212.32" cy="142.32" r="2.0999999999999996" fill="#fff3c7" opacity="0.8"/><circle cx="1386" cy="144" r="7.2" fill="#0a0e12" opacity="0.55"/><circle cx="1386" cy="144" r="6" fill="#9cb0ba"/><circle cx="1384.32" cy="142.32" r="2.0999999999999996" fill="#fff3c7" opacity="0.8"/><circle cx="214" cy="756" r="7.2" fill="#0a0e12" opacity="0.55"/><circle cx="214" cy="756" r="6" fill="#9cb0ba"/><circle cx="212.32" cy="754.32" r="2.0999999999999996" fill="#fff3c7" opacity="0.8"/><circle cx="1386" cy="756" r="7.2" fill="#0a0e12" opacity="0.55"/><circle cx="1386" cy="756" r="6" fill="#9cb0ba"/><circle cx="1384.32" cy="754.32" r="2.0999999999999996" fill="#fff3c7" opacity="0.8"/>
+  <rect x="256" y="196" width="608" height="228" rx="10" fill="#0b181b" stroke="#47a89d" stroke-width="7"/>
+  <circle cx="560" cy="310" r="155" fill="url(#tealGlow)" opacity="0.4"/>
+  <!-- Analog tuning scale without giving away 4826 -->
+  <line x1="310" y1="296" x2="810" y2="296" stroke="#3c736d" stroke-width="3"/>
+  <line x1="310" y1="274" x2="310" y2="308" stroke="#6ec7bd" stroke-width="3"/><line x1="360" y1="284" x2="360" y2="308" stroke="#6ec7bd" stroke-width="2"/><line x1="410" y1="274" x2="410" y2="308" stroke="#6ec7bd" stroke-width="3"/><line x1="460" y1="284" x2="460" y2="308" stroke="#6ec7bd" stroke-width="2"/><line x1="510" y1="274" x2="510" y2="308" stroke="#6ec7bd" stroke-width="3"/><line x1="560" y1="284" x2="560" y2="308" stroke="#6ec7bd" stroke-width="2"/><line x1="610" y1="274" x2="610" y2="308" stroke="#6ec7bd" stroke-width="3"/><line x1="660" y1="284" x2="660" y2="308" stroke="#6ec7bd" stroke-width="2"/><line x1="710" y1="274" x2="710" y2="308" stroke="#6ec7bd" stroke-width="3"/><line x1="760" y1="284" x2="760" y2="308" stroke="#6ec7bd" stroke-width="2"/><line x1="810" y1="274" x2="810" y2="308" stroke="#6ec7bd" stroke-width="3"/>
+  <line x1="485" y1="256" x2="485" y2="324" stroke="#f0b64e" stroke-width="4"/>
+  <text x="560" y="246" text-anchor="middle" fill="#8ef7e8" font-family="monospace" font-size="28" letter-spacing="5">---- kHz</text>
+  <text x="560" y="366" text-anchor="middle" fill="#a6ccc7" font-family="serif" font-size="20" letter-spacing="2">CH. LOCKED — DECODE BUOY</text>
+  <text x="560" y="398" text-anchor="middle" fill="#6b9691" font-family="monospace" font-size="14">4000 – 5000 kHz marine band</text>
+  <!-- Small brass plate underneath explaining buoy digit key -->
+  <rect x="256" y="458" width="608" height="206" rx="10" fill="#182026" stroke="url(#brass)" stroke-width="5"/>
+  <text x="560" y="498" text-anchor="middle" fill="#f0d599" font-family="serif" font-size="20" letter-spacing="2">BUOY CODE TABLE</text>
+  <text x="560" y="542" text-anchor="middle" fill="#cad8e0" font-family="monospace" font-size="17">Deep = 4   ·   High = 8</text>
+  <text x="560" y="582" text-anchor="middle" fill="#cad8e0" font-family="monospace" font-size="17">Mid  = 2   ·   Bell = 6</text>
+  <text x="560" y="626" text-anchor="middle" fill="#a8b8c2" font-family="serif" font-size="15">Enter the first four chimes in order.</text>
+  <rect x="926" y="196" width="408" height="468" rx="12" fill="#28353d" stroke="url(#brass)" stroke-width="7"/>
+  <text x="1130" y="268" text-anchor="middle" fill="#eef4f7" font-family="serif" font-size="26" letter-spacing="2">CALL KEYPAD</text>
+  <rect x="986" y="326" width="288" height="268" rx="10" fill="#141d24" stroke="#c99335" stroke-width="4"/>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>
