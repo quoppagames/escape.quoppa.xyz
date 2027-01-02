@@ -1,0 +1,1702 @@
+{
+  "schemaVersion": 1,
+  "id": "deadline-night",
+  "title": "Deadline Night",
+  "author": "Anubrat Das",
+  "subtitle": "Three teammates. One lie.",
+  "difficulty": "medium",
+  "estimatedMinutes": 15,
+  "cover": "assets/images/cover.svg",
+  "startView": "lab",
+  "description": "The team's final report was deleted during a power cut, an hour before submission. Three teammates say where they were. One of them is lying.",
+  "intro": "Nine o'clock. Submission closes at ten. Your team's report is gone, and a backup sits somewhere on the lab computer under a name only the person who deleted it knows. Find out who that was. Start by asking them where they were.",
+  "flags": {
+    "pile_done": false,
+    "pc_open": false,
+    "phone_open": false,
+    "door_open": false,
+    "timeline_done": false,
+    "won": false,
+    "tin_open": false
+  },
+  "items": [
+    {
+      "id": "key",
+      "name": "Print room key",
+      "description": "A brass key tagged PRINT RM.",
+      "lore": "The team's only copy.",
+      "icon": "assets/images/key.svg"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "pile",
+      "type": "clutter",
+      "title": "The pile on the desk",
+      "image": "assets/images/desk-mess.svg",
+      "prompt": "Find the yellow sticky note, the tea receipt and the key.",
+      "targets": [
+        {
+          "id": "sticky",
+          "label": "Yellow sticky note",
+          "polygon": [
+            {
+              "x": 15.62,
+              "y": 22.22
+            },
+            {
+              "x": 27.5,
+              "y": 22.22
+            },
+            {
+              "x": 27.5,
+              "y": 41.11
+            },
+            {
+              "x": 15.62,
+              "y": 41.11
+            }
+          ]
+        },
+        {
+          "id": "receipt",
+          "label": "Canteen receipt",
+          "polygon": [
+            {
+              "x": 43.75,
+              "y": 42.22
+            },
+            {
+              "x": 55.62,
+              "y": 42.22
+            },
+            {
+              "x": 55.62,
+              "y": 70.0
+            },
+            {
+              "x": 43.75,
+              "y": 70.0
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "label": "Key with a tag",
+          "polygon": [
+            {
+              "x": 65.0,
+              "y": 63.89
+            },
+            {
+              "x": 82.5,
+              "y": 63.89
+            },
+            {
+              "x": 82.5,
+              "y": 78.56
+            },
+            {
+              "x": 65.0,
+              "y": 78.56
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "pile_done",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "key"
+        },
+        {
+          "type": "addClue",
+          "clueId": "sticky",
+          "quiet": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "receipt"
+        }
+      ]
+    },
+    {
+      "id": "pc-code",
+      "type": "keypad",
+      "title": "Lab computer",
+      "prompt": "Enter the 4-digit code.",
+      "finish": "steel",
+      "solution": "0832",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "pc_open",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "deleted"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The activity log opens: \"final_report.docx deleted at 8:40 PM from THIS computer.\" Whoever did it sat right here, in the dark."
+        }
+      ]
+    },
+    {
+      "id": "pc-log",
+      "type": "note",
+      "title": "Activity log",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "LAB PC 3",
+          "body": "final_report.docx\nDELETED 8:40 PM\nat this keyboard.\n\nA backup exists. Only the person who deleted the file knows its new name."
+        }
+      ]
+    },
+    {
+      "id": "phone-lock",
+      "type": "dial",
+      "title": "Kabir's phone",
+      "prompt": "Three shapes unlock it.",
+      "rings": [
+        [
+          "■",
+          "▲",
+          "●",
+          "★"
+        ],
+        [
+          "■",
+          "▲",
+          "●",
+          "★"
+        ],
+        [
+          "■",
+          "▲",
+          "●",
+          "★"
+        ]
+      ],
+      "solution": [
+        "▲",
+        "●",
+        "■"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "phone_open",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "call"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Call log: \"Amma, incoming, 8:31 PM to 8:49 PM, 18 minutes.\""
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "type": "note",
+      "title": "Call log",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "Recent calls",
+          "body": "Amma (incoming)\n8:31 PM to 8:49 PM\n18 min"
+        }
+      ]
+    },
+    {
+      "id": "cover-page",
+      "type": "note",
+      "title": "Our cover page",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "PROJECT REPORT",
+          "body": "Smart Attendance System\nMeera, Rohan, You, Kabir\n\n\n--- printed 8:12 PM ---"
+        }
+      ],
+      "onSolve": []
+    },
+    {
+      "id": "timeline",
+      "type": "place",
+      "title": "The evening, in order",
+      "prompt": "Put each thing that happened in its place, earliest first.",
+      "showScore": true,
+      "wrongText": "Check the times again. Each one is written somewhere you have been.",
+      "pieces": [
+        {
+          "id": "deleted",
+          "label": "File deleted"
+        },
+        {
+          "id": "back",
+          "label": "Power returns"
+        },
+        {
+          "id": "printed",
+          "label": "Cover page printed"
+        },
+        {
+          "id": "tea",
+          "label": "Tea paid for"
+        },
+        {
+          "id": "off",
+          "label": "Power goes out"
+        }
+      ],
+      "places": [
+        {
+          "id": "p1",
+          "label": "First",
+          "x": 10,
+          "y": 50,
+          "answer": "printed"
+        },
+        {
+          "id": "p2",
+          "label": "Second",
+          "x": 30,
+          "y": 50,
+          "answer": "off"
+        },
+        {
+          "id": "p3",
+          "label": "Third",
+          "x": 50,
+          "y": 50,
+          "answer": "deleted"
+        },
+        {
+          "id": "p4",
+          "label": "Fourth",
+          "x": 70,
+          "y": 50,
+          "answer": "tea"
+        },
+        {
+          "id": "p5",
+          "label": "Fifth",
+          "x": 90,
+          "y": 50,
+          "answer": "back"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "timeline_done",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Now you have the whole evening. Someone's story does not fit inside it. Make your case on the whiteboard by the corridor door."
+        }
+      ]
+    },
+    {
+      "id": "accuse",
+      "type": "place",
+      "title": "Who is lying?",
+      "prompt": "Name the liar, and put down the one thing that breaks the story.",
+      "showScore": true,
+      "wrongText": "Not yet. Could that story really happen between 8:32 and 8:47? Your proof must show why not.",
+      "pieces": [
+        {
+          "id": "meera",
+          "label": "Meera"
+        },
+        {
+          "id": "rohan",
+          "label": "Rohan"
+        },
+        {
+          "id": "kabir",
+          "label": "Kabir"
+        },
+        {
+          "id": "r",
+          "label": "Tea receipt 8:41"
+        },
+        {
+          "id": "c",
+          "label": "18-minute call"
+        },
+        {
+          "id": "pp",
+          "label": "Cover page 8:12"
+        },
+        {
+          "id": "k",
+          "label": "Kabir's crossed-out name"
+        }
+      ],
+      "places": [
+        {
+          "id": "who",
+          "label": "The liar",
+          "x": 30,
+          "y": 50,
+          "answer": "rohan"
+        },
+        {
+          "id": "proof",
+          "label": "The proof",
+          "x": 70,
+          "y": 50,
+          "answer": "pp"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "won",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    },
+    {
+      "id": "tin-code",
+      "type": "keypad",
+      "title": "Canteen cash tin",
+      "prompt": "Enter the 4-digit code.",
+      "finish": "steel",
+      "solution": "1215",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tin_open",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "token"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Under the coins is tonight's token stub: \"Lab 3 girl. One tea. Gas slow. Waiting at my counter since 8:36.\""
+        }
+      ]
+    },
+    {
+      "id": "token-slip",
+      "type": "note",
+      "title": "Token stub",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "TOKEN 47",
+          "body": "Lab 3 girl. One tea.\nGas slow.\nAt my counter from 8:36\nuntil she paid."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "lab",
+      "name": "Project lab",
+      "nav": {
+        "right": "corridor"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/lab.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pc_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/lab-on.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "talk-meera",
+          "label": "Talk to Meera",
+          "polygon": [
+            {
+              "x": 5.62,
+              "y": 68.89
+            },
+            {
+              "x": 14.38,
+              "y": 68.89
+            },
+            {
+              "x": 14.38,
+              "y": 95.0
+            },
+            {
+              "x": 5.62,
+              "y": 95.0
+            }
+          ],
+          "cursor": "talk",
+          "rules": [
+            {
+              "id": "t",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"Okay, honestly? I was getting tea. I'd been typing for six hours. The lights died while I was on the stairs, and I paid by torchlight.\"",
+                  "speaker": "Meera"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "said-meera"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "talk-rohan",
+          "label": "Talk to Rohan",
+          "polygon": [
+            {
+              "x": 61.88,
+              "y": 57.22
+            },
+            {
+              "x": 70.62,
+              "y": 57.22
+            },
+            {
+              "x": 70.62,
+              "y": 83.89
+            },
+            {
+              "x": 61.88,
+              "y": 83.89
+            }
+          ],
+          "cursor": "talk",
+          "rules": [
+            {
+              "id": "t",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"Bro, I was in the print room. Went in as the lights went off, stood at the printer till our cover page came out, came back when they were on again. Simple.\"",
+                  "speaker": "Rohan"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "said-rohan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "talk-kabir",
+          "label": "Talk to Kabir",
+          "polygon": [
+            {
+              "x": 75.0,
+              "y": 59.44
+            },
+            {
+              "x": 83.75,
+              "y": 59.44
+            },
+            {
+              "x": 83.75,
+              "y": 86.11
+            },
+            {
+              "x": 75.0,
+              "y": 86.11
+            }
+          ],
+          "cursor": "talk",
+          "rules": [
+            {
+              "id": "t",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"I was on the terrace talking to my mother. Yes, I was angry my name was listed last. No, I didn't touch it. Check my phone. My lock is that doodle.\"",
+                  "speaker": "Kabir"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "said-kabir"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "label": "Stopped clock",
+          "polygon": [
+            {
+              "x": 40.0,
+              "y": 8.89
+            },
+            {
+              "x": 55.62,
+              "y": 8.89
+            },
+            {
+              "x": 55.62,
+              "y": 20.0
+            },
+            {
+              "x": 40.0,
+              "y": 20.0
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "c",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plug-in clock. It froze at 8:32, the second the power went, and nobody has reset it."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "clock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pile",
+          "label": "Pile of stuff on the desk",
+          "polygon": [
+            {
+              "x": 10.94,
+              "y": 53.33
+            },
+            {
+              "x": 25.62,
+              "y": 53.33
+            },
+            {
+              "x": 25.62,
+              "y": 62.78
+            },
+            {
+              "x": 10.94,
+              "y": 62.78
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pile_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You have what mattered out of that pile."
+                }
+              ]
+            },
+            {
+              "id": "p",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pile"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pc",
+          "label": "Lab computer",
+          "polygon": [
+            {
+              "x": 26.25,
+              "y": 42.22
+            },
+            {
+              "x": 42.5,
+              "y": 42.22
+            },
+            {
+              "x": 42.5,
+              "y": 60.0
+            },
+            {
+              "x": 26.25,
+              "y": 60.0
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pc_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pc-log"
+                }
+              ]
+            },
+            {
+              "id": "lock",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pc-code"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ups",
+          "label": "UPS box",
+          "polygon": [
+            {
+              "x": 43.75,
+              "y": 52.22
+            },
+            {
+              "x": 51.25,
+              "y": 52.22
+            },
+            {
+              "x": 51.25,
+              "y": 62.22
+            },
+            {
+              "x": 43.75,
+              "y": 62.22
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "u",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A sticker says: \"UPS backs up the LAB COMPUTERS ONLY. Printer, lights, fans and clock are on wall power.\""
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "ups"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phone",
+          "label": "Kabir's phone",
+          "polygon": [
+            {
+              "x": 52.81,
+              "y": 56.11
+            },
+            {
+              "x": 59.69,
+              "y": 56.11
+            },
+            {
+              "x": 59.69,
+              "y": 63.33
+            },
+            {
+              "x": 52.81,
+              "y": 63.33
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "phone_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "calls"
+                }
+              ]
+            },
+            {
+              "id": "lock",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "phone-lock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "label": "Whiteboard",
+          "polygon": [
+            {
+              "x": 60.0,
+              "y": 10.0
+            },
+            {
+              "x": 86.88,
+              "y": 10.0
+            },
+            {
+              "x": 86.88,
+              "y": 37.78
+            },
+            {
+              "x": 60.0,
+              "y": 37.78
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "b",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three shapes in a row: triangle, then circle, then square."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "doodle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door",
+          "label": "Go out to the corridor",
+          "polygon": [
+            {
+              "x": 89.38,
+              "y": 27.78
+            },
+            {
+              "x": 98.12,
+              "y": 27.78
+            },
+            {
+              "x": 98.12,
+              "y": 72.22
+            },
+            {
+              "x": 89.38,
+              "y": 72.22
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "d",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "corridor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "accuse",
+          "label": "Make your accusation on the whiteboard",
+          "polygon": [
+            {
+              "x": 60.0,
+              "y": 10.0
+            },
+            {
+              "x": 86.88,
+              "y": 10.0
+            },
+            {
+              "x": 86.88,
+              "y": 37.78
+            },
+            {
+              "x": 60.0,
+              "y": 37.78
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "a",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "accuse"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "timeline_done",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "Corridor",
+      "nav": {
+        "left": "lab"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/corridor.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/corridor-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "labdoor",
+          "label": "Back into the lab",
+          "polygon": [
+            {
+              "x": 5.62,
+              "y": 26.67
+            },
+            {
+              "x": 17.5,
+              "y": 26.67
+            },
+            {
+              "x": 17.5,
+              "y": 72.22
+            },
+            {
+              "x": 5.62,
+              "y": 72.22
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "d",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "lab"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "log",
+          "label": "Watchman's log book",
+          "polygon": [
+            {
+              "x": 55.62,
+              "y": 46.67
+            },
+            {
+              "x": 66.25,
+              "y": 46.67
+            },
+            {
+              "x": 66.25,
+              "y": 52.78
+            },
+            {
+              "x": 55.62,
+              "y": 52.78
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "l",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "In neat capitals: \"POWER OFF 8:32 PM. GENERATOR FAILED. POWER BACK 8:47 PM.\""
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "power"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "label": "Notice board",
+          "polygon": [
+            {
+              "x": 25.0,
+              "y": 14.44
+            },
+            {
+              "x": 48.75,
+              "y": 14.44
+            },
+            {
+              "x": 48.75,
+              "y": 47.78
+            },
+            {
+              "x": 25.0,
+              "y": 47.78
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "t",
+              "when": [
+                {
+                  "type": "clueFound",
+                  "clueId": "token"
+                },
+                {
+                  "type": "clueFound",
+                  "clueId": "deleted"
+                },
+                {
+                  "type": "clueFound",
+                  "clueId": "receipt"
+                },
+                {
+                  "type": "clueFound",
+                  "clueId": "power"
+                },
+                {
+                  "type": "clueFound",
+                  "clueId": "printed"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "timeline_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "timeline"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Submission closes at 10:00 PM. There is room here to lay the evening out, once you know when everything happened."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bin",
+          "label": "Bin",
+          "polygon": [
+            {
+              "x": 43.75,
+              "y": 57.78
+            },
+            {
+              "x": 51.25,
+              "y": 57.78
+            },
+            {
+              "x": 51.25,
+              "y": 76.67
+            },
+            {
+              "x": 43.75,
+              "y": 76.67
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "b",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A crumpled list of who does what. Kabir's name has been crossed out and rewritten at the bottom."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "printdoor",
+          "label": "Print room door",
+          "polygon": [
+            {
+              "x": 76.88,
+              "y": 25.56
+            },
+            {
+              "x": 90.62,
+              "y": 25.56
+            },
+            {
+              "x": 90.62,
+              "y": 72.22
+            },
+            {
+              "x": 76.88,
+              "y": 72.22
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "printroom"
+                }
+              ]
+            },
+            {
+              "id": "key",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "door_open",
+                  "value": true
+                },
+                {
+                  "type": "consumeItem",
+                  "itemId": "key"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The key turns and the print room swings open."
+                }
+              ]
+            },
+            {
+              "id": "locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Locked. The team keeps one key, and it is never where it should be."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stairs",
+          "label": "Stairs to the canteen",
+          "polygon": [
+            {
+              "x": 67.5,
+              "y": 27.78
+            },
+            {
+              "x": 75.0,
+              "y": 27.78
+            },
+            {
+              "x": 75.0,
+              "y": 71.11
+            },
+            {
+              "x": 67.5,
+              "y": 71.11
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "canteen"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printroom",
+      "name": "Print room",
+      "kind": "closeup",
+      "parentId": "corridor",
+      "nav": {
+        "back": "corridor"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/printroom.svg",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tray",
+          "label": "Page in the tray",
+          "polygon": [
+            {
+              "x": 37.19,
+              "y": 52.22
+            },
+            {
+              "x": 49.38,
+              "y": 52.22
+            },
+            {
+              "x": 49.38,
+              "y": 64.44
+            },
+            {
+              "x": 37.19,
+              "y": 64.44
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "p",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "printed"
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cover-page"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "label": "Printer rules",
+          "polygon": [
+            {
+              "x": 9.38,
+              "y": 22.22
+            },
+            {
+              "x": 24.38,
+              "y": 22.22
+            },
+            {
+              "x": 24.38,
+              "y": 41.11
+            },
+            {
+              "x": 9.38,
+              "y": 41.11
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"No power, no print. Every page is stamped with its print time.\""
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "stamp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "printer",
+          "label": "Printer",
+          "polygon": [
+            {
+              "x": 35.0,
+              "y": 37.78
+            },
+            {
+              "x": 58.75,
+              "y": 37.78
+            },
+            {
+              "x": 58.75,
+              "y": 47.78
+            },
+            {
+              "x": 35.0,
+              "y": 47.78
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "p",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Its plug runs straight to the wall socket. No UPS."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "nav": {
+        "left": "corridor"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/canteen.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "upstairs",
+          "label": "Back upstairs",
+          "polygon": [
+            {
+              "x": 3.75,
+              "y": 20.0
+            },
+            {
+              "x": 15.0,
+              "y": 20.0
+            },
+            {
+              "x": 15.0,
+              "y": 63.89
+            },
+            {
+              "x": 3.75,
+              "y": 63.89
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "corridor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "menu",
+          "label": "Menu board",
+          "polygon": [
+            {
+              "x": 22.5,
+              "y": 11.11
+            },
+            {
+              "x": 48.75,
+              "y": 11.11
+            },
+            {
+              "x": 48.75,
+              "y": 44.44
+            },
+            {
+              "x": 22.5,
+              "y": 44.44
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The prices, in rupees: tea 12, coffee 20, samosa 15."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slate",
+          "label": "Slate by the till",
+          "polygon": [
+            {
+              "x": 57.5,
+              "y": 14.44
+            },
+            {
+              "x": 85.0,
+              "y": 14.44
+            },
+            {
+              "x": 85.0,
+              "y": 42.22
+            },
+            {
+              "x": 57.5,
+              "y": 42.22
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "In chalk: \"Torch is dead. Tin is shut. To open it: one TEA, then one SAMOSA.\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tin",
+          "label": "Cash tin",
+          "polygon": [
+            {
+              "x": 65.0,
+              "y": 52.22
+            },
+            {
+              "x": 78.75,
+              "y": 52.22
+            },
+            {
+              "x": 78.75,
+              "y": 64.44
+            },
+            {
+              "x": 65.0,
+              "y": 64.44
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tin_open",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tin-code"
+                }
+              ]
+            },
+            {
+              "id": "done",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "token-slip"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "meera",
+        "name": "Meera",
+        "role": "Wrote most of the report",
+        "about": "Tired. Knows the lab computer better than anyone."
+      },
+      {
+        "id": "rohan",
+        "name": "Rohan",
+        "role": "Handles printing and formatting",
+        "about": "Cheerful, quick with an answer."
+      },
+      {
+        "id": "kabir",
+        "name": "Kabir",
+        "role": "Built the demo",
+        "about": "Sore about his name being listed last."
+      }
+    ],
+    "clues": [
+      {
+        "id": "said-meera",
+        "title": "Meera's story",
+        "text": "Okay, honestly? I was getting tea. I'd been typing for six hours. The lights died while I was on the stairs, and I paid by torchlight.",
+        "personId": "meera",
+        "said": true
+      },
+      {
+        "id": "said-rohan",
+        "title": "Rohan's story",
+        "text": "Bro, I was in the print room. Went in as the lights went off, stood at the printer till our cover page came out, came back when they were on again. Simple.",
+        "personId": "rohan",
+        "said": true
+      },
+      {
+        "id": "said-kabir",
+        "title": "Kabir's story",
+        "text": "I was on the terrace talking to my mother. Yes, I was angry my name was listed last. No, I didn't touch it. Check my phone. My lock is that doodle.",
+        "personId": "kabir",
+        "said": true
+      },
+      {
+        "id": "clock",
+        "title": "The stopped clock",
+        "text": "The plug-in clock froze at 8:32.",
+        "said": false
+      },
+      {
+        "id": "sticky",
+        "title": "Sticky note",
+        "text": "PC code = the time the dead clock shows (4 digits).",
+        "said": false
+      },
+      {
+        "id": "receipt",
+        "title": "Tea receipt",
+        "text": "One masala tea, paid 8:41 PM.",
+        "personId": "meera",
+        "said": false
+      },
+      {
+        "id": "deleted",
+        "title": "Activity log",
+        "text": "The report was deleted at 8:40 PM, at the lab computer.",
+        "said": false
+      },
+      {
+        "id": "ups",
+        "title": "UPS sticker",
+        "text": "Only the lab computers have backup power. The printer does not.",
+        "said": false
+      },
+      {
+        "id": "doodle",
+        "title": "The doodle",
+        "text": "Triangle, circle, square.",
+        "personId": "kabir",
+        "said": false
+      },
+      {
+        "id": "call",
+        "title": "Call log",
+        "text": "On a call with Amma from 8:31 to 8:49.",
+        "personId": "kabir",
+        "said": false
+      },
+      {
+        "id": "power",
+        "title": "Watchman's log",
+        "text": "Power off 8:32 PM. Back 8:47 PM.",
+        "said": false
+      },
+      {
+        "id": "stamp",
+        "title": "Printer rules",
+        "text": "Every page is stamped with its print time.",
+        "said": false
+      },
+      {
+        "id": "printed",
+        "title": "Cover page",
+        "text": "Printed at 8:12 PM, before the lights went out.",
+        "personId": "rohan",
+        "said": false
+      },
+      {
+        "id": "token",
+        "title": "Token stub",
+        "text": "Meera waited at the canteen counter from 8:36 until she paid.",
+        "personId": "meera",
+        "said": false
+      }
+    ]
+  },
+  "hints": [
+    {
+      "id": "h1",
+      "requiredFlagNotSet": "pile_done",
+      "nudgeText": "Three things are hiding in the pile on the lab desk.",
+      "explicitSolutionText": "Open the pile on the left of the desk and click the yellow note, the receipt and the key."
+    },
+    {
+      "id": "h2",
+      "requiredFlagNotSet": "pc_open",
+      "nudgeText": "The sticky note tells you what the computer code is made of.",
+      "explicitSolutionText": "The stopped clock shows 8:32. Enter 0832 on the lab computer."
+    },
+    {
+      "id": "h3",
+      "requiredFlagNotSet": "door_open",
+      "nudgeText": "You found a key. Where is something locked?",
+      "explicitSolutionText": "Go to the corridor, select the key in your inventory and click the print room door."
+    },
+    {
+      "id": "h4",
+      "requiredFlagNotSet": "phone_open",
+      "nudgeText": "Kabir told you where his lock pattern is.",
+      "explicitSolutionText": "Open the phone on the lab desk and set triangle, circle, square."
+    },
+    {
+      "id": "h7",
+      "requiredFlagNotSet": "tin_open",
+      "nudgeText": "Check Meera's story downstairs. The slate says how the canteen tin opens.",
+      "explicitSolutionText": "Take the stairs in the corridor. Tea is 12 and a samosa is 15, so enter 1215 on the cash tin."
+    },
+    {
+      "id": "h5",
+      "requiredFlagNotSet": "timeline_done",
+      "nudgeText": "Find every time, then lay them out on the corridor notice board. Read the watchman's log and the page in the print tray.",
+      "explicitSolutionText": "With the log, receipt, token stub, cover page and computer log seen, click the notice board: page printed 8:12, power out 8:32, file deleted 8:40, tea 8:41, power back 8:47."
+    },
+    {
+      "id": "h6",
+      "requiredFlagNotSet": "won",
+      "nudgeText": "One story needs a machine that could not have been working.",
+      "explicitSolutionText": "On the lab whiteboard: the liar is Rohan, and the proof is the cover page stamped 8:12."
+    }
+  ],
+  "victory": {
+    "title": "The file is back",
+    "text": "Rohan goes quiet. The printer had no power while he says he stood at it, and his page was printed twenty minutes before the lights failed. He had pasted a section from a senior's report, panicked about the plagiarism check, and deleted the file in the dark. He types the backup's name. Meera really was at the canteen counter, waiting for her tea. Kabir really was talking to his mother. You submit at 9:47."
+  }
+}
