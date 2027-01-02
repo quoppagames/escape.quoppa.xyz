@@ -9,6 +9,6 @@
 <path d="M357 737h1206l-54 114H412z" fill="#4b3423" stroke="#c49a65" stroke-width="14"/><path d="M435 845v172m1050-172v172" stroke="#4a3322" stroke-width="33"/><path d="M528 677h442v64H528z" fill="#bd915b" stroke="#30261e" stroke-width="9"/><path d="M555 695h155v28H555z" fill="#202827"/><path d="M744 695h139v28H744z" fill="#202827"/>
 <path d="M1045 737v-161h217v161" fill="#283332" stroke="#a17b51" stroke-width="13"/><path d="M1074 609h158v92h-158z" fill="#d4c097" stroke="#443224" stroke-width="8"/><path d="M1090 632h126m-126 21h105m-105 21h117" stroke="#5a4936" stroke-width="5"/>
 <path d="M1380 430h250v285h-250z" fill="#54402d" stroke="#c09862" stroke-width="13"/><path d="M1406 456h198v101h-198zm0 119h198v109h-198z" fill="#bb905a"/><path d="M1406 557h198m-198 118h198" stroke="#392a20" stroke-width="10"/><circle cx="1572" cy="510" r="10" fill="#30261e"/><circle cx="1572" cy="631" r="10" fill="#30261e"/>
-<text x="960" y="104" text-anchor="middle" fill="#f1d09a" font-family="Georgia,serif" font-size="38" letter-spacing="10">CLERK’S OFFICE</text>
+<text x="960" y="153" text-anchor="middle" fill="#f1d09a" font-family="Georgia,serif" font-size="38" letter-spacing="10">CLERK’S OFFICE</text>
 <rect width="1920" height="1080" fill="#0c1212" opacity=".11"/>
 </svg>
