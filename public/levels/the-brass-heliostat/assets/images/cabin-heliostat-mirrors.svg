@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7d58b" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3c871"/>
+      <stop offset="50%" stop-color="#c98a2c"/>
+      <stop offset="100%" stop-color="#7a4e12"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e5e"/>
+      <stop offset="55%" stop-color="#d98a4e"/>
+      <stop offset="100%" stop-color="#f3c871"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="none"/>
+  
+    
+  <rect x="860" y="640" width="200" height="180" rx="10" fill="#523b27" stroke="#8a6235" stroke-width="8"/>
+  <rect x="925" y="420" width="70" height="220" fill="url(#brass)"/>
+  <circle cx="960" cy="360" r="115" fill="#263240" stroke="url(#brass)" stroke-width="18"/>
+
+    <rect x="780" y="450" width="60" height="140" rx="6" fill="url(#brass)" stroke="#f3c871" stroke-width="4"/>
+    <circle cx="960" cy="360" r="90" fill="#f7d58b" opacity="0.35"/>
+    <circle cx="960" cy="360" r="36" fill="url(#brass)"/>
+  
+</svg>

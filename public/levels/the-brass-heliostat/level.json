@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": 1,
+  "id": "the-brass-heliostat",
+  "title": "The Brass Heliostat",
+  "subtitle": "A silent relay station waits for one last sunbeam.",
+  "description": "The desert relay cabin has gone dark and the exit hatch is bolted. Repair the three parts of the seized Brass Heliostat, align the terrace mirrors, and start the relay to reveal the escape code.",
+  "author": "Khushhal Kumar Bansal",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.webp",
+  "startView": "cabin",
+  "intro": "The wind drops outside the sandstone cabin, and the heavy hatch clicks shut.\n\nIn the center of the room stands the Brass Heliostat—its counterweight drum slack, its terrace mirrors dark, and its shutter cam uncalibrated. Get it running again to read the relay wall.",
+  "flags": {
+    "logbook_read": false,
+    "tray_searched": false,
+    "plaque_cleaned": false,
+    "drum_repaired": false,
+    "mirrors_aligned": false,
+    "cam_set": false,
+    "machine_running": false,
+    "lockbox_open": false,
+    "hatch_open": false
+  },
+  "items": [
+    {
+      "id": "drive-pin",
+      "name": "Brass drive pin",
+      "description": "A machined brass pin for seating a counterweight drum.",
+      "lore": "Filed smooth with oil grooves along the shaft. Made to lock the heliostat wind-drum in place.",
+      "icon": "assets/images/items/drive-pin.svg"
+    },
+    {
+      "id": "lens-cloth",
+      "name": "Soft lens cloth",
+      "description": "A clean chamois cloth for wiping desert dust from brass and glass.",
+      "lore": "Kept folded in the tool tray to polish mirrors and engraved plates.",
+      "icon": "assets/images/items/lens-cloth.svg"
+    },
+    {
+      "id": "hatch-key",
+      "name": "Hatch key",
+      "description": "A heavy brass key from the wall lockbox.",
+      "lore": "Stamped RELAY-04. It fits the bolted cabin hatch.",
+      "icon": "assets/images/items/hatch-key.svg"
+    }
+  ],
+  "combinations": [],
+  "journal": {
+    "clues": [
+      {
+        "id": "clue-teeth",
+        "title": "Counterweight Drum",
+        "text": "The counterweight drum has 7 brass teeth."
+      },
+      {
+        "id": "clue-base",
+        "title": "Calibration Plaque",
+        "text": "The cleaned plaque reads: BASE ANGLE 24 (add drum tooth count)."
+      },
+      {
+        "id": "clue-beam",
+        "title": "Heliostat Beam",
+        "text": "The heliostat beam projects 4819 onto the far cabin wall."
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "logbook",
+      "type": "note",
+      "title": "Station Logbook",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Relay Maintenance — Part I & II",
+          "body": "Before starting the Brass Heliostat:\n1. Seat the brass drive pin in the counterweight drum and count its teeth.\n2. Polish the calibration plaque on the desk to read the base angle.\n3. Align the split-mirror array on the terrace so noon light hits the photo-vane."
+        },
+        {
+          "heading": "Relay Maintenance — Part III",
+          "body": "Set the three rings of the shutter cam in the alcove:\n- First two rings: the two-digit base angle from the desk plaque.\n- Third ring: the tooth count from the counterweight drum.\nOnce all three parts are ready, pull the heliostat lever to flash the relay wall."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "logbook_read",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tool_tray",
+      "type": "clutter",
+      "title": "Telegrapher Tool Tray",
+      "image": "assets/images/clutter/tool-tray.svg",
+      "prompt": "Find the brass drive pin and the soft lens cloth.",
+      "targets": [
+        {
+          "id": "t-pin",
+          "label": "Brass drive pin",
+          "polygon": [
+            {
+              "x": 27,
+              "y": 55
+            },
+            {
+              "x": 44,
+              "y": 55
+            },
+            {
+              "x": 44,
+              "y": 69
+            },
+            {
+              "x": 27,
+              "y": 69
+            }
+          ]
+        },
+        {
+          "id": "t-cloth",
+          "label": "Soft lens cloth",
+          "polygon": [
+            {
+              "x": 61,
+              "y": 24
+            },
+            {
+              "x": 82,
+              "y": 24
+            },
+            {
+              "x": 82,
+              "y": 47
+            },
+            {
+              "x": 61,
+              "y": 47
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tray_searched",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "drive-pin"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "lens-cloth"
+        },
+        {
+          "type": "showDialogue",
+          "text": "You pocket the brass drive pin and the soft lens cloth."
+        }
+      ]
+    },
+    {
+      "id": "dusty_plaque",
+      "type": "rub",
+      "title": "Tarnished Calibration Plaque",
+      "prompt": "Wipe away the desert dust to read the base angle.",
+      "image": "assets/images/rub/plaque-dusty.svg",
+      "under": "assets/images/rub/plaque-clean.svg",
+      "brush": 10,
+      "spots": [
+        {
+          "id": "s1",
+          "x": 50,
+          "y": 45,
+          "rx": 26,
+          "ry": 16,
+          "text": "The engraving clears: BASE ANGLE: 24."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "plaque_cleaned",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-base"
+        }
+      ]
+    },
+    {
+      "id": "mirror_array",
+      "type": "mirrors",
+      "title": "Terrace Split-Mirror Array",
+      "prompt": "Turn the mirrors to bounce sunlight around the parapet into the photo-vane.",
+      "cols": 5,
+      "rows": 4,
+      "light": "lamp",
+      "litText": "Sunlight strikes the photo-vane and warms the relay coil.",
+      "source": {
+        "col": 0,
+        "row": 1,
+        "dir": "right"
+      },
+      "target": {
+        "col": 4,
+        "row": 3,
+        "label": "Photo-vane"
+      },
+      "walls": [
+        {
+          "col": 2,
+          "row": 0
+        },
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "mirrors": [
+        {
+          "id": "m1",
+          "col": 2,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "m2",
+          "col": 2,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 4,
+          "row": 1,
+          "turned": false
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "mirrors_aligned",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The mirror array locks in! A bright beam now feeds the cabin heliostat."
+        }
+      ]
+    },
+    {
+      "id": "shutter_cam",
+      "type": "dial",
+      "title": "Shutter-Code Cam",
+      "prompt": "Set the base angle (2 digits) followed by the drum tooth count.",
+      "rings": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "solution": [
+        "2",
+        "4",
+        "7"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cam_set",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The shutter cam clicks into alignment. All three parts of the heliostat are ready!"
+        }
+      ]
+    },
+    {
+      "id": "wall_lockbox",
+      "type": "keypad",
+      "title": "Relay Wall Lockbox",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "4819",
+      "prompt": "Enter the 4-digit code flashed by the heliostat beam.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lockbox_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "hatch-key"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The lockbox clicks open! Inside rests the brass hatch key."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "cabin",
+      "name": "Relay Cabin",
+      "kind": "room",
+      "nav": {
+        "left": "desk",
+        "right": "terrace"
+      },
+      "layers": [
+        {
+          "id": "cabin-bg",
+          "name": "Cabin interior",
+          "depth": "background",
+          "src": "assets/images/cabin-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "cabin-machine",
+          "name": "Brass Heliostat",
+          "depth": "midground",
+          "src": "assets/images/cabin-heliostat-stopped.svg",
+          "parallax": 12,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "machine_running",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-heliostat-running.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirrors_aligned",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-heliostat-mirrors.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cabin-heliostat-drum.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "heliostat-unit",
+          "label": "Brass Heliostat",
+          "cursor": "gear",
+          "layerId": "cabin-machine",
+          "polygon": [
+            {
+              "x": 39,
+              "y": 20
+            },
+            {
+              "x": 61,
+              "y": 20
+            },
+            {
+              "x": 61,
+              "y": 78
+            },
+            {
+              "x": 39,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "already-running",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "machine_running",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The Brass Heliostat is humming! Its golden beam projects 4819 onto the far wall."
+                }
+              ]
+            },
+            {
+              "id": "start-machine",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "mirrors_aligned",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "cam_set",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "machine_running",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "clue-beam"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You pull the main lever! The heliostat spins to life and flashes 4819 onto the cabin wall."
+                }
+              ]
+            },
+            {
+              "id": "repair-drum",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": false
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "drive-pin"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "drive-pin"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "drum_repaired",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "clue-teeth"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You seat the brass drive pin into the counterweight drum. The drum lifts—you count 7 brass teeth along its rim."
+                }
+              ]
+            },
+            {
+              "id": "need-pin",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The counterweight drum has dropped. It needs a brass drive pin from the telegrapher desk."
+                }
+              ]
+            },
+            {
+              "id": "need-rest",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The drum is raised, but the mirror array on the terrace and the shutter cam in the alcove still need attention."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to-alcove",
+          "label": "Inspect Shutter Alcove",
+          "cursor": "inspect",
+          "signpost": "Alcove",
+          "polygon": [
+            {
+              "x": 63,
+              "y": 21
+            },
+            {
+              "x": 73,
+              "y": 21
+            },
+            {
+              "x": 73,
+              "y": 34
+            },
+            {
+              "x": 63,
+              "y": 34
+            }
+          ],
+          "rules": [
+            {
+              "id": "enter-alcove",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "alcove"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exit-hatch",
+          "label": "Cabin Exit Hatch",
+          "cursor": "navigate",
+          "signpost": "Exit",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 24
+            },
+            {
+              "x": 22,
+              "y": 24
+            },
+            {
+              "x": 22,
+              "y": 74
+            },
+            {
+              "x": 8,
+              "y": 74
+            }
+          ],
+          "rules": [
+            {
+              "id": "unlock-hatch",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "hatch-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "hatch-key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "hatch_open",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "hatch-locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The heavy sandstone hatch is bolted shut. It needs the hatch key."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "Telegrapher's Desk",
+      "kind": "room",
+      "nav": {
+        "right": "cabin"
+      },
+      "layers": [
+        {
+          "id": "desk-bg",
+          "name": "Desk",
+          "depth": "background",
+          "src": "assets/images/desk-bg.svg",
+          "parallax": 6
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "desk-logbook",
+          "label": "Station Logbook",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 14,
+              "y": 48
+            },
+            {
+              "x": 37,
+              "y": 48
+            },
+            {
+              "x": 37,
+              "y": 78
+            },
+            {
+              "x": 14,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "open-logbook",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "logbook"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "desk-plaque",
+          "label": "Tarnished Brass Plaque",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 42
+            },
+            {
+              "x": 63,
+              "y": 42
+            },
+            {
+              "x": 63,
+              "y": 65
+            },
+            {
+              "x": 42,
+              "y": 65
+            }
+          ],
+          "rules": [
+            {
+              "id": "plaque-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "plaque_cleaned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The cleaned plaque reads: BASE ANGLE: 24 (add drum tooth count for final cam)."
+                }
+              ]
+            },
+            {
+              "id": "open-plaque",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "lens-cloth"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "dusty_plaque"
+                }
+              ]
+            },
+            {
+              "id": "need-cloth",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Thick desert grime covers the brass plaque. Check the tool tray for a cloth."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "desk-tray",
+          "label": "Tool Tray",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 48
+            },
+            {
+              "x": 90,
+              "y": 48
+            },
+            {
+              "x": 90,
+              "y": 80
+            },
+            {
+              "x": 68,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "tray-empty",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_searched",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Only spare brass washers remain in the tray."
+                }
+              ]
+            },
+            {
+              "id": "open-tray",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tool_tray"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrace",
+      "name": "Mirror Terrace",
+      "kind": "room",
+      "nav": {
+        "left": "cabin"
+      },
+      "layers": [
+        {
+          "id": "terrace-bg",
+          "name": "Terrace parapet",
+          "depth": "background",
+          "src": "assets/images/terrace-bg.svg",
+          "parallax": 8,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirrors_aligned",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/terrace-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "terrace-mirrors",
+          "label": "Split-Mirror Array",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 33,
+              "y": 31
+            },
+            {
+              "x": 67,
+              "y": 31
+            },
+            {
+              "x": 67,
+              "y": 72
+            },
+            {
+              "x": 33,
+              "y": 72
+            }
+          ],
+          "rules": [
+            {
+              "id": "mirrors-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirrors_aligned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Sunlight bounces cleanly across the mirrors into the photo-vane."
+                }
+              ]
+            },
+            {
+              "id": "need-drum-first",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The mirror carriage is uncoupled. Repair the counterweight drum inside the cabin first."
+                }
+              ]
+            },
+            {
+              "id": "open-mirrors",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "mirror_array"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alcove",
+      "name": "Shutter Alcove",
+      "kind": "closeup",
+      "parentId": "cabin",
+      "nav": {
+        "back": "cabin"
+      },
+      "layers": [
+        {
+          "id": "alcove-bg",
+          "name": "Alcove close-up",
+          "depth": "background",
+          "src": "assets/images/alcove-bg.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lockbox_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/alcove-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "alcove-cam",
+          "label": "Shutter-Code Cam",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 19,
+              "y": 27
+            },
+            {
+              "x": 45,
+              "y": 27
+            },
+            {
+              "x": 45,
+              "y": 73
+            },
+            {
+              "x": 19,
+              "y": 73
+            }
+          ],
+          "rules": [
+            {
+              "id": "cam-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cam_set",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The shutter cam is locked at 2-4-7."
+                }
+              ]
+            },
+            {
+              "id": "open-cam",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "shutter_cam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alcove-lockbox",
+          "label": "Wall Lockbox",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 56,
+              "y": 29
+            },
+            {
+              "x": 84,
+              "y": 29
+            },
+            {
+              "x": 84,
+              "y": 71
+            },
+            {
+              "x": 56,
+              "y": 71
+            }
+          ],
+          "rules": [
+            {
+              "id": "lockbox-already-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lockbox_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The wall lockbox is open and empty."
+                }
+              ]
+            },
+            {
+              "id": "open-lockbox",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "machine_running",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "wall_lockbox"
+                }
+              ]
+            },
+            {
+              "id": "lockbox-locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A 4-digit brass lockbox. Start the Brass Heliostat to reveal its code."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h-tray",
+      "requiredFlagNotSet": "tray_searched",
+      "viewIds": [
+        "desk"
+      ],
+      "nudgeText": "Look inside the Telegrapher Desk for spare tools.",
+      "explicitSolutionText": "Go left to the Telegrapher Desk and search the Tool Tray for the drive pin and lens cloth."
+    },
+    {
+      "id": "h-drum",
+      "requiredFlagNotSet": "drum_repaired",
+      "viewIds": [
+        "cabin"
+      ],
+      "nudgeText": "The heliostat counterweight drum in the cabin is missing its pin.",
+      "explicitSolutionText": "Use the Brass drive pin on the Brass Heliostat in the Relay Cabin (note the 7 teeth)."
+    },
+    {
+      "id": "h-plaque",
+      "requiredFlagNotSet": "plaque_cleaned",
+      "viewIds": [
+        "desk"
+      ],
+      "nudgeText": "Wipe the dusty brass plaque on the desk.",
+      "explicitSolutionText": "Open the Tarnished Brass Plaque on the desk and rub off the dust to read BASE ANGLE: 24."
+    },
+    {
+      "id": "h-mirrors",
+      "requiredFlagNotSet": "mirrors_aligned",
+      "viewIds": [
+        "terrace"
+      ],
+      "nudgeText": "Step out to the Mirror Terrace to aim the sunbeam.",
+      "explicitSolutionText": "Open the Split-Mirror Array on the Mirror Terrace and turn the first two mirrors so the beam reaches the Photo-vane."
+    },
+    {
+      "id": "h-cam",
+      "requiredFlagNotSet": "cam_set",
+      "viewIds": [
+        "alcove"
+      ],
+      "nudgeText": "Combine the plaque base angle with the counterweight drum tooth count.",
+      "explicitSolutionText": "Inspect the Shutter Alcove and set the Shutter-Code Cam to 2 - 4 - 7."
+    },
+    {
+      "id": "h-run",
+      "requiredFlagNotSet": "machine_running",
+      "viewIds": [
+        "cabin"
+      ],
+      "nudgeText": "All three parts are repaired—start the machine in the Relay Cabin.",
+      "explicitSolutionText": "Click the Brass Heliostat in the Relay Cabin to start it and read 4819 on the wall."
+    },
+    {
+      "id": "h-lockbox",
+      "requiredFlagNotSet": "lockbox_open",
+      "viewIds": [
+        "alcove"
+      ],
+      "nudgeText": "Use the 4-digit code flashed by the heliostat on the wall lockbox.",
+      "explicitSolutionText": "Open the Wall Lockbox in the Shutter Alcove and enter 4819 to get the Hatch key."
+    },
+    {
+      "id": "h-exit",
+      "requiredFlagNotSet": "hatch_open",
+      "viewIds": [
+        "cabin"
+      ],
+      "nudgeText": "You have the Hatch key—unlock the exit hatch.",
+      "explicitSolutionText": "Use the Hatch key on the Cabin Exit Hatch on the left side of the Relay Cabin."
+    }
+  ],
+  "victory": {
+    "heading": "The Relay Shines Again",
+    "message": "With the Brass Heliostat humming and the hatch unbolted, you step out onto the sunlit ridge."
+  }
+}
