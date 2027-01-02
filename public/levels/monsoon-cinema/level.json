@@ -1,0 +1,998 @@
+{
+  "schemaVersion": 1,
+  "id": "monsoon-cinema",
+  "title": "The Monsoon Cinema",
+  "subtitle": "One ticket left",
+  "author": "kaz004",
+  "description": "Bring a hand-cranked projector back to life in a flooded cinema. The last frame holds the date that opens the roof door.",
+  "difficulty": "medium",
+  "estimatedMinutes": 12,
+  "cover": "booth0.svg",
+  "startView": "booth",
+  "intro": "Rain has swallowed the stairs. The rescue boat is waiting by the roof, but the porter changed the door code for every screening. His note says “Last show, last frame.” You have one reel and a broken projector.",
+  "flags": {
+    "taken": false,
+    "wound": false,
+    "lit": false,
+    "aligned": false,
+    "running": false,
+    "free": false
+  },
+  "items": [
+    {
+      "id": "handle",
+      "name": "Brass crank",
+      "description": "Fits the shaft on the drive wheel.",
+      "icon": "handle.svg"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "wind",
+      "title": "The winding drum",
+      "type": "dial",
+      "prompt": "Use the initials on the drive plate, outside ring first.",
+      "onSolve": [
+        {
+          "type": "consumeItem",
+          "itemId": "handle"
+        },
+        {
+          "type": "setFlag",
+          "flag": "wound",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The drive catches. A belt begins to turn the pump."
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "booth"
+        }
+      ],
+      "rings": [
+        [
+          "R",
+          "S",
+          "T"
+        ],
+        [
+          "S",
+          "T",
+          "R"
+        ],
+        [
+          "S",
+          "R",
+          "T"
+        ]
+      ],
+      "solution": [
+        "T",
+        "R",
+        "T"
+      ]
+    },
+    {
+      "id": "water",
+      "title": "Cooling jacket",
+      "type": "sluice",
+      "prompt": "Reach four marks without spilling a drop.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lit",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The lamp flickers on. A crack splits the lens."
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "booth"
+        }
+      ],
+      "start": 1,
+      "max": 8,
+      "goal": 4,
+      "gates": [
+        {
+          "id": "inlet",
+          "label": "Rain pipe",
+          "change": 5
+        },
+        {
+          "id": "drain",
+          "label": "Drain",
+          "change": -2
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "title": "Bypass the crack",
+      "type": "mirrors",
+      "prompt": "Guide the lamp beam to the clear patch of glass.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "aligned",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The light gets through. Go back to the gate and match the crank rhythm."
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "booth"
+        }
+      ],
+      "cols": 6,
+      "rows": 5,
+      "source": {
+        "col": 0,
+        "row": 1,
+        "dir": "right"
+      },
+      "target": {
+        "col": 5,
+        "row": 3,
+        "label": "Lens"
+      },
+      "walls": [
+        {
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "mirrors": [
+        {
+          "id": "a",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "b",
+          "col": 2,
+          "row": 3
+        }
+      ]
+    },
+    {
+      "id": "beat",
+      "title": "Frame stops",
+      "type": "keypad",
+      "prompt": "How many clicks in each part of the crank rhythm?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "running",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Film rattles through the gate. Look at the screen."
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "booth"
+        }
+      ],
+      "solution": "213"
+    },
+    {
+      "id": "date",
+      "title": "The porter’s lock",
+      "type": "keypad",
+      "prompt": "Use the date on the closing frame. Four digits, day first.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "free",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ],
+      "solution": "2106"
+    }
+  ],
+  "views": [
+    {
+      "id": "booth",
+      "name": "Projection booth",
+      "layers": [
+        {
+          "id": "backbooth",
+          "name": "Projection booth",
+          "depth": "background",
+          "parallax": 0,
+          "src": "booth0.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "running",
+                  "value": true
+                }
+              ],
+              "src": "booth3.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lit",
+                  "value": true
+                }
+              ],
+              "src": "booth2.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wound",
+                  "value": true
+                }
+              ],
+              "src": "booth1.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "spares",
+          "label": "Spare handle",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 7.125,
+              "y": 46.55555555555556
+            },
+            {
+              "x": 24.8125,
+              "y": 46.55555555555556
+            },
+            {
+              "x": 24.8125,
+              "y": 75.33333333333333
+            },
+            {
+              "x": 7.125,
+              "y": 75.33333333333333
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "taken",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One handle. One last show."
+                }
+              ],
+              "id": "spares0"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "handle"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A brass crank. The shaft has three notches."
+                }
+              ],
+              "id": "spares1"
+            }
+          ]
+        },
+        {
+          "id": "visitdrive",
+          "label": "Drive",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 31.6875,
+              "y": 47.0
+            },
+            {
+              "x": 42.4375,
+              "y": 47.0
+            },
+            {
+              "x": 42.4375,
+              "y": 73.33333333333333
+            },
+            {
+              "x": 31.6875,
+              "y": 73.33333333333333
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "drive"
+                }
+              ],
+              "id": "visitdrive0"
+            }
+          ]
+        },
+        {
+          "id": "visitlamp",
+          "label": "Lamp",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 43.0,
+              "y": 47.0
+            },
+            {
+              "x": 53.75,
+              "y": 47.0
+            },
+            {
+              "x": 53.75,
+              "y": 73.33333333333333
+            },
+            {
+              "x": 43.0,
+              "y": 73.33333333333333
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "lamp"
+                }
+              ],
+              "id": "visitlamp0"
+            }
+          ]
+        },
+        {
+          "id": "visitgate",
+          "label": "Gate",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 54.375,
+              "y": 47.0
+            },
+            {
+              "x": 65.125,
+              "y": 47.0
+            },
+            {
+              "x": 65.125,
+              "y": 73.33333333333333
+            },
+            {
+              "x": 54.375,
+              "y": 73.33333333333333
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gate"
+                }
+              ],
+              "id": "visitgate0"
+            }
+          ]
+        },
+        {
+          "id": "visitscreen",
+          "label": "Screen",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 75.875,
+              "y": 26.333333333333332
+            },
+            {
+              "x": 92.75,
+              "y": 26.333333333333332
+            },
+            {
+              "x": 92.75,
+              "y": 73.33333333333333
+            },
+            {
+              "x": 75.875,
+              "y": 73.33333333333333
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "screen"
+                }
+              ],
+              "id": "visitscreen0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "layers": [
+        {
+          "id": "backdrive",
+          "name": "Drive",
+          "depth": "background",
+          "parallax": 0,
+          "src": "drive.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "leavedrive",
+          "label": "Booth",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 12.75,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 78.0
+            },
+            {
+              "x": 12.75,
+              "y": 78.0
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "booth"
+                }
+              ],
+              "id": "leavedrive0"
+            }
+          ]
+        },
+        {
+          "id": "usedrive",
+          "label": "Operate drive",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 58.0,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 75.55555555555556
+            },
+            {
+              "x": 58.0,
+              "y": 75.55555555555556
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wound",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two, one, three. The drive holds."
+                }
+              ],
+              "id": "usedrive0"
+            },
+            {
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "handle"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "wind"
+                }
+              ],
+              "id": "usedrive1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The shaft is empty. Try the spares box."
+                }
+              ],
+              "id": "usedrive2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp",
+      "layers": [
+        {
+          "id": "backlamp",
+          "name": "Lamp",
+          "depth": "background",
+          "parallax": 0,
+          "src": "lamp.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "leavelamp",
+          "label": "Booth",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 12.75,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 78.0
+            },
+            {
+              "x": 12.75,
+              "y": 78.0
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "booth"
+                }
+              ],
+              "id": "leavelamp0"
+            }
+          ]
+        },
+        {
+          "id": "uselamp",
+          "label": "Operate lamp",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 58.0,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 75.55555555555556
+            },
+            {
+              "x": 58.0,
+              "y": 75.55555555555556
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lamp is steady."
+                }
+              ],
+              "id": "uselamp0"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wound",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "water"
+                }
+              ],
+              "id": "uselamp1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The crank drives the cooling pump. Start there."
+                }
+              ],
+              "id": "uselamp2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "layers": [
+        {
+          "id": "backgate",
+          "name": "Gate",
+          "depth": "background",
+          "parallax": 0,
+          "src": "gate.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "leavegate",
+          "label": "Booth",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 12.75,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 78.0
+            },
+            {
+              "x": 12.75,
+              "y": 78.0
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "booth"
+                }
+              ],
+              "id": "leavegate0"
+            }
+          ]
+        },
+        {
+          "id": "usegate",
+          "label": "Operate gate",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 58.0,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 75.55555555555556
+            },
+            {
+              "x": 58.0,
+              "y": 75.55555555555556
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "running",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "There is a picture on the screen!"
+                }
+              ],
+              "id": "usegate0"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "aligned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "beat"
+                }
+              ],
+              "id": "usegate1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "light"
+                }
+              ],
+              "id": "usegate2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "We need the projection lamp."
+                }
+              ],
+              "id": "usegate3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "name": "Screen",
+      "layers": [
+        {
+          "id": "backscreen",
+          "name": "Screen",
+          "depth": "background",
+          "parallax": 0,
+          "src": "screen.svg"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "leavescreen",
+          "label": "Booth",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 12.75,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 54.875,
+              "y": 78.0
+            },
+            {
+              "x": 12.75,
+              "y": 78.0
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "booth"
+                }
+              ],
+              "id": "leavescreen0"
+            }
+          ]
+        },
+        {
+          "id": "usescreen",
+          "label": "Operate screen",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 58.0,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 22.22222222222222
+            },
+            {
+              "x": 85.9375,
+              "y": 75.55555555555556
+            },
+            {
+              "x": 58.0,
+              "y": 75.55555555555556
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "running",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "date"
+                }
+              ],
+              "id": "usescreen0"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The screen in the booth is blank. Restore the projector first."
+                }
+              ],
+              "id": "usescreen1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hinttaken",
+      "requiredFlagNotSet": "taken",
+      "when": [],
+      "nudgeText": "The drive is missing a part.",
+      "explicitSolutionText": "Take the brass crank from Spares on the left."
+    },
+    {
+      "id": "hintwound",
+      "requiredFlagNotSet": "wound",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "taken",
+          "value": true
+        }
+      ],
+      "nudgeText": "The drive plate describes a sequence of motions.",
+      "explicitSolutionText": "Open Drive, select the crank wheel and set the rings to T, R, T from the outside in."
+    },
+    {
+      "id": "hintlit",
+      "requiredFlagNotSet": "lit",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "wound",
+          "value": true
+        }
+      ],
+      "nudgeText": "The lamp needs water before it can run.",
+      "explicitSolutionText": "Open Lamp and click the tank. Use Rain pipe once and Drain once."
+    },
+    {
+      "id": "hintaligned",
+      "requiredFlagNotSet": "aligned",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lit",
+          "value": true
+        }
+      ],
+      "nudgeText": "Route the light below the crack.",
+      "explicitSolutionText": "Open Gate and use the optics. Turn both mirrors to lean from top left to bottom right."
+    },
+    {
+      "id": "hintrunning",
+      "requiredFlagNotSet": "running",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "aligned",
+          "value": true
+        }
+      ],
+      "nudgeText": "Read the clicks on the drive plate again.",
+      "explicitSolutionText": "Go back to Gate, select the stops and enter 213."
+    },
+    {
+      "id": "hintfree",
+      "requiredFlagNotSet": "free",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "running",
+          "value": true
+        }
+      ],
+      "nudgeText": "The last frame is visible from the booth.",
+      "explicitSolutionText": "Select Screen and enter 2106 at the exit lock."
+    }
+  ],
+  "victory": {
+    "title": "The roof door",
+    "text": "The bolt slides back. Across the water, a hundred faces on the opposite balcony are looking up. Your beam has thrown the final frame onto the rain. For one more night, the Monsoon has a full house."
+  }
+}
