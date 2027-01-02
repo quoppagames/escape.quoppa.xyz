@@ -1,7 +1,7 @@
 The Missing Breakfast, by Goutham M
 
-Made with Antigravity using Three.js WebGPU path tracing (three-gpu-pathtracer +
-oidn-webgpu) in headless Chrome.
+Made with Antigravity (Three.js WebGPU path tracing + oidn-webgpu in headless Chrome)
+and Claude (prompts and guidance).
 
 My own work, released under CC0:
 https://creativecommons.org/publicdomain/zero/1.0/

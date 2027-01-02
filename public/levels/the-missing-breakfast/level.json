@@ -1098,20 +1098,44 @@
      "cursor": "inspect",
      "polygon": [
       {
-       "x": 22,
+       "x": 26.03,
+       "y": 64.65
+      },
+      {
+       "x": 27.1,
+       "y": 63.45
+      },
+      {
+       "x": 27.13,
+       "y": 63.43
+      },
+      {
+       "x": 31.19,
+       "y": 63.43
+      },
+      {
+       "x": 31.24,
+       "y": 63.52
+      },
+      {
+       "x": 31.22,
+       "y": 63.78
+      },
+      {
+       "x": 30.35,
        "y": 65
       },
       {
-       "x": 31,
-       "y": 65
+       "x": 30.31,
+       "y": 65.01
       },
       {
-       "x": 31,
-       "y": 73
+       "x": 26.06,
+       "y": 65.01
       },
       {
-       "x": 22,
-       "y": 73
+       "x": 26.02,
+       "y": 64.97
       }
      ],
      "visibleWhen": [],
@@ -1506,20 +1530,44 @@
      "cursor": "inspect",
      "polygon": [
       {
-       "x": 45,
-       "y": 40
+       "x": 37.37,
+       "y": 41.04
       },
       {
-       "x": 57,
-       "y": 40
+       "x": 37.42,
+       "y": 40.95
       },
       {
-       "x": 57,
-       "y": 50
+       "x": 41.18,
+       "y": 40.62
       },
       {
-       "x": 45,
-       "y": 50
+       "x": 41.23,
+       "y": 40.66
+      },
+      {
+       "x": 41.24,
+       "y": 40.72
+      },
+      {
+       "x": 41.39,
+       "y": 46.11
+      },
+      {
+       "x": 41.34,
+       "y": 46.2
+      },
+      {
+       "x": 37.58,
+       "y": 46.53
+      },
+      {
+       "x": 37.54,
+       "y": 46.51
+      },
+      {
+       "x": 37.51,
+       "y": 46.44
       }
      ],
      "visibleWhen": [],
@@ -1997,20 +2045,44 @@
      "cursor": "inspect",
      "polygon": [
       {
-       "x": 6,
-       "y": 46
+       "x": 9.71,
+       "y": 57.76
       },
       {
-       "x": 12.5,
-       "y": 46
+       "x": 9.71,
+       "y": 51.1
       },
       {
-       "x": 12.5,
-       "y": 61
+       "x": 9.74,
+       "y": 51.02
       },
       {
-       "x": 6,
-       "y": 61
+       "x": 9.8,
+       "y": 50.99
+      },
+      {
+       "x": 11.82,
+       "y": 50.98
+      },
+      {
+       "x": 13.06,
+       "y": 51.13
+      },
+      {
+       "x": 13.12,
+       "y": 51.22
+      },
+      {
+       "x": 13.1,
+       "y": 57.8
+      },
+      {
+       "x": 13.02,
+       "y": 57.93
+      },
+      {
+       "x": 9.77,
+       "y": 57.85
       }
      ],
      "visibleWhen": [],
@@ -2480,7 +2552,7 @@
     "pages": [
      {
       "heading": "Amma",
-      "body": "Locked the dosa batter inside the warm cupboard last night with Ajji's spice code (5283) so it would rise safely."
+      "body": "Locked the dosa batter inside the warm cupboard last night with Ajji's spice code so it would rise safely."
      }
     ]
    },
@@ -2567,7 +2639,7 @@
  },
  "victory": {
   "title": "Mystery solved, breakfast served",
-  "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 0–2/4",
+  "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nSome family notes are still waiting to be found.",
   "toBeContinued": false,
   "endings": [
    {
