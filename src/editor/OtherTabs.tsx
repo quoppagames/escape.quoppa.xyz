@@ -1,10 +1,13 @@
-import { useState } from 'react';
-import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves, Eraser, ListChecks, RotateCw, SlidersHorizontal } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowDown, ArrowUp, AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves, Eraser, ListChecks, RotateCw, SlidersHorizontal } from 'lucide-react';
+import { endingProblem, MAIN, possibleEndings } from '../engine/endings';
 import { mirrorAnswer, sluiceMoves, traceLight } from '../engine/solve';
 import type { Chapter, Hint, Item, LevelDefinition, MirrorsPuzzle, PlacePuzzle, Puzzle, SluicePuzzle, Task, TonesPuzzle, View } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
 import { itemIconSvg } from '../engine/placeholders';
 import { Board } from '../player/puzzles/Place';
+import { Scorecard } from '../player/Scorecard';
 import { ask, tell } from '../ui/Ask';
 import { useEditorStore } from '../store/useEditorStore';
 import { useGameStore } from '../store/useGameStore';
@@ -344,7 +347,7 @@ export function RoomInspector() {
             <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.chapters.splice(i, 1); })}>Remove chapter</button>
           </div>); })}</div>
       </Section>
-      <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field><label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={level.victory.toBeContinued} onChange={(e) => edit((l) => { l.victory.toBeContinued = e.target.checked; })} />To be continued: keep the player's place for the next chapter</label></div></Section>
+      <EndingsSection><label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={level.victory.toBeContinued} onChange={(e) => edit((l) => { l.victory.toBeContinued = e.target.checked; })} />To be continued: keep the player's place for the next chapter</label></EndingsSection>
       <Section title="What really happened" action={<AddButton label="Page" onClick={() => edit((l) => { const r = (l.victory.report ??= { title: 'What really happened', pages: [] }); r.pages.push({ id: uniqueId('page', r.pages.map((p) => p.id)), heading: 'New page', when: [], text: 'Tell this part of the story.' }); })} />}>
         <p className="mb-2 text-[13px] text-mist">The whole story, for players who want to read it. It is offered on the scorecard once the room is over.</p>
         {report && <div className="space-y-3">
@@ -360,6 +363,49 @@ export function RoomInspector() {
         </div>}
       </Section>
     </>
+  );
+}
+/** Every way the room can end. The first one that fits is shown, and the main one when none does. */
+function EndingsSection({ children }: { children: ReactNode }) {
+  const level = useLevel(), edit = useEditorStore((s) => s.edit), { endings } = level.victory, flags = allFlags(level);
+  const [shown, setShown] = useState<string | null>(null), possible = useMemo(() => (endings.length ? possibleEndings(level) : []), [level, endings.length]);
+  const note = (id: string) => { const why = endings.length ? endingProblem(level, id, possible) : undefined; return why && <p className={`text-xs ${id === MAIN ? 'text-mist' : 'text-[#e58b84]'}`}>{why}</p>; };
+  const see = (id: string) => <button className="btn-line h-7 px-2 text-xs" onClick={() => setShown(id)}>See it on the scorecard</button>;
+  const swap = (i: number, j: number) => edit((l) => { const e = l.victory.endings; [e[i], e[j]] = [e[j], e[i]]; });
+  const add = () => {
+    if (endings.length >= 8) return tell('This room has eight more endings already', 'That is as many as a room can have.');
+    edit((l) => { l.victory.endings.push({ id: uniqueId('ending', endings.map((e) => e.id)), when: [{ type: 'flagEquals', flag: flags[0] ?? 'new_flag', value: true }], title: 'Another way out', text: '' }); });
+  };
+  return (
+    <Section title="Endings" action={<AddButton label="Ending" onClick={add} />}>
+      <div className="space-y-3">
+        <div className="space-y-2" data-ending={MAIN}>
+          <p className="text-[13px] text-mist">{endings.length ? 'The main ending. It is shown when none of the endings below fits.' : 'How the room ends. Add another ending if it can also end in a different way.'}</p>
+          {note(MAIN)}
+          <Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field>
+          <Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field>
+          {see(MAIN)}
+        </div>
+        {children}
+        {endings.length > 0 && <p className="text-[13px] text-mist">The first ending below that fits is the one the player gets. The scorecard says how many there are, and keeps the headlines of the others a secret.</p>}
+        {endings.map((e, i) => { const set = (fn: (x: typeof e) => void, k: string) => edit((l) => fn(l.victory.endings[i]), `ending-${e.id}-${k}`); return (
+          <div key={e.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5" data-ending={e.id}>
+            <div className="flex items-center gap-0.5 text-mist">
+              <span className="flex-1 text-xs font-semibold text-ivory">{i === 0 ? 'First, check' : 'Otherwise, check'}</span>
+              <button className="icon-btn !size-6" aria-label="Move ending up" disabled={i === 0} onClick={() => swap(i, i - 1)}><ArrowUp size={13} /></button>
+              <button className="icon-btn !size-6" aria-label="Move ending down" disabled={i === endings.length - 1} onClick={() => swap(i, i + 1)}><ArrowDown size={13} /></button>
+              <button className="icon-btn !size-6" aria-label="Remove ending" onClick={() => edit((l) => { l.victory.endings.splice(i, 1); })}><X size={14} /></button>
+            </div>
+            {note(e.id)}
+            <ConditionList empty="Choose at least one condition" value={e.when} onChange={(c) => { if (c.length) set((x) => { x.when = c; }, 'w'); }} />
+            <Field label="Headline"><Text value={e.title} maxLength={100} onChange={(v) => set((x) => { x.title = v; }, 't')} /></Field>
+            <Field label="Text"><Text area value={e.text} maxLength={1500} onChange={(v) => set((x) => { x.text = v; }, 'x')} /></Field>
+            {e.image ? <><ImageField label="Picture" src={e.image} onChange={(p) => set((x) => { x.image = p; }, 'i')} /><button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { delete l.victory.endings[i].image; })}>Remove picture</button></> : <UploadButton compact kind="image" label="Add a picture" onUploaded={(p) => set((x) => { x.image = p; }, 'i')} />}
+            {see(e.id)}
+          </div>); })}
+      </div>
+      {shown && createPortal(<Scorecard preview={shown} onClose={() => setShown(null)} />, document.body)}
+    </Section>
   );
 }
 /** The places something belongs to. */

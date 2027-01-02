@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseLevel, type MirrorsPuzzle } from '../types/level.schema';
-import { applyActions, endingFor, initialPlay, knownPeople, reportPages, speakerFace } from './logic';
+import { endingId, MAIN } from './endings';
+import { applyActions, initialPlay, knownPeople, reportPages, speakerFace } from './logic';
 import { mirrorAnswer, sluiceMoves, traceLight, turnGate } from './solve';
 
 const gates = [{ id: 'fish', label: 'Fish', change: -5 }, { id: 'turtle', label: 'Turtle', change: -3 }, { id: 'croc', label: 'Crocodile', change: 4 }];
@@ -47,7 +48,7 @@ describe('things the player learns', () => {
     expect([face(before, 'A stranger'), face(before, 'The heir'), face(after, 'The heir')]).toEqual(['assets/images/a.svg', undefined, 'assets/images/b.svg']);
     expect([face(before, 'The cook'), face(before, 'Nobody')]).toEqual(['assets/images/c.svg', undefined]);
   });
-  it('changes how it ends', () => { expect(endingFor(r.level, before).title).toBe('Out'); expect(endingFor(r.level, after).title).toBe('Out, and wiser'); });
+  it('changes how it ends', () => { expect(endingId(r.level, before)).toBe(MAIN); expect(endingId(r.level, after)).toBe('e'); });
   it('only tells the parts of the story that happened', () => {
     expect(r.level.victory.report?.title).toBe('What really happened');
     expect(reportPages(r.level, before).map((p) => p.id)).toEqual(['a']); expect(reportPages(r.level, after).map((p) => p.id)).toEqual(['a', 'b']);

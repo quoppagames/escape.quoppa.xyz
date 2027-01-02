@@ -157,10 +157,8 @@ export const speakerFace = (level: LevelDefinition, s: PlayState, name: string):
   (knownPeople(level, s).find((p) => p.name === name) ?? level.journal.people.find((p) => p.name === name))?.portrait;
 /** What the player knows so far, oldest first. */
 export const storySoFar = (level: LevelDefinition, s: PlayState) => level.journal.story.filter((x) => checkAll(x.when, s));
-/** How the story ends for this player. */
 /** The pages of the report that fit how the room was played. */
 export const reportPages = (level: LevelDefinition, s: PlayState) => (level.victory.report?.pages ?? []).filter((p) => checkAll(p.when, s));
-export const endingFor = (level: LevelDefinition, s: PlayState): { title: string; text: string; image?: string } => level.victory.endings.find((e) => checkAll(e.when, s)) ?? level.victory;
 export const hasJournal = (level: LevelDefinition) => level.journal.people.length + level.journal.clues.length > 0;
 
 /** The last few strikes, up to where they still fit the start of the tune. */

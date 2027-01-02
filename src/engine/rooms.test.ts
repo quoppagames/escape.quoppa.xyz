@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { applyActions, checkAll, findCombination, goTo, initialPlay, matchRule, planRooms, travelTo, type PlayState } from './logic';
 import { extOf, mimeOf } from './assets';
+import { endingId, possibleEndings } from './endings';
 import { mapAssets } from './refs';
 import { importZip } from './bundle';
 import { parseLevel, type Action } from '../types/level.schema';
@@ -26,7 +27,7 @@ describe.each(slugs)('%s', (slug) => {
   it('has every file it refers to', () => mapAssets(level, (s) => { expect(fs.existsSync(s.startsWith('/') ? `public${s}` : `${ROOT}/${slug}/${s}`), s).toBe(true); return s; }));
 
   // What no rule reads cannot change what is possible, so it need not multiply the states.
-  const rules = JSON.stringify([level.views, level.puzzles.map((p) => p.onSolve), level.combinations]);
+  const rules = JSON.stringify([level.views, level.puzzles.map((p) => p.onSolve), level.combinations, level.victory.endings.map((e) => e.when)]);
   const reads = (type: string, field: string) => new Set([...rules.matchAll(new RegExp(`"type":"${type}","${field}":"([^"]+)"`, 'g'))].map((m) => m[1]));
   const clues = reads('clueFound', 'clueId'), doors = reads('doorFound', 'doorId'), flags = reads('flagEquals', 'flag'), counted = rules.includes('"doorsFound"'), held = reads('itemEquipped', 'itemId');
   /** How far a player has got, wherever they are standing. */
@@ -48,13 +49,17 @@ describe.each(slugs)('%s', (slug) => {
   };
   const key = (s: PlayState) => `${s.viewId} ${s.equipped} ${progress(s)}`;
 
+  /** The endings that the scorecard counts, and the ones that somebody got. */
+  const possible = possibleEndings(level), ended = new Set<string>();
+  it('has no ending that nobody can see', () => expect(level.victory.endings.map((e) => e.id).filter((e) => !possible.includes(e))).toEqual([]));
+
   /** Everything a player could do next. */
   const next = (s: PlayState) => {
     const states: PlayState[] = [], view = level.views.find((v) => v.id === s.viewId)!;
     let won = false;
     const act = (actions: Action[], base: PlayState) => {
       const { state, effects } = applyActions(actions, base, level);
-      if (effects.won) { won = true; return; }
+      if (effects.won) { won = true; ended.add(endingId(level, state)); return; }
       const p = level.puzzles.find((x) => x.id === effects.openPuzzle);
       if (p && !state.solved.includes(p.id)) act(p.onSolve, { ...state, solved: [...state.solved, p.id] });
       states.push(state);
@@ -84,6 +89,7 @@ describe.each(slugs)('%s', (slug) => {
     while (walk.length) for (const p of parents.get(walk.pop()!) ?? []) if (!ok.has(p)) { ok.add(p); walk.push(p); }
     expect(wins.size, 'ways to win').toBeGreaterThan(0);
     expect([...nodes.keys()].filter((k) => !ok.has(k)).slice(0, 3), 'states with no way out').toEqual([]);
+    expect([...ended].sort(), 'endings that somebody can get').toEqual([...possible].sort());
   }, 60_000);
 
   /** Each game looks at everything in reach, picks one thing that gets further, and must end in a win. */
@@ -109,6 +115,8 @@ describe.each(slugs)('%s', (slug) => {
         been.add(progress(at));
       }
     }
+    // Random games can miss an ending, so here it only counts if the scorecard would show one that it did not expect.
+    expect([...ended].filter((e) => !possible.includes(e)), 'endings that were not expected').toEqual([]);
   }
 });
 
