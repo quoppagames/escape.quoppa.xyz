@@ -1,0 +1,51 @@
+The Rain-Drum Studio
+Room by Amit Chandra (@amit752094-tech)
+
+Base painterly scenes and item icons generated for this project with Google Gemini image generation (Nano Banana):
+  assets/images/cover.webp
+  assets/images/workbench.webp
+  assets/images/window-wall.webp
+  assets/images/shelf-wall.webp
+  assets/images/eaves-4bowls.webp
+  assets/images/chest-closed.webp
+  assets/images/door-jammed.webp
+  assets/images/clutter-shelf.webp
+  assets/images/items/cracked-bowl.webp
+  assets/images/items/mended-bowl.webp
+  assets/images/items/resin-wax.webp
+  assets/images/items/sea-sponge.webp
+  assets/images/items/latch-key.webp
+
+Original diagrams, item icon, piece icons, and state-variant composites created for this project (SVG / Sharp):
+  assets/images/slate-clean.webp
+  assets/images/slate-dirty.webp
+  assets/images/tally-board.webp
+  assets/images/workbench-clean.webp
+  assets/images/workbench-open.webp
+  assets/images/window-wall-full.webp
+  assets/images/shelf-wall-open.webp
+  assets/images/eaves-5bowls.webp
+  assets/images/eaves-solved.webp
+  assets/images/chest-pinned.webp
+  assets/images/chest-open.webp
+  assets/images/chest-empty.webp
+  assets/images/door-open.webp
+  assets/images/items/brass-pin.webp
+  assets/images/items/piece-basin.webp
+  assets/images/items/piece-jar.webp
+  assets/images/items/piece-bell.webp
+  assets/images/items/piece-pitcher.webp
+  assets/images/items/piece-cup.webp
+
+Original audio synthesized for this project (Python / FFmpeg):
+  assets/audio/rain-soft.mp3
+  assets/audio/clay-set.mp3
+  assets/audio/pin-click.mp3
+  assets/audio/chest-open.mp3
+  assets/audio/door-unlock.mp3
+
+Note: Glaze Slate kiln mark silhouettes reuse the built-in studio glyph shapes (moon, anchor, lotus, feather, sun) from src/ui/Glyph.tsx.
+Antigravity assisted with story text, puzzle design, SVG compositing, room assembly, and testing.
+No third-party copyrighted artwork, photos, or music are included.
+All original room assets are released under CC0 1.0 upon submission.
+https://creativecommons.org/publicdomain/zero/1.0/
