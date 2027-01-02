@@ -1,0 +1,6008 @@
+{
+  "schemaVersion": 1,
+  "id": "the-ninth-cup",
+  "title": "The Ninth Cup",
+  "subtitle": "A case in five chapters",
+  "description": "A port town in the rains, 1956. At seven in the morning Mathen & Sons will sell the eight best teas of the year. Tonight their head taster has vanished. She left eight cups on her table, and then there is the ninth, which is still warm. You are the new junior. You have until the bell.",
+  "author": "Kanneboinashivakumar",
+  "difficulty": "hard",
+  "estimatedMinutes": 15,
+  "cover": "assets/images/cover.webp",
+  "startView": "tasting",
+  "showcase": [
+    {
+      "viewId": "cups",
+      "flags": {}
+    },
+    {
+      "viewId": "sale",
+      "flags": {}
+    },
+    {
+      "viewId": "desk",
+      "flags": {}
+    },
+    {
+      "viewId": "tins",
+      "flags": {}
+    }
+  ],
+  "intro": "Vellikara, on the coast. Ten o'clock on a wet Sunday night in October 1956.\n\nYou start in the morning, as the new junior in the tasting room of Mathen & Sons. At seven a bell will ring, and they will sell the eight best teas of the year. You came tonight because that was when there was a bus.\n\nThe front door is standing open, and nobody asks who you are. Somewhere in the house a man is saying, \"She can't have gone. She has never missed a sale in her life.\"",
+  "contentNote": "A missing woman, and five people who are afraid of losing what they have. Nobody is killed, and there are no sudden scares.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music.mp3",
+      "volume": 0.28
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/rain.mp3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "flags": {
+    "board_seen": false,
+    "book_read": false,
+    "chart_seen": false,
+    "cool_read": false,
+    "cups_done": false,
+    "cups_seen": false,
+    "escaped": false,
+    "evening_done": false,
+    "furtado_tea": false,
+    "heat_read": false,
+    "mathen_shoes": false,
+    "mathen_tea": false,
+    "met_furtado": false,
+    "met_mathen": false,
+    "met_thomas": false,
+    "notes_read": false,
+    "pegs_done": false,
+    "rack_taken": false,
+    "tea_known": false,
+    "thermo_in": false,
+    "thermo_taken": false,
+    "thomas_borer": false,
+    "thomas_out": false,
+    "thomas_tea": false,
+    "thomas_two": false
+  },
+  "items": [
+    {
+      "id": "rack",
+      "name": "Rack of sample tins",
+      "description": "Eight tins, one for each lot in the sale.",
+      "lore": "Each tin holds a quarter of a pound, drawn from the lot and sent over by the estate. The labels say the lot and the name, and nothing about what is inside.",
+      "icon": "assets/images/items/rack.webp"
+    },
+    {
+      "id": "thermometer",
+      "name": "Kettle thermometer",
+      "description": "Brass, with a red line. Marked from 60 to 200.",
+      "lore": "For seeing that the water is right before it goes on the leaf. Somebody has scratched A.C. on the back.",
+      "icon": "assets/images/items/thermometer.webp"
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "pegs",
+      "type": "clutter",
+      "title": "Miss Cherian's pegs",
+      "image": "assets/images/pegs.webp",
+      "prompt": "Saturday's newspaper, and the same pegs tonight. In the photograph, find what has gone.",
+      "targets": [
+        {
+          "id": "hat",
+          "label": "For her head",
+          "polygon": [
+            {
+              "x": 16.2,
+              "y": 13.4
+            },
+            {
+              "x": 18.3,
+              "y": 9.7
+            },
+            {
+              "x": 19.8,
+              "y": 8.5
+            },
+            {
+              "x": 22.3,
+              "y": 9.7
+            },
+            {
+              "x": 24.3,
+              "y": 13.8
+            },
+            {
+              "x": 24.4,
+              "y": 14.6
+            },
+            {
+              "x": 21.8,
+              "y": 16.5
+            },
+            {
+              "x": 18.7,
+              "y": 16.2
+            },
+            {
+              "x": 16.4,
+              "y": 14.6
+            }
+          ]
+        },
+        {
+          "id": "coat",
+          "label": "To keep her dry",
+          "polygon": [
+            {
+              "x": 13.8,
+              "y": 43.3
+            },
+            {
+              "x": 15.2,
+              "y": 27.6
+            },
+            {
+              "x": 17.9,
+              "y": 24.1
+            },
+            {
+              "x": 20.3,
+              "y": 24.1
+            },
+            {
+              "x": 23,
+              "y": 27.6
+            },
+            {
+              "x": 24.3,
+              "y": 36.6
+            },
+            {
+              "x": 24.7,
+              "y": 66.3
+            },
+            {
+              "x": 21.2,
+              "y": 67.5
+            },
+            {
+              "x": 14,
+              "y": 66.3
+            }
+          ]
+        },
+        {
+          "id": "umbrella",
+          "label": "To hold over her",
+          "polygon": [
+            {
+              "x": 12.3,
+              "y": 31.2
+            },
+            {
+              "x": 13.2,
+              "y": 20.7
+            },
+            {
+              "x": 14.6,
+              "y": 18.4
+            },
+            {
+              "x": 15.6,
+              "y": 21.4
+            },
+            {
+              "x": 15.4,
+              "y": 47.4
+            },
+            {
+              "x": 14.7,
+              "y": 58.9
+            },
+            {
+              "x": 14.4,
+              "y": 58.9
+            },
+            {
+              "x": 12.9,
+              "y": 46.4
+            },
+            {
+              "x": 12.1,
+              "y": 36.3
+            }
+          ]
+        },
+        {
+          "id": "boots",
+          "label": "For wet ground",
+          "polygon": [
+            {
+              "x": 17.5,
+              "y": 72.4
+            },
+            {
+              "x": 19.1,
+              "y": 71.1
+            },
+            {
+              "x": 22.2,
+              "y": 71.1
+            },
+            {
+              "x": 23.5,
+              "y": 72.1
+            },
+            {
+              "x": 23.4,
+              "y": 84
+            },
+            {
+              "x": 22.9,
+              "y": 87.9
+            },
+            {
+              "x": 22.1,
+              "y": 88.5
+            },
+            {
+              "x": 18.4,
+              "y": 88.5
+            },
+            {
+              "x": 17.6,
+              "y": 86.9
+            }
+          ]
+        },
+        {
+          "id": "borer",
+          "label": "For her work",
+          "polygon": [
+            {
+              "x": 23.7,
+              "y": 23.6
+            },
+            {
+              "x": 23.7,
+              "y": 23.3
+            },
+            {
+              "x": 25.3,
+              "y": 16.5
+            },
+            {
+              "x": 25.7,
+              "y": 16.5
+            },
+            {
+              "x": 27.4,
+              "y": 23.3
+            },
+            {
+              "x": 27.4,
+              "y": 23.6
+            },
+            {
+              "x": 26,
+              "y": 53.1
+            },
+            {
+              "x": 25.5,
+              "y": 55.3
+            },
+            {
+              "x": 25.1,
+              "y": 53.1
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "pegs_done",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "pegs"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Her hat, her raincoat, her umbrella and her rubber boots. And a long brass thing like a flute with one side cut away, which had a hook all to itself."
+        },
+        {
+          "type": "showDialogue",
+          "text": "Her handbag is still here, and so is her lunch. Her slippers are standing where her boots were. She meant to come back for all of it."
+        }
+      ]
+    },
+    {
+      "id": "doorbook",
+      "type": "note",
+      "title": "The door book",
+      "pages": [
+        {
+          "heading": "Sunday the fourteenth",
+          "body": "Six o'clock, in, A. Cherian\nSix o'clock, in, T. Varkey\nHalf past seven, in, K. Mathen\nTwenty to eight, in, E. Furtado\n\nNine o'clock, out, I. Koya, foreman. Home.\n\nTen past nine, out, A. Cherian. Back before the bell.\n\n\nThe next line is waiting for you. You write: ten o'clock, in, and your name."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "book_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "book"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "note",
+      "title": "Miss Cherian's notebook",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "For the morning",
+          "body": "Eight lots, eight cups. Poured at twenty to nine.\n\nI do not label them. If I knew which was which, I should only taste what I expected to.\n\nPerumal Hill. A new penny. Orange peel, and it bites.\n\nKuyilmala. Pond water with the sun in it. Cut grass.\n\nBlackrock. Treacle. Smoke, and old leather."
+        },
+        {
+          "heading": "",
+          "body": "Little Flower. Barely there, like straw. Pears.\n\nThumpi. Barley water. Thin, clean, gone.\n\nQueen's Ridge. Old brass. Walnuts.\n\nMazhappara. Weak honey. Wet slate, and a little pepper.\n\nSilver Ghat. The back of a violin. Apricots. I have given it the highest mark I ever gave anything, and then I sat and looked at the mark."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "notes_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "her_notes"
+        }
+      ]
+    },
+    {
+      "id": "nine",
+      "type": "place",
+      "title": "Nine cups, eight tins",
+      "prompt": "Put each cup in front of its own tin. Each cup has the number of its place in the row, from the left.",
+      "image": "assets/images/tinrack.webp",
+      "bigPictures": true,
+      "wrongText": "One of these would not taste of what she wrote.",
+      "notes": [
+        "The leaf, and the tea:",
+        "Perumal Hill. Wiry. A new penny.",
+        "Kuyilmala. Shotty. Pond water with the sun in it.",
+        "Blackrock. Bold. Treacle.",
+        "Little Flower. Tippy. Barely there, like straw.",
+        "Thumpi. Wiry. Barley water.",
+        "Queen's Ridge. Shotty. Old brass.",
+        "Mazhappara. Bold. Weak honey.",
+        "Silver Ghat. Tippy. The back of a violin."
+      ],
+      "pieces": [
+        {
+          "id": "c1",
+          "label": "1st",
+          "image": "assets/images/cup-1.webp"
+        },
+        {
+          "id": "c2",
+          "label": "2nd",
+          "image": "assets/images/cup-2.webp"
+        },
+        {
+          "id": "c3",
+          "label": "3rd",
+          "image": "assets/images/cup-3.webp"
+        },
+        {
+          "id": "c4",
+          "label": "4th",
+          "image": "assets/images/cup-4.webp"
+        },
+        {
+          "id": "c5",
+          "label": "5th",
+          "image": "assets/images/cup-5.webp"
+        },
+        {
+          "id": "c6",
+          "label": "6th",
+          "image": "assets/images/cup-6.webp"
+        },
+        {
+          "id": "c7",
+          "label": "7th",
+          "image": "assets/images/cup-7.webp"
+        },
+        {
+          "id": "c8",
+          "label": "8th",
+          "image": "assets/images/cup-8.webp"
+        },
+        {
+          "id": "c9",
+          "label": "9th",
+          "image": "assets/images/cup-9.webp"
+        }
+      ],
+      "places": [
+        {
+          "id": "lot1",
+          "label": "Perumal Hill",
+          "x": 17.5,
+          "y": 88.4,
+          "answer": "c3"
+        },
+        {
+          "id": "lot2",
+          "label": "Kuyilmala",
+          "x": 38.8,
+          "y": 88.4,
+          "answer": "c6"
+        },
+        {
+          "id": "lot3",
+          "label": "Blackrock",
+          "x": 61.1,
+          "y": 88.4,
+          "answer": "c8"
+        },
+        {
+          "id": "lot4",
+          "label": "Little Flower",
+          "x": 82.6,
+          "y": 88.4,
+          "answer": "c1"
+        },
+        {
+          "id": "lot5",
+          "label": "Thumpi",
+          "x": 21.6,
+          "y": 40.8,
+          "answer": "c7"
+        },
+        {
+          "id": "lot6",
+          "label": "Queen's Ridge",
+          "x": 40.3,
+          "y": 40.8,
+          "answer": "c4"
+        },
+        {
+          "id": "lot7",
+          "label": "Mazhappara",
+          "x": 59.7,
+          "y": 40.8,
+          "answer": "c2"
+        },
+        {
+          "id": "lot8",
+          "label": "Silver Ghat",
+          "x": 78.4,
+          "y": 40.8,
+          "answer": "c5"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "consumeItem",
+          "itemId": "rack"
+        },
+        {
+          "type": "setFlag",
+          "flag": "cups_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/tin.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "addClue",
+          "clueId": "nine"
+        },
+        {
+          "type": "showDialogue",
+          "text": "You stand the eight tins behind their eight cups. Each of them has come home."
+        },
+        {
+          "type": "showDialogue",
+          "text": "That leaves one cup, and no tin. Nobody in this house is selling what is in it."
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "type": "place",
+      "title": "The evening, in order",
+      "prompt": "What happened at each of these times? Two of these things never happened at all.",
+      "image": "assets/images/evening.webp",
+      "wrongText": "It won't go together like that.",
+      "notes": [
+        "Miss Cherian's notes say when she poured the eight.",
+        "The door book says who went out, and when.",
+        "The thermometer says how hot the ninth cup still was at ten o'clock. The card by the window says what that means."
+      ],
+      "pieces": [
+        {
+          "id": "hers",
+          "label": "Miss Cherian pours a ninth cup"
+        },
+        {
+          "id": "koya",
+          "label": "Mr Koya goes home"
+        },
+        {
+          "id": "you",
+          "label": "You sign the door book"
+        },
+        {
+          "id": "eight",
+          "label": "Eight cups are poured"
+        },
+        {
+          "id": "back",
+          "label": "Miss Cherian comes back"
+        },
+        {
+          "id": "tea",
+          "label": "Tea for the whole house"
+        },
+        {
+          "id": "ninth",
+          "label": "Somebody pours a ninth cup"
+        },
+        {
+          "id": "out",
+          "label": "Miss Cherian goes out"
+        }
+      ],
+      "places": [
+        {
+          "id": "t1",
+          "label": "",
+          "x": 18,
+          "y": 37.5,
+          "answer": "tea"
+        },
+        {
+          "id": "t2",
+          "label": "",
+          "x": 50.3,
+          "y": 37.5,
+          "answer": "eight"
+        },
+        {
+          "id": "t3",
+          "label": "",
+          "x": 82.6,
+          "y": 37.5,
+          "answer": "koya"
+        },
+        {
+          "id": "t4",
+          "label": "",
+          "x": 18,
+          "y": 83.8,
+          "answer": "out"
+        },
+        {
+          "id": "t5",
+          "label": "",
+          "x": 50.3,
+          "y": 83.8,
+          "answer": "ninth"
+        },
+        {
+          "id": "t6",
+          "label": "",
+          "x": 82.6,
+          "y": 83.8,
+          "answer": "you"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "evening_done",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "flag": "escaped",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "somebody"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Twenty to ten. She was out in the rain."
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "tasting",
+      "name": "Tasting room",
+      "layers": [
+        {
+          "id": "base",
+          "name": "Tasting room",
+          "depth": "background",
+          "src": "assets/images/tasting.webp",
+          "parallax": 10,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/tasting-done.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tins",
+          "label": "Tin room",
+          "polygon": [
+            {
+              "x": 0.5,
+              "y": 27
+            },
+            {
+              "x": 0.5,
+              "y": 26.9
+            },
+            {
+              "x": 6.4,
+              "y": 29
+            },
+            {
+              "x": 6.5,
+              "y": 29.2
+            },
+            {
+              "x": 7.8,
+              "y": 54.5
+            },
+            {
+              "x": 8.1,
+              "y": 76.9
+            },
+            {
+              "x": 8.1,
+              "y": 77
+            },
+            {
+              "x": 0.5,
+              "y": 84.8
+            },
+            {
+              "x": 0.5,
+              "y": 84.8
+            }
+          ],
+          "cursor": "navigate",
+          "signpost": "Tin room",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "tins"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pantry",
+          "label": "Pantry",
+          "polygon": [
+            {
+              "x": 91.8,
+              "y": 76.8
+            },
+            {
+              "x": 92.1,
+              "y": 54.5
+            },
+            {
+              "x": 93.4,
+              "y": 29.2
+            },
+            {
+              "x": 93.5,
+              "y": 29.1
+            },
+            {
+              "x": 99.5,
+              "y": 26.9
+            },
+            {
+              "x": 99.5,
+              "y": 27.1
+            },
+            {
+              "x": 99.5,
+              "y": 84.7
+            },
+            {
+              "x": 99.5,
+              "y": 84.7
+            },
+            {
+              "x": 91.8,
+              "y": 76.9
+            }
+          ],
+          "cursor": "navigate",
+          "signpost": "Pantry",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "pantry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cups",
+          "label": "Nine cups",
+          "polygon": [
+            {
+              "x": 13,
+              "y": 55
+            },
+            {
+              "x": 87.5,
+              "y": 55
+            },
+            {
+              "x": 87.5,
+              "y": 64.5
+            },
+            {
+              "x": 13,
+              "y": 64.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cups"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thomas",
+          "label": "Thomas Varkey",
+          "polygon": [
+            {
+              "x": 31.3,
+              "y": 50
+            },
+            {
+              "x": 35.6,
+              "y": 36.9
+            },
+            {
+              "x": 37.7,
+              "y": 36.9
+            },
+            {
+              "x": 40.5,
+              "y": 44.7
+            },
+            {
+              "x": 41.2,
+              "y": 50.6
+            },
+            {
+              "x": 39.3,
+              "y": 54.5
+            },
+            {
+              "x": 38.6,
+              "y": 54.5
+            },
+            {
+              "x": 35.6,
+              "y": 54.5
+            },
+            {
+              "x": 35,
+              "y": 54.5
+            }
+          ],
+          "cursor": "talk",
+          "layerId": "base",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "cups_done",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "met_thomas",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "met_thomas",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "thomas_says"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He is standing behind the counter with a spoon in his hand, watching the rain. He doesn't turn round straight away."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "You'll be the new junior. You've picked your night. Thomas Varkey, second taster."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Miss Cherian had the lots poured for the morning. I went through to the tin room at nine, to weigh out samples. When I came back there was one more cup on the counter, and she was gone."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "There are eight lots in the sale. Count the cups."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "You're the new tongue. What do you make of the ninth?"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "clueFound",
+                  "clueId": "salt"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_tea",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_tea",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "tea_thomas"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "The tea at eight? A good strong cup. I had two."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pegs_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_borer",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_borer",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "borer"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Her borer's gone? You push it into a chest, and it brings you out a little tea from the middle. Anybody can put good leaf on the top."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "But there's nothing here to use it on. Every full chest we have is across the water."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "book_read",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_out",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_out",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Ten past nine? In that?"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He looks at the window for a while."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "She's sixty-one."
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pegs_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "If you want to know whether she's gone out, look by the door. She's a great one for hanging things up."
+                }
+              ]
+            },
+            {
+              "id": "r6",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rack_taken",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "She never labels the cups. She says it keeps her honest. The sample tins are through there, if you want to try your hand."
+                }
+              ]
+            },
+            {
+              "id": "r7",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Go on. Tell me what you make of it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "label": "Clock",
+          "polygon": [
+            {
+              "x": 36.3,
+              "y": 32.2
+            },
+            {
+              "x": 36.7,
+              "y": 27.7
+            },
+            {
+              "x": 39.3,
+              "y": 26.6
+            },
+            {
+              "x": 42,
+              "y": 27.6
+            },
+            {
+              "x": 42.6,
+              "y": 31.1
+            },
+            {
+              "x": 42.6,
+              "y": 33.4
+            },
+            {
+              "x": 42,
+              "y": 36.8
+            },
+            {
+              "x": 38.9,
+              "y": 37.7
+            },
+            {
+              "x": 36.9,
+              "y": 36.7
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "pegs_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "book_read",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heat_read",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "cool_read",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "tea_known",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "met_mathen",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "met_furtado",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "evening"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Ten o'clock. You have most of this evening in pieces. Once you have all of it, you could put it in order."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Ten o'clock. The sale is at seven."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cool",
+          "label": "Card on the wall",
+          "polygon": [
+            {
+              "x": 57,
+              "y": 42.8
+            },
+            {
+              "x": 57.1,
+              "y": 33.2
+            },
+            {
+              "x": 57.2,
+              "y": 33
+            },
+            {
+              "x": 63.9,
+              "y": 33.1
+            },
+            {
+              "x": 63.9,
+              "y": 33.4
+            },
+            {
+              "x": 63.9,
+              "y": 43.2
+            },
+            {
+              "x": 63.8,
+              "y": 43.4
+            },
+            {
+              "x": 57.2,
+              "y": 43.6
+            },
+            {
+              "x": 57,
+              "y": 43.3
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 20
+            },
+            {
+              "x": 58,
+              "y": 20
+            },
+            {
+              "x": 58,
+              "y": 48
+            },
+            {
+              "x": 42,
+              "y": 48
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The cut, and the warehouse on the far side of it. That is where the tea is. The bridge is lying open along the bank."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "There is one small light on over there, high up under the roof."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kettle",
+          "label": "Kettle",
+          "polygon": [
+            {
+              "x": 84.4,
+              "y": 55.3
+            },
+            {
+              "x": 87.2,
+              "y": 51.7
+            },
+            {
+              "x": 89.3,
+              "y": 51.4
+            },
+            {
+              "x": 90,
+              "y": 52.4
+            },
+            {
+              "x": 91.2,
+              "y": 58.1
+            },
+            {
+              "x": 90.8,
+              "y": 61.6
+            },
+            {
+              "x": 90.1,
+              "y": 62.3
+            },
+            {
+              "x": 86.7,
+              "y": 62.1
+            },
+            {
+              "x": 85.6,
+              "y": 61.2
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A copper kettle, and a spirit lamp under it. It's no more than warm."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spittoon",
+          "label": "Brass spittoon",
+          "polygon": [
+            {
+              "x": 23,
+              "y": 82.3
+            },
+            {
+              "x": 26.8,
+              "y": 80.4
+            },
+            {
+              "x": 30.3,
+              "y": 80.8
+            },
+            {
+              "x": 31.5,
+              "y": 82.6
+            },
+            {
+              "x": 30.1,
+              "y": 98.6
+            },
+            {
+              "x": 29,
+              "y": 99.5
+            },
+            {
+              "x": 26.3,
+              "y": 99.5
+            },
+            {
+              "x": 23.9,
+              "y": 99.5
+            },
+            {
+              "x": 21.8,
+              "y": 85.3
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Tasters don't swallow. You had wondered about that."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glass",
+          "label": "Sandglass",
+          "polygon": [
+            {
+              "x": 9.8,
+              "y": 53.7
+            },
+            {
+              "x": 9.9,
+              "y": 53.5
+            },
+            {
+              "x": 11.1,
+              "y": 53.1
+            },
+            {
+              "x": 12.5,
+              "y": 53.1
+            },
+            {
+              "x": 13,
+              "y": 53.4
+            },
+            {
+              "x": 13.3,
+              "y": 62
+            },
+            {
+              "x": 12.5,
+              "y": 62.5
+            },
+            {
+              "x": 11.2,
+              "y": 62.8
+            },
+            {
+              "x": 10.1,
+              "y": 62.4
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Six minutes of sand. That is how long the leaf stands in the pot, for every cup in every sale."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "nav": {
+        "left": "tins",
+        "right": "pantry",
+        "back": "desk"
+      },
+      "lighting": {
+        "vignette": 0.4,
+        "warmth": 0.25,
+        "dust": 0.3
+      },
+      "onEnter": []
+    },
+    {
+      "id": "cups",
+      "name": "The nine cups",
+      "layers": [
+        {
+          "id": "base",
+          "name": "The nine cups",
+          "depth": "background",
+          "src": "assets/images/cups.webp",
+          "parallax": 10,
+          "states": []
+        },
+        {
+          "id": "cups-tins",
+          "name": "The tins behind the cups",
+          "depth": "background",
+          "src": "assets/images/cups-tins.webp",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 5.156,
+            "y": 27.593,
+            "w": 76.823,
+            "h": 27.315
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "cups-hot",
+          "name": "The thermometer in the ninth cup",
+          "depth": "background",
+          "src": "assets/images/cups-hot.webp",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 85.625,
+            "y": 31.759,
+            "w": 7.031,
+            "h": 34.907
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "thermo_in",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "cup1",
+          "label": "First cup",
+          "polygon": [
+            {
+              "x": 4.1,
+              "y": 59.8
+            },
+            {
+              "x": 7.7,
+              "y": 48.7
+            },
+            {
+              "x": 11.1,
+              "y": 45.4
+            },
+            {
+              "x": 13.8,
+              "y": 46.3
+            },
+            {
+              "x": 16.3,
+              "y": 53.1
+            },
+            {
+              "x": 15.9,
+              "y": 60.2
+            },
+            {
+              "x": 12.4,
+              "y": 70.5
+            },
+            {
+              "x": 5.8,
+              "y": 65
+            },
+            {
+              "x": 4.3,
+              "y": 62.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Little Flower. Lot 4."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Very pale, like straw. The leaf on the lid is small, and half of it is white at the tips."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup2",
+          "label": "Second cup",
+          "polygon": [
+            {
+              "x": 14.2,
+              "y": 59.8
+            },
+            {
+              "x": 17.5,
+              "y": 47
+            },
+            {
+              "x": 19,
+              "y": 45.2
+            },
+            {
+              "x": 21.4,
+              "y": 44.9
+            },
+            {
+              "x": 23.2,
+              "y": 46.6
+            },
+            {
+              "x": 25.4,
+              "y": 52.4
+            },
+            {
+              "x": 25.4,
+              "y": 60.3
+            },
+            {
+              "x": 22.6,
+              "y": 70.5
+            },
+            {
+              "x": 16.4,
+              "y": 65.4
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Mazhappara. Lot 7."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Light gold, like honey let down with water. The leaf has opened out big and loose, like something off a hedge."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup3",
+          "label": "Third cup",
+          "polygon": [
+            {
+              "x": 24.3,
+              "y": 59.9
+            },
+            {
+              "x": 26.2,
+              "y": 48.2
+            },
+            {
+              "x": 27,
+              "y": 46.3
+            },
+            {
+              "x": 30.8,
+              "y": 45
+            },
+            {
+              "x": 32.5,
+              "y": 46.4
+            },
+            {
+              "x": 34.4,
+              "y": 51.1
+            },
+            {
+              "x": 34.8,
+              "y": 60.8
+            },
+            {
+              "x": 33,
+              "y": 70.5
+            },
+            {
+              "x": 25.7,
+              "y": 64.4
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Perumal Hill. Lot 1."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A bright red-brown. The leaf is long and thin, like snips of wire."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup4",
+          "label": "Fourth cup",
+          "polygon": [
+            {
+              "x": 34.4,
+              "y": 59.3
+            },
+            {
+              "x": 35.8,
+              "y": 48.7
+            },
+            {
+              "x": 37.7,
+              "y": 45.8
+            },
+            {
+              "x": 41.8,
+              "y": 47
+            },
+            {
+              "x": 43.7,
+              "y": 51.8
+            },
+            {
+              "x": 44.4,
+              "y": 60.4
+            },
+            {
+              "x": 43.3,
+              "y": 70.4
+            },
+            {
+              "x": 37.3,
+              "y": 66.3
+            },
+            {
+              "x": 35.1,
+              "y": 62.9
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Queen's Ridge. Lot 6."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A dull, dark yellow. The leaf is rolled into tight little balls."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup5",
+          "label": "Fifth cup",
+          "polygon": [
+            {
+              "x": 44.5,
+              "y": 59.3
+            },
+            {
+              "x": 45.2,
+              "y": 48.7
+            },
+            {
+              "x": 47.6,
+              "y": 45.5
+            },
+            {
+              "x": 50.1,
+              "y": 46
+            },
+            {
+              "x": 52.8,
+              "y": 51.2
+            },
+            {
+              "x": 53.9,
+              "y": 60.4
+            },
+            {
+              "x": 53.3,
+              "y": 70.6
+            },
+            {
+              "x": 47.3,
+              "y": 66.3
+            },
+            {
+              "x": 45.5,
+              "y": 63.7
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Silver Ghat. Lot 8."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A deep red-brown, clear right to the bottom. The leaf is small, with pale tips all through it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup6",
+          "label": "Sixth cup",
+          "polygon": [
+            {
+              "x": 54.4,
+              "y": 48.8
+            },
+            {
+              "x": 55.9,
+              "y": 45.8
+            },
+            {
+              "x": 58.2,
+              "y": 45.4
+            },
+            {
+              "x": 60.4,
+              "y": 47.4
+            },
+            {
+              "x": 62,
+              "y": 51.2
+            },
+            {
+              "x": 63.4,
+              "y": 60.8
+            },
+            {
+              "x": 63.9,
+              "y": 70.4
+            },
+            {
+              "x": 57.3,
+              "y": 66.3
+            },
+            {
+              "x": 54.5,
+              "y": 59.4
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Kuyilmala. Lot 2."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A pale green. The leaf is in tight little balls."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup7",
+          "label": "Seventh cup",
+          "polygon": [
+            {
+              "x": 63.8,
+              "y": 47.1
+            },
+            {
+              "x": 65.9,
+              "y": 45.3
+            },
+            {
+              "x": 70.1,
+              "y": 46.9
+            },
+            {
+              "x": 70.5,
+              "y": 48.1
+            },
+            {
+              "x": 72.9,
+              "y": 60.8
+            },
+            {
+              "x": 73.8,
+              "y": 70.6
+            },
+            {
+              "x": 67.2,
+              "y": 66.4
+            },
+            {
+              "x": 65.1,
+              "y": 62.5
+            },
+            {
+              "x": 64,
+              "y": 55.7
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Thumpi. Lot 5."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The faintest yellow. The leaf is long and thin, like snips of wire."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup8",
+          "label": "Eighth cup",
+          "polygon": [
+            {
+              "x": 73,
+              "y": 54.9
+            },
+            {
+              "x": 73.2,
+              "y": 47.8
+            },
+            {
+              "x": 74.5,
+              "y": 45.6
+            },
+            {
+              "x": 78.6,
+              "y": 45.5
+            },
+            {
+              "x": 80.1,
+              "y": 50.5
+            },
+            {
+              "x": 84.4,
+              "y": 70.3
+            },
+            {
+              "x": 84.1,
+              "y": 70.6
+            },
+            {
+              "x": 77.1,
+              "y": 66.4
+            },
+            {
+              "x": 75.3,
+              "y": 63.2
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Stone cold. So are the rest of this row. Only the one at the end was worth her while to keep warm."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Blackrock. Lot 3."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nearly black. The leaf is broad and loose, and there is a lot of it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cup9",
+          "label": "Ninth cup",
+          "polygon": [
+            {
+              "x": 84.2,
+              "y": 60
+            },
+            {
+              "x": 85.9,
+              "y": 47.4
+            },
+            {
+              "x": 86.7,
+              "y": 45.8
+            },
+            {
+              "x": 90.1,
+              "y": 45.9
+            },
+            {
+              "x": 92.3,
+              "y": 48.7
+            },
+            {
+              "x": 95.9,
+              "y": 59.8
+            },
+            {
+              "x": 95.7,
+              "y": 62.5
+            },
+            {
+              "x": 94.2,
+              "y": 65
+            },
+            {
+              "x": 87.4,
+              "y": 70.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "thermometer"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "thermo_in",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "ninth",
+                  "quiet": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/china.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "heat"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "thermo_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "heat"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "thermometer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It's still warm. How warm, you could find out, if you had the thermometer in your hand."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "ninth",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "It stands a little apart. Brown, with a dull skin on it. The leaf on the lid is all crumbs and bits of stalk, and nothing else on the table looks like it."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You put the back of your hand to the cup. It's still warm."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "behind",
+          "label": "Behind the cups",
+          "polygon": [
+            {
+              "x": 4.3,
+              "y": 26.799999999999997
+            },
+            {
+              "x": 84.3,
+              "y": 26.799999999999997
+            },
+            {
+              "x": 84.3,
+              "y": 44.8
+            },
+            {
+              "x": 4.3,
+              "y": 44.8
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Eight tins behind eight cups. Behind the ninth there is nothing."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "rack"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "notes_read",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Eight tins and nine cups. Without something to go on you would only be guessing. She must have written it down somewhere."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "rack"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "board_seen",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Her notes give you a colour for each of them. Nobody has told you yet what the leaf should look like."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "rack"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "chart_seen",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Wiry, shotty, bold, tippy. They are only words, until you have seen what they mean."
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "rack"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "nine"
+                }
+              ]
+            },
+            {
+              "id": "r6",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "rack"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "There is room behind the cups for eight tins. Take the rack in your hand first."
+                }
+              ]
+            },
+            {
+              "id": "r7",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A clear strip of marble behind the cups. There are eight faint rings on it, where eight tins have stood before."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "closeup",
+      "parentId": "tasting",
+      "lighting": {
+        "vignette": 0.35,
+        "warmth": 0.25,
+        "dust": 0.1
+      },
+      "onEnter": [
+        {
+          "id": "r1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "cups_seen",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "cups_seen",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "Eight cups in a row, and then one more. Behind each cup is the pot it came from, with the wet leaf turned out on the lid. There isn't a label on any of them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "By the door",
+      "layers": [
+        {
+          "id": "base",
+          "name": "By the door",
+          "depth": "background",
+          "src": "assets/images/desk.webp",
+          "parallax": 10,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "pegs",
+          "label": "Miss Cherian's pegs",
+          "polygon": [
+            {
+              "x": 13.9,
+              "y": 34.2
+            },
+            {
+              "x": 25.6,
+              "y": 29
+            },
+            {
+              "x": 28.5,
+              "y": 34.6
+            },
+            {
+              "x": 29,
+              "y": 51.6
+            },
+            {
+              "x": 28.7,
+              "y": 53.4
+            },
+            {
+              "x": 21,
+              "y": 75.7
+            },
+            {
+              "x": 20,
+              "y": 77
+            },
+            {
+              "x": 17,
+              "y": 76.8
+            },
+            {
+              "x": 13.8,
+              "y": 34.6
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pegs_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Her shawl, her handbag, her lunch tin, and a pair of slippers under them with the heels together."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pegs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "book",
+          "label": "Door book",
+          "polygon": [
+            {
+              "x": 30.7,
+              "y": 55.8
+            },
+            {
+              "x": 31.4,
+              "y": 51.5
+            },
+            {
+              "x": 32,
+              "y": 51.1
+            },
+            {
+              "x": 38.1,
+              "y": 50.9
+            },
+            {
+              "x": 39,
+              "y": 51.4
+            },
+            {
+              "x": 39.3,
+              "y": 56.6
+            },
+            {
+              "x": 38.3,
+              "y": 80.2
+            },
+            {
+              "x": 32.4,
+              "y": 81.1
+            },
+            {
+              "x": 32.3,
+              "y": 80.9
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "doorbook"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "label": "Sale room",
+          "polygon": [
+            {
+              "x": 40.6,
+              "y": 26.3
+            },
+            {
+              "x": 42.4,
+              "y": 24
+            },
+            {
+              "x": 57.6,
+              "y": 24
+            },
+            {
+              "x": 59.4,
+              "y": 26.3
+            },
+            {
+              "x": 59.1,
+              "y": 74.8
+            },
+            {
+              "x": 57.4,
+              "y": 79.5
+            },
+            {
+              "x": 57.3,
+              "y": 79.5
+            },
+            {
+              "x": 42.7,
+              "y": 79.5
+            },
+            {
+              "x": 40.9,
+              "y": 74.8
+            }
+          ],
+          "cursor": "navigate",
+          "signpost": "Sale room",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "sale"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "label": "Miss Cherian's notebook",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 56.5
+            },
+            {
+              "x": 78.5,
+              "y": 56.5
+            },
+            {
+              "x": 78.5,
+              "y": 63.5
+            },
+            {
+              "x": 70,
+              "y": 63.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "notes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glass",
+          "label": "Sandglass",
+          "polygon": [
+            {
+              "x": 81.5,
+              "y": 60.7
+            },
+            {
+              "x": 81.6,
+              "y": 53.5
+            },
+            {
+              "x": 81.7,
+              "y": 53.4
+            },
+            {
+              "x": 82.5,
+              "y": 53.2
+            },
+            {
+              "x": 83.6,
+              "y": 53.4
+            },
+            {
+              "x": 84.2,
+              "y": 53.8
+            },
+            {
+              "x": 84,
+              "y": 60.9
+            },
+            {
+              "x": 83.6,
+              "y": 61.1
+            },
+            {
+              "x": 82.1,
+              "y": 61
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Another one. This one has run out too."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "label": "Plan of the house",
+          "polygon": [
+            {
+              "x": 67.3,
+              "y": 46.1
+            },
+            {
+              "x": 67.4,
+              "y": 32.5
+            },
+            {
+              "x": 67.6,
+              "y": 32.2
+            },
+            {
+              "x": 80.6,
+              "y": 32.2
+            },
+            {
+              "x": 80.7,
+              "y": 32.4
+            },
+            {
+              "x": 80.5,
+              "y": 45.4
+            },
+            {
+              "x": 80.4,
+              "y": 46.2
+            },
+            {
+              "x": 80.3,
+              "y": 46.4
+            },
+            {
+              "x": 67.5,
+              "y": 46.3
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The house on this side of the cut, and the island on the other. One bridge. And a red line over the top of everything, marked \"the chest line\"."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You have a copy of it in your pocket, in case you get lost."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "nav": {
+        "back": "tasting"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.3
+      },
+      "onEnter": []
+    },
+    {
+      "id": "tins",
+      "name": "Tin room",
+      "layers": [
+        {
+          "id": "base",
+          "name": "Tin room",
+          "depth": "background",
+          "src": "assets/images/tins.webp",
+          "parallax": 10,
+          "states": []
+        },
+        {
+          "id": "tins-taken",
+          "name": "The rack, taken",
+          "depth": "background",
+          "src": "assets/images/tins-taken.webp",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 37.76,
+            "y": 45.463,
+            "w": 18.594,
+            "h": 25.463
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rack_taken",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "tins-thomas",
+          "name": "Thomas at the hatch",
+          "depth": "background",
+          "src": "assets/images/tins-thomas.webp",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 47.5,
+            "y": 35.556,
+            "w": 14.323,
+            "h": 49.722
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tasting",
+          "label": "Tasting room",
+          "polygon": [
+            {
+              "x": 84.9,
+              "y": 57.3
+            },
+            {
+              "x": 86,
+              "y": 29.4
+            },
+            {
+              "x": 86.1,
+              "y": 29.3
+            },
+            {
+              "x": 94.8,
+              "y": 26.1
+            },
+            {
+              "x": 95.5,
+              "y": 26.2
+            },
+            {
+              "x": 93.9,
+              "y": 92
+            },
+            {
+              "x": 93.1,
+              "y": 92.1
+            },
+            {
+              "x": 85,
+              "y": 82.7
+            },
+            {
+              "x": 85,
+              "y": 82.6
+            }
+          ],
+          "cursor": "navigate",
+          "signpost": "Tasting room",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "tasting"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rack",
+          "label": "Rack of sample tins",
+          "polygon": [
+            {
+              "x": 39.6,
+              "y": 50.4
+            },
+            {
+              "x": 44.3,
+              "y": 47.2
+            },
+            {
+              "x": 47.8,
+              "y": 46.7
+            },
+            {
+              "x": 50,
+              "y": 47.2
+            },
+            {
+              "x": 54.4,
+              "y": 50
+            },
+            {
+              "x": 54.6,
+              "y": 50.4
+            },
+            {
+              "x": 54.3,
+              "y": 68.1
+            },
+            {
+              "x": 39.9,
+              "y": 68
+            },
+            {
+              "x": 39.9,
+              "y": 67.9
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "base",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "rack_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "rack_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "rack"
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/tin.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Eight sample tins in a wooden rack, one for each lot in the sale. You take the whole thing by its handle."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chart",
+          "label": "Chart of leaves",
+          "polygon": [
+            {
+              "x": 62.5,
+              "y": 46.7
+            },
+            {
+              "x": 62.6,
+              "y": 36.3
+            },
+            {
+              "x": 62.7,
+              "y": 36.1
+            },
+            {
+              "x": 71.8,
+              "y": 36
+            },
+            {
+              "x": 71.9,
+              "y": 36.2
+            },
+            {
+              "x": 71.9,
+              "y": 46.3
+            },
+            {
+              "x": 71.9,
+              "y": 46.9
+            },
+            {
+              "x": 71.8,
+              "y": 47.1
+            },
+            {
+              "x": 62.7,
+              "y": 47
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "chart"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scales",
+          "label": "Scales",
+          "polygon": [
+            {
+              "x": 23.5,
+              "y": 61.6
+            },
+            {
+              "x": 25.3,
+              "y": 51.5
+            },
+            {
+              "x": 30,
+              "y": 49.8
+            },
+            {
+              "x": 34.9,
+              "y": 51.9
+            },
+            {
+              "x": 36.7,
+              "y": 61.8
+            },
+            {
+              "x": 34.9,
+              "y": 66.6
+            },
+            {
+              "x": 33.9,
+              "y": 68.1
+            },
+            {
+              "x": 25.6,
+              "y": 68
+            },
+            {
+              "x": 25.3,
+              "y": 67.9
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Brass scales, and a row of little weights. There is no tea in the pans, and no dust either."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thomas",
+          "label": "Thomas Varkey",
+          "polygon": [
+            {
+              "x": 49.5,
+              "y": 51.9
+            },
+            {
+              "x": 53.6,
+              "y": 37.9
+            },
+            {
+              "x": 55.6,
+              "y": 37.9
+            },
+            {
+              "x": 58.3,
+              "y": 45.8
+            },
+            {
+              "x": 59.8,
+              "y": 52
+            },
+            {
+              "x": 56.8,
+              "y": 81.1
+            },
+            {
+              "x": 56.1,
+              "y": 82.7
+            },
+            {
+              "x": 53.1,
+              "y": 82.6
+            },
+            {
+              "x": 52.4,
+              "y": 80.8
+            }
+          ],
+          "cursor": "talk",
+          "layerId": "base",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "cups_done",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_two",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_two",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He is standing at the hatch, looking over the water."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Eight tins for eight cups. So the ninth isn't one of ours."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "You still haven't said what it tastes of."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "clueFound",
+                  "clueId": "salt"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_tea",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_tea",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "tea_thomas"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "The tea at eight? A good strong cup. I had two."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pegs_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_borer",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_borer",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "borer"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Her borer's gone? You push it into a chest, and it brings you out a little tea from the middle. Anybody can put good leaf on the top."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "But there's nothing here to use it on. Every full chest we have is across the water."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "book_read",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "thomas_out",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thomas_out",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "Ten past nine? In that?"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He looks at the window for a while."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "She's sixty-one."
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thomas Varkey",
+                  "text": "If it was me, I'd want to know when it was poured. There's a thermometer for the kettle, in the pantry."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "line",
+          "label": "Iron wheel",
+          "polygon": [
+            {
+              "x": 48.2,
+              "y": 23
+            },
+            {
+              "x": 48.2,
+              "y": 21.6
+            },
+            {
+              "x": 49.1,
+              "y": 19.3
+            },
+            {
+              "x": 49.3,
+              "y": 19
+            },
+            {
+              "x": 49.6,
+              "y": 19.3
+            },
+            {
+              "x": 50.5,
+              "y": 21.6
+            },
+            {
+              "x": 50.5,
+              "y": 23
+            },
+            {
+              "x": 49.4,
+              "y": 57
+            },
+            {
+              "x": 49.3,
+              "y": 57
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The chest line. Tea comes over the cut on it, one chest at a time, and in at this hatch. It saves the men the bridge."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "counter",
+          "label": "Brass counter",
+          "polygon": [
+            {
+              "x": 56.4,
+              "y": 25.2
+            },
+            {
+              "x": 56.4,
+              "y": 20.9
+            },
+            {
+              "x": 56.5,
+              "y": 20.3
+            },
+            {
+              "x": 56.6,
+              "y": 20.3
+            },
+            {
+              "x": 62.5,
+              "y": 20.5
+            },
+            {
+              "x": 62.7,
+              "y": 20.8
+            },
+            {
+              "x": 62.6,
+              "y": 24.9
+            },
+            {
+              "x": 62.3,
+              "y": 25.5
+            },
+            {
+              "x": 56.5,
+              "y": 25.6
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It counts the trips the line has made. 4118."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelves",
+          "label": "Shelves of tins",
+          "polygon": [
+            {
+              "x": 4,
+              "y": 20
+            },
+            {
+              "x": 26,
+              "y": 20
+            },
+            {
+              "x": 26,
+              "y": 62
+            },
+            {
+              "x": 4,
+              "y": 62
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Every tea this house has ever sold, in order, back to 1871."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chests",
+          "label": "Tea chests",
+          "polygon": [
+            {
+              "x": 66.5,
+              "y": 66.5
+            },
+            {
+              "x": 66.5,
+              "y": 66.3
+            },
+            {
+              "x": 72.9,
+              "y": 65.6
+            },
+            {
+              "x": 80.5,
+              "y": 70.9
+            },
+            {
+              "x": 83.8,
+              "y": 75.1
+            },
+            {
+              "x": 83.3,
+              "y": 91.8
+            },
+            {
+              "x": 83.3,
+              "y": 91.9
+            },
+            {
+              "x": 73.5,
+              "y": 91.5
+            },
+            {
+              "x": 66.3,
+              "y": 79
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two chests, both empty. The full ones are all across the water."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "nav": {
+        "right": "tasting"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.45
+      },
+      "onEnter": []
+    },
+    {
+      "id": "pantry",
+      "name": "Pantry",
+      "layers": [
+        {
+          "id": "base",
+          "name": "Pantry",
+          "depth": "background",
+          "src": "assets/images/pantry.webp",
+          "parallax": 10,
+          "states": []
+        },
+        {
+          "id": "pantry-nothermo",
+          "name": "The empty hook",
+          "depth": "background",
+          "src": "assets/images/pantry-nothermo.webp",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 38.958,
+            "y": 38.519,
+            "w": 5.469,
+            "h": 15.741
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "thermo_taken",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tasting",
+          "label": "Tasting room",
+          "polygon": [
+            {
+              "x": 3.1,
+              "y": 23.2
+            },
+            {
+              "x": 3.9,
+              "y": 23
+            },
+            {
+              "x": 13.4,
+              "y": 26.7
+            },
+            {
+              "x": 13.5,
+              "y": 26.8
+            },
+            {
+              "x": 14.8,
+              "y": 56.3
+            },
+            {
+              "x": 14.8,
+              "y": 82.9
+            },
+            {
+              "x": 14.8,
+              "y": 83
+            },
+            {
+              "x": 6.1,
+              "y": 93.4
+            },
+            {
+              "x": 5.2,
+              "y": 93.4
+            }
+          ],
+          "cursor": "navigate",
+          "signpost": "Tasting room",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "tasting"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathen",
+          "label": "Kurian Mathen",
+          "polygon": [
+            {
+              "x": 68.7,
+              "y": 45.1
+            },
+            {
+              "x": 72.8,
+              "y": 36
+            },
+            {
+              "x": 74.8,
+              "y": 36
+            },
+            {
+              "x": 78.8,
+              "y": 45.3
+            },
+            {
+              "x": 79.7,
+              "y": 52.4
+            },
+            {
+              "x": 77.3,
+              "y": 85
+            },
+            {
+              "x": 71.7,
+              "y": 86.1
+            },
+            {
+              "x": 68.9,
+              "y": 83.9
+            },
+            {
+              "x": 67.2,
+              "y": 52.7
+            }
+          ],
+          "cursor": "talk",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "met_mathen",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "met_mathen",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "mathen_says"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A broad man in a black jacket is standing at the range, with nothing on his feet."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kurian Mathen",
+                  "text": "Who let you in? No, don't tell me. You're the new one. I'm Mathen. It's my name over the door, for what that's worth."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kurian Mathen",
+                  "text": "I've been in my office all evening. I come out for something hot, and they tell me my head taster has walked out."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kurian Mathen",
+                  "text": "Seven o'clock, the bell goes. If she isn't in that room, sixty buyers will want to know why. So find her. And do it quietly."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "clueFound",
+                  "clueId": "salt"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "mathen_tea",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "mathen_tea",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "tea_mathen"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kurian Mathen",
+                  "text": "The tea at eight? I've had better out of a ditch. It went down the sink."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "clueFound",
+                  "clueId": "shoes"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "mathen_shoes",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "mathen_shoes",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kurian Mathen",
+                  "text": "My shoes? I trod in a bucket."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "There isn't a bucket."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kurian Mathen",
+                  "text": "Are you still here?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "label": "Shoes",
+          "polygon": [
+            {
+              "x": 62.2,
+              "y": 59.4
+            },
+            {
+              "x": 62.9,
+              "y": 58.2
+            },
+            {
+              "x": 65.7,
+              "y": 58.2
+            },
+            {
+              "x": 66.2,
+              "y": 58.8
+            },
+            {
+              "x": 67.1,
+              "y": 63.5
+            },
+            {
+              "x": 67,
+              "y": 86.2
+            },
+            {
+              "x": 66.3,
+              "y": 86.5
+            },
+            {
+              "x": 63.7,
+              "y": 86.3
+            },
+            {
+              "x": 62.8,
+              "y": 85.7
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "shoes"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A good pair of black shoes, hung on the rail to dry. They are wet right through, and there is a puddle under them."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "umbrella",
+          "label": "Umbrella",
+          "polygon": [
+            {
+              "x": 29.3,
+              "y": 62.1
+            },
+            {
+              "x": 30.1,
+              "y": 55.7
+            },
+            {
+              "x": 31.2,
+              "y": 47.3
+            },
+            {
+              "x": 32.1,
+              "y": 44.9
+            },
+            {
+              "x": 34.2,
+              "y": 38.7
+            },
+            {
+              "x": 35.3,
+              "y": 37.8
+            },
+            {
+              "x": 35.5,
+              "y": 40.4
+            },
+            {
+              "x": 31.6,
+              "y": 55.6
+            },
+            {
+              "x": 29.5,
+              "y": 62.2
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "shoes",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A man's black umbrella, still dripping into the sink. It hasn't been here long."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hook",
+          "label": "Kettle thermometer",
+          "polygon": [
+            {
+              "x": 40.5,
+              "y": 35.4
+            },
+            {
+              "x": 40.7,
+              "y": 35.1
+            },
+            {
+              "x": 42.9,
+              "y": 35.2
+            },
+            {
+              "x": 42.9,
+              "y": 35.4
+            },
+            {
+              "x": 43.6,
+              "y": 38.4
+            },
+            {
+              "x": 42.3,
+              "y": 54.7
+            },
+            {
+              "x": 41.4,
+              "y": 54.9
+            },
+            {
+              "x": 41.2,
+              "y": 54.8
+            },
+            {
+              "x": 39.8,
+              "y": 38.4
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "base",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "thermo_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "thermo_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "thermometer"
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/tin.mp3",
+                  "volume": 0.35
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A brass thermometer, for seeing how hot the kettle is. It would do just as well for a cup."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tray",
+          "label": "Tea tray",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 69.6
+            },
+            {
+              "x": 37.6,
+              "y": 63.4
+            },
+            {
+              "x": 40.5,
+              "y": 60.7
+            },
+            {
+              "x": 44.6,
+              "y": 62.6
+            },
+            {
+              "x": 48.4,
+              "y": 67.7
+            },
+            {
+              "x": 48,
+              "y": 70.7
+            },
+            {
+              "x": 43.5,
+              "y": 72.8
+            },
+            {
+              "x": 40.3,
+              "y": 73.1
+            },
+            {
+              "x": 35,
+              "y": 71.6
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "tea_known",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "tea_eight"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Everybody in the house stops for tea at eight. There are five cups on the tray. Four of them are still nearly full."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The fifth is empty."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bowl",
+          "label": "Sugar bowl",
+          "polygon": [
+            {
+              "x": 51.8,
+              "y": 65.2
+            },
+            {
+              "x": 53,
+              "y": 64.1
+            },
+            {
+              "x": 56.8,
+              "y": 64.7
+            },
+            {
+              "x": 57.8,
+              "y": 66.6
+            },
+            {
+              "x": 57.1,
+              "y": 71.6
+            },
+            {
+              "x": 56.1,
+              "y": 73.5
+            },
+            {
+              "x": 54.1,
+              "y": 74.1
+            },
+            {
+              "x": 52.3,
+              "y": 72.3
+            },
+            {
+              "x": 51.4,
+              "y": 67.7
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "salt"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A blue sugar bowl. You wet the end of your finger and try it."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "It's salt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sugar",
+          "label": "Blue tin",
+          "polygon": [
+            {
+              "x": 44.2,
+              "y": 32.1
+            },
+            {
+              "x": 44.4,
+              "y": 31.7
+            },
+            {
+              "x": 46.1,
+              "y": 31
+            },
+            {
+              "x": 47.7,
+              "y": 31.7
+            },
+            {
+              "x": 48,
+              "y": 32.3
+            },
+            {
+              "x": 47.9,
+              "y": 39.1
+            },
+            {
+              "x": 47.7,
+              "y": 39.4
+            },
+            {
+              "x": 44.8,
+              "y": 39.5
+            },
+            {
+              "x": 44.3,
+              "y": 39
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "SUGAR, and it is. It's full to the top."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "salt",
+          "label": "Blue tin",
+          "polygon": [
+            {
+              "x": 48.5,
+              "y": 31.7
+            },
+            {
+              "x": 50.1,
+              "y": 31
+            },
+            {
+              "x": 51.8,
+              "y": 31.7
+            },
+            {
+              "x": 52,
+              "y": 32.1
+            },
+            {
+              "x": 51.9,
+              "y": 39
+            },
+            {
+              "x": 51.6,
+              "y": 39.5
+            },
+            {
+              "x": 48.6,
+              "y": 39.5
+            },
+            {
+              "x": 48.4,
+              "y": 39
+            },
+            {
+              "x": 48.3,
+              "y": 32.3
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "SALT. The same tin as the one beside it, from the same shop. It's half empty."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kettle",
+          "label": "Kettle",
+          "polygon": [
+            {
+              "x": 56.7,
+              "y": 52.9
+            },
+            {
+              "x": 59.6,
+              "y": 49.2
+            },
+            {
+              "x": 61.2,
+              "y": 48.8
+            },
+            {
+              "x": 62.4,
+              "y": 49.9
+            },
+            {
+              "x": 63.3,
+              "y": 55.9
+            },
+            {
+              "x": 63.2,
+              "y": 58.8
+            },
+            {
+              "x": 60.4,
+              "y": 59.9
+            },
+            {
+              "x": 58.5,
+              "y": 59.1
+            },
+            {
+              "x": 56.9,
+              "y": 54.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "On the boil, and nobody is doing anything about it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "nav": {
+        "left": "tasting"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.3,
+        "dust": 0.2
+      },
+      "onEnter": []
+    },
+    {
+      "id": "sale",
+      "name": "Sale room",
+      "layers": [
+        {
+          "id": "base",
+          "name": "Sale room",
+          "depth": "background",
+          "src": "assets/images/sale.webp",
+          "parallax": 10,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "furtado",
+          "label": "Edwin Furtado",
+          "polygon": [
+            {
+              "x": 53.8,
+              "y": 46.1
+            },
+            {
+              "x": 54.9,
+              "y": 39.6
+            },
+            {
+              "x": 57.4,
+              "y": 38.3
+            },
+            {
+              "x": 60.3,
+              "y": 39.6
+            },
+            {
+              "x": 60.9,
+              "y": 46.1
+            },
+            {
+              "x": 58.7,
+              "y": 52
+            },
+            {
+              "x": 58.4,
+              "y": 52
+            },
+            {
+              "x": 56.2,
+              "y": 52
+            },
+            {
+              "x": 55.4,
+              "y": 52
+            }
+          ],
+          "cursor": "talk",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "met_furtado",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "met_furtado",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "furtado_says"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Furtado",
+                  "text": "Forgive me if I don't look up. I'm getting my catalogue by heart."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Furtado",
+                  "text": "Furtado. I'm the one with the hammer. I've been in here since tea, reading."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Furtado",
+                  "text": "Annamma was to come down at half past nine and go through it with me. She does it the night before every sale. Thirty-one years, and she has never once not come."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "clueFound",
+                  "clueId": "salt"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "furtado_tea",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "furtado_tea",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "tea_furtado"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Furtado",
+                  "text": "The tea at eight! My dear, I gave mine to the palm."
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "board_seen",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Furtado",
+                  "text": "The lots? They're on the board behind me. Thomas chalks them up. You read it, my dear. I haven't got my spectacles."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "upside"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "He turns over a page, and nods at it. On the front of the catalogue, the leaf is growing downwards."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "label": "Blackboard",
+          "polygon": [
+            {
+              "x": 28,
+              "y": 23.4
+            },
+            {
+              "x": 28.1,
+              "y": 23.2
+            },
+            {
+              "x": 49.4,
+              "y": 23.2
+            },
+            {
+              "x": 49.4,
+              "y": 23.4
+            },
+            {
+              "x": 49.4,
+              "y": 47.7
+            },
+            {
+              "x": 49.4,
+              "y": 47.9
+            },
+            {
+              "x": 28.4,
+              "y": 47.9
+            },
+            {
+              "x": 28.3,
+              "y": 47.7
+            },
+            {
+              "x": 28.1,
+              "y": 24.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "board"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "founders",
+          "label": "Three portraits",
+          "polygon": [
+            {
+              "x": 58.4,
+              "y": 43.9
+            },
+            {
+              "x": 58.4,
+              "y": 30.5
+            },
+            {
+              "x": 58.5,
+              "y": 30.3
+            },
+            {
+              "x": 81.6,
+              "y": 30.2
+            },
+            {
+              "x": 81.7,
+              "y": 30.3
+            },
+            {
+              "x": 81.7,
+              "y": 31.2
+            },
+            {
+              "x": 81.4,
+              "y": 43.9
+            },
+            {
+              "x": 81.4,
+              "y": 44
+            },
+            {
+              "x": 58.5,
+              "y": 44
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three Mr Mathens, each over the year he took the house on. 1871, 1899, 1926. There is a nail for the next one."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "palm",
+          "label": "Potted palm",
+          "polygon": [
+            {
+              "x": 75.9,
+              "y": 57.3
+            },
+            {
+              "x": 80.6,
+              "y": 53.6
+            },
+            {
+              "x": 80.8,
+              "y": 53.6
+            },
+            {
+              "x": 90.5,
+              "y": 54.5
+            },
+            {
+              "x": 91.7,
+              "y": 55.3
+            },
+            {
+              "x": 85.4,
+              "y": 74.7
+            },
+            {
+              "x": 83.9,
+              "y": 75.2
+            },
+            {
+              "x": 82.8,
+              "y": 74.9
+            },
+            {
+              "x": 81.8,
+              "y": 74
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A potted palm, doing rather well. The soil is wet, and it smells of tea."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "label": "Mr Mathen's office",
+          "polygon": [
+            {
+              "x": 0.5,
+              "y": 32.8
+            },
+            {
+              "x": 0.5,
+              "y": 32.7
+            },
+            {
+              "x": 4.6,
+              "y": 34.3
+            },
+            {
+              "x": 4.7,
+              "y": 34.4
+            },
+            {
+              "x": 5.7,
+              "y": 58.2
+            },
+            {
+              "x": 5.8,
+              "y": 78.2
+            },
+            {
+              "x": 5.8,
+              "y": 78.2
+            },
+            {
+              "x": 0.5,
+              "y": 85.2
+            },
+            {
+              "x": 0.5,
+              "y": 85.2
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "K. MATHEN, in brass. It's locked, and there is no light under the door."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quay",
+          "label": "Door to the quay",
+          "polygon": [
+            {
+              "x": 92.1,
+              "y": 76.4
+            },
+            {
+              "x": 92.1,
+              "y": 57.4
+            },
+            {
+              "x": 93.1,
+              "y": 34.7
+            },
+            {
+              "x": 93.1,
+              "y": 34.6
+            },
+            {
+              "x": 99.5,
+              "y": 33.3
+            },
+            {
+              "x": 99.5,
+              "y": 33.4
+            },
+            {
+              "x": 99.5,
+              "y": 82.7
+            },
+            {
+              "x": 99.5,
+              "y": 82.7
+            },
+            {
+              "x": 92.1,
+              "y": 76.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "base",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door to the quay. The rain is coming under it. You have only just got dry."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "nav": {
+        "back": "desk"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.35
+      },
+      "onEnter": []
+    },
+    {
+      "id": "cool",
+      "name": "How a cup cools",
+      "layers": [
+        {
+          "id": "base",
+          "name": "How a cup cools",
+          "depth": "background",
+          "src": "assets/images/near-cool.webp",
+          "parallax": 10,
+          "states": []
+        }
+      ],
+      "hotspots": [],
+      "kind": "closeup",
+      "parentId": "tasting",
+      "lighting": {
+        "vignette": 0.2,
+        "warmth": 0,
+        "dust": 0
+      },
+      "onEnter": [
+        {
+          "id": "r1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "cool_read",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "cool_read",
+              "value": true
+            },
+            {
+              "type": "addClue",
+              "clueId": "cooling"
+            },
+            {
+              "type": "showDialogue",
+              "text": "In her own printing, with a frame round it. She must have stood here with a watch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "The ninth cup",
+      "layers": [
+        {
+          "id": "base",
+          "name": "The ninth cup",
+          "depth": "background",
+          "src": "assets/images/near-heat.webp",
+          "parallax": 10,
+          "states": []
+        }
+      ],
+      "hotspots": [],
+      "kind": "closeup",
+      "parentId": "cups",
+      "lighting": {
+        "vignette": 0.2,
+        "warmth": 0,
+        "dust": 0
+      },
+      "onEnter": [
+        {
+          "id": "r1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "heat_read",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "heat_read",
+              "value": true
+            },
+            {
+              "type": "addClue",
+              "clueId": "heat"
+            },
+            {
+              "type": "showDialogue",
+              "text": "You hold it in the tea until the red line stops climbing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "name": "Words for the leaf",
+      "layers": [
+        {
+          "id": "base",
+          "name": "Words for the leaf",
+          "depth": "background",
+          "src": "assets/images/near-chart.webp",
+          "parallax": 10,
+          "states": []
+        }
+      ],
+      "hotspots": [],
+      "kind": "closeup",
+      "parentId": "tins",
+      "lighting": {
+        "vignette": 0.2,
+        "warmth": 0,
+        "dust": 0
+      },
+      "onEnter": [
+        {
+          "id": "r1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "chart_seen",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "chart_seen",
+              "value": true
+            },
+            {
+              "type": "addClue",
+              "clueId": "words"
+            },
+            {
+              "type": "showDialogue",
+              "text": "Printed for the use of tasters, and framed by somebody who was tired of being asked."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "name": "The board",
+      "layers": [
+        {
+          "id": "base",
+          "name": "The board",
+          "depth": "background",
+          "src": "assets/images/near-board.webp",
+          "parallax": 10,
+          "states": []
+        }
+      ],
+      "hotspots": [],
+      "kind": "closeup",
+      "parentId": "sale",
+      "lighting": {
+        "vignette": 0.2,
+        "warmth": 0,
+        "dust": 0
+      },
+      "onEnter": [
+        {
+          "id": "r1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "board_seen",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "board_seen",
+              "value": true
+            },
+            {
+              "type": "addClue",
+              "clueId": "looks"
+            },
+            {
+              "type": "showDialogue",
+              "text": "A line for each lot, and a space for the price. It tells the buyers what the leaf looks like, and nothing else."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h_met_thomas",
+      "requiredFlagNotSet": "met_thomas",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_done",
+          "value": false
+        }
+      ],
+      "viewIds": [
+        "tasting"
+      ],
+      "nudgeText": "There is somebody in the room with you, and he looks as if he has been waiting for somebody to talk to.",
+      "explicitSolutionText": "In the tasting room, click the man at the window, under the clock."
+    },
+    {
+      "id": "h_pegs_done",
+      "requiredFlagNotSet": "pegs_done",
+      "when": [],
+      "viewIds": [
+        "desk"
+      ],
+      "nudgeText": "Did she mean to go out? See what she keeps by the door, and what is missing from it.",
+      "explicitSolutionText": "Turn round to the door and click Miss Cherian's pegs, on the left. In the photograph, click the straw hat on the shelf, the raincoat, the umbrella on the far left, the boots on the floor, and the thin brass tube hanging in the middle."
+    },
+    {
+      "id": "h_book_read",
+      "requiredFlagNotSet": "book_read",
+      "when": [],
+      "viewIds": [
+        "desk"
+      ],
+      "nudgeText": "Everybody who goes in or out of this house has to write it down.",
+      "explicitSolutionText": "By the door, click the door book on its stand, to the left of the doorway."
+    },
+    {
+      "id": "h_notes_read",
+      "requiredFlagNotSet": "notes_read",
+      "when": [],
+      "viewIds": [
+        "desk"
+      ],
+      "nudgeText": "She tasted all eight of those teas tonight. She would have written something down.",
+      "explicitSolutionText": "By the door, click the open notebook on the desk, under the lamp, and read both pages."
+    },
+    {
+      "id": "h_chart_seen",
+      "requiredFlagNotSet": "chart_seen",
+      "when": [],
+      "viewIds": [
+        "tins"
+      ],
+      "nudgeText": "Tasters have their own words for the look of a leaf. Somebody has hung them up where you can learn them.",
+      "explicitSolutionText": "In the tin room, click the framed chart on the wall to the right of the hatch."
+    },
+    {
+      "id": "h_rack_taken",
+      "requiredFlagNotSet": "rack_taken",
+      "when": [],
+      "viewIds": [
+        "tins"
+      ],
+      "nudgeText": "The cups have no labels. Something else does.",
+      "explicitSolutionText": "In the tin room, click the wooden rack of eight tins on the table."
+    },
+    {
+      "id": "h_board_seen",
+      "requiredFlagNotSet": "board_seen",
+      "when": [],
+      "viewIds": [
+        "sale"
+      ],
+      "nudgeText": "Miss Cherian wrote down what each tea tastes like. Somebody else has written down what the leaf looks like, where the buyers can see it.",
+      "explicitSolutionText": "Go through the double doors by Miss Cherian's desk to the sale room, and click the blackboard."
+    },
+    {
+      "id": "h_met_furtado",
+      "requiredFlagNotSet": "met_furtado",
+      "when": [],
+      "viewIds": [
+        "sale"
+      ],
+      "nudgeText": "There is a man in the sale room behind a catalogue.",
+      "explicitSolutionText": "In the sale room, click the man at the rostrum."
+    },
+    {
+      "id": "h_cups_done",
+      "requiredFlagNotSet": "cups_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "rack_taken",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "notes_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "board_seen",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "chart_seen",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "cups"
+      ],
+      "nudgeText": "Each tin has a shape of leaf, from the board, and a colour, from her notes. Two tins share each shape: one is pale and one is dark.",
+      "explicitSolutionText": "Take the rack in your hand. In the tasting room click the nine cups, then click the strip of marble behind them. Lot 1: cup 3. Lot 2: cup 6. Lot 3: cup 8. Lot 4: cup 1. Lot 5: cup 7. Lot 6: cup 4. Lot 7: cup 2. Lot 8: cup 5. The ninth cup is left over."
+    },
+    {
+      "id": "h_cool_read",
+      "requiredFlagNotSet": "cool_read",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_done",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "tasting"
+      ],
+      "nudgeText": "The ninth cup was still warm. Somebody in this room once took the trouble to find out how fast a cup cools.",
+      "explicitSolutionText": "In the tasting room, click the framed card on the wall between the windows, to the right of the middle one."
+    },
+    {
+      "id": "h_thermo_taken",
+      "requiredFlagNotSet": "thermo_taken",
+      "when": [],
+      "viewIds": [
+        "pantry"
+      ],
+      "nudgeText": "Your hand can tell you that it is warm. You want something that can tell you how warm.",
+      "explicitSolutionText": "In the pantry, click the brass thermometer on its hook, beside the shelves."
+    },
+    {
+      "id": "h_heat_read",
+      "requiredFlagNotSet": "heat_read",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "thermo_taken",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "cups"
+      ],
+      "nudgeText": "You have a thermometer, and there is one warm cup in the house.",
+      "explicitSolutionText": "Take the thermometer in your hand. In the tasting room click the nine cups, and then the ninth. The red line stops at 145."
+    },
+    {
+      "id": "h_met_mathen",
+      "requiredFlagNotSet": "met_mathen",
+      "when": [],
+      "viewIds": [
+        "pantry"
+      ],
+      "nudgeText": "Whose house is this? You had better find out before he finds you.",
+      "explicitSolutionText": "In the pantry, click the man standing at the range."
+    },
+    {
+      "id": "h_tea_known",
+      "requiredFlagNotSet": "tea_known",
+      "when": [],
+      "viewIds": [
+        "pantry"
+      ],
+      "nudgeText": "The evening began for everybody in the same way. The washing-up hasn't been done.",
+      "explicitSolutionText": "In the pantry, click the tray of cups on the table."
+    },
+    {
+      "id": "h_escaped",
+      "requiredFlagNotSet": "escaped",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_done",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "pegs_done",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "book_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "heat_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "cool_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "tea_known",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "met_mathen",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "met_furtado",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "tasting"
+      ],
+      "nudgeText": "You know when everything happened, except for one thing. What was the ninth cup's heat, and how long ago does the card say that it was poured?",
+      "explicitSolutionText": "In the tasting room, click the clock. 8.00: tea for the whole house. 8.40: eight cups are poured. 9.00: Mr Koya goes home. 9.10: Miss Cherian goes out. 9.40: somebody pours a ninth cup. 10.00: you sign the door book."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t_thomas",
+      "text": "Talk to the man at the counter",
+      "viewIds": [
+        "tasting"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_done",
+          "value": false
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "met_thomas",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_cups",
+      "text": "Look at the nine cups",
+      "viewIds": [
+        "tasting",
+        "cups"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_seen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_pegs",
+      "text": "Find out whether she took anything with her",
+      "viewIds": [
+        "desk"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "pegs_done",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_book",
+      "text": "See who has gone in and out tonight",
+      "viewIds": [
+        "desk"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "book_read",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_notes",
+      "text": "See what she wrote about the teas",
+      "viewIds": [
+        "desk"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "notes_read",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_chart",
+      "text": "Learn the words for the leaf",
+      "viewIds": [
+        "tins"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "chart_seen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_rack",
+      "text": "Find the tins that the cups came from",
+      "viewIds": [
+        "tins"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_seen",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "rack_taken",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_furtado",
+      "text": "Talk to the man at the rostrum",
+      "viewIds": [
+        "sale"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "met_furtado",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_board",
+      "text": "See what the buyers are told",
+      "viewIds": [
+        "sale"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "board_seen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_nine",
+      "text": "Match the cups to their tins",
+      "viewIds": [
+        "tasting",
+        "cups"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "rack_taken",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_done",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_mathen",
+      "text": "Talk to the man at the range",
+      "viewIds": [
+        "pantry"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "met_mathen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_tray",
+      "text": "Look at what is left from tea at eight",
+      "viewIds": [
+        "pantry"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "tea_known",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_thermo",
+      "text": "Find a way to measure how warm a cup is",
+      "viewIds": [
+        "pantry"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_seen",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "thermo_taken",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_cool",
+      "text": "Find out how fast a cup cools",
+      "viewIds": [
+        "tasting"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_seen",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "cool_read",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_heat",
+      "text": "Measure the ninth cup",
+      "viewIds": [
+        "tasting",
+        "cups"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "thermo_taken",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "heat_read",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_evening",
+      "text": "Put the evening in order, by the clock",
+      "viewIds": [
+        "tasting"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups_done",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "pegs_done",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "book_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "heat_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "cool_read",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "tea_known",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "met_mathen",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "met_furtado",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "evening_done",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "look": "casefile",
+    "people": [
+      {
+        "id": "cherian",
+        "name": "Annamma Cherian",
+        "role": "Head taster",
+        "about": "Sixty-one. Thirty-one years in this house, and she has never missed a sale. Nobody has seen her since nine o'clock.",
+        "portrait": "assets/images/people/cherian.webp",
+        "known": true,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "pegs_done",
+                "value": true
+              },
+              {
+                "type": "flagEquals",
+                "flag": "book_read",
+                "value": true
+              }
+            ],
+            "about": "Sixty-one. Thirty-one years in this house, and she has never missed a sale. She went out at ten past nine, dressed for the rain, and wrote that she would be back before the bell."
+          }
+        ]
+      },
+      {
+        "id": "varkey",
+        "name": "Thomas Varkey",
+        "role": "Second taster",
+        "about": "Thirty-four. Kind, and a little too interested in what I think of the ninth cup.",
+        "portrait": "assets/images/people/varkey.webp",
+        "known": false,
+        "later": []
+      },
+      {
+        "id": "mathen",
+        "name": "Kurian Mathen",
+        "role": "He owns the house",
+        "about": "The fourth Mr Mathen. He wants her found, and he wants nobody to hear about it.",
+        "portrait": "assets/images/people/mathen.webp",
+        "known": false,
+        "later": []
+      },
+      {
+        "id": "furtado",
+        "name": "Edwin Furtado",
+        "role": "The auctioneer",
+        "about": "He has sold every lot this house ever sold, and he does it without once looking down.",
+        "portrait": "assets/images/people/furtado.webp",
+        "known": false,
+        "later": []
+      },
+      {
+        "id": "koya",
+        "name": "Ibrahim Koya",
+        "role": "Warehouse foreman",
+        "about": "I haven't met him. He signed out at nine, and wrote that he was going home.",
+        "portrait": "assets/images/people/koya.webp",
+        "known": false,
+        "later": []
+      }
+    ],
+    "story": [
+      {
+        "id": "s_start",
+        "when": [],
+        "text": "Miss Cherian, the head taster, has vanished on the night before the sale. The bell goes at seven."
+      },
+      {
+        "id": "s_out",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "pegs_done",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "book_read",
+            "value": true
+          }
+        ],
+        "text": "She went by her own choice, at ten past nine, dressed for the rain. She meant to be back."
+      },
+      {
+        "id": "s_ninth",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "cups_done",
+            "value": true
+          }
+        ],
+        "text": "Eight of the cups are the eight lots in the sale. The ninth is a tea that nobody here is selling."
+      },
+      {
+        "id": "s_when",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "cups_done",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "heat_read",
+            "value": true
+          }
+        ],
+        "text": "The ninth cup was still warm at ten. If I know when it was poured, I can put the whole evening in order."
+      }
+    ],
+    "clues": [
+      {
+        "id": "thomas_says",
+        "title": "Where Thomas was",
+        "text": "I went through to the tin room at nine, to weigh out samples. When I came back there was one more cup on the counter, and she was gone.",
+        "personId": "varkey",
+        "said": true
+      },
+      {
+        "id": "ninth",
+        "title": "The ninth cup",
+        "text": "Brown and dull, and the leaf is all crumbs and stalk. It's the only one that is still warm.",
+        "image": "assets/images/ninth.webp"
+      },
+      {
+        "id": "pegs",
+        "title": "What she took",
+        "text": "Her hat, raincoat, umbrella and boots, and a brass tube from a hook of its own. She left her handbag, her lunch and her slippers. She dressed for the rain, and she meant to come back.",
+        "personId": "cherian",
+        "image": "assets/images/pegs.webp"
+      },
+      {
+        "id": "borer",
+        "title": "The brass tube",
+        "text": "It's a borer. You push it into a chest, and it brings out tea from the middle. Every full chest is across the water.",
+        "personId": "cherian"
+      },
+      {
+        "id": "book",
+        "title": "The door book",
+        "text": "Mr Koya went out at nine, home. Miss Cherian went out at ten past nine, \"back before the bell\". Nobody else has gone out tonight, or nobody else has written it down.",
+        "personId": "koya"
+      },
+      {
+        "id": "her_notes",
+        "title": "Her notes on the eight",
+        "text": "Poured at twenty to nine. For each one she put down a colour and a taste. Perumal Hill, a new penny. Kuyilmala, pond water with the sun in it. Blackrock, treacle. Little Flower, straw. Thumpi, barley water. Queen's Ridge, old brass. Mazhappara, weak honey. Silver Ghat, the back of a violin.",
+        "personId": "cherian"
+      },
+      {
+        "id": "words",
+        "title": "Words for the leaf",
+        "text": "Wiry is long and thin. Shotty is rolled into balls. Bold is big and broad. Tippy is small, with pale tips.",
+        "image": "assets/images/chart.webp"
+      },
+      {
+        "id": "looks",
+        "title": "What Thomas chalked up",
+        "text": "What the leaf of each lot looks like. One and five are wiry. Two and six are shotty. Three and seven are bold. Four and eight are tippy.",
+        "personId": "varkey",
+        "image": "assets/images/board.webp"
+      },
+      {
+        "id": "furtado_says",
+        "title": "Where Mr Furtado was",
+        "text": "I've been in here since tea, reading. Annamma was to come down at half past nine and go through it with me.",
+        "personId": "furtado",
+        "said": true
+      },
+      {
+        "id": "upside",
+        "title": "The leaf on the catalogue",
+        "text": "It was growing downwards. He was holding the whole thing upside down, and nodding at it.",
+        "personId": "furtado"
+      },
+      {
+        "id": "nine",
+        "title": "Eight cups, eight tins",
+        "text": "Every lot in the sale has its cup. The ninth belongs to none of them.",
+        "image": "assets/images/cups-done.webp"
+      },
+      {
+        "id": "mathen_says",
+        "title": "Where Mr Mathen was",
+        "text": "I've been in my office all evening.",
+        "personId": "mathen",
+        "said": true
+      },
+      {
+        "id": "shoes",
+        "title": "Wet shoes, wet umbrella",
+        "text": "In the pantry, and both of them are his. For a man who has been in his office all evening he has got very wet.",
+        "personId": "mathen"
+      },
+      {
+        "id": "tea_eight",
+        "title": "Tea at eight",
+        "text": "Five cups on the tray. Four people took one mouthful and put it down. One drank theirs to the bottom."
+      },
+      {
+        "id": "salt",
+        "title": "Salt in the sugar bowl",
+        "text": "There are two blue tins on the shelf that look just the same. Somebody filled the bowl out of the wrong one."
+      },
+      {
+        "id": "tea_thomas",
+        "title": "What Thomas thought of the tea",
+        "text": "A good strong cup. I had two.",
+        "personId": "varkey",
+        "said": true
+      },
+      {
+        "id": "tea_mathen",
+        "title": "What Mr Mathen thought of the tea",
+        "text": "I've had better out of a ditch.",
+        "personId": "mathen",
+        "said": true
+      },
+      {
+        "id": "tea_furtado",
+        "title": "What Mr Furtado thought of the tea",
+        "text": "I gave mine to the palm.",
+        "personId": "furtado",
+        "said": true
+      },
+      {
+        "id": "cooling",
+        "title": "How a cup cools",
+        "text": "Her card, from the wall by the window. If I know how hot a cup is, it tells me how long ago it was poured.",
+        "image": "assets/images/cool.webp"
+      },
+      {
+        "id": "heat",
+        "title": "How warm the ninth cup was",
+        "text": "At ten o'clock the red line stopped halfway between a hundred and forty and a hundred and fifty.",
+        "image": "assets/images/thermometer.webp"
+      },
+      {
+        "id": "somebody",
+        "title": "Somebody else made it",
+        "text": "The ninth cup was poured at twenty to ten. Miss Cherian had been gone for half an hour."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "eight",
+      "title": "Eight lots",
+      "above": "Chapter one. Ten o'clock",
+      "text": "Did she leave by choice?",
+      "image": "assets/images/cover.webp"
+    }
+  ],
+  "map": {
+    "title": "The house and the island",
+    "image": "assets/images/plan.webp",
+    "travel": true,
+    "doors": [],
+    "rooms": [
+      {
+        "id": "tasting",
+        "name": "Tasting room",
+        "polygon": [
+          {
+            "x": 20,
+            "y": 12
+          },
+          {
+            "x": 42,
+            "y": 12
+          },
+          {
+            "x": 42,
+            "y": 40
+          },
+          {
+            "x": 20,
+            "y": 40
+          }
+        ],
+        "viewIds": [
+          "tasting",
+          "cups",
+          "desk",
+          "cool",
+          "heat"
+        ],
+        "secret": false
+      },
+      {
+        "id": "tins",
+        "name": "Tin room",
+        "polygon": [
+          {
+            "x": 5,
+            "y": 12
+          },
+          {
+            "x": 20,
+            "y": 12
+          },
+          {
+            "x": 20,
+            "y": 40
+          },
+          {
+            "x": 5,
+            "y": 40
+          }
+        ],
+        "viewIds": [
+          "tins",
+          "chart"
+        ],
+        "secret": false
+      },
+      {
+        "id": "pantry",
+        "name": "Pantry",
+        "polygon": [
+          {
+            "x": 42,
+            "y": 12
+          },
+          {
+            "x": 54,
+            "y": 12
+          },
+          {
+            "x": 54,
+            "y": 40
+          },
+          {
+            "x": 42,
+            "y": 40
+          }
+        ],
+        "viewIds": [
+          "pantry"
+        ],
+        "secret": false
+      },
+      {
+        "id": "sale",
+        "name": "Sale room",
+        "polygon": [
+          {
+            "x": 20,
+            "y": 40
+          },
+          {
+            "x": 54,
+            "y": 40
+          },
+          {
+            "x": 54,
+            "y": 66
+          },
+          {
+            "x": 20,
+            "y": 66
+          }
+        ],
+        "viewIds": [
+          "sale",
+          "board"
+        ],
+        "secret": false
+      }
+    ]
+  },
+  "victory": {
+    "title": "Somebody else made it",
+    "toBeContinued": true,
+    "text": "At ten past nine Miss Annamma Cherian put on her boots and went out into the rain.\n\nAt twenty to ten, in an empty room, somebody else warmed a pot and weighed the leaf. They turned over the sandglass and waited for it. They put the cup on her table, a little apart from the others.\n\nIt isn't the last thing she drank. She never touched it. Somebody left it there to be found.\n\nIt is still warm."
+  }
+}
