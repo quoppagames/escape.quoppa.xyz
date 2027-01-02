@@ -1,0 +1,107 @@
+Read It to Me, by Rishav Raj
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story and puzzles, wrote
+the code that builds and renders the 3D scenes, and synthesised the sounds.
+
+The people and towns are invented.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+  assets/images/back.webp
+  assets/images/bridge.webp
+  assets/images/cover.webp
+  assets/images/desk.webp
+  assets/images/drawer.webp
+  assets/images/endBook.webp
+  assets/images/endMan.webp
+  assets/images/endTruth.webp
+  assets/images/envelope.webp
+  assets/images/holes.webp
+  assets/images/items/key.webp
+  assets/images/items/money.webp
+  assets/images/items/nine.webp
+  assets/images/items/pencil.webp
+  assets/images/items/six.webp
+  assets/images/items/small.webp
+  assets/images/items/specs.webp
+  assets/images/lane.webp
+  assets/images/laneLit.webp
+  assets/images/laneMorn.webp
+  assets/images/letter-crane-small.webp
+  assets/images/letter-crane.webp
+  assets/images/letter-fair-small.webp
+  assets/images/letter-fair.webp
+  assets/images/letter-hand-small.webp
+  assets/images/letter-hand.webp
+  assets/images/letter-lighthouse-small.webp
+  assets/images/letter-lighthouse.webp
+  assets/images/letter-snow-small.webp
+  assets/images/letter-snow.webp
+  assets/images/letter-train-small.webp
+  assets/images/letter-train.webp
+  assets/images/letter-umbrella-small.webp
+  assets/images/letter-umbrella.webp
+  assets/images/letter-wages-small.webp
+  assets/images/letter-wages.webp
+  assets/images/loft.webp
+  assets/images/mark.webp
+  assets/images/padBlank.webp
+  assets/images/padDone.webp
+  assets/images/people/hari.webp
+  assets/images/people/kesar.webp
+  assets/images/people/munshi.webp
+  assets/images/people/munshiWide.webp
+  assets/images/piles.webp
+  assets/images/porch.webp
+  assets/images/post-bangles.webp
+  assets/images/post-bhola.webp
+  assets/images/post-hari.webp
+  assets/images/post-milk.webp
+  assets/images/post-salma.webp
+  assets/images/quilt.webp
+  assets/images/rubber.webp
+  assets/images/scraps.webp
+  assets/images/shop.webp
+  assets/images/shopLadder.webp
+  assets/images/shopMorn.webp
+  assets/images/shopPad.webp
+  assets/images/shopTray.webp
+  assets/images/shopWin.webp
+  assets/images/torn.webp
+  assets/images/ward.webp
+  assets/images/winAll.webp
+  assets/images/winAsk.webp
+  assets/images/winEmpty.webp
+  assets/images/winLeft.webp
+  assets/images/winMorn.webp
+  assets/audio/bell.mp3
+  assets/audio/coals.mp3
+  assets/audio/curtain.mp3
+  assets/audio/door.mp3
+  assets/audio/drawer.mp3
+  assets/audio/fog.mp3
+  assets/audio/knock.mp3
+  assets/audio/ladder.mp3
+  assets/audio/locked.mp3
+  assets/audio/morning.mp3
+  assets/audio/paper.mp3
+  assets/audio/pen.mp3
+  assets/audio/tin.mp3
+  assets/audio/trunk.mp3
+  assets/audio/ward.mp3
+
+Third-party, CC0, used inside the 3D renders:
+
+  Poly Haven, https://polyhaven.com
+  Models: Lantern_01, WoodenChair_01, brass_pot_01, brass_pot_02, painted_wooden_stool,
+  round_spectacles, vintage_suitcase, wicker_basket_01
+  Textures: brown_leather, castle_wall_slates, concrete_floor_worn_001,
+  dark_wooden_planks, green_metal_rust, plastered_wall_03, red_dirt_mud_01,
+  slate_floor_03, wood_floor_worn, wood_peeling_paint_weathered, wood_table_worn,
+  worn_plaster_wall
+
+  MakeHuman, https://github.com/makehumancommunity/makehuman
+  Hari, Munshi-ji, Kesar and Mohan: base mesh, skeleton and shape targets, and the skins, hair
+  and clothes in the CC0 asset packs makehuman_system_assets, bodyparts05 and shirts01,
+  https://static.makehumancommunity.org/assets/assetpacks.html
