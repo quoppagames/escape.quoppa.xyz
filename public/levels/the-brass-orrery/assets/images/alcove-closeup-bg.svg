@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+
+<defs>
+  <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#070b18"/>
+    <stop offset="55%" stop-color="#101935"/>
+    <stop offset="100%" stop-color="#18223d"/>
+  </linearGradient>
+  <linearGradient id="stoneWall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1a2030"/>
+    <stop offset="100%" stop-color="#10141f"/>
+  </linearGradient>
+  <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3c2618"/>
+    <stop offset="100%" stop-color="#22140c"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2d27a"/>
+    <stop offset="45%" stop-color="#c9973e"/>
+    <stop offset="100%" stop-color="#7c551a"/>
+  </linearGradient>
+  <linearGradient id="brassDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a87b2d"/>
+    <stop offset="100%" stop-color="#4e340e"/>
+  </linearGradient>
+  <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff4c4" stop-opacity="1"/>
+    <stop offset="35%" stop-color="#f6c453" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f6c453" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffe799" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f5b841" stop-opacity="0.15"/>
+  </linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="#0d111b"/><rect x="380" y="90" width="1160" height="900" rx="30" fill="#171c2b" stroke="#3f475e" stroke-width="14"/><rect x="520" y="170" width="880" height="320" rx="12" fill="#0b0f1a" stroke="#2c334a" stroke-width="4"/><rect x="660" y="540" width="600" height="360" rx="12" fill="url(#brassDark)" stroke="#f2d27a" stroke-width="6"/><rect x="860" y="650" width="200" height="140" rx="8" fill="#1c150e" stroke="#f2d27a" stroke-width="4"/><text x="960" y="730" text-anchor="middle" font-family="monospace" font-size="30" fill="#c9973e">VAULT LOCK</text>
+</svg>

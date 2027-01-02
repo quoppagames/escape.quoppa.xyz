@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+
+<defs>
+  <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#070b18"/>
+    <stop offset="55%" stop-color="#101935"/>
+    <stop offset="100%" stop-color="#18223d"/>
+  </linearGradient>
+  <linearGradient id="stoneWall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1a2030"/>
+    <stop offset="100%" stop-color="#10141f"/>
+  </linearGradient>
+  <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3c2618"/>
+    <stop offset="100%" stop-color="#22140c"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2d27a"/>
+    <stop offset="45%" stop-color="#c9973e"/>
+    <stop offset="100%" stop-color="#7c551a"/>
+  </linearGradient>
+  <linearGradient id="brassDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a87b2d"/>
+    <stop offset="100%" stop-color="#4e340e"/>
+  </linearGradient>
+  <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff4c4" stop-opacity="1"/>
+    <stop offset="35%" stop-color="#f6c453" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f6c453" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffe799" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f5b841" stop-opacity="0.15"/>
+  </linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="#121622"/><rect x="280" y="100" width="1360" height="880" rx="16" fill="url(#woodDark)" stroke="url(#brassDark)" stroke-width="10"/><rect x="360" y="210" width="460" height="650" rx="10" fill="#0d0906" stroke="url(#brass)" stroke-width="5"/><path d="M 590 250 L 590 320 A 16 16 0 1 1 574 336" fill="none" stroke="url(#brass)" stroke-width="8"/><text x="590" y="820" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#c9973e">COUNTERWEIGHT DRIVE</text><rect x="920" y="210" width="640" height="300" rx="10" fill="#111728" stroke="url(#brass)" stroke-width="5"/><circle cx="1040" cy="360" r="54" fill="url(#brassDark)" stroke="#f2d27a" stroke-width="4"/><polygon points="1220,320 1270,360 1220,400" fill="#7aa0c4" opacity="0.6" stroke="#d0e5ff" stroke-width="2"/><text x="1240" y="480" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#c9973e">OPTICAL LAMP STAGE</text><rect x="920" y="550" width="640" height="310" rx="10" fill="#1a1510" stroke="url(#brass)" stroke-width="5"/><circle cx="1100" cy="690" r="62" fill="url(#brassDark)" stroke="#f2d27a" stroke-width="4"/><circle cx="1240" cy="690" r="62" fill="url(#brassDark)" stroke="#f2d27a" stroke-width="4"/><circle cx="1380" cy="690" r="62" fill="url(#brassDark)" stroke="#f2d27a" stroke-width="4"/><text x="1240" y="825" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#c9973e">ESCAPEMENT CLUTCH</text>
+</svg>

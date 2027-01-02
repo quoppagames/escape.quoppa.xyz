@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+  <linearGradient id="benchWood" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3b2517"/>
+    <stop offset="50%" stop-color="#2c1a10"/>
+    <stop offset="100%" stop-color="#1d110a"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2d27a"/>
+    <stop offset="45%" stop-color="#c9973e"/>
+    <stop offset="100%" stop-color="#7c551a"/>
+  </linearGradient>
+  <linearGradient id="brassMuted" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#9b7733"/>
+    <stop offset="55%" stop-color="#6e511d"/>
+    <stop offset="100%" stop-color="#3d2b0d"/>
+  </linearGradient>
+  <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#1e2d4f"/>
+    <stop offset="100%" stop-color="#10182b"/>
+  </linearGradient>
+  <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#e3d3af"/>
+    <stop offset="100%" stop-color="#bfa87a"/>
+  </linearGradient>
+  <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#d8f0ff" stop-opacity="0.75"/>
+    <stop offset="50%" stop-color="#7ab4d9" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#3e6b89" stop-opacity="0.55"/>
+  </linearGradient>
+  <radialGradient id="benchLight" cx="45%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#ffe8b0" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+  </radialGradient>
+</defs>
+
+<!-- Workbench surface and wood planks -->
+<rect width="1600" height="900" fill="url(#benchWood)"/>
+<g stroke="#170d07" stroke-width="3" opacity="0.55">
+  <line x1="0" y1="180" x2="1600" y2="180"/>
+  <line x1="0" y1="360" x2="1600" y2="360"/>
+  <line x1="0" y1="540" x2="1600" y2="540"/>
+  <line x1="0" y1="720" x2="1600" y2="720"/>
+</g>
+<rect width="1600" height="900" fill="url(#benchLight)"/>
+
+<!-- DECOY 1: Wooden parts tray with screws & gears (top-left) -->
+<g opacity="0.92">
+  <rect x="65" y="65" width="270" height="190" rx="10" fill="#28170d" stroke="#5c3d24" stroke-width="6"/>
+  <rect x="82" y="82" width="236" height="156" rx="5" fill="#1b0f08"/>
+  <line x1="200" y1="82" x2="200" y2="238" stroke="#472e1a" stroke-width="4"/>
+  <!-- small gears & screws inside tray -->
+  <circle cx="135" cy="145" r="24" fill="none" stroke="#8a6829" stroke-width="7" stroke-dasharray="8,6"/>
+  <circle cx="135" cy="145" r="8" fill="#5e4518"/>
+  <circle cx="165" cy="195" r="15" fill="none" stroke="#a67c32" stroke-width="5" stroke-dasharray="6,5"/>
+  <line x1="225" y1="120" x2="275" y2="138" stroke="#9ea8b8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="235" y1="165" x2="290" y2="155" stroke="#9ea8b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="255" cy="200" r="9" fill="none" stroke="#b89146" stroke-width="3"/>
+</g>
+
+<!-- DECOY 2: Rolled parchment scroll (top-right) -->
+<g transform="rotate(-6 1310 140)">
+  <rect x="1130" y="105" width="350" height="70" rx="18" fill="url(#parchment)" stroke="#8c7142" stroke-width="3"/>
+  <ellipse cx="1135" cy="140" rx="14" ry="35" fill="#9e8352" stroke="#6b542b" stroke-width="2"/>
+  <ellipse cx="1135" cy="140" rx="6" ry="18" fill="#473619"/>
+  <rect x="1290" y="103" width="16" height="74" fill="#6b2b23"/>
+</g>
+
+<!-- DECOY 3: Brass oil can (right) -->
+<g>
+  <ellipse cx="1365" cy="395" rx="65" ry="50" fill="#120b06" opacity="0.45"/>
+  <path d="M 1310 380 L 1325 320 L 1405 320 L 1420 380 Z" fill="url(#brassMuted)" stroke="#c9973e" stroke-width="3"/>
+  <ellipse cx="1365" cy="380" rx="55" ry="22" fill="#6e511d" stroke="#c9973e" stroke-width="2"/>
+  <path d="M 1365 320 L 1485 265" stroke="#b58938" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 1312 340 Q 1265 340 1272 375 Q 1280 395 1315 385" fill="none" stroke="#9b7733" stroke-width="7"/>
+</g>
+
+<!-- DECOY 4: Round spectacles (bottom-left-center) -->
+<g transform="rotate(14 500 760)" opacity="0.9">
+  <circle cx="455" cy="760" r="34" fill="#a8d0e6" fill-opacity="0.18" stroke="#c9973e" stroke-width="4"/>
+  <circle cx="545" cy="760" r="34" fill="#a8d0e6" fill-opacity="0.18" stroke="#c9973e" stroke-width="4"/>
+  <path d="M 489 758 Q 500 748 511 758" fill="none" stroke="#c9973e" stroke-width="4"/>
+  <line x1="421" y1="756" x2="365" y2="715" stroke="#9b7733" stroke-width="4"/>
+  <line x1="579" y1="756" x2="625" y2="715" stroke="#9b7733" stroke-width="4"/>
+</g>
+
+<!-- DECOY 5: Wooden straightedge ruler (bottom-left) -->
+<g transform="rotate(-3 380 845)">
+  <rect x="90" y="822" width="560" height="44" rx="4" fill="#5e3e24" stroke="#8c623d" stroke-width="2"/>
+  <g stroke="#d4b483" stroke-width="2">
+    <line x1="130" y1="822" x2="130" y2="836"/><line x1="170" y1="822" x2="170" y2="832"/>
+    <line x1="210" y1="822" x2="210" y2="836"/><line x1="250" y1="822" x2="250" y2="832"/>
+    <line x1="290" y1="822" x2="290" y2="836"/><line x1="330" y1="822" x2="330" y2="832"/>
+    <line x1="370" y1="822" x2="370" y2="836"/><line x1="410" y1="822" x2="410" y2="832"/>
+    <line x1="450" y1="822" x2="450" y2="836"/><line x1="490" y1="822" x2="490" y2="832"/>
+  </g>
+</g>
+
+<!-- TARGET 1: Brass calipers (left) -->
+<g>
+  <path d="M 155 375 L 285 635 M 215 360 L 200 645" stroke="#140c06" stroke-width="18" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 150 370 L 280 630 M 210 355 L 195 640" stroke="url(#brass)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="180" cy="405" r="18" fill="url(#brass)" stroke="#4e340e" stroke-width="3"/>
+  <circle cx="180" cy="405" r="6" fill="#3b2517"/>
+  <path d="M 162 495 Q 208 515 245 485" fill="none" stroke="#f2d27a" stroke-width="5"/>
+</g>
+
+<!-- TARGET 2: Star atlas (top-center) -->
+<g transform="rotate(-4 620 215)">
+  <rect x="445" y="112" width="365" height="225" rx="10" fill="#0d0805" opacity="0.5"/>
+  <rect x="435" y="100" width="365" height="225" rx="10" fill="url(#leather)" stroke="#c9973e" stroke-width="5"/>
+  <rect x="452" y="116" width="331" height="193" rx="4" fill="none" stroke="#7c551a" stroke-width="2"/>
+  <circle cx="618" cy="182" r="24" fill="none" stroke="#f2d27a" stroke-width="2"/>
+  <path d="M 618 150 L 618 214 M 586 182 L 650 182" stroke="#f2d27a" stroke-width="1.5"/>
+  <text x="618" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f2d27a" letter-spacing="3">STAR ATLAS</text>
+</g>
+
+<!-- TARGET 3: Pocket sextant (top-right-center) -->
+<g>
+  <path d="M 885 305 A 150 150 0 0 0 1105 305 L 995 145 Z" fill="none" stroke="#140c06" stroke-width="18" opacity="0.45"/>
+  <path d="M 880 300 A 150 150 0 0 0 1100 300" fill="none" stroke="url(#brass)" stroke-width="16" stroke-linecap="round"/>
+  <line x1="990" y1="140" x2="885" y2="300" stroke="url(#brass)" stroke-width="10" stroke-linecap="round"/>
+  <line x1="990" y1="140" x2="1095" y2="300" stroke="url(#brass)" stroke-width="10" stroke-linecap="round"/>
+  <line x1="990" y1="140" x2="1025" y2="340" stroke="#f2d27a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="990" cy="140" r="16" fill="url(#brass)" stroke="#4e340e" stroke-width="3"/>
+</g>
+
+<!-- TARGET 4: Spare glass prism (mid-left) -->
+<g transform="rotate(18 485 495)">
+  <polygon points="485,415 565,555 405,555" fill="#0c0805" opacity="0.4"/>
+  <polygon points="480,408 560,548 400,548" fill="url(#glassGrad)" stroke="#d8f0ff" stroke-width="3"/>
+  <line x1="480" y1="408" x2="465" y2="548" stroke="#ffffff" stroke-width="2" opacity="0.65"/>
+</g>
+
+<!-- TARGET 5: Jeweler's loupe (center) -->
+<g>
+  <ellipse cx="745" cy="532" rx="52" ry="42" fill="#0c0805" opacity="0.5"/>
+  <ellipse cx="740" cy="524" rx="48" ry="38" fill="url(#brass)" stroke="#fff0be" stroke-width="3"/>
+  <ellipse cx="740" cy="516" rx="34" ry="26" fill="#192840" stroke="#7c551a" stroke-width="3"/>
+  <ellipse cx="732" cy="510" rx="16" ry="11" fill="#9bd1f5" opacity="0.45"/>
+</g>
+
+<!-- TARGET 8: Brass counterweight (HIDDEN/TUCKED in shadow beneath the cloth edge!) -->
+<g>
+  <ellipse cx="860" cy="725" rx="68" ry="42" fill="#090503" opacity="0.72"/>
+  <polygon points="815,675 895,675 918,768 792,768" fill="url(#brassMuted)" stroke="#a88038" stroke-width="3"/>
+  <circle cx="855" cy="662" r="14" fill="none" stroke="#9b7733" stroke-width="5"/>
+  <text x="855" y="732" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#d9b973" opacity="0.75">12 LB</text>
+</g>
+
+<!-- TARGET 7: Folded lens cloth (draped partially over the top of the counterweight) -->
+<g>
+  <path d="M 860 490 Q 1030 455 1145 545 Q 1125 675 910 690 Q 835 615 860 490 Z" fill="#0c0907" opacity="0.45"/>
+  <path d="M 852 482 Q 1022 448 1138 538 Q 1118 668 902 682 Q 828 608 852 482 Z" fill="#6b7e99" stroke="#a6b8d0" stroke-width="3"/>
+  <path d="M 880 540 Q 985 525 1085 585" fill="none" stroke="#4d5d75" stroke-width="3"/>
+  <path d="M 895 610 Q 980 595 1055 630" fill="none" stroke="#8599b5" stroke-width="2"/>
+</g>
+
+<!-- TARGET 6: Inkwell & quill (bottom-right) -->
+<g>
+  <ellipse cx="1290" cy="705" rx="45" ry="24" fill="#0b0705" opacity="0.5"/>
+  <polygon points="1250,655 1330,655 1345,710 1235,710" fill="#182236" stroke="#7ea2e0" stroke-width="3"/>
+  <rect x="1272" y="635" width="36" height="22" rx="4" fill="url(#brass)" stroke="#4e340e" stroke-width="2"/>
+  <path d="M 1295 645 Q 1345 560 1445 515 Q 1410 585 1310 652 Z" fill="#ebe3cf" stroke="#b8ab8e" stroke-width="2"/>
+  <line x1="1292" y1="650" x2="1435" y2="522" stroke="#9e8e6e" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2d27a"/>
+    <stop offset="45%" stop-color="#c9973e"/>
+    <stop offset="100%" stop-color="#7c551a"/>
+  </linearGradient>
+  <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#e8d8b5"/>
+    <stop offset="100%" stop-color="#cbb282"/>
+  </linearGradient>
+</defs>
+<!-- Three brass star plates seated flush in the board (x=640..1280, y=500..565) -->
+<rect x="685" y="512" width="150" height="42" rx="4" fill="url(#brass)" stroke="#fff0be" stroke-width="2"/>
+<circle cx="760" cy="533" r="11" fill="#1c2336"/>
+<path d="M 760 533 L 788 524" stroke="#1c2336" stroke-width="3" stroke-linecap="round"/>
+
+<rect x="885" y="512" width="150" height="42" rx="4" fill="url(#brass)" stroke="#fff0be" stroke-width="2"/>
+<circle cx="960" cy="533" r="11" fill="#1c2336"/>
+<ellipse cx="960" cy="533" rx="22" ry="6" fill="none" stroke="#1c2336" stroke-width="3" transform="rotate(-15 960 533)"/>
+
+<rect x="1085" y="512" width="150" height="42" rx="4" fill="url(#brass)" stroke="#fff0be" stroke-width="2"/>
+<path d="M 1168 519 C 1154 519 1146 526 1146 533 C 1146 540 1154 547 1168 547 C 1159 544 1156 539 1156 533 C 1156 527 1159 522 1168 519 Z" fill="#1c2336"/>
+
+<!-- Open drawer cavity & pulled-out drawer (replacing closed drawer at x=760..1160, y=660..770) -->
+<rect x="760" y="660" width="400" height="110" rx="6" fill="#0f0906" stroke="#5c4624" stroke-width="3"/>
+<!-- Pulled-out drawer box -->
+<polygon points="760,675 740,760 1180,760 1160,675" fill="#2d1b12" stroke="#6d5027" stroke-width="3"/>
+<rect x="740" y="760" width="440" height="95" rx="6" fill="#3a2317" stroke="#85652c" stroke-width="4"/>
+<circle cx="960" cy="808" r="14" fill="url(#brass)" stroke="#4e340e" stroke-width="2"/>
+<!-- Clara's Solstice Ephemeris ledger inside the open drawer -->
+<g transform="rotate(-3 960 720)">
+  <rect x="855" y="685" width="210" height="65" rx="4" fill="url(#parchment)" stroke="#7c551a" stroke-width="2"/>
+  <line x1="875" y1="706" x2="1045" y2="706" stroke="#6b4e1e" stroke-width="2"/>
+  <line x1="875" y1="722" x2="1025" y2="722" stroke="#6b4e1e" stroke-width="2"/>
+  <text x="960" y="741" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#4a310d">EPHEMERIS</text>
+</g>
+</svg>

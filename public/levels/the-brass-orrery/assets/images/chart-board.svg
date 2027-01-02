@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+
+<defs>
+  <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#070b18"/>
+    <stop offset="55%" stop-color="#101935"/>
+    <stop offset="100%" stop-color="#18223d"/>
+  </linearGradient>
+  <linearGradient id="stoneWall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1a2030"/>
+    <stop offset="100%" stop-color="#10141f"/>
+  </linearGradient>
+  <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3c2618"/>
+    <stop offset="100%" stop-color="#22140c"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2d27a"/>
+    <stop offset="45%" stop-color="#c9973e"/>
+    <stop offset="100%" stop-color="#7c551a"/>
+  </linearGradient>
+  <linearGradient id="brassDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a87b2d"/>
+    <stop offset="100%" stop-color="#4e340e"/>
+  </linearGradient>
+  <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff4c4" stop-opacity="1"/>
+    <stop offset="35%" stop-color="#f6c453" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f6c453" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffe799" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f5b841" stop-opacity="0.15"/>
+  </linearGradient>
+</defs>
+<rect width="1000" height="600" fill="#0f172a"/><rect x="30" y="30" width="940" height="540" rx="14" fill="#16213e" stroke="url(#brass)" stroke-width="6"/><text x="500" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#f2d27a">ALIGN THE THREE HEAVENLY PLATES</text><circle cx="220" cy="300" r="90" fill="#0b1120" stroke="#c9973e" stroke-width="4" stroke-dasharray="10,6"/><circle cx="500" cy="300" r="90" fill="#0b1120" stroke="#c9973e" stroke-width="4" stroke-dasharray="10,6"/><circle cx="780" cy="300" r="90" fill="#0b1120" stroke="#c9973e" stroke-width="4" stroke-dasharray="10,6"/><text x="220" y="435" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#94a3b8">DAWN</text><text x="500" y="435" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#94a3b8">DUSK</text><text x="780" y="435" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#94a3b8">MIDNIGHT</text>
+</svg>

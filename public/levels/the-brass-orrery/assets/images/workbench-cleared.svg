@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+  <linearGradient id="stonePatch" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#151a27"/>
+    <stop offset="100%" stop-color="#121622"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2d27a"/>
+    <stop offset="45%" stop-color="#c9973e"/>
+    <stop offset="100%" stop-color="#7c551a"/>
+  </linearGradient>
+</defs>
+<!-- Cover the old clutter pile on workbench-bg.svg cleanly -->
+<rect x="570" y="445" width="405" height="95" fill="url(#stonePatch)"/>
+<!-- Neatly pushed-aside Star Atlas & Calipers on the right -->
+<rect x="815" y="505" width="145" height="34" rx="4" fill="#1b2948" stroke="#c9973e" stroke-width="2"/>
+<line x1="830" y1="498" x2="905" y2="504" stroke="url(#brass)" stroke-width="5" stroke-linecap="round"/>
+<!-- Folded lens cloth neatly set to the left -->
+<path d="M 595 516 Q 635 504 685 518 L 680 538 L 592 538 Z" fill="#6b7e99" stroke="#a6b8d0" stroke-width="2"/>
+<!-- Empty dust ring where the counterweight sat -->
+<ellipse cx="745" cy="534" rx="34" ry="6" fill="none" stroke="#8c7b62" stroke-width="2" stroke-dasharray="5,4" opacity="0.7"/>
+</svg>

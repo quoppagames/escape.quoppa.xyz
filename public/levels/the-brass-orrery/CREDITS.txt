@@ -1,0 +1,27 @@
+The Brass Orrery, by Jeba Kishore
+
+My own work (assisted by Gemini), released under CC0:
+  assets/images/cover.svg
+  assets/images/dome-center-bg.svg
+  assets/images/orrery-stopped.svg
+  assets/images/orrery-drive.svg
+  assets/images/orrery-lit.svg
+  assets/images/orrery-running.svg
+  assets/images/workbench-bg.svg
+  assets/images/workbench-cleared.svg
+  assets/images/chart-desk-bg.svg
+  assets/images/chart-desk-open.svg
+  assets/images/orrery-closeup-bg.svg
+  assets/images/orrery-closeup-plaque.svg
+  assets/images/alcove-closeup-bg.svg
+  assets/images/alcove-projection.svg
+  assets/images/alcove-vault-open.svg
+  assets/images/clutter-bench.svg
+  assets/images/chart-board.svg
+  assets/images/items/brass-weight.svg
+  assets/images/items/braided-cord.svg
+  assets/images/items/weighted-pendulum.svg
+  assets/images/items/dome-exit-key.svg
+  assets/images/items/plate-crescent.svg
+  assets/images/items/plate-ringed.svg
+  assets/images/items/plate-comet.svg

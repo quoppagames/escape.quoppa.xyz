@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 1,
+  "id": "the-brass-orrery",
+  "title": "The Brass Orrery",
+  "subtitle": "An abandoned rooftop observatory's solar machine froze mid-eclipse.",
+  "description": "Master astronomer Clara Vance sealed the dome on the winter solstice and never came down. Restore her three-part Brass Orrery — counterweight drive, optical lamp, and escapement clutch — to project the hidden eclipse cipher and unlock the stairwell.",
+  "author": "Jeba Kishore",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.svg",
+  "startView": "dome-center",
+  "intro": "The brass latch clicks shut behind you.\n\nAbove, winter stars turn slowly across the glass dome. Below, Clara Vance's great Brass Orrery stands motionless, its pendulum unhooked and its lamp cold. Get the machine running again, and see what the eclipse reveals.",
+  "flags": {
+    "log_read": false,
+    "weight_found": false,
+    "chart_aligned": false,
+    "cord_found": false,
+    "ephemeris_read": false,
+    "pendulum_ready": false,
+    "drive_repaired": false,
+    "lamp_aligned": false,
+    "orrery_running": false,
+    "vault_open": false,
+    "key_taken": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "brass-weight",
+      "name": "Brass counterweight",
+      "description": "A heavy cast-brass plumb weight with an iron eye at the top.",
+      "lore": "Stamped on the base: 12 LB · DRIVE STAGE I. Without a cord, it cannot hang in the pedestal.",
+      "icon": "assets/images/items/brass-weight.svg"
+    },
+    {
+      "id": "braided-cord",
+      "name": "Braided drive cord",
+      "description": "Waxed hemp cord braided to carry a heavy brass weight.",
+      "lore": "Clara kept a spare coil locked in the chart desk so no apprentice could restart the orrery unattended.",
+      "icon": "assets/images/items/braided-cord.svg"
+    },
+    {
+      "id": "weighted-pendulum",
+      "name": "Weighted pendulum",
+      "description": "The brass counterweight knotted onto its braided drive cord.",
+      "lore": "Balanced and ready to hang on the drive hook inside the orrery pedestal.",
+      "icon": "assets/images/items/weighted-pendulum.svg"
+    },
+    {
+      "id": "dome-exit-key",
+      "name": "Dome exit key",
+      "description": "A long brass warded key from the North Alcove vault.",
+      "lore": "Warm from the lamp's reflection. It fits the oak stairwell door on the east wall.",
+      "icon": "assets/images/items/dome-exit-key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "tie-pendulum",
+      "ingredients": ["brass-weight", "braided-cord"],
+      "result": "weighted-pendulum",
+      "text": "You thread the waxed cord through the brass eye and draw a tight hitch. The counterweight pendulum is ready.",
+      "actions": [
+        { "type": "setFlag", "flag": "pendulum_ready", "value": true }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "observing-log",
+      "type": "note",
+      "title": "Clara's Observing Log",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "onSolve": [
+        { "type": "setFlag", "flag": "log_read", "value": true },
+        { "type": "addClue", "clueId": "clue-three-stages", "quiet": true }
+      ],
+      "pages": [
+        {
+          "heading": "21 December — Sealing the Dome",
+          "body": "I have unhooked the counterweight and hidden the stairwell key in the North Alcove vault. Until the great Brass Orrery turns again under its own lamp, the vault's eclipse cipher stays dark.\n\nIf anyone must follow me up here, restore the machine in order:\n1. Hang the counterweight drive in the pedestal.\n2. Route the oil lamp around the cracked prism.\n3. Set the escapement clutch to the mark revealed by the drive."
+        },
+        {
+          "heading": "Parts & Notes",
+          "body": "The brass weight rolled beneath the clutter on the east workbench.\n\nThe braided drive cord is locked inside the west chart desk. To open the drawer, set the three heavenly plates in order from Dawn to Midnight:\n- At dawn, the tailed traveller fades first in the east.\n- At dusk, the banded giant rises over the parapet.\n- At midnight, the silver horn hangs alone at zenith."
+        }
+      ]
+    },
+    {
+      "id": "bench-clutter",
+      "type": "clutter",
+      "title": "Workbench Clutter",
+      "image": "assets/images/clutter-bench.svg",
+      "prompt": "Search the crowded workbench to uncover the brass counterweight among Clara's tools.",
+      "onSolve": [
+        { "type": "giveItem", "itemId": "brass-weight" },
+        { "type": "setFlag", "flag": "weight_found", "value": true },
+        { "type": "showDialogue", "text": "Tucked beneath the edge of the lens cloth, you recover the heavy brass counterweight." }
+      ],
+      "targets": [
+        {
+          "id": "calipers",
+          "label": "Brass calipers",
+          "polygon": [
+            { "x": 6, "y": 36 },
+            { "x": 22, "y": 36 },
+            { "x": 22, "y": 75 },
+            { "x": 6, "y": 75 }
+          ]
+        },
+        {
+          "id": "atlas",
+          "label": "Star atlas",
+          "polygon": [
+            { "x": 26, "y": 9 },
+            { "x": 52, "y": 9 },
+            { "x": 52, "y": 38 },
+            { "x": 26, "y": 38 }
+          ]
+        },
+        {
+          "id": "sextant",
+          "label": "Pocket sextant",
+          "polygon": [
+            { "x": 53, "y": 12 },
+            { "x": 71, "y": 12 },
+            { "x": 71, "y": 41 },
+            { "x": 53, "y": 41 }
+          ]
+        },
+        {
+          "id": "prism",
+          "label": "Spare glass prism",
+          "polygon": [
+            { "x": 23, "y": 43 },
+            { "x": 38, "y": 43 },
+            { "x": 38, "y": 67 },
+            { "x": 23, "y": 67 }
+          ]
+        },
+        {
+          "id": "loupe",
+          "label": "Jeweler's loupe",
+          "polygon": [
+            { "x": 40, "y": 48 },
+            { "x": 52, "y": 48 },
+            { "x": 52, "y": 68 },
+            { "x": 40, "y": 68 }
+          ]
+        },
+        {
+          "id": "inkwell",
+          "label": "Inkwell & quill",
+          "polygon": [
+            { "x": 73, "y": 57 },
+            { "x": 92, "y": 57 },
+            { "x": 92, "y": 85 },
+            { "x": 73, "y": 85 }
+          ]
+        },
+        {
+          "id": "cloth",
+          "label": "Folded lens cloth",
+          "polygon": [
+            { "x": 52, "y": 50 },
+            { "x": 74, "y": 50 },
+            { "x": 74, "y": 77 },
+            { "x": 52, "y": 77 }
+          ]
+        },
+        {
+          "id": "brass-weight",
+          "label": "Brass counterweight",
+          "polygon": [
+            { "x": 47, "y": 69 },
+            { "x": 60, "y": 69 },
+            { "x": 60, "y": 89 },
+            { "x": 47, "y": 89 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chart-plates",
+      "type": "place",
+      "title": "The Star-Chart Desk",
+      "image": "assets/images/chart-board.svg",
+      "paper": "aged",
+      "bigPictures": true,
+      "showScore": true,
+      "wrongText": "The drawer latch stays fast. Check Clara's Dawn-to-Midnight notes.",
+      "prompt": "Place the three engraved brass plates into their Dawn, Dusk, and Midnight recesses.",
+      "notes": [
+        "At dawn, the tailed traveller fades first in the east.",
+        "At dusk, the banded giant rises over the parapet.",
+        "At midnight, the silver horn hangs alone at zenith."
+      ],
+      "pieces": [
+        { "id": "p-crescent", "label": "Crescent", "image": "assets/images/items/plate-crescent.svg" },
+        { "id": "p-ringed", "label": "Ringed planet", "image": "assets/images/items/plate-ringed.svg" },
+        { "id": "p-comet", "label": "Comet", "image": "assets/images/items/plate-comet.svg" }
+      ],
+      "places": [
+        { "id": "dawn", "label": "Dawn", "x": 22, "y": 50, "answer": "p-comet", "accepts": [] },
+        { "id": "dusk", "label": "Dusk", "x": 50, "y": 50, "answer": "p-ringed", "accepts": [] },
+        { "id": "midnight", "label": "Midnight", "x": 78, "y": 50, "answer": "p-crescent", "accepts": [] }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "chart_aligned", "value": true },
+        { "type": "giveItem", "itemId": "braided-cord" },
+        { "type": "setFlag", "flag": "cord_found", "value": true },
+        { "type": "showDialogue", "text": "The desk drawer clicks open! Inside you find a coil of braided drive cord and Clara's Solstice Ephemeris ledger." }
+      ]
+    },
+    {
+      "id": "solstice-ephemeris",
+      "type": "note",
+      "title": "Clara's Solstice Ephemeris",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "onSolve": [
+        { "type": "setFlag", "flag": "ephemeris_read", "value": true },
+        { "type": "addClue", "clueId": "clue-ephemeris", "quiet": true }
+      ],
+      "pages": [
+        {
+          "heading": "Escapement Solstice Correction",
+          "body": "The winter solstice escapement runs one notch ahead of the pedestal's base mark.\n\nRead the three symbols on the pedestal plaque, then advance each ring one step forward in its engraved ring order before engaging the clutch."
+        },
+        {
+          "heading": "North Alcove Eclipse Drift",
+          "body": "The cracked prism shifts the raw transit projected onto the North Alcove slate. To obtain the true vault code, apply each planet's solstice offset to its projected digit (wrapping 9 -> 0):\n\n• Comet (1st): +1\n• Ringed planet (2nd): +1\n• Crescent (3rd): +1\n• Sun (4th): -2"
+        }
+      ]
+    },
+    {
+      "id": "orrery-mirrors",
+      "type": "mirrors",
+      "title": "Optical Lamp Housing",
+      "prompt": "Turn the four brass mirrors so the lamp beam bypasses the cracked prism and lights the Sun Sphere.",
+      "light": "lamp",
+      "litText": "The warm beam clears the cracked prism and kindles the Sun Sphere!",
+      "cols": 5,
+      "rows": 4,
+      "source": { "col": 0, "row": 1, "dir": "right" },
+      "target": { "col": 4, "row": 1, "label": "Sun Sphere" },
+      "walls": [{ "col": 2, "row": 1 }],
+      "mirrors": [
+        { "id": "m1", "col": 1, "row": 1, "turned": false },
+        { "id": "m2", "col": 1, "row": 3, "turned": false },
+        { "id": "m3", "col": 3, "row": 3, "turned": true },
+        { "id": "m4", "col": 3, "row": 1, "turned": true }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "lamp_aligned", "value": true },
+        { "type": "showDialogue", "text": "The Sun Sphere blazes to life, casting long shadows across the dome. Now engage the escapement clutch." }
+      ]
+    },
+    {
+      "id": "escapement-dial",
+      "type": "dial",
+      "title": "Escapement Clutch",
+      "prompt": "Set the three brass rings using the pedestal base mark combined with Clara's Solstice Ephemeris.",
+      "rings": [
+        ["sun", "moon", "star", "key"],
+        ["hourglass", "eye", "gear", "anchor"],
+        ["sun", "moon", "star", "key"]
+      ],
+      "solution": ["moon", "eye", "star"],
+      "onSolve": [
+        { "type": "setFlag", "flag": "orrery_running", "value": true },
+        { "type": "addClue", "clueId": "clue-eclipse-cipher", "quiet": true },
+        { "type": "showDialogue", "text": "The escapement catches with a steady tick! The brass planets sweep into alignment, projecting raw transit '4816' onto the North Dome Alcove." }
+      ]
+    },
+    {
+      "id": "alcove-keypad",
+      "type": "keypad",
+      "title": "North Alcove Vault",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "5924",
+      "prompt": "Apply the Solstice Ephemeris offsets to the raw transit projected on the alcove wall and enter the 4-digit vault code.",
+      "onSolve": [
+        { "type": "setFlag", "flag": "vault_open", "value": true },
+        { "type": "giveItem", "itemId": "dome-exit-key" },
+        { "type": "setFlag", "flag": "key_taken", "value": true },
+        { "type": "showDialogue", "text": "The brass vault swings open. You take the Dome exit key." }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "dome-center",
+      "name": "Observatory Dome",
+      "kind": "room",
+      "nav": { "left": "chart-desk", "right": "workbench-wall" },
+      "lighting": { "vignette": 0.45, "warmth": 0.3, "dust": 0.4 },
+      "layers": [
+        {
+          "id": "dome-bg",
+          "name": "Dome interior",
+          "depth": "background",
+          "src": "assets/images/dome-center-bg.svg",
+          "parallax": 4
+        },
+        {
+          "id": "orrery-base",
+          "name": "Stopped orrery",
+          "depth": "midground",
+          "src": "assets/images/orrery-stopped.svg",
+          "parallax": 8
+        },
+        {
+          "id": "orrery-drive-layer",
+          "name": "Engaged counterweight drive",
+          "depth": "midground",
+          "src": "assets/images/orrery-drive.svg",
+          "parallax": 8,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }], "visible": true }
+          ]
+        },
+        {
+          "id": "orrery-lit-layer",
+          "name": "Lit Sun Sphere",
+          "depth": "midground",
+          "src": "assets/images/orrery-lit.svg",
+          "parallax": 8,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }], "visible": true }
+          ]
+        },
+        {
+          "id": "orrery-running-layer",
+          "name": "Eclipse projection",
+          "depth": "foreground",
+          "src": "assets/images/orrery-running.svg",
+          "parallax": 10,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }], "visible": true }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-orrery",
+          "label": "Inspect the Brass Orrery",
+          "cursor": "gear",
+          "layerId": "orrery-base",
+          "polygon": [
+            { "x": 38, "y": 30 },
+            { "x": 62, "y": 30 },
+            { "x": 60, "y": 86 },
+            { "x": 40, "y": 86 }
+          ],
+          "rules": [
+            {
+              "id": "go-orrery-closeup",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "orrery-drive-closeup" }]
+            }
+          ]
+        },
+        {
+          "id": "hs-alcove",
+          "label": "North Dome Alcove",
+          "cursor": "inspect",
+          "layerId": "dome-bg",
+          "polygon": [
+            { "x": 74, "y": 38 },
+            { "x": 88, "y": 38 },
+            { "x": 88, "y": 69 },
+            { "x": 74, "y": 69 }
+          ],
+          "rules": [
+            {
+              "id": "go-alcove-closeup",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "dome-alcove-closeup" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workbench-wall",
+      "name": "East Workbench & Stairwell",
+      "kind": "room",
+      "nav": { "left": "dome-center", "right": "chart-desk" },
+      "lighting": { "vignette": 0.45, "warmth": 0.35, "dust": 0.35 },
+      "layers": [
+        {
+          "id": "wb-bg",
+          "name": "East wall",
+          "depth": "background",
+          "src": "assets/images/workbench-bg.svg",
+          "parallax": 5
+        },
+        {
+          "id": "wb-cleared",
+          "name": "Cleared workbench",
+          "depth": "midground",
+          "src": "assets/images/workbench-cleared.svg",
+          "parallax": 5,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "weight_found", "value": true }], "visible": true }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-log",
+          "label": "Clara's Observing Log",
+          "cursor": "inspect",
+          "layerId": "wb-bg",
+          "polygon": [
+            { "x": 12, "y": 44 },
+            { "x": 23, "y": 44 },
+            { "x": 23, "y": 52 },
+            { "x": 12, "y": 52 }
+          ],
+          "rules": [
+            {
+              "id": "open-log",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "observing-log" }]
+            }
+          ]
+        },
+        {
+          "id": "hs-clutter",
+          "label": "Workbench Clutter",
+          "cursor": "grab",
+          "layerId": "wb-bg",
+          "polygon": [
+            { "x": 30, "y": 41 },
+            { "x": 50, "y": 41 },
+            { "x": 50, "y": 51 },
+            { "x": 30, "y": 51 }
+          ],
+          "rules": [
+            {
+              "id": "clutter-done",
+              "when": [{ "type": "flagEquals", "flag": "weight_found", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The bench clutter is pushed aside and the spot where the counterweight lay is bare." }]
+            },
+            {
+              "id": "open-clutter",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "bench-clutter" }]
+            }
+          ]
+        },
+        {
+          "id": "hs-exit-door",
+          "label": "Oak Stairwell Door",
+          "cursor": "navigate",
+          "signpost": "Exit Door",
+          "layerId": "wb-bg",
+          "polygon": [
+            { "x": 68, "y": 19 },
+            { "x": 88, "y": 19 },
+            { "x": 88, "y": 80 },
+            { "x": 68, "y": 80 }
+          ],
+          "rules": [
+            {
+              "id": "unlock-exit",
+              "when": [{ "type": "itemEquipped", "itemId": "dome-exit-key" }],
+              "then": [
+                { "type": "consumeItem", "itemId": "dome-exit-key" },
+                { "type": "setFlag", "flag": "door_open", "value": true },
+                { "type": "winGame" }
+              ]
+            },
+            {
+              "id": "remind-equip-key",
+              "when": [{ "type": "hasItem", "itemId": "dome-exit-key" }],
+              "then": [{ "type": "showDialogue", "text": "Select the Dome exit key in your inventory to unlock the stairwell door." }]
+            },
+            {
+              "id": "door-locked",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "The oak stairwell door is locked. Clara sealed the key inside the North Alcove vault." }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chart-desk",
+      "name": "West Star-Chart Desk",
+      "kind": "room",
+      "nav": { "left": "workbench-wall", "right": "dome-center" },
+      "lighting": { "vignette": 0.45, "warmth": 0.25, "dust": 0.4 },
+      "layers": [
+        {
+          "id": "desk-bg",
+          "name": "West wall",
+          "depth": "background",
+          "src": "assets/images/chart-desk-bg.svg",
+          "parallax": 5
+        },
+        {
+          "id": "desk-drawer-open",
+          "name": "Open chart desk drawer",
+          "depth": "midground",
+          "src": "assets/images/chart-desk-open.svg",
+          "parallax": 5,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }], "visible": true }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-chart-board",
+          "label": "Star-Plate Board & Drawer",
+          "cursor": "gear",
+          "layerId": "desk-bg",
+          "polygon": [
+            { "x": 33, "y": 46 },
+            { "x": 67, "y": 46 },
+            { "x": 67, "y": 80 },
+            { "x": 33, "y": 80 }
+          ],
+          "rules": [
+            {
+              "id": "desk-done",
+              "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "solstice-ephemeris" }]
+            },
+            {
+              "id": "open-chart-plates",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "chart-plates" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orrery-drive-closeup",
+      "name": "Orrery Pedestal & Mechanisms",
+      "kind": "closeup",
+      "parentId": "dome-center",
+      "nav": { "back": "dome-center" },
+      "lighting": { "vignette": 0.35, "warmth": 0.35, "dust": 0.3 },
+      "layers": [
+        {
+          "id": "closeup-bg",
+          "name": "Pedestal mechanisms",
+          "depth": "background",
+          "src": "assets/images/orrery-closeup-bg.svg",
+          "parallax": 2
+        },
+        {
+          "id": "closeup-plaque",
+          "name": "Hung pendulum & calibration plaque",
+          "depth": "midground",
+          "src": "assets/images/orrery-closeup-plaque.svg",
+          "parallax": 2,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }], "visible": true }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-drive-bay",
+          "label": "Counterweight Drive Hook",
+          "cursor": "gear",
+          "layerId": "closeup-bg",
+          "polygon": [
+            { "x": 18, "y": 19 },
+            { "x": 43, "y": 19 },
+            { "x": 43, "y": 80 },
+            { "x": 18, "y": 80 }
+          ],
+          "rules": [
+            {
+              "id": "drive-already-repaired",
+              "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The counterweight hangs steady. Beneath it, the revealed brass plaque reads: BASE MARK: SUN · HOURGLASS · MOON." }]
+            },
+            {
+              "id": "hang-pendulum",
+              "when": [{ "type": "itemEquipped", "itemId": "weighted-pendulum" }],
+              "then": [
+                { "type": "consumeItem", "itemId": "weighted-pendulum" },
+                { "type": "setFlag", "flag": "drive_repaired", "value": true },
+                { "type": "addClue", "clueId": "clue-drive-plaque", "quiet": true },
+                { "type": "showDialogue", "text": "The weighted pendulum settles onto the hook and the lower gears engage! As the cover drops away, a brass plaque appears: BASE MARK: SUN · HOURGLASS · MOON." }
+              ]
+            },
+            {
+              "id": "remind-equip-pendulum",
+              "when": [{ "type": "hasItem", "itemId": "weighted-pendulum" }],
+              "then": [{ "type": "showDialogue", "text": "Select the Weighted pendulum in your inventory to hang it on the drive hook." }]
+            },
+            {
+              "id": "drive-needs-pendulum",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "An empty drive hook. It needs a brass counterweight hung on a braided drive cord." }]
+            }
+          ]
+        },
+        {
+          "id": "hs-lamp-stage",
+          "label": "Optical Lamp Housing",
+          "cursor": "gear",
+          "layerId": "closeup-bg",
+          "polygon": [
+            { "x": 48, "y": 19 },
+            { "x": 81, "y": 19 },
+            { "x": 81, "y": 47 },
+            { "x": 48, "y": 47 }
+          ],
+          "rules": [
+            {
+              "id": "lamp-already-lit",
+              "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The lamp beam steers cleanly past the cracked prism onto the Sun Sphere." }]
+            },
+            {
+              "id": "lamp-needs-drive",
+              "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": false }],
+              "then": [{ "type": "showDialogue", "text": "The lamp shutter is locked to the drive shaft. Restore the counterweight drive first." }]
+            },
+            {
+              "id": "open-mirrors",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "orrery-mirrors" }]
+            }
+          ]
+        },
+        {
+          "id": "hs-escapement-dial",
+          "label": "Escapement Clutch Dial",
+          "cursor": "gear",
+          "layerId": "closeup-bg",
+          "polygon": [
+            { "x": 48, "y": 51 },
+            { "x": 81, "y": 51 },
+            { "x": 81, "y": 80 },
+            { "x": 48, "y": 80 }
+          ],
+          "rules": [
+            {
+              "id": "escapement-already-running",
+              "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The escapement clutch is engaged. Check the North Dome Alcove to see what the light reveals." }]
+            },
+            {
+              "id": "escapement-needs-lamp",
+              "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": false }],
+              "then": [{ "type": "showDialogue", "text": "Even if you set the clutch now, the lamp is dark. Align the optical lamp first." }]
+            },
+            {
+              "id": "open-dial",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "escapement-dial" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dome-alcove-closeup",
+      "name": "North Dome Alcove",
+      "kind": "closeup",
+      "parentId": "dome-center",
+      "nav": { "back": "dome-center" },
+      "lighting": { "vignette": 0.4, "warmth": 0.25, "dust": 0.3 },
+      "layers": [
+        {
+          "id": "alcove-bg",
+          "name": "Alcove wall and vault",
+          "depth": "background",
+          "src": "assets/images/alcove-closeup-bg.svg",
+          "parallax": 2
+        },
+        {
+          "id": "alcove-proj",
+          "name": "Projected eclipse cipher",
+          "depth": "midground",
+          "src": "assets/images/alcove-projection.svg",
+          "parallax": 2,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }], "visible": true }
+          ]
+        },
+        {
+          "id": "alcove-open",
+          "name": "Open alcove vault",
+          "depth": "foreground",
+          "src": "assets/images/alcove-vault-open.svg",
+          "parallax": 2,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "vault_open", "value": true }], "visible": true }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-alcove-vault",
+          "label": "Alcove Vault Keypad",
+          "cursor": "gear",
+          "layerId": "alcove-bg",
+          "polygon": [
+            { "x": 34, "y": 50 },
+            { "x": 66, "y": 50 },
+            { "x": 66, "y": 84 },
+            { "x": 34, "y": 84 }
+          ],
+          "rules": [
+            {
+              "id": "vault-already-open",
+              "when": [{ "type": "flagEquals", "flag": "vault_open", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "The vault is open and you already have the Dome exit key." }]
+            },
+            {
+              "id": "vault-needs-orrery",
+              "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": false }],
+              "then": [{ "type": "showDialogue", "text": "A four-digit brass vault lock sits beneath a blank projection slate. You need the running orrery to cast its cipher." }]
+            },
+            {
+              "id": "open-vault-keypad",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "alcove-keypad" }]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "look": "notebook",
+    "people": [
+      {
+        "id": "clara-vance",
+        "name": "Clara Vance",
+        "role": "Master Astronomer",
+        "about": "Locked the observatory on the winter solstice and dismantled her Brass Orrery's drive so nobody could read the eclipse cipher by accident.",
+        "known": true
+      }
+    ],
+    "story": [
+      {
+        "id": "st-start",
+        "when": [],
+        "text": "The dome latch is locked. To escape, I need to get Clara's three-stage Brass Orrery running again."
+      },
+      {
+        "id": "st-drive",
+        "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }],
+        "text": "Stage 1 complete: the counterweight drive is turning and revealed the base mark SUN · HOURGLASS · MOON."
+      },
+      {
+        "id": "st-lamp",
+        "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }],
+        "text": "Stage 2 complete: the oil lamp beam clears the cracked prism and lights the Sun Sphere."
+      },
+      {
+        "id": "st-running",
+        "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }],
+        "text": "Stage 3 complete: the running orrery projects raw transit 4816 onto the North Dome Alcove."
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue-three-stages",
+        "title": "Clara's repair order",
+        "text": "1. Hang the counterweight drive. 2. Route the lamp past the cracked prism. 3. Set the escapement clutch using the mark revealed by Stage 1.",
+        "personId": "clara-vance",
+        "said": true
+      },
+      {
+        "id": "clue-ephemeris",
+        "title": "Clara's Solstice Ephemeris",
+        "text": "Escapement: advance each ring +1 step from the pedestal base mark. Vault code: apply Comet +1, Ringed +1, Crescent +1, Sun -2 to the projected raw transit.",
+        "personId": "clara-vance",
+        "said": true
+      },
+      {
+        "id": "clue-drive-plaque",
+        "title": "Drive calibration plaque",
+        "text": "Revealed beneath the counterweight cover: BASE MARK SUN · HOURGLASS · MOON.",
+        "personId": "clara-vance"
+      },
+      {
+        "id": "clue-eclipse-cipher",
+        "title": "Projected raw transit",
+        "text": "The running orrery projects raw transit 4816 (Comet · Ringed · Crescent · Sun) onto the North Dome Alcove.",
+        "personId": "clara-vance"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t-read-log",
+      "text": "Read Clara's Observing Log on the east workbench",
+      "viewIds": ["workbench-wall", "dome-center"],
+      "when": [],
+      "done": [{ "type": "flagEquals", "flag": "log_read", "value": true }]
+    },
+    {
+      "id": "t-find-weight",
+      "text": "Search the workbench clutter for the brass counterweight",
+      "viewIds": ["workbench-wall"],
+      "when": [],
+      "done": [{ "type": "flagEquals", "flag": "weight_found", "value": true }]
+    },
+    {
+      "id": "t-align-chart",
+      "text": "Align the three heavenly plates on the west chart desk",
+      "viewIds": ["chart-desk"],
+      "when": [],
+      "done": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }]
+    },
+    {
+      "id": "t-read-ephemeris",
+      "text": "Read Clara's Solstice Ephemeris in the open chart desk drawer",
+      "viewIds": ["chart-desk", "orrery-drive-closeup", "dome-alcove-closeup"],
+      "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "ephemeris_read", "value": true }]
+    },
+    {
+      "id": "t-hang-drive",
+      "text": "Combine the weight and cord, then hang the pendulum in the orrery pedestal",
+      "viewIds": ["dome-center", "orrery-drive-closeup"],
+      "when": [{ "type": "flagEquals", "flag": "weight_found", "value": true }, { "type": "flagEquals", "flag": "cord_found", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }]
+    },
+    {
+      "id": "t-align-lamp",
+      "text": "Align the optical lamp mirrors past the cracked prism",
+      "viewIds": ["orrery-drive-closeup"],
+      "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }]
+    },
+    {
+      "id": "t-set-escapement",
+      "text": "Set the escapement clutch dial to start the orrery",
+      "viewIds": ["orrery-drive-closeup"],
+      "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }]
+    },
+    {
+      "id": "t-open-vault",
+      "text": "Use the projected cipher on the North Alcove vault",
+      "viewIds": ["dome-center", "dome-alcove-closeup"],
+      "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "vault_open", "value": true }]
+    },
+    {
+      "id": "t-unlock-door",
+      "text": "Unlock the oak stairwell door on the east wall",
+      "viewIds": ["workbench-wall", "dome-center"],
+      "when": [{ "type": "flagEquals", "flag": "key_taken", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "door_open", "value": true }]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h-find-weight",
+      "requiredFlagNotSet": "weight_found",
+      "when": [],
+      "viewIds": ["workbench-wall", "dome-center"],
+      "nudgeText": "Search the cluttered bench on the east wall carefully; Clara wrote that the counterweight rolled beneath her tools.",
+      "explicitSolutionText": "Go right to the East Workbench, click the Workbench Clutter, and find all 8 tools—including the Brass counterweight tucked under the lower edge of the folded lens cloth."
+    },
+    {
+      "id": "h-align-chart",
+      "requiredFlagNotSet": "chart_aligned",
+      "when": [],
+      "viewIds": ["chart-desk", "workbench-wall", "dome-center"],
+      "nudgeText": "Read Clara's Observing Log on the east workbench, then arrange the three plates on the west chart desk from Dawn to Midnight.",
+      "explicitSolutionText": "On the West Star-Chart Desk, place Comet on Dawn, Ringed planet on Dusk, and Crescent on Midnight to open the drawer and take the Braided drive cord."
+    },
+    {
+      "id": "h-combine-pendulum",
+      "requiredFlagNotSet": "pendulum_ready",
+      "when": [{ "type": "hasItem", "itemId": "brass-weight" }, { "type": "hasItem", "itemId": "braided-cord" }],
+      "viewIds": ["dome-center", "orrery-drive-closeup", "workbench-wall", "chart-desk"],
+      "nudgeText": "You have both halves of the counterweight drive. Combine them in your inventory.",
+      "explicitSolutionText": "Combine the Brass counterweight and Braided drive cord in your inventory to make the Weighted pendulum."
+    },
+    {
+      "id": "h-hang-drive",
+      "requiredFlagNotSet": "drive_repaired",
+      "when": [{ "type": "flagEquals", "flag": "pendulum_ready", "value": true }],
+      "viewIds": ["orrery-drive-closeup", "dome-center"],
+      "nudgeText": "Inspect the Brass Orrery in the center of the dome and hang the pendulum on the empty drive hook.",
+      "explicitSolutionText": "Open the Orrery Pedestal close-up, select the Weighted pendulum in your inventory, and click the Counterweight Drive Hook."
+    },
+    {
+      "id": "h-align-lamp",
+      "requiredFlagNotSet": "lamp_aligned",
+      "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }],
+      "viewIds": ["orrery-drive-closeup", "dome-center"],
+      "nudgeText": "Now that the drive is running, open the Optical Lamp Housing and bounce the beam around the cracked prism.",
+      "explicitSolutionText": "In the Optical Lamp Housing, turn the top-left and bottom-left mirrors so they lean like backslashes (\\), and leave the bottom-right and top-right mirrors leaning like slashes (/) to reach the Sun Sphere."
+    },
+    {
+      "id": "h-set-escapement",
+      "requiredFlagNotSet": "orrery_running",
+      "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }],
+      "viewIds": ["orrery-drive-closeup", "dome-center"],
+      "nudgeText": "Combine the base mark on the pedestal plaque (SUN · HOURGLASS · MOON) with Clara's Solstice Ephemeris inside the open chart desk drawer.",
+      "explicitSolutionText": "Per Clara's Solstice Ephemeris, advance each ring one step forward from SUN, HOURGLASS, MOON to set the Escapement Clutch Dial to MOON, EYE, STAR."
+    },
+    {
+      "id": "h-open-vault",
+      "requiredFlagNotSet": "vault_open",
+      "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }],
+      "viewIds": ["dome-alcove-closeup", "dome-center"],
+      "nudgeText": "Combine the raw transit (4816) projected onto the North Dome Alcove with the planetary offsets in Clara's Solstice Ephemeris.",
+      "explicitSolutionText": "Apply the Solstice Ephemeris offsets (Comet +1, Ringed +1, Crescent +1, Sun -2) to 4816 to get 5924, then enter 5924 into the North Alcove Vault Keypad."
+    },
+    {
+      "id": "h-unlock-door",
+      "requiredFlagNotSet": "door_open",
+      "when": [{ "type": "flagEquals", "flag": "key_taken", "value": true }],
+      "viewIds": ["workbench-wall", "dome-center"],
+      "nudgeText": "Take the Dome exit key to the oak stairwell door on the east wall.",
+      "explicitSolutionText": "Go to the East Workbench & Stairwell view, select the Dome exit key in your inventory, and click the Oak Stairwell Door."
+    }
+  ],
+  "victory": {
+    "title": "The Dome Opens",
+    "text": "The warded key turns smoothly in the oak door.\n\nBehind you, the Brass Orrery ticks on in steady golden light, its planets tracing the winter solstice across the dome ceiling just as Clara Vance intended.",
+    "toBeContinued": false,
+    "endings": [],
+    "report": {
+      "title": "Clara's Solstice Note",
+      "pages": [
+        {
+          "id": "rep-1",
+          "heading": "Why the Orrery Stopped",
+          "when": [],
+          "text": "Clara Vance did not flee the observatory. She sealed the dome to protect her solstice eclipse calibration from impatient hands, leaving a fair three-stage test so only someone who understood the machine could follow."
+        }
+      ]
+    }
+  }
+}
