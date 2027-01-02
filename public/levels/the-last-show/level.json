@@ -1,0 +1,575 @@
+{
+  "generator": "Quoppa Escape Studio",
+  "schemaVersion": 1,
+  "id": "the-last-show",
+  "title": "The Last Show",
+  "author": "Arnav0107",
+  "description": "Closing night at a single-screen cinema.",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.webp",
+  "startView": "booth",
+  "intro": "The cinema closes tonight. The old projectionist has locked away his final reel, and the doors will not open until the last show has played.",
+  "flags": {
+    "lensFound": false,
+    "beamOn": false,
+    "slideBuilt": false,
+    "slideOn": false,
+    "rowSeen": false
+  },
+  "items": [
+    {
+      "id": "lens",
+      "name": "Projector lens",
+      "description": "A brass-rimmed lens.",
+      "icon": "assets/images/lens.webp"
+    },
+    {
+      "id": "slide",
+      "name": "Mended slide",
+      "description": "A painted glass slide, whole again. The marks on it are only half of something.",
+      "icon": "assets/images/slide-icon.webp"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "under_seats",
+      "type": "clutter",
+      "title": "Under the front seats",
+      "image": "assets/images/under-seats.webp",
+      "prompt": "Find the projector lens.",
+      "targets": [
+        {
+          "id": "lens",
+          "label": "Projector lens",
+          "polygon": [
+            {
+              "x": 69.81,
+              "y": 41.74
+            },
+            {
+              "x": 77.22,
+              "y": 41.74
+            },
+            {
+              "x": 77.22,
+              "y": 54.42
+            },
+            {
+              "x": 69.81,
+              "y": 54.42
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "lens"
+        },
+        {
+          "type": "setFlag",
+          "flag": "lensFound",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slide_turn",
+      "type": "turn",
+      "title": "The broken slide",
+      "prompt": "Turn the pieces until the gold border and the cracks join up.",
+      "image": "assets/images/slide.svg",
+      "crop": {
+        "x": 12.5,
+        "y": 5.55,
+        "w": 75
+      },
+      "cols": 3,
+      "rows": 2,
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "slide"
+        },
+        {
+          "type": "setFlag",
+          "flag": "slideBuilt",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Whole again, but the marks make no sense. It was painted to be shown, not held."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "booth",
+      "name": "Projection booth",
+      "nav": {
+        "left": "bench",
+        "right": "hall"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Projection booth",
+          "depth": "background",
+          "src": "assets/images/booth.webp",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "slideOn",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/booth-slide.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "beamOn",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/booth-on.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "note",
+          "label": "Note on the wall",
+          "polygon": [
+            {
+              "x": 14.43,
+              "y": 27.15
+            },
+            {
+              "x": 23.3,
+              "y": 27.15
+            },
+            {
+              "x": 23.3,
+              "y": 47.13
+            },
+            {
+              "x": 14.43,
+              "y": 47.13
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "read",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"Dropped the lens through the window while cleaning it. It will be under the front seats.\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "projector",
+          "label": "Projector",
+          "polygon": [
+            {
+              "x": 27.74,
+              "y": 8.34
+            },
+            {
+              "x": 60.35,
+              "y": 8.34
+            },
+            {
+              "x": 60.35,
+              "y": 83.0
+            },
+            {
+              "x": 27.74,
+              "y": 83.0
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "fit",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "lens"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "lens"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "beamOn",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The lens clicks into place. A beam crosses the hall and the screen lights up."
+                }
+              ]
+            },
+            {
+              "id": "slide_in",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "slide"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "beamOn",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "slide"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "slideOn",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The slide drops into the gate. Something on the screen downstairs has changed."
+                }
+              ]
+            },
+            {
+              "id": "loaded",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "slideOn",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The slide is in. Go and look at the screen."
+                }
+              ]
+            },
+            {
+              "id": "beam",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "beamOn",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The beam is steady, but there is nothing to show yet."
+                }
+              ]
+            },
+            {
+              "id": "empty",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lens is missing."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "The hall",
+      "nav": {
+        "left": "booth"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "The hall",
+          "depth": "background",
+          "src": "assets/images/hall.webp",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "slideOn",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/hall-slide.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "beamOn",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/hall-on.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "seats",
+          "label": "Under the front seats",
+          "polygon": [
+            {
+              "x": 11.88,
+              "y": 60.0
+            },
+            {
+              "x": 87.5,
+              "y": 60.0
+            },
+            {
+              "x": 87.5,
+              "y": 76.0
+            },
+            {
+              "x": 11.88,
+              "y": 76.0
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "search",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lensFound",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "under_seats"
+                }
+              ]
+            },
+            {
+              "id": "empty",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nothing else down there."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "screen",
+          "label": "The torn screen",
+          "polygon": [
+            {
+              "x": 21.88,
+              "y": 10
+            },
+            {
+              "x": 78.12,
+              "y": 10
+            },
+            {
+              "x": 78.12,
+              "y": 51.11
+            },
+            {
+              "x": 21.88,
+              "y": 51.11
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "slideOn",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The light fills in the old stains: ROW C, EVERY FRIDAY."
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "rowSeen",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "stains",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Old stains on a torn screen. Or brush strokes, with pieces missing."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "Rewind bench",
+      "nav": {
+        "right": "booth"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Rewind bench",
+          "depth": "background",
+          "src": "assets/images/bench.webp",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "slideBuilt",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/bench-empty.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "pieces",
+          "label": "Bench top",
+          "polygon": [
+            {
+              "x": 32.0,
+              "y": 57.5
+            },
+            {
+              "x": 68.0,
+              "y": 57.5
+            },
+            {
+              "x": 68.0,
+              "y": 72.0
+            },
+            {
+              "x": 32.0,
+              "y": 72.0
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "mend",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "slideBuilt",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "slide_turn"
+                }
+              ]
+            },
+            {
+              "id": "bare",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Only dust and glass splinters now."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h_lens",
+      "requiredFlagNotSet": "lensFound",
+      "nudgeText": "The projector is missing something. Did he leave a note?",
+      "explicitSolutionText": "Go to the hall, search under the front seats and click the lens."
+    },
+    {
+      "id": "h_beam",
+      "requiredFlagNotSet": "beamOn",
+      "nudgeText": "The lens belongs upstairs.",
+      "explicitSolutionText": "In the booth, select the lens in your inventory and click the projector."
+    },
+    {
+      "id": "h_slide",
+      "requiredFlagNotSet": "slideBuilt",
+      "when": [],
+      "nudgeText": "There is broken glass on the rewind bench, left of the projector.",
+      "explicitSolutionText": "Go left from the booth, click the bench top and turn all six pieces until the border joins."
+    },
+    {
+      "id": "h_load",
+      "requiredFlagNotSet": "slideOn",
+      "when": [],
+      "nudgeText": "A slide is made to be projected.",
+      "explicitSolutionText": "In the booth, select the mended slide and click the projector."
+    },
+    {
+      "id": "h_screen",
+      "requiredFlagNotSet": "rowSeen",
+      "when": [],
+      "nudgeText": "Look downstairs at what the light has done.",
+      "explicitSolutionText": "Go to the hall and click the torn screen."
+    }
+  ],
+  "victory": {
+    "title": "To be continued",
+    "text": "Test ending for step 2."
+  }
+}

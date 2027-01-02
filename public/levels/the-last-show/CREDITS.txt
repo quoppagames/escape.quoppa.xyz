@@ -1,0 +1,38 @@
+The Last Show, by Arnav0107
+
+All artwork is released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+AI tools used:
+- Claude (Anthropic): level design, original SVG puzzle art (assets/images/slide.svg), and screen stain/word overlays.
+- Antigravity (Google): Blender (Cycles) 3D scene scripting, procedural props, and WebP rendering.
+
+Rendered 3D WebP images (created in Blender 4.5.9 Cycles with Antigravity):
+- assets/images/booth.webp
+- assets/images/booth-on.webp
+- assets/images/booth-slide.webp
+- assets/images/hall.webp
+- assets/images/hall-on.webp
+- assets/images/hall-slide.webp
+- assets/images/bench.webp
+- assets/images/bench-empty.webp
+- assets/images/under-seats.webp
+- assets/images/lens.webp
+- assets/images/slide-icon.webp
+- assets/images/cover.webp
+
+SVG images (created with Claude):
+- assets/images/slide.svg
+
+Third-party CC0 textures and 3D models from Poly Haven (https://polyhaven.com):
+- painted_plaster_wall (https://polyhaven.com/a/painted_plaster_wall)
+- plastered_wall_02 (https://polyhaven.com/a/plastered_wall_02)
+- concrete_floor_02 (https://polyhaven.com/a/concrete_floor_02)
+- dark_wooden_planks (https://polyhaven.com/a/dark_wooden_planks)
+- wood_table_001 (https://polyhaven.com/a/wood_table_001)
+- metal_plate (https://polyhaven.com/a/metal_plate)
+- rusty_metal_02 (https://polyhaven.com/a/rusty_metal_02)
+- velour_velvet (https://polyhaven.com/a/velour_velvet)
+- industrial_wall_lamp (https://polyhaven.com/a/industrial_wall_lamp)
+- wooden_stool_01 (https://polyhaven.com/a/wooden_stool_01)
+- small_oil_can_01 (https://polyhaven.com/a/small_oil_can_01)
+- Shelf_01 (https://polyhaven.com/a/Shelf_01)
