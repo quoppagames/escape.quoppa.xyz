@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { LevelDefinition, View } from '../types/level.schema';
-import { pruneReferences } from '../engine/edit';
+import { pruneReferences, type Pruned } from '../engine/edit';
+import { tell } from '../ui/Ask';
 import { useGameStore } from './useGameStore';
 
 export type Tab = 'scene' | 'items' | 'puzzles' | 'journal' | 'map' | 'room';
@@ -41,11 +42,18 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     if (!level) return;
     const draft = structuredClone(level);
     fn(draft);
-    pruneReferences(draft);
+    const dropped: Pruned = { hotspots: [], rooms: [] };
+    pruneReferences(draft, dropped);
     const { past, lastKey, lastAt } = get(), now = Date.now();
     const merge = key !== '' && key === lastKey && now - lastAt < 900;
     set({ past: merge ? past : [...past.slice(-99), level], future: [], lastKey: key, lastAt: now });
     replaceLevel(draft);
+    if (dropped.hotspots.length || dropped.rooms.length) {
+      const parts: string[] = [];
+      if (dropped.hotspots.length) parts.push(`${dropped.hotspots.length === 1 ? 'hotspot' : 'hotspots'}: ${dropped.hotspots.join(', ')}`);
+      if (dropped.rooms.length) parts.push(`${dropped.rooms.length === 1 ? 'map room' : 'map rooms'}: ${dropped.rooms.join(', ')}`);
+      tell('Also removed', `Removed ${parts.join('; ')} because they depended on what you deleted. Use Undo to bring them back.`);
+    }
   },
   editView: (fn, key) => {
     const id = useGameStore.getState().play.viewId;
