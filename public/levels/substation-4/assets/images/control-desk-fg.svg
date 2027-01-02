@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <g fill="none" stroke="#7fa1bc" stroke-width="1" opacity="0.45">
+    <path d="M 48 64 L 48 48 L 64 48"/>
+    <path d="M 1216 48 L 1232 48 L 1232 64"/>
+    <path d="M 48 656 L 48 672 L 64 672"/>
+    <line x1="48" y1="672" x2="180" y2="672"/>
+  </g>
+  <text x="58" y="662" font-family="monospace" font-size="11" fill="#7fa1bc" opacity="0.7" letter-spacing="1">UNIT A · ELEVATION 1:20</text>
+</svg>

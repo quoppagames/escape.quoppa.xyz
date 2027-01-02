@@ -1,0 +1,39 @@
+The Night Shift at Substation 4, by SynthReaper
+
+All room scenes were modelled in Python and path-traced in Blender 5.3 (Cycles).
+No 2D image generator was used. No third-party models, textures, or photographs were used.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+3D Blender Cycles renders (1280x720 WebP):
+  assets/images/cover.webp
+  assets/images/control-desk.webp
+  assets/images/battery-vault.webp
+  assets/images/cable-tunnel.webp
+  assets/images/roof-deck.webp
+  assets/images/archive-cage.webp
+  assets/images/breaker-room.webp
+
+Original vector SVG assets (released under CC0):
+  assets/images/closeup-meter.svg
+  assets/images/map.svg
+  assets/images/ending-harbour.svg
+  assets/images/ending-clinic.svg
+  assets/images/ending-grid.svg
+  assets/images/control-desk-fg.svg
+  assets/images/battery-vault-fg.svg
+  assets/images/cable-tunnel-fg.svg
+  assets/images/roof-deck-fg.svg
+  assets/images/archive-cage-fg.svg
+  assets/images/breaker-room-fg.svg
+  assets/images/items/punch-card.svg
+  assets/images/items/patched-log.svg
+  assets/images/items/annotated-schedule.svg
+  assets/images/items/archive-key.svg
+  assets/images/items/relay-permit.svg
+
+Tools used:
+  Blender 5.3.1 (Cycles CPU path tracer, AgX)
+  sharp (PNG to WebP conversion)
+  Antigravity (Python scene scripts and level.json assembly)
