@@ -115,6 +115,36 @@ export function placePiece(board: Record<string, string>, piece: string, place: 
 export const rightlyPlaced = (puzzle: PlacePuzzle, board: Record<string, string>) =>
   puzzle.places.filter((s) => board[s.id] === s.answer || s.accepts.includes(board[s.id])).length;
 
+/** Shuffles a placing puzzle's tray deterministically from its id, never leaving the answer in order. */
+export function trayOrder(puzzle: PlacePuzzle): PlacePuzzle['pieces'] {
+  const out = [...puzzle.pieces];
+  if (out.length < 2) return out;
+  let seed = 0x811c9dc5;
+  for (const c of puzzle.id) seed = Math.imul(seed ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  const next = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 0x100000000);
+  const shuffle = () => {
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(next() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+  };
+  const answers = puzzle.places.map((s) => s.answer), answerSet = new Set(answers);
+  const isSolvedOrder = () => {
+    if (puzzle.places.length < 2) return false;
+    const board = Object.fromEntries(puzzle.places.map((s, i) => [s.id, out[i]?.id ?? '']));
+    if (rightlyPlaced(puzzle, board) === puzzle.places.length) return true;
+    const inOrder = out.filter((p) => answerSet.has(p.id));
+    return inOrder.length === answers.length && inOrder.every((p, i) => p.id === answers[i]);
+  };
+  shuffle();
+  if (isSolvedOrder()) {
+    const a = out.findIndex((p) => p.id === answers[0]), b = out.findIndex((p) => p.id === answers[1]);
+    if (a >= 0 && b >= 0 && a !== b) [out[a], out[b]] = [out[b], out[a]];
+    for (let tries = 0; tries < 32 && isSolvedOrder(); tries++) shuffle();
+  }
+  return out;
+}
+
 export const findCombination = (level: LevelDefinition, a: string, b: string) =>
   level.combinations.find(({ ingredients: [x, y] }) => (x === a && y === b) || (x === b && y === a));
 

@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { uniqueId } from '../engine/edit';
 import type { Puzzle, RubPuzzle, TellPuzzle, TunePuzzle, TurnPuzzle } from '../types/level.schema';
-import { Field, ImageField, Num, Select, Slider, Text, UploadButton } from './controls';
+import { Field, ImageField, Num, Select, Slider, Text, UploadButton, toLines, useDraft } from './controls';
 
 type Set<T> = (fn: (d: T) => void, k?: string) => void;
 type Props = { p: Puzzle; set: Set<Puzzle> };
@@ -43,6 +43,11 @@ function RubFields({ p, set }: { p: RubPuzzle; set: Set<RubPuzzle> }) {
   );
 }
 function TuneFields({ p, set }: { p: TunePuzzle; set: Set<TunePuzzle> }) {
+  const lines = useDraft(p.lines.join('\n'), {
+    // Empty lines are dropped on leaving, so they do not count towards the eight.
+    limit: (t) => { let n = 0; return t.split('\n').filter((l) => !l.trim() || ++n <= 8).map((l) => l.slice(0, 160)).join('\n'); },
+    type: (t) => { const next = toLines(t, 160, 8); if (next.length) set((d) => { d.lines = next; }, 'lines'); },
+  });
   return (
     <>
       <div><span className="mb-1.5 block text-xs font-medium text-mist">Controls</span>
@@ -50,7 +55,7 @@ function TuneFields({ p, set }: { p: TunePuzzle; set: Set<TunePuzzle> }) {
           <div className="flex items-center gap-1"><Text aria-label="Name of the control" maxLength={40} value={k.label} onChange={(v) => set((d) => { d.knobs[i].label = v; }, `label-${k.id}`)} /><Remove label={`Remove ${k.label}`} disabled={p.knobs.length < 2} onClick={() => set((d) => { d.knobs.splice(i, 1); })} /></div>
           <Slider label="At the start" min={0} max={100} value={k.start} onChange={(n) => set((d) => { d.knobs[i].start = n; }, `start-${k.id}`)} /><Slider label="Clear at" min={0} max={100} value={k.answer} onChange={(n) => set((d) => { d.knobs[i].answer = n; }, `answer-${k.id}`)} /></li>)}</ul>
         <button className="btn-line mt-2 w-full" disabled={p.knobs.length >= 3} onClick={() => set((d) => { d.knobs.push({ id: uniqueId('knob', d.knobs.map((x) => x.id)), label: 'Volume', start: 10, answer: 60 }); })}>Add a control</button></div>
-      <Field label="What can be heard, one line each"><Text area rows={6} value={p.lines.join('\n')} onChange={(v) => set((d) => { d.lines = v.split('\n').slice(0, 8).map((l) => l.slice(0, 160) || ' '); }, 'lines')} /></Field>
+      <Field label="What can be heard, one line each"><textarea className="field resize-y" rows={6} {...lines} /></Field>
       <UploadButton kind="audio" label={p.sound ? 'Replace the recording' : 'Add a recording'} onUploaded={(s) => set((d) => { d.sound = s; })} />
     </>
   );
