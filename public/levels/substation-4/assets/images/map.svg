@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1f2931" stroke-width="0.75"/>
+    </pattern>
+    <pattern id="major" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" fill="url(#minor)"/>
+      <path d="M 96 0 L 0 0 0 96" fill="none" stroke="#283540" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Drafting Sheet -->
+  <rect width="1280" height="720" fill="#12181d"/>
+  <rect width="1280" height="720" fill="url(#major)"/>
+
+  <!-- Double Architectural Border -->
+  <rect x="28" y="28" width="1224" height="664" fill="none" stroke="#4f606e" stroke-width="2"/>
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#2b3842" stroke-width="1"/>
+
+  <!-- Outer Substation Structural Footprint -->
+  <rect x="96" y="118" width="1088" height="432" fill="#0d1216" fill-opacity="0.75" stroke="#5e7282" stroke-width="3"/>
+
+  <!-- Corridor Spine & Connections -->
+  <line x1="270" y1="305" x2="270" y2="375" stroke="#b88946" stroke-width="6"/>
+  <line x1="400" y1="238" x2="510" y2="238" stroke="#7c92a3" stroke-width="5"/>
+  <line x1="770" y1="238" x2="880" y2="238" stroke="#7c92a3" stroke-width="5"/>
+  <line x1="400" y1="440" x2="510" y2="440" stroke="#7c92a3" stroke-width="5"/>
+  <line x1="770" y1="440" x2="880" y2="440" stroke="#b88946" stroke-width="5"/>
+
+  <!-- TOP ROW ROOMS (centers ~21%, 50%, 79%, y ~33%) -->
+  <!-- 1. Control Desk -->
+  <rect x="140" y="168" width="260" height="137" fill="#18222a" stroke="#d49b4b" stroke-width="2.5"/>
+  <rect x="158" y="186" width="110" height="22" fill="#23303a" stroke="#6f8394" stroke-width="1"/>
+  <text x="270" y="242" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">CONTROL DESK</text>
+  <text x="270" y="268" text-anchor="middle" font-family="monospace" font-size="12" fill="#d49b4b" letter-spacing="1">UNIT A · 412 V</text>
+
+  <!-- 2. Archive Cage -->
+  <rect x="510" y="168" width="260" height="137" fill="#18222a" stroke="#7c92a3" stroke-width="2.5"/>
+  <line x1="530" y1="184" x2="750" y2="184" stroke="#364652" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="640" y="242" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">ARCHIVE CAGE</text>
+  <text x="640" y="268" text-anchor="middle" font-family="monospace" font-size="12" fill="#8ca2b3" letter-spacing="1">LEDGERS · 0600</text>
+
+  <!-- 3. Roof Antenna Deck -->
+  <rect x="880" y="168" width="260" height="137" fill="#18222a" stroke="#7c92a3" stroke-width="2.5"/>
+  <circle cx="916" cy="198" r="7" fill="none" stroke="#c95b4b" stroke-width="2"/>
+  <circle cx="916" cy="198" r="2.5" fill="#c95b4b"/>
+  <text x="1010" y="242" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">ROOF DECK</text>
+  <text x="1010" y="268" text-anchor="middle" font-family="monospace" font-size="12" fill="#8ca2b3" letter-spacing="1">BEACON · 7-3-9</text>
+
+  <!-- BOTTOM ROW ROOMS (centers ~21%, 50%, 79%, y ~61%) -->
+  <!-- 4. Battery Vault -->
+  <rect x="140" y="375" width="260" height="137" fill="#18222a" stroke="#5b96a8" stroke-width="2.5"/>
+  <rect x="160" y="393" width="24" height="14" fill="#233642" stroke="#5b96a8" stroke-width="1"/>
+  <rect x="190" y="393" width="24" height="14" fill="#233642" stroke="#d49b4b" stroke-width="1"/>
+  <rect x="220" y="393" width="24" height="14" fill="#233642" stroke="#c95b4b" stroke-width="1"/>
+  <text x="270" y="446" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">BATTERY VAULT</text>
+  <text x="270" y="472" text-anchor="middle" font-family="monospace" font-size="12" fill="#7db3c4" letter-spacing="1">CELL B2 · HOLD</text>
+
+  <!-- 5. Cable Tunnel -->
+  <rect x="510" y="375" width="260" height="137" fill="#18222a" stroke="#7c92a3" stroke-width="2.5"/>
+  <line x1="528" y1="396" x2="752" y2="396" stroke="#b88946" stroke-width="2"/>
+  <text x="640" y="446" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">CABLE TUNNEL</text>
+  <text x="640" y="472" text-anchor="middle" font-family="monospace" font-size="12" fill="#8ca2b3" letter-spacing="1">VALVE C4 · +18 A</text>
+
+  <!-- 6. Main Breaker Room -->
+  <rect x="880" y="375" width="260" height="137" fill="#18222a" stroke="#c95b4b" stroke-width="2.5"/>
+  <rect x="902" y="392" width="16" height="16" fill="#234857"/>
+  <rect x="924" y="392" width="16" height="16" fill="#73501c"/>
+  <rect x="946" y="392" width="16" height="16" fill="#6b2626"/>
+  <text x="1010" y="446" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">BREAKER ROOM</text>
+  <text x="1010" y="472" text-anchor="middle" font-family="monospace" font-size="12" fill="#e08072" letter-spacing="1">FEEDERS A / B / C</text>
+
+  <!-- Header Bar -->
+  <text x="96" y="88" font-family="monospace" font-size="24" font-weight="bold" fill="#e6ecf0" letter-spacing="3">SUBSTATION 4 — FLOOR PLAN</text>
+  <text x="96" y="106" font-family="monospace" font-size="12" fill="#8ca2b3" letter-spacing="1.5">COASTAL RELAY STATION · NIGHT SHIFT HANDOVER</text>
+
+  <!-- Brass Compass Rose -->
+  <g transform="translate(1152, 80)">
+    <circle r="24" fill="none" stroke="#b88946" stroke-width="1.5"/>
+    <polygon points="0,-20 5,0 0,-4 -5,0" fill="#d49b4b"/>
+    <polygon points="0,20 5,0 0,4 -5,0" fill="#5e7282"/>
+    <text x="0" y="-26" text-anchor="middle" font-family="monospace" font-size="10" fill="#d49b4b">N</text>
+  </g>
+
+  <!-- Legend & Title Block -->
+  <g transform="translate(96, 588)">
+    <line x1="0" y1="18" x2="120" y2="18" stroke="#d49b4b" stroke-width="2"/>
+    <line x1="0" y1="12" x2="0" y2="24" stroke="#d49b4b" stroke-width="2"/>
+    <line x1="60" y1="14" x2="60" y2="22" stroke="#d49b4b" stroke-width="1.5"/>
+    <line x1="120" y1="12" x2="120" y2="24" stroke="#d49b4b" stroke-width="2"/>
+    <text x="0" y="40" font-family="monospace" font-size="11" fill="#8ca2b3" letter-spacing="1">SCALE 1:100 · NOT TO BE REPRODUCED</text>
+  </g>
+
+  <g transform="translate(864, 578)">
+    <rect width="320" height="72" fill="#0d1216" stroke="#5e7282" stroke-width="1.5"/>
+    <rect width="6" height="72" fill="#d49b4b"/>
+    <line x1="0" y1="36" x2="320" y2="36" stroke="#2b3842" stroke-width="1"/>
+    <text x="20" y="24" font-family="monospace" font-size="14" font-weight="bold" fill="#e6ecf0" letter-spacing="1.5">DWG-S4-MAP · REV 2</text>
+    <text x="20" y="56" font-family="monospace" font-size="12" fill="#8ca2b3" letter-spacing="1">6 ROOMS · 3 FEEDERS · 06:00</text>
+  </g>
+</svg>

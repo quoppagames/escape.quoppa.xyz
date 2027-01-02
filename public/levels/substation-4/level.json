@@ -1,0 +1,1298 @@
+{
+  "schemaVersion": 1,
+  "id": "substation-4",
+  "title": "The Night Shift at Substation 4",
+  "subtitle": "Six blueprint rooms, one bypassed breaker, and a switch to throw before dawn.",
+  "description": "A coastal relay substation shuts down for automation. Inspect meters and punch-logs across six rooms, decide whether to report or bury a faulty entry, and choose which feeder stays live.",
+  "author": "SynthReaper",
+  "difficulty": "hard",
+  "estimatedMinutes": 45,
+  "cover": "assets/images/cover.webp",
+  "startView": "control-desk",
+  "intro": "02:14 IST. Salt fog sits against the glass of Substation 4.\n\nThe outgoing engineer left a punched shift card, a red-pencilled log, and a locked breaker room. Automation takes over at 06:00. One feeder stays lit; the others drop.",
+  "flags": {
+    "log_decided": false,
+    "log_reported": false,
+    "log_buried": false,
+    "desk_unlocked": false,
+    "battery_balanced": false,
+    "tunnel_clear": false,
+    "roof_synced": false,
+    "archive_open": false,
+    "breaker_unlocked": false,
+    "choice_harbour": false,
+    "choice_clinic": false,
+    "choice_grid": false
+  },
+  "items": [
+    {
+      "id": "punch-card",
+      "name": "Punched shift card",
+      "icon": "assets/images/items/punch-card.webp",
+      "description": "14 Jan shift card showing Feeder 4B drifting +18 A high."
+    },
+    {
+      "id": "patched-log",
+      "name": "Patched maintenance log",
+      "icon": "assets/images/items/patched-log.webp",
+      "description": "Carbon sheet with a red-pencilled line over Feeder 4B."
+    },
+    {
+      "id": "annotated-schedule",
+      "name": "Annotated load schedule",
+      "icon": "assets/images/items/annotated-schedule.webp",
+      "description": "Card and log aligned: breaker code 412."
+    },
+    {
+      "id": "archive-key",
+      "name": "Brass cage key",
+      "icon": "assets/images/items/archive-key.webp",
+      "description": "Stamped C4 for the archive cage."
+    },
+    {
+      "id": "relay-permit",
+      "name": "Transfer permit",
+      "icon": "assets/images/items/relay-permit.webp",
+      "description": "Signed permit for the main breaker room switch."
+    }
+  ],
+  "combinations": [
+    {
+      "id": "combine-log",
+      "ingredients": [
+        "punch-card",
+        "patched-log"
+      ],
+      "result": "annotated-schedule",
+      "message": "The punched holes line up over the red line: Feeder 4B, 412 V.",
+      "actions": [
+        {
+          "type": "addClue",
+          "clueId": "clue-bypass"
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "The Log on the Desk",
+      "above": "02:14 IST",
+      "text": "Inspect the meter, take the shift card, and decide what happens to the faulty entry."
+    },
+    {
+      "id": "ch2",
+      "title": "Below the Sea Wall",
+      "above": "03:05 IST",
+      "text": "Balance Cell B2 and clear Conduit C4."
+    },
+    {
+      "id": "ch3",
+      "title": "Signal and Archive",
+      "above": "04:10 IST",
+      "text": "Sync the roof beacon and unlock the 0600 transfer permit."
+    },
+    {
+      "id": "ch4",
+      "title": "The Last Switch",
+      "above": "05:30 IST",
+      "text": "Pick the one feeder the town needs most before dawn."
+    }
+  ],
+  "journal": {
+    "look": "casefile",
+    "people": [
+      {
+        "id": "rajan",
+        "name": "Rajan Nair",
+        "role": "Outgoing engineer",
+        "note": "Patched Feeder 4B by hand before midnight."
+      },
+      {
+        "id": "meera",
+        "name": "Meera Rao",
+        "role": "Grid supervisor",
+        "note": "Signs off on automation at 06:00."
+      }
+    ],
+    "story": [
+      {
+        "id": "st1",
+        "when": [],
+        "text": "Inspect the Feeder 4B meter on the Control Desk."
+      },
+      {
+        "id": "st2",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "log_reported",
+            "value": true
+          }
+        ],
+        "text": "You filed the altered log honestly for Meera Rao."
+      },
+      {
+        "id": "st3",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "log_buried",
+            "value": true
+          }
+        ],
+        "text": "You kept the altered log out of the handover folder."
+      },
+      {
+        "id": "st4",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "breaker_unlocked",
+            "value": true
+          }
+        ],
+        "text": "Breaker room unlocked. Choose Feeder A, B, or C."
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue-bypass",
+        "title": "Feeder 4B bypass",
+        "text": "Breaker code 412 keeps the clinic bus isolated."
+      },
+      {
+        "id": "clue-harbour",
+        "title": "Harbour feeder A",
+        "text": "Carries the pier beacon and night-boat radio."
+      },
+      {
+        "id": "clue-clinic",
+        "title": "Clinic feeder B",
+        "text": "Holds cold storage steady for twelve hours."
+      },
+      {
+        "id": "clue-grid",
+        "title": "Old grid feeder C",
+        "text": "Keeps old-quarter streetlamps on overnight."
+      }
+    ]
+  },
+  "map": {
+    "title": "Substation 4 plan",
+    "image": "assets/images/map.svg",
+    "doors": [
+      {
+        "id": "d-desk",
+        "name": "Control Desk",
+        "x": 21,
+        "y": 33,
+        "viewId": "control-desk"
+      },
+      {
+        "id": "d-archive",
+        "name": "Archive Cage",
+        "x": 50,
+        "y": 33,
+        "viewId": "archive-cage"
+      },
+      {
+        "id": "d-roof",
+        "name": "Roof Deck",
+        "x": 79,
+        "y": 33,
+        "viewId": "roof-deck"
+      },
+      {
+        "id": "d-vault",
+        "name": "Battery Vault",
+        "x": 21,
+        "y": 61,
+        "viewId": "battery-vault"
+      },
+      {
+        "id": "d-tunnel",
+        "name": "Cable Tunnel",
+        "x": 50,
+        "y": 61,
+        "viewId": "cable-tunnel"
+      },
+      {
+        "id": "d-breaker",
+        "name": "Breaker Room",
+        "x": 79,
+        "y": 61,
+        "viewId": "breaker-room"
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "puz-desk-note",
+      "type": "note",
+      "title": "Handover note on the desk",
+      "style": "typewriter",
+      "pages": [
+        {
+          "body": "14 JAN - Feeder 4B ran +18 A high. Meter reads 412 V. Punch card is beside the keyboard. - R.N."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "desk_unlocked",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "patched-log"
+        }
+      ]
+    },
+    {
+      "id": "puz-desk-code",
+      "type": "keypad",
+      "title": "Relay drawer lock",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "412",
+      "prompt": "Enter the Feeder 4B voltage reading from the drift meter.",
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "archive-key"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch2"
+        }
+      ]
+    },
+    {
+      "id": "puz-vault-dial",
+      "type": "dial",
+      "title": "Backup cell equalizer",
+      "rings": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "H",
+          "L",
+          "M"
+        ]
+      ],
+      "solution": [
+        "B",
+        "2",
+        "H"
+      ],
+      "prompt": "Set Cell 2 (B) to Hold (H).",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "battery_balanced",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-clinic"
+        }
+      ]
+    },
+    {
+      "id": "puz-tunnel-valve",
+      "type": "keypad",
+      "title": "Conduit C4 interlock",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "18",
+      "prompt": "Enter the current drift (+A) from the shift card.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tunnel_clear",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-harbour"
+        }
+      ]
+    },
+    {
+      "id": "puz-roof-beacon",
+      "type": "keypad",
+      "title": "Roof beacon timer",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "739",
+      "prompt": "Enter the three-digit beacon code shown on the roof housing.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "roof_synced",
+          "value": true
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch3"
+        }
+      ]
+    },
+    {
+      "id": "puz-archive-ledger",
+      "type": "note",
+      "title": "1998-2026 Ledger Summary",
+      "style": "parchment",
+      "pages": [
+        {
+          "body": "In the 2011 flood Feeder C tripped first. Automated handover is locked to 0600."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "archive_open",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-grid"
+        }
+      ]
+    },
+    {
+      "id": "puz-archive-lock",
+      "type": "keypad",
+      "title": "Transfer permit box",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "0600",
+      "prompt": "Enter the automated handover time (HHMM).",
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "relay-permit"
+        },
+        {
+          "type": "setFlag",
+          "flag": "breaker_unlocked",
+          "value": true
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch4"
+        }
+      ]
+    },
+    {
+      "id": "puz-breaker-harbour",
+      "type": "keypad",
+      "title": "Confirm Feeder A (Harbour)",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "1",
+      "prompt": "Enter 1 to route load to the Harbour beacon.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "choice_harbour",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    },
+    {
+      "id": "puz-breaker-clinic",
+      "type": "keypad",
+      "title": "Confirm Feeder B (Clinic)",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "2",
+      "prompt": "Enter 2 to hold power on the Clinic cold chain.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "choice_clinic",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    },
+    {
+      "id": "puz-breaker-grid",
+      "type": "keypad",
+      "title": "Confirm Feeder C (Old Grid)",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "3",
+      "prompt": "Enter 3 to keep the Old Quarter grid lit.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "choice_grid",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "control-desk",
+      "name": "Control Desk",
+      "kind": "room",
+      "nav": {
+        "right": "archive-cage",
+        "back": "battery-vault"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Control Desk",
+          "src": "assets/images/control-desk.webp",
+          "depth": "background"
+        },
+        {
+          "id": "fg",
+          "name": "Title Callout",
+          "src": "assets/images/control-desk-fg.svg",
+          "depth": "foreground"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-desk-meter",
+          "label": "Inspect drift meter",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 11,
+              "y": 27
+            },
+            {
+              "x": 34,
+              "y": 27
+            },
+            {
+              "x": 34,
+              "y": 55
+            },
+            {
+              "x": 11,
+              "y": 55
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-m",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "closeup-meter"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-punch-card",
+          "label": "Take punched shift card",
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "notHasItem",
+              "itemId": "punch-card"
+            },
+            {
+              "type": "notHasItem",
+              "itemId": "annotated-schedule"
+            }
+          ],
+          "polygon": [
+            {
+              "x": 39,
+              "y": 30
+            },
+            {
+              "x": 57,
+              "y": 30
+            },
+            {
+              "x": 57,
+              "y": 51
+            },
+            {
+              "x": 39,
+              "y": 51
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-card",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "punch-card"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-desk-lock",
+          "label": "Relay drawer lock",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 64,
+              "y": 28
+            },
+            {
+              "x": 86,
+              "y": 28
+            },
+            {
+              "x": 86,
+              "y": 55
+            },
+            {
+              "x": 64,
+              "y": 55
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-lock",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-desk-code"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-report-log",
+          "label": "File faulty log honestly",
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "log_decided",
+              "value": false
+            }
+          ],
+          "polygon": [
+            {
+              "x": 15,
+              "y": 68
+            },
+            {
+              "x": 45,
+              "y": 68
+            },
+            {
+              "x": 45,
+              "y": 80
+            },
+            {
+              "x": 15,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-rep",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "log_decided",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "log_reported",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You signed and filed the faulty entry for Meera Rao."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bury-log",
+          "label": "Keep faulty log off record",
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "log_decided",
+              "value": false
+            }
+          ],
+          "polygon": [
+            {
+              "x": 54,
+              "y": 68
+            },
+            {
+              "x": 84,
+              "y": 68
+            },
+            {
+              "x": 84,
+              "y": 80
+            },
+            {
+              "x": 54,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-bur",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "log_decided",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "log_buried",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You slipped the altered sheet out of the handover folder."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closeup-meter",
+      "name": "Drift Meter Close-Up",
+      "kind": "closeup",
+      "parentId": "control-desk",
+      "nav": {
+        "back": "control-desk"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Meter Close-Up",
+          "src": "assets/images/closeup-meter.webp",
+          "depth": "background"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-meter-note",
+          "label": "Read engineer note",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20,
+              "y": 65
+            },
+            {
+              "x": 80,
+              "y": 65
+            },
+            {
+              "x": 80,
+              "y": 78
+            },
+            {
+              "x": 20,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-mnote",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-desk-note"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battery-vault",
+      "name": "Battery Vault",
+      "kind": "room",
+      "nav": {
+        "right": "cable-tunnel",
+        "back": "control-desk"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Battery Vault",
+          "src": "assets/images/battery-vault.webp",
+          "depth": "background"
+        },
+        {
+          "id": "fg",
+          "name": "Vault Callout",
+          "src": "assets/images/battery-vault-fg.svg",
+          "depth": "foreground"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-vault-dial",
+          "label": "Equalizer dial (Cell B2)",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 28
+            },
+            {
+              "x": 62,
+              "y": 28
+            },
+            {
+              "x": 62,
+              "y": 68
+            },
+            {
+              "x": 38,
+              "y": 68
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-vdial",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-vault-dial"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cable-tunnel",
+      "name": "Cable Tunnel",
+      "kind": "room",
+      "nav": {
+        "left": "battery-vault",
+        "right": "breaker-room"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Cable Tunnel",
+          "src": "assets/images/cable-tunnel.webp",
+          "depth": "background"
+        },
+        {
+          "id": "fg",
+          "name": "Tunnel Callout",
+          "src": "assets/images/cable-tunnel-fg.svg",
+          "depth": "foreground"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-tunnel-valve",
+          "label": "Valve C4 interlock",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 41,
+              "y": 38
+            },
+            {
+              "x": 59,
+              "y": 38
+            },
+            {
+              "x": 59,
+              "y": 67
+            },
+            {
+              "x": 41,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-tvalve",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-tunnel-valve"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roof-deck",
+      "name": "Roof Antenna Deck",
+      "kind": "room",
+      "nav": {
+        "left": "archive-cage"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Roof Deck",
+          "src": "assets/images/roof-deck.webp",
+          "depth": "background"
+        },
+        {
+          "id": "fg",
+          "name": "Roof Callout",
+          "src": "assets/images/roof-deck-fg.svg",
+          "depth": "foreground"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-roof-beacon",
+          "label": "Beacon timer housing",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 54,
+              "y": 36
+            },
+            {
+              "x": 84,
+              "y": 36
+            },
+            {
+              "x": 84,
+              "y": 67
+            },
+            {
+              "x": 54,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-beacon",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-roof-beacon"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-cage",
+      "name": "Archive Cage",
+      "kind": "room",
+      "nav": {
+        "left": "control-desk",
+        "right": "roof-deck"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Archive Cage",
+          "src": "assets/images/archive-cage.webp",
+          "depth": "background"
+        },
+        {
+          "id": "fg",
+          "name": "Archive Callout",
+          "src": "assets/images/archive-cage-fg.svg",
+          "depth": "foreground"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-archive-ledger",
+          "label": "Read ledger summary",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 30,
+              "y": 30
+            },
+            {
+              "x": 50,
+              "y": 30
+            },
+            {
+              "x": 50,
+              "y": 61
+            },
+            {
+              "x": 30,
+              "y": 61
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-aledger",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-archive-ledger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-archive-lock",
+          "label": "Transfer permit box",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 58,
+              "y": 32
+            },
+            {
+              "x": 79,
+              "y": 32
+            },
+            {
+              "x": 79,
+              "y": 61
+            },
+            {
+              "x": 58,
+              "y": 61
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-alock",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-archive-lock"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breaker-room",
+      "name": "Main Breaker Room",
+      "kind": "room",
+      "nav": {
+        "left": "cable-tunnel"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "name": "Breaker Room",
+          "src": "assets/images/breaker-room.webp",
+          "depth": "background"
+        },
+        {
+          "id": "fg",
+          "name": "Switchgear Callout",
+          "src": "assets/images/breaker-room-fg.svg",
+          "depth": "foreground"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-brk-harbour",
+          "label": "Switch A: Harbour",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 11,
+              "y": 26
+            },
+            {
+              "x": 34,
+              "y": 26
+            },
+            {
+              "x": 34,
+              "y": 69
+            },
+            {
+              "x": 11,
+              "y": 69
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-ha",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-breaker-harbour"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-brk-clinic",
+          "label": "Switch B: Clinic",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 39,
+              "y": 26
+            },
+            {
+              "x": 61,
+              "y": 26
+            },
+            {
+              "x": 61,
+              "y": 69
+            },
+            {
+              "x": 39,
+              "y": 69
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-cl",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-breaker-clinic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-brk-grid",
+          "label": "Switch C: Old Grid",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 66,
+              "y": 26
+            },
+            {
+              "x": 89,
+              "y": 26
+            },
+            {
+              "x": 89,
+              "y": 69
+            },
+            {
+              "x": 66,
+              "y": 69
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-gr",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "puz-breaker-grid"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "victory": {
+    "title": "Dawn at Substation 4",
+    "text": "The automated handover completed at 06:00.",
+    "toBeContinued": false,
+    "endings": [
+      {
+        "id": "end-harbour-reported",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_harbour",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "log_reported",
+            "value": true
+          }
+        ],
+        "title": "Beacon Lit, Record Signed",
+        "text": "The pier lamps held and the night boat docked safely. Meera Rao signed your honest log entry and opened an audit into Feeder 4B.",
+        "image": "assets/images/ending-harbour.webp"
+      },
+      {
+        "id": "end-harbour-buried",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_harbour",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "log_buried",
+            "value": true
+          }
+        ],
+        "title": "Beacon Lit, Quiet Handover",
+        "text": "The pier lamps held and the night boat docked safely. Without the altered sheet on file, the Feeder 4B fault remained undocumented.",
+        "image": "assets/images/ending-harbour.webp"
+      },
+      {
+        "id": "end-clinic-reported",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_clinic",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "log_reported",
+            "value": true
+          }
+        ],
+        "title": "Cold Chain Held, Record Signed",
+        "text": "The clinic stayed steady all night. Meera commended your report and scheduled a permanent bypass fix.",
+        "image": "assets/images/ending-clinic.webp"
+      },
+      {
+        "id": "end-clinic-buried",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_clinic",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "log_buried",
+            "value": true
+          }
+        ],
+        "title": "Cold Chain Held, Quiet Handover",
+        "text": "The clinic stayed steady all night. Automation took over with no audit, leaving the patched line untested for the next storm.",
+        "image": "assets/images/ending-clinic.webp"
+      },
+      {
+        "id": "end-grid-reported",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_grid",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "log_reported",
+            "value": true
+          }
+        ],
+        "title": "Old Quarter Lit, Record Signed",
+        "text": "Streetlamps burned until dawn. Meera logged your warning and dispatched a crew before morning load arrived.",
+        "image": "assets/images/ending-grid.webp"
+      },
+      {
+        "id": "end-grid-buried",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_grid",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "log_buried",
+            "value": true
+          }
+        ],
+        "title": "Old Quarter Lit, Quiet Handover",
+        "text": "Streetlamps burned until dawn. The handover closed cleanly, though the +18 A drift stayed inside the schedule.",
+        "image": "assets/images/ending-grid.webp"
+      },
+      {
+        "id": "end-harbour-default",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_harbour",
+            "value": true
+          }
+        ],
+        "title": "Beacon Lit",
+        "text": "The pier lamps held through the fog while the clinic ran on backup.",
+        "image": "assets/images/ending-harbour.webp"
+      },
+      {
+        "id": "end-clinic-default",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "choice_clinic",
+            "value": true
+          }
+        ],
+        "title": "Cold Chain Held",
+        "text": "The clinic stayed steady all night while the south pier waited dark.",
+        "image": "assets/images/ending-clinic.webp"
+      }
+    ]
+  }
+}
