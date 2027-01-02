@@ -307,13 +307,21 @@
           "id": "aud_bg",
           "name": "Old Cinema Auditorium",
           "depth": "background",
-          "src": "assets/images/auditorium.svg"
+          "src": "assets/images/auditorium.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         },
         {
           "id": "aud_seats",
           "name": "Dusty Seats",
           "depth": "midground",
-          "src": "assets/images/auditorium_seats.svg"
+          "src": "assets/images/auditorium_seats.svg",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         }
       ],
       "hotspots": [
@@ -503,13 +511,21 @@
           "id": "lobby_bg",
           "name": "Cinema Lobby",
           "depth": "background",
-          "src": "assets/images/lobby.svg"
+          "src": "assets/images/lobby.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         },
         {
           "id": "lobby_desk",
           "name": "Ticket Desk",
           "depth": "midground",
-          "src": "assets/images/ticket_desk.svg"
+          "src": "assets/images/ticket_desk.svg",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         }
       ],
       "hotspots": [
@@ -664,7 +680,11 @@
           "id": "hall_bg",
           "name": "Narrow Corridor",
           "depth": "background",
-          "src": "assets/images/booth_corridor.svg"
+          "src": "assets/images/booth_corridor.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         }
       ],
       "hotspots": [
@@ -749,13 +769,21 @@
           "id": "booth_bg",
           "name": "Projection Booth Interior",
           "depth": "background",
-          "src": "assets/images/projection_booth.svg"
+          "src": "assets/images/projection_booth.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         },
         {
           "id": "projector",
           "name": "Old Film Projector",
           "depth": "midground",
-          "src": "assets/images/old_projector.svg"
+          "src": "assets/images/old_projector.svg",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "states": []
         }
       ],
       "hotspots": [
