@@ -1,0 +1,2777 @@
+{
+  "schemaVersion": 1,
+  "id": "harbour-that-hums",
+  "title": "The Harbour That Hums",
+  "subtitle": "The tide plays the organ. Tonight it is playing the wrong tune.",
+  "description": "An organ of stone pipes is built into the harbour wall, and the rising tide plays it. The town opens its five gates by the tune. It is your first night as keeper, the sea has shut the door behind you, and the tune is wrong. You can play the whole room with the sound off.",
+  "author": "SamsonEnochRepos",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.webp",
+  "startView": "pump-room",
+  "intro": "It is your first night as keeper of the harbour wall at Pellan Quay.\n\nThe tide door closed behind you, and now the sea is leaning on it. It will not open until the water outside goes down, and the water only goes down when the town opens its five gates.\n\nThe town opens them by a tune. The tide plays it, on an organ of stone pipes somewhere up those steps. You can hear it now, through the wall.\n\nEven you can tell that something is wrong with it.",
+  "audio": {
+    "ambience": [
+      {
+        "src": "assets/audio/sea.mp3",
+        "volume": 0.22
+      }
+    ]
+  },
+  "flags": {
+    "orders_read": false,
+    "shelf_done": false,
+    "spindle_taken": false,
+    "handle_made": false,
+    "handle_fitted": false,
+    "passage_dry": false,
+    "organ_seen": false,
+    "desk_open": false,
+    "letter_read": false,
+    "hook_used": false,
+    "pipes_right": false,
+    "hammer_taken": false,
+    "tune_played": false,
+    "book_read": false,
+    "gates_open": false,
+    "escaped": false
+  },
+  "items": [
+    {
+      "id": "pump-wheel",
+      "name": "Pump wheel",
+      "description": "A red iron wheel with a square hole in the middle.",
+      "lore": "The paint is worn off in two places, exactly where two hands would go. The square hole wants something square to sit on.",
+      "icon": "assets/images/items/pump-wheel.webp",
+      "spin": {
+        "src": "assets/images/items/pump-wheel-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "spindle",
+      "name": "Brass spindle",
+      "description": "A brass rod. One end is square, the other fits a pump.",
+      "lore": "Heavy for its size. On its own there is nothing to turn it by.",
+      "icon": "assets/images/items/spindle.webp",
+      "spin": {
+        "src": "assets/images/items/spindle-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "pump-handle",
+      "name": "Pump handle",
+      "description": "The wheel on its spindle, pinned and oiled.",
+      "lore": "It turns without a sound now. The pump in the corner has a socket on top, just this size.",
+      "icon": "assets/images/items/pump-handle.webp",
+      "spin": {
+        "src": "assets/images/items/pump-handle-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "lifting-hook",
+      "name": "Lifting hook",
+      "description": "An iron hook as long as your arm, for lifting stone pipes.",
+      "lore": "A brass collar near the ring reads: ONE PIPE AT A TIME. Underneath, scratched by hand: I MEAN IT.",
+      "icon": "assets/images/items/lifting-hook.webp",
+      "spin": {
+        "src": "assets/images/items/lifting-hook-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "tuning-hammer",
+      "name": "Tuning hammer",
+      "description": "A small hammer. Its face is polished from tapping stone.",
+      "lore": "Not made for nails. Somebody has tapped the same five stones with it for thirty years.",
+      "icon": "assets/images/items/tuning-hammer.webp",
+      "spin": {
+        "src": "assets/images/items/tuning-hammer-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "id": "make-handle",
+      "ingredients": [
+        "pump-wheel",
+        "spindle"
+      ],
+      "result": "pump-handle",
+      "text": "The square end slides through the wheel. You drive the split pin home and give it a drop of oil.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "handle_made",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/clank.mp3",
+          "volume": 0.5
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "orders",
+      "type": "note",
+      "title": "The night keeper's orders",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "orders_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "To the night keeper",
+          "body": "Welcome. It is quiet work.\n\nThe tide climbs the wall, and as it climbs it plays the organ upstairs, once through, one pipe after another. The gate crews in the town hear the tune and know in which order to open the five gates. The harbour drains, and the tide door lets you out for breakfast.\n\nAll you have to do is listen."
+        },
+        {
+          "heading": "When the passage floods",
+          "body": "It will. The pump in the corner clears it.\n\nI keep its handle in pieces, because people will play with it. The spindle is on the bench. The wheel is on the tool shelf, with the split pin that holds it and the oil that stops it screaming.\n\nPut wheel and spindle together, set them on top of the pump, and turn."
+        },
+        {
+          "heading": "If the tune is ever wrong",
+          "body": "Then the wrong gates will open, and the low streets will fill before anybody has their boots on. Put it right first.\n\nEverything you need is in my desk. It opens the way a boat comes home: by the star she steers for, then the anchor she drops, then the key in her own front door.\n\nIshbel Thorne\nHarbourmaster"
+        }
+      ]
+    },
+    {
+      "id": "tool-shelf",
+      "type": "clutter",
+      "title": "The tool shelf",
+      "image": "assets/images/shelf.webp",
+      "prompt": "What the pump handle needs: something to turn it by, something to hold it, something to quiet it.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "shelf_done",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "pump-wheel"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The wheel, the split pin that holds it, and enough oil to quiet it. Now it needs its spindle."
+        }
+      ],
+      "targets": [
+        {
+          "id": "wheel",
+          "label": "Red wheel",
+          "polygon": [
+            {
+              "x": 66.57,
+              "y": 80.01
+            },
+            {
+              "x": 68.05,
+              "y": 76.53
+            },
+            {
+              "x": 73.82,
+              "y": 73.96
+            },
+            {
+              "x": 77.36,
+              "y": 76.47
+            },
+            {
+              "x": 80,
+              "y": 84.23
+            },
+            {
+              "x": 78.94,
+              "y": 94.8
+            },
+            {
+              "x": 76.5,
+              "y": 98.35
+            },
+            {
+              "x": 74.03,
+              "y": 99.29
+            },
+            {
+              "x": 68.6,
+              "y": 96.59
+            },
+            {
+              "x": 66.02,
+              "y": 88.58
+            }
+          ]
+        },
+        {
+          "id": "pin",
+          "label": "Split pin",
+          "polygon": [
+            {
+              "x": 22.88,
+              "y": 53.07
+            },
+            {
+              "x": 23.19,
+              "y": 52.64
+            },
+            {
+              "x": 24,
+              "y": 52.2
+            },
+            {
+              "x": 25.29,
+              "y": 52.22
+            },
+            {
+              "x": 32.38,
+              "y": 58.75
+            },
+            {
+              "x": 32.58,
+              "y": 59.75
+            },
+            {
+              "x": 32.32,
+              "y": 60.56
+            },
+            {
+              "x": 23.62,
+              "y": 59.16
+            },
+            {
+              "x": 22.92,
+              "y": 58.65
+            },
+            {
+              "x": 22.79,
+              "y": 53.68
+            }
+          ]
+        },
+        {
+          "id": "oil",
+          "label": "Oil can",
+          "polygon": [
+            {
+              "x": 38.14,
+              "y": 88.18
+            },
+            {
+              "x": 38.9,
+              "y": 86.16
+            },
+            {
+              "x": 39.27,
+              "y": 85.81
+            },
+            {
+              "x": 46.05,
+              "y": 83.34
+            },
+            {
+              "x": 47.17,
+              "y": 83.9
+            },
+            {
+              "x": 43.93,
+              "y": 98.03
+            },
+            {
+              "x": 42.7,
+              "y": 99
+            },
+            {
+              "x": 39.96,
+              "y": 98.96
+            },
+            {
+              "x": 39.15,
+              "y": 98.23
+            },
+            {
+              "x": 38.12,
+              "y": 94.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "type": "sluice",
+      "title": "The pump",
+      "prompt": "Bring the passage down to nothing. The pump has to drink before it can pull, and the steps hold ten at most.",
+      "start": 6,
+      "max": 10,
+      "goal": 0,
+      "gates": [
+        {
+          "id": "sea-cock",
+          "label": "Sea cock",
+          "glyph": "anchor",
+          "change": 3
+        },
+        {
+          "id": "bilge",
+          "label": "Bilge valve",
+          "glyph": "fish",
+          "change": -5
+        },
+        {
+          "id": "drain",
+          "label": "Main drain",
+          "glyph": "crown",
+          "change": -8
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "passage_dry",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/pump.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "The pump coughs twice and pulls. The water slides down the steps and out under the wall. You stack the flood boards by the pump. The way up is clear."
+        }
+      ]
+    },
+    {
+      "id": "desk-lock",
+      "type": "dial",
+      "title": "The harbourmaster's desk",
+      "prompt": "A brass cylinder holds the front shut. Three rings, worn smooth by one thumb.",
+      "rings": [
+        [
+          "sun",
+          "moon",
+          "star",
+          "anchor",
+          "key",
+          "crown",
+          "fish",
+          "feather"
+        ],
+        [
+          "crown",
+          "fish",
+          "feather",
+          "sun",
+          "moon",
+          "star",
+          "anchor",
+          "key"
+        ],
+        [
+          "moon",
+          "star",
+          "anchor",
+          "key",
+          "crown",
+          "fish",
+          "feather",
+          "sun"
+        ]
+      ],
+      "solution": [
+        "star",
+        "anchor",
+        "key"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "desk_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "lifting-hook"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/clank.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "desk"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The front drops down. On top of the papers lies an iron hook as long as your arm. You take it."
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "type": "note",
+      "title": "A letter to the masons",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "letter_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "To the masons",
+          "body": "Gentlemen,\n\nThank you for cleaning my organ. The pipes have never been so white.\n\nYou then put them back in a row, smallest to largest, like soldiers. It looks very tidy. It was never tidy. The tide now plays a tune that no living person has written.\n\nCome back and put them right. The hook for lifting them is in this desk."
+        },
+        {
+          "heading": "Where they stand",
+          "body": "Count the brass rings to tell them apart. One ring is the shortest pipe, five rings is the longest.\n\nThis is how I set them this season:\n\n- The longest pipe and the shortest stand side by side.\n- The Star has the shortest pipe of all.\n- Go from the Anchor to the Crown to the Moon, and each pipe is longer than the one before."
+        },
+        {
+          "heading": "How it plays",
+          "body": "The tide decides the order. It climbs, and it fills the lowest mouth first, then the next one up, and so on to the highest.\n\nThe pipe decides the note. A long pipe is deep and its water hardly jumps. A short pipe is light and its water leaps.\n\nWhen pipes have been moved, the crews wait to hear the tune struck once by hand before they trust the tide again. Strike the pipes in the order the tide would. My tuning hammer is on the chest, by the binoculars.\n\nI. Thorne"
+        }
+      ]
+    },
+    {
+      "id": "pipes",
+      "type": "place",
+      "title": "Put the pipes back",
+      "prompt": "Set one pipe on each stone. Count the rings: one is the shortest, five is the longest.",
+      "image": "assets/images/organ-stones.webp",
+      "notes": [
+        "The longest pipe and the shortest stand side by side.",
+        "The Star has the shortest pipe of all.",
+        "Go from the Anchor to the Crown to the Moon, and each pipe is longer than the one before."
+      ],
+      "showScore": false,
+      "wrongText": "You blow across the tops. That is not the harbourmaster’s setting.",
+      "bigPictures": true,
+      "pieces": [
+        {
+          "id": "pipe-3",
+          "label": "3 rings",
+          "image": "assets/images/items/pipe-3.webp"
+        },
+        {
+          "id": "pipe-1",
+          "label": "1 ring",
+          "image": "assets/images/items/pipe-1.webp"
+        },
+        {
+          "id": "pipe-5",
+          "label": "5 rings",
+          "image": "assets/images/items/pipe-5.webp"
+        },
+        {
+          "id": "pipe-2",
+          "label": "2 rings",
+          "image": "assets/images/items/pipe-2.webp"
+        },
+        {
+          "id": "pipe-4",
+          "label": "4 rings",
+          "image": "assets/images/items/pipe-4.webp"
+        }
+      ],
+      "places": [
+        {
+          "id": "fish",
+          "label": "Fish",
+          "x": 12.5,
+          "y": 55.8,
+          "answer": "pipe-5",
+          "accepts": []
+        },
+        {
+          "id": "star",
+          "label": "Star",
+          "x": 30.9,
+          "y": 43.5,
+          "answer": "pipe-1",
+          "accepts": []
+        },
+        {
+          "id": "anchor",
+          "label": "Anchor",
+          "x": 50,
+          "y": 62.2,
+          "answer": "pipe-2",
+          "accepts": []
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "x": 69.2,
+          "y": 36.7,
+          "answer": "pipe-3",
+          "accepts": []
+        },
+        {
+          "id": "moon",
+          "label": "Moon",
+          "x": 87.9,
+          "y": 49.5,
+          "answer": "pipe-4",
+          "accepts": []
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "pipes_right",
+          "value": true
+        },
+        {
+          "type": "consumeItem",
+          "itemId": "lifting-hook"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/stone.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "The last pipe settles into its ring with a sigh. The organ goes quiet. Up in the town, the crews are waiting to hear the tune struck by hand."
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "type": "tones",
+      "title": "Strike the tune by hand",
+      "prompt": "Strike the pipes in the order the tide would reach them. Each stone answers in the water.",
+      "pillars": [
+        {
+          "id": "fish",
+          "label": "Fish",
+          "hz": 220,
+          "size": 1
+        },
+        {
+          "id": "star",
+          "label": "Star",
+          "hz": 392,
+          "size": 0
+        },
+        {
+          "id": "anchor",
+          "label": "Anchor",
+          "hz": 329.63,
+          "size": 0.25
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "hz": 293.66,
+          "size": 0.5
+        },
+        {
+          "id": "moon",
+          "label": "Moon",
+          "hz": 261.63,
+          "size": 0.75
+        }
+      ],
+      "solution": [
+        "anchor",
+        "fish",
+        "moon",
+        "star",
+        "crown"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tune_played",
+          "value": true
+        },
+        {
+          "type": "consumeItem",
+          "itemId": "tuning-hammer"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/tune-right.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "Before you can put the hammer down, the tide takes over. The water jumps from the pipes one by one: high, then lowest of all, then low, then highest, then between. High, lowest, low, highest, middle."
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/bell.mp3",
+          "volume": 0.4
+        },
+        {
+          "type": "showDialogue",
+          "text": "In the gallery a bell rings, once. The town has heard you. The shutter over the gate board rattles up."
+        }
+      ]
+    },
+    {
+      "id": "tide-book",
+      "type": "note",
+      "title": "The tide book",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "book_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "How I write a tune",
+          "body": "I never learned to read music, so I draw the tune as water. A deep note is low water. A light note is high water. One red mark for each note, from left to right.\n\nI set the pipes differently each season, and every tune has its own order for the gates.\n\nI do not write down which one is in use. If you have listened to the organ, or watched it, you know."
+        },
+        {
+          "heading": "First tune",
+          "image": "assets/images/tide-1.svg",
+          "body": "Open the gates in this order:\n\n4, 2, 5, 1, 3"
+        },
+        {
+          "heading": "Second tune",
+          "image": "assets/images/tide-2.svg",
+          "body": "Open the gates in this order:\n\n1, 5, 3, 4, 2"
+        },
+        {
+          "heading": "Third tune",
+          "image": "assets/images/tide-3.svg",
+          "body": "Open the gates in this order:\n\n5, 3, 1, 2, 4"
+        },
+        {
+          "heading": "Fourth tune",
+          "image": "assets/images/tide-4.svg",
+          "body": "Open the gates in this order:\n\n3, 1, 5, 2, 4"
+        },
+        {
+          "heading": "Fifth tune",
+          "image": "assets/images/tide-5.svg",
+          "body": "Open the gates in this order:\n\n2, 4, 1, 3, 5"
+        },
+        {
+          "heading": "Sixth tune",
+          "image": "assets/images/tide-6.svg",
+          "body": "Open the gates in this order:\n\n1, 4, 2, 5, 3"
+        }
+      ]
+    },
+    {
+      "id": "gate-board",
+      "type": "keypad",
+      "title": "The gate board",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "31524",
+      "prompt": "Five wheels, five gates. In which order does tonight’s tune open them?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "gates_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/gates.mp3",
+          "volume": 0.8
+        },
+        {
+          "type": "showDialogue",
+          "text": "One after another, five gates open under the town. You feel each one through the floor. The hum in the wall drops as the harbour begins to empty."
+        },
+        {
+          "type": "showDialogue",
+          "text": "Behind you, down the steps, something heavy stops leaning on the tide door."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "pump-room",
+      "name": "The pump room",
+      "kind": "room",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.28,
+        "dust": 0.25
+      },
+      "onEnter": [],
+      "layers": [
+        {
+          "id": "room",
+          "name": "Pump room",
+          "depth": "background",
+          "src": "assets/images/pump-flooded.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gates_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/pump-open.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "passage_dry",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/pump-dry.webp"
+            }
+          ]
+        },
+        {
+          "id": "spindle",
+          "name": "Spindle on the bench",
+          "depth": "background",
+          "src": "assets/images/spindle-on-bench.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "spindle_taken",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "orders",
+          "label": "Orders on the wall",
+          "polygon": [
+            {
+              "x": 28.58,
+              "y": 37.21
+            },
+            {
+              "x": 28.71,
+              "y": 37
+            },
+            {
+              "x": 35.27,
+              "y": 37
+            },
+            {
+              "x": 35.36,
+              "y": 37.05
+            },
+            {
+              "x": 35.42,
+              "y": 37.24
+            },
+            {
+              "x": 35.44,
+              "y": 52.14
+            },
+            {
+              "x": 35.42,
+              "y": 52.26
+            },
+            {
+              "x": 35.3,
+              "y": 52.37
+            },
+            {
+              "x": 28.75,
+              "y": 52.37
+            },
+            {
+              "x": 28.62,
+              "y": 52.15
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "orders"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelf",
+          "label": "Tool shelf",
+          "polygon": [
+            {
+              "x": 4.04,
+              "y": 35.81
+            },
+            {
+              "x": 4.55,
+              "y": 32.28
+            },
+            {
+              "x": 17.53,
+              "y": 30.03
+            },
+            {
+              "x": 25.87,
+              "y": 32.29
+            },
+            {
+              "x": 27.51,
+              "y": 36.44
+            },
+            {
+              "x": 27.58,
+              "y": 58.45
+            },
+            {
+              "x": 27.24,
+              "y": 61.68
+            },
+            {
+              "x": 25.93,
+              "y": 62.59
+            },
+            {
+              "x": 4.76,
+              "y": 62.59
+            },
+            {
+              "x": 4.19,
+              "y": 59.09
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shelf_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Pots, oil and a spare lamp. You have what you need from here."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tool-shelf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spindle",
+          "label": "Brass spindle",
+          "polygon": [
+            {
+              "x": 10.5,
+              "y": 65.74
+            },
+            {
+              "x": 10.63,
+              "y": 65.03
+            },
+            {
+              "x": 11.72,
+              "y": 64.96
+            },
+            {
+              "x": 20.94,
+              "y": 64.88
+            },
+            {
+              "x": 21.06,
+              "y": 65.06
+            },
+            {
+              "x": 21.06,
+              "y": 68.94
+            },
+            {
+              "x": 20.89,
+              "y": 69.33
+            },
+            {
+              "x": 11.7,
+              "y": 70.31
+            },
+            {
+              "x": 10.6,
+              "y": 70.39
+            },
+            {
+              "x": 10.48,
+              "y": 69.71
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "room",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "spindle_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "spindle_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "spindle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch",
+          "label": "Flooded passage",
+          "polygon": [
+            {
+              "x": 35.8,
+              "y": 26
+            },
+            {
+              "x": 54.8,
+              "y": 26
+            },
+            {
+              "x": 54.8,
+              "y": 77
+            },
+            {
+              "x": 35.8,
+              "y": 77
+            }
+          ],
+          "cursor": "navigate",
+          "layerId": "room",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "passage_dry",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Steps lead up into the harbour wall, but the water behind the flood boards is chest deep and very cold. It has to go before you can."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-dry",
+          "label": "Steps to the organ gallery",
+          "polygon": [
+            {
+              "x": 35.8,
+              "y": 26
+            },
+            {
+              "x": 54.8,
+              "y": 26
+            },
+            {
+              "x": 54.8,
+              "y": 77
+            },
+            {
+              "x": 35.8,
+              "y": 77
+            }
+          ],
+          "cursor": "navigate",
+          "layerId": "room",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "passage_dry",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gallery"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pump",
+          "label": "Harbour pump",
+          "polygon": [
+            {
+              "x": 64.26,
+              "y": 64.61
+            },
+            {
+              "x": 73.12,
+              "y": 64.61
+            },
+            {
+              "x": 73.12,
+              "y": 87.27
+            },
+            {
+              "x": 64.26,
+              "y": 87.27
+            }
+          ],
+          "cursor": "gear",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "passage_dry",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It ticks as it cools. The needle rests on zero."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "handle_fitted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pump"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "pump-handle"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "pump-handle"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "handle_fitted",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/clank.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pump"
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "pump-handle"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The handle would fit the socket on top. Take it in your hand first."
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A good old pump with nothing to turn it by. The socket on top is empty."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tide-door",
+          "label": "Tide door",
+          "polygon": [
+            {
+              "x": 78.65,
+              "y": 82.12
+            },
+            {
+              "x": 78.76,
+              "y": 32.49
+            },
+            {
+              "x": 82.18,
+              "y": 26.32
+            },
+            {
+              "x": 85.98,
+              "y": 23.28
+            },
+            {
+              "x": 88.93,
+              "y": 22.44
+            },
+            {
+              "x": 93.7,
+              "y": 23.28
+            },
+            {
+              "x": 97.07,
+              "y": 26.06
+            },
+            {
+              "x": 100,
+              "y": 32.3
+            },
+            {
+              "x": 100,
+              "y": 82.55
+            },
+            {
+              "x": 79.01,
+              "y": 82.55
+            }
+          ],
+          "cursor": "navigate",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gates_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "escaped",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/door.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It opens outwards, and the whole harbour is leaning on the other side. It will not move until the water goes down."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "name": "The organ gallery",
+      "kind": "room",
+      "nav": {
+        "left": "office",
+        "back": "pump-room"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.28,
+        "dust": 0.25
+      },
+      "onEnter": [
+        {
+          "id": "first-look",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "organ_seen",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "organ_seen",
+              "value": true
+            },
+            {
+              "type": "playSound",
+              "src": "assets/audio/tune-wrong.mp3",
+              "volume": 0.6
+            },
+            {
+              "type": "showDialogue",
+              "text": "Five stone pipes stand in a wall of wet rock. Water jumps from one, then another, then another, and each one hums. The tide is playing them. The pipes stand in a neat row, smallest to largest, and the tune limps. On the left, a door with a key on it leads to the harbourmaster's office."
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": "room",
+          "name": "Organ gallery",
+          "depth": "background",
+          "src": "assets/images/gallery-wrong.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tune_played",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/gallery-board.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/gallery-right.webp"
+            }
+          ]
+        },
+        {
+          "id": "jets",
+          "name": "Jets of water",
+          "depth": "background",
+          "src": "assets/images/jets-gallery-wrong.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tune_played",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/jets-gallery-right.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "organ",
+          "label": "The tide organ",
+          "polygon": [
+            {
+              "x": 20.73,
+              "y": 16.35
+            },
+            {
+              "x": 65.42,
+              "y": 16.35
+            },
+            {
+              "x": 65.42,
+              "y": 79.33
+            },
+            {
+              "x": 20.73,
+              "y": 79.33
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "organ"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "office-door",
+          "label": "Harbourmaster's office",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 34.31
+            },
+            {
+              "x": 0,
+              "y": 33.9
+            },
+            {
+              "x": 11.24,
+              "y": 34.54
+            },
+            {
+              "x": 11.88,
+              "y": 35.24
+            },
+            {
+              "x": 11.89,
+              "y": 36.88
+            },
+            {
+              "x": 11.87,
+              "y": 83.18
+            },
+            {
+              "x": 11.27,
+              "y": 84.29
+            },
+            {
+              "x": 0,
+              "y": 85.97
+            },
+            {
+              "x": 0,
+              "y": 85.58
+            },
+            {
+              "x": 0,
+              "y": 36.07
+            }
+          ],
+          "cursor": "navigate",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "office"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gate-board",
+          "label": "Gate board",
+          "polygon": [
+            {
+              "x": 78.07,
+              "y": 67.35
+            },
+            {
+              "x": 78.18,
+              "y": 33.42
+            },
+            {
+              "x": 78.35,
+              "y": 33.01
+            },
+            {
+              "x": 79.13,
+              "y": 32.61
+            },
+            {
+              "x": 94.3,
+              "y": 32.61
+            },
+            {
+              "x": 94.58,
+              "y": 33.02
+            },
+            {
+              "x": 94.41,
+              "y": 67.89
+            },
+            {
+              "x": 94.13,
+              "y": 68.28
+            },
+            {
+              "x": 79.02,
+              "y": 68.28
+            },
+            {
+              "x": 78.24,
+              "y": 67.77
+            }
+          ],
+          "cursor": "gear",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gates_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "All five wheels stand open."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tune_played",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "gate-board"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "An iron shutter covers the gate board. A brass plate says: RAISED BY THE TOWN, WHEN THE TOWN HAS HEARD THE TUNE."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bell",
+          "label": "Bell",
+          "polygon": [
+            {
+              "x": 84.76,
+              "y": 25.29
+            },
+            {
+              "x": 85.07,
+              "y": 16.81
+            },
+            {
+              "x": 85.18,
+              "y": 16.55
+            },
+            {
+              "x": 88.32,
+              "y": 14.9
+            },
+            {
+              "x": 88.96,
+              "y": 15
+            },
+            {
+              "x": 89.44,
+              "y": 16.56
+            },
+            {
+              "x": 90.93,
+              "y": 24.68
+            },
+            {
+              "x": 90.04,
+              "y": 25.29
+            },
+            {
+              "x": 88.49,
+              "y": 25.81
+            },
+            {
+              "x": 85.62,
+              "y": 25.68
+            }
+          ],
+          "cursor": "talk",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tune_played",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Still trembling. The town has heard you."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The rope goes up through the ceiling. It is rung from the town, not from here."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organ",
+      "name": "The tide organ",
+      "kind": "closeup",
+      "parentId": "gallery",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.28,
+        "dust": 0.25
+      },
+      "onEnter": [],
+      "layers": [
+        {
+          "id": "room",
+          "name": "The organ",
+          "depth": "background",
+          "src": "assets/images/organ-wrong.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/organ-right.webp"
+            }
+          ]
+        },
+        {
+          "id": "jets",
+          "name": "Jets of water",
+          "depth": "background",
+          "src": "assets/images/jets-organ-wrong.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tune_played",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/jets-organ-right.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "mouth-fish",
+          "label": "Mouth under the Fish",
+          "polygon": [
+            {
+              "x": 24.9,
+              "y": 72.99
+            },
+            {
+              "x": 25.25,
+              "y": 69.18
+            },
+            {
+              "x": 26.3,
+              "y": 67.78
+            },
+            {
+              "x": 28.6,
+              "y": 67.35
+            },
+            {
+              "x": 29.9,
+              "y": 68.29
+            },
+            {
+              "x": 30.38,
+              "y": 69.73
+            },
+            {
+              "x": 29.93,
+              "y": 75.06
+            },
+            {
+              "x": 28.88,
+              "y": 76.43
+            },
+            {
+              "x": 25.64,
+              "y": 76.01
+            },
+            {
+              "x": 25.04,
+              "y": 74.66
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass mouth in the stone under the Fish. Two hands above the water. The tide has to climb that far before this pipe can sound."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mouth-star",
+          "label": "Mouth under the Star",
+          "polygon": [
+            {
+              "x": 36.14,
+              "y": 62.97
+            },
+            {
+              "x": 36.5,
+              "y": 61.39
+            },
+            {
+              "x": 37.52,
+              "y": 59.97
+            },
+            {
+              "x": 40.53,
+              "y": 60.16
+            },
+            {
+              "x": 41.21,
+              "y": 61.34
+            },
+            {
+              "x": 41.22,
+              "y": 66.8
+            },
+            {
+              "x": 40.11,
+              "y": 68.67
+            },
+            {
+              "x": 37.76,
+              "y": 68.9
+            },
+            {
+              "x": 36.87,
+              "y": 68.25
+            },
+            {
+              "x": 36.28,
+              "y": 66.9
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass mouth in the stone under the Star. Four hands above the water. The tide has to climb that far before this pipe can sound."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mouth-anchor",
+          "label": "Mouth under the Anchor",
+          "polygon": [
+            {
+              "x": 47.62,
+              "y": 73.13
+            },
+            {
+              "x": 48.19,
+              "y": 71.81
+            },
+            {
+              "x": 50.94,
+              "y": 71.18
+            },
+            {
+              "x": 52.38,
+              "y": 73.13
+            },
+            {
+              "x": 52.55,
+              "y": 75.04
+            },
+            {
+              "x": 52.17,
+              "y": 79.27
+            },
+            {
+              "x": 51.41,
+              "y": 80.3
+            },
+            {
+              "x": 49.06,
+              "y": 80.52
+            },
+            {
+              "x": 48.17,
+              "y": 79.87
+            },
+            {
+              "x": 47.59,
+              "y": 78.53
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass mouth in the stone under the Anchor. One hand above the water. The tide has to climb that far before this pipe can sound."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mouth-crown",
+          "label": "Mouth under the Crown",
+          "polygon": [
+            {
+              "x": 59.28,
+              "y": 56.57
+            },
+            {
+              "x": 60.39,
+              "y": 55.9
+            },
+            {
+              "x": 63.17,
+              "y": 56.87
+            },
+            {
+              "x": 63.75,
+              "y": 58.23
+            },
+            {
+              "x": 63.87,
+              "y": 62.16
+            },
+            {
+              "x": 63.5,
+              "y": 63.74
+            },
+            {
+              "x": 62.73,
+              "y": 64.78
+            },
+            {
+              "x": 60.37,
+              "y": 65
+            },
+            {
+              "x": 59.48,
+              "y": 64.35
+            },
+            {
+              "x": 58.57,
+              "y": 59.55
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass mouth in the stone under the Crown. Five hands above the water. The tide has to climb that far before this pipe can sound."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mouth-moon",
+          "label": "Mouth under the Moon",
+          "polygon": [
+            {
+              "x": 69.6,
+              "y": 66.34
+            },
+            {
+              "x": 70.73,
+              "y": 63.79
+            },
+            {
+              "x": 71.67,
+              "y": 63.57
+            },
+            {
+              "x": 74.44,
+              "y": 64.69
+            },
+            {
+              "x": 75.02,
+              "y": 66.04
+            },
+            {
+              "x": 75.13,
+              "y": 69.96
+            },
+            {
+              "x": 74.75,
+              "y": 71.53
+            },
+            {
+              "x": 73.97,
+              "y": 72.56
+            },
+            {
+              "x": 71.62,
+              "y": 72.78
+            },
+            {
+              "x": 70.28,
+              "y": 71.54
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass mouth in the stone under the Moon. Three hands above the water. The tide has to climb that far before this pipe can sound."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipes",
+          "label": "Stone pipes",
+          "polygon": [
+            {
+              "x": 26.68,
+              "y": 21.66
+            },
+            {
+              "x": 74.5,
+              "y": 21.66
+            },
+            {
+              "x": 74.5,
+              "y": 69.97
+            },
+            {
+              "x": 26.68,
+              "y": 69.97
+            }
+          ],
+          "cursor": "gear",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tune_played",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/tune-right.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "High, lowest, low, highest, middle. The harbour tune, played by the harbour."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                },
+                {
+                  "type": "itemEquipped",
+                  "itemId": "tuning-hammer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tune"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "tuning-hammer"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Take the tuning hammer in your hand first."
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pipes_right",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The pipes are right, and silent. The crews want to hear the tune struck by hand. You need something to strike them with."
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "hook_used",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pipes"
+                }
+              ]
+            },
+            {
+              "id": "r6",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "lifting-hook"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "hook_used",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/stone.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pipes"
+                }
+              ]
+            },
+            {
+              "id": "r7",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "lifting-hook"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The hook would lift them. Take it in your hand first."
+                }
+              ]
+            },
+            {
+              "id": "r8",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/tune-wrong.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Middle, highest, lowest, high, low. Whatever that is, it is not a harbour tune. The pipes look freshly cleaned, and they stand in order of size. They are far too heavy to lift by hand."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "name": "The harbourmaster's office",
+      "kind": "room",
+      "nav": {
+        "right": "gallery",
+        "back": "gallery"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.33,
+        "dust": 0.25
+      },
+      "onEnter": [],
+      "layers": [
+        {
+          "id": "room",
+          "name": "Office",
+          "depth": "background",
+          "src": "assets/images/office.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "desk_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/office-desk-open.webp"
+            }
+          ]
+        },
+        {
+          "id": "hammer",
+          "name": "Hammer on the chest",
+          "depth": "background",
+          "src": "assets/images/hammer-on-chest.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "hammer_taken",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "desk",
+          "label": "Harbourmaster's desk",
+          "polygon": [
+            {
+              "x": 37.67,
+              "y": 66.08
+            },
+            {
+              "x": 43.42,
+              "y": 50.58
+            },
+            {
+              "x": 59.27,
+              "y": 50.58
+            },
+            {
+              "x": 60.4,
+              "y": 51.53
+            },
+            {
+              "x": 65.01,
+              "y": 66.08
+            },
+            {
+              "x": 64.94,
+              "y": 74.73
+            },
+            {
+              "x": 62.11,
+              "y": 87.46
+            },
+            {
+              "x": 61.16,
+              "y": 88.42
+            },
+            {
+              "x": 41.69,
+              "y": 88.42
+            },
+            {
+              "x": 37.73,
+              "y": 74.73
+            }
+          ],
+          "cursor": "gear",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "desk_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "desk"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "desk-lock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hammer",
+          "label": "Small hammer",
+          "polygon": [
+            {
+              "x": 88.05,
+              "y": 52.15
+            },
+            {
+              "x": 88.17,
+              "y": 51.8
+            },
+            {
+              "x": 88.55,
+              "y": 51.69
+            },
+            {
+              "x": 90.68,
+              "y": 51.71
+            },
+            {
+              "x": 91.04,
+              "y": 51.8
+            },
+            {
+              "x": 91.26,
+              "y": 52.2
+            },
+            {
+              "x": 91.5,
+              "y": 53.17
+            },
+            {
+              "x": 90.88,
+              "y": 63.51
+            },
+            {
+              "x": 88.76,
+              "y": 63.58
+            },
+            {
+              "x": 88.59,
+              "y": 63.5
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "room",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "hammer_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "hammer_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "tuning-hammer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "label": "Map of the town",
+          "polygon": [
+            {
+              "x": 70.69,
+              "y": 47.48
+            },
+            {
+              "x": 70.74,
+              "y": 23.52
+            },
+            {
+              "x": 70.83,
+              "y": 23.17
+            },
+            {
+              "x": 71.07,
+              "y": 23
+            },
+            {
+              "x": 90.05,
+              "y": 23
+            },
+            {
+              "x": 90.3,
+              "y": 23.42
+            },
+            {
+              "x": 90.19,
+              "y": 47.48
+            },
+            {
+              "x": 89.91,
+              "y": 47.94
+            },
+            {
+              "x": 70.99,
+              "y": 47.94
+            },
+            {
+              "x": 70.76,
+              "y": 47.8
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Pellan Quay, with its five canals. Each has a gate at the harbour end, numbered 1 to 5. Somebody has written underneath: ORDER IS EVERYTHING."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "window",
+          "label": "Round window",
+          "polygon": [
+            {
+              "x": 36.37,
+              "y": 27.52
+            },
+            {
+              "x": 40.96,
+              "y": 17.52
+            },
+            {
+              "x": 44.5,
+              "y": 15.61
+            },
+            {
+              "x": 48.18,
+              "y": 16.25
+            },
+            {
+              "x": 52.79,
+              "y": 21.75
+            },
+            {
+              "x": 54.53,
+              "y": 27.57
+            },
+            {
+              "x": 53.81,
+              "y": 40.42
+            },
+            {
+              "x": 48.21,
+              "y": 48.6
+            },
+            {
+              "x": 41,
+              "y": 47.34
+            },
+            {
+              "x": 36.39,
+              "y": 37.37
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gates_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The moon is lower, and so is the water. A strip of wet sand shines under the lighthouse."
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The sea is nearly at the glass. The moon lies on it like a road."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "The open desk",
+      "kind": "closeup",
+      "parentId": "office",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.28,
+        "dust": 0.25
+      },
+      "onEnter": [],
+      "layers": [
+        {
+          "id": "room",
+          "name": "Open desk",
+          "depth": "background",
+          "src": "assets/images/desk.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "letter",
+          "label": "Letter and drawing",
+          "polygon": [
+            {
+              "x": 26.83,
+              "y": 79.19
+            },
+            {
+              "x": 28.4,
+              "y": 64.27
+            },
+            {
+              "x": 50.36,
+              "y": 62
+            },
+            {
+              "x": 52.4,
+              "y": 76.1
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "letter"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tide-book",
+          "label": "Tide book",
+          "polygon": [
+            {
+              "x": 56.23,
+              "y": 76.43
+            },
+            {
+              "x": 56.27,
+              "y": 74.46
+            },
+            {
+              "x": 57.68,
+              "y": 58.86
+            },
+            {
+              "x": 58.23,
+              "y": 58.02
+            },
+            {
+              "x": 70.25,
+              "y": 59.48
+            },
+            {
+              "x": 70.74,
+              "y": 60.21
+            },
+            {
+              "x": 71.78,
+              "y": 76.44
+            },
+            {
+              "x": 71.67,
+              "y": 78.75
+            },
+            {
+              "x": 71.01,
+              "y": 79.77
+            },
+            {
+              "x": 56.79,
+              "y": 77.61
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "room",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tide-book"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-orders-read",
+      "requiredFlagNotSet": "orders_read",
+      "when": [],
+      "nudgeText": "Somebody left you instructions. They are pinned where a new keeper would look.",
+      "explicitSolutionText": "In the pump room, click the sheet on the wall between the shelf and the arch. Read all three pages."
+    },
+    {
+      "id": "hint-shelf-done",
+      "requiredFlagNotSet": "shelf_done",
+      "when": [],
+      "nudgeText": "The pump handle is in pieces, and most of them are on the shelf.",
+      "explicitSolutionText": "Click the tool shelf in the pump room. Find the red wheel at the bottom right, the split pin on the middle shelf in front of the clock, and the red oil can at the bottom, left of the middle."
+    },
+    {
+      "id": "hint-spindle-taken",
+      "requiredFlagNotSet": "spindle_taken",
+      "when": [],
+      "nudgeText": "The wheel needs something square to sit on. The orders say where it is.",
+      "explicitSolutionText": "Click the brass spindle lying on the bench in the pump room."
+    },
+    {
+      "id": "hint-handle-made",
+      "requiredFlagNotSet": "handle_made",
+      "when": [],
+      "nudgeText": "A wheel and a spindle are not a handle until they are together.",
+      "explicitSolutionText": "In your things at the bottom of the screen, drag the pump wheel onto the spindle. You can also click one, then the other."
+    },
+    {
+      "id": "hint-passage-dry",
+      "requiredFlagNotSet": "passage_dry",
+      "when": [],
+      "nudgeText": "The pump can only take water out in big gulps. Sometimes you have to let some in first.",
+      "explicitSolutionText": "Click the pump handle to hold it, then click the pump. From 6, turn: bilge valve, sea cock, sea cock, bilge valve, sea cock, bilge valve. If you have turned something already, choose \"Put the water back\" first."
+    },
+    {
+      "id": "hint-organ-seen",
+      "requiredFlagNotSet": "organ_seen",
+      "when": [],
+      "nudgeText": "The water has gone from the passage. See where the steps lead.",
+      "explicitSolutionText": "Click the steps in the arch in the pump room to go up to the organ gallery."
+    },
+    {
+      "id": "hint-desk-open",
+      "requiredFlagNotSet": "desk_open",
+      "when": [],
+      "nudgeText": "The door on the left of the gallery leads to the office, and the desk there is locked. How does a boat come home? The last page of the orders says it in three things.",
+      "explicitSolutionText": "In the gallery, take the door on the left to the office. Click the desk and set the rings to star, anchor, key."
+    },
+    {
+      "id": "hint-letter-read",
+      "requiredFlagNotSet": "letter_read",
+      "when": [],
+      "nudgeText": "The harbourmaster already knows what is wrong with the organ, and has written to somebody about it.",
+      "explicitSolutionText": "In the open desk, click the letter with the drawing on the left and read all three pages."
+    },
+    {
+      "id": "hint-pipes-right",
+      "requiredFlagNotSet": "pipes_right",
+      "when": [],
+      "nudgeText": "The pipes were put back in order of size. The letter says how they should stand. Start with the Star.",
+      "explicitSolutionText": "Go to the gallery and click the organ. Hold the lifting hook and click the pipes. Fish: 5 rings. Star: 1 ring. Anchor: 2 rings. Crown: 3 rings. Moon: 4 rings."
+    },
+    {
+      "id": "hint-hammer-taken",
+      "requiredFlagNotSet": "hammer_taken",
+      "when": [],
+      "nudgeText": "The tune has to be struck by hand, and the harbourmaster kept something for that in the office.",
+      "explicitSolutionText": "In the office, take the small hammer from the chest of drawers under the map."
+    },
+    {
+      "id": "hint-tune-played",
+      "requiredFlagNotSet": "tune_played",
+      "when": [],
+      "nudgeText": "The tide fills the lowest mouth first. Look at how high each brass mouth sits.",
+      "explicitSolutionText": "At the organ, hold the tuning hammer and click the pipes. Strike: Anchor, Fish, Moon, Star, Crown."
+    },
+    {
+      "id": "hint-book-read",
+      "requiredFlagNotSet": "book_read",
+      "when": [],
+      "nudgeText": "The town now wants to know the order of the gates. The harbourmaster drew every tune in a book.",
+      "explicitSolutionText": "Go back to the open desk in the office and read the green tide book."
+    },
+    {
+      "id": "hint-gates-open",
+      "requiredFlagNotSet": "gates_open",
+      "when": [],
+      "nudgeText": "Watch the water jump at the organ. High jumps are high marks in the tide book. Which drawing has the same shape?",
+      "explicitSolutionText": "The tune goes high, lowest, low, highest, middle. That is the fourth tune in the tide book. Click the gate board in the gallery and enter 3 1 5 2 4."
+    },
+    {
+      "id": "hint-escaped",
+      "requiredFlagNotSet": "escaped",
+      "when": [],
+      "nudgeText": "The harbour is draining. What was holding you in?",
+      "explicitSolutionText": "Go back down the steps to the pump room and click the tide door on the right."
+    }
+  ],
+  "victory": {
+    "title": "Out by breakfast",
+    "text": "The door swings open on wet sand and a pink sky. Behind you the tide plays the harbour tune once more, softly, one pipe after another, and every note is where it belongs.\n\nA woman in a long blue coat is walking up the beach with two cups of tea. \"You moved my pipes,\" says Ishbel Thorne. She listens to the last note until it fades. \"Good.\""
+  }
+}

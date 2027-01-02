@@ -1,0 +1,94 @@
+The Harbour That Hums, by SamsonEnochRepos
+
+Made with an AI tool: Claude Code, by Anthropic. It wrote the story, puzzles, tune and level
+file, modelled the scenes in code, drew the SVG files and synthesised every sound. The scenes
+were path traced with this repository's own room renderer (tools/room-renderer, MIT).
+Everything in this folder is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The town of Pellan Quay, the harbourmaster and the tune are invented.
+
+My own work, made for this room:
+  assets/images/jets-gallery-right.svg
+  assets/images/jets-gallery-wrong.svg
+  assets/images/jets-organ-right.svg
+  assets/images/jets-organ-wrong.svg
+  assets/images/tide-1.svg
+  assets/images/tide-2.svg
+  assets/images/tide-3.svg
+  assets/images/tide-4.svg
+  assets/images/tide-5.svg
+  assets/images/tide-6.svg
+  assets/images/items/lifting-hook.webp, lifting-hook-spin.webp
+  assets/images/items/pump-handle.webp, pump-handle-spin.webp
+  assets/images/items/pump-wheel.webp, pump-wheel-spin.webp
+  assets/images/items/spindle.webp, spindle-spin.webp
+  assets/images/spindle-on-bench.webp
+
+  Synthesised in Python from sine waves and filtered noise. No recordings were used:
+  assets/audio/bell.mp3
+  assets/audio/clank.mp3
+  assets/audio/door.mp3
+  assets/audio/gates.mp3
+  assets/audio/pump.mp3
+  assets/audio/sea.mp3
+  assets/audio/stone.mp3
+  assets/audio/tune-right.mp3
+  assets/audio/tune-wrong.mp3
+
+My own scenes, rendered with third-party CC0 models and textures from Poly Haven, listed below:
+  assets/images/cover.webp
+  assets/images/desk.webp
+  assets/images/gallery-board.webp
+  assets/images/gallery-right.webp
+  assets/images/gallery-wrong.webp
+  assets/images/hammer-on-chest.webp
+  assets/images/items/pipe-1.webp, pipe-2.webp, pipe-3.webp, pipe-4.webp, pipe-5.webp
+  assets/images/items/tuning-hammer.webp, tuning-hammer-spin.webp
+  assets/images/office.webp
+  assets/images/office-desk-open.webp
+  assets/images/organ-stones.webp
+  assets/images/organ-right.webp
+  assets/images/organ-wrong.webp
+  assets/images/pump-dry.webp
+  assets/images/pump-flooded.webp
+  assets/images/pump-open.webp
+  assets/images/shelf.webp
+
+Third-party, CC0, from Poly Haven (https://polyhaven.com/license):
+  https://polyhaven.com/a/antique_ceramic_vase_01
+  https://polyhaven.com/a/ArmChair_01
+  https://polyhaven.com/a/book_encyclopedia_set_01
+  https://polyhaven.com/a/brass_goblets
+  https://polyhaven.com/a/brass_pan_01
+  https://polyhaven.com/a/brass_pot_01
+  https://polyhaven.com/a/brass_pot_02
+  https://polyhaven.com/a/brass_vase_01
+  https://polyhaven.com/a/brass_vase_02
+  https://polyhaven.com/a/brass_vase_03
+  https://polyhaven.com/a/brass_vase_04
+  https://polyhaven.com/a/castle_wall_slates
+  https://polyhaven.com/a/ClassicConsole_01
+  https://polyhaven.com/a/concrete_cat_statue
+  https://polyhaven.com/a/dark_paneled_wood
+  https://polyhaven.com/a/dark_wooden_planks
+  https://polyhaven.com/a/dutch_ship_medium
+  https://polyhaven.com/a/GothicCommode_01
+  https://polyhaven.com/a/industrial_wall_lamp
+  https://polyhaven.com/a/large_castle_door
+  https://polyhaven.com/a/mantel_clock_01
+  https://polyhaven.com/a/monastery_stone_floor
+  https://polyhaven.com/a/patterned_plaster_wall
+  https://polyhaven.com/a/seadogs_compass
+  https://polyhaven.com/a/small_oil_can_01
+  https://polyhaven.com/a/vintage_binocular
+  https://polyhaven.com/a/vintage_hand_drill
+  https://polyhaven.com/a/vintage_oil_lamp
+  https://polyhaven.com/a/vintage_suitcase
+  https://polyhaven.com/a/wooden_bookshelf_worn
+  https://polyhaven.com/a/wooden_bucket_02
+  https://polyhaven.com/a/wooden_candlestick
+  https://polyhaven.com/a/wooden_hammer_01
+  https://polyhaven.com/a/wooden_panels
+  https://polyhaven.com/a/wooden_stool_01
+  https://polyhaven.com/a/wooden_table_02
