@@ -1,0 +1,46 @@
+THE LAST SEED LEDGER
+Ferry Lane Seed Library | Mayanksuthar07
+
+Room design and text
+Quoppa Escape Studio's AI Level Architect supplied the original prompt and schema. ChatGPT (OpenAI) assisted with the concept, writing and level JSON. OpenAI Codex assisted with the lending-desk revision, including the filing pattern, clue text, journal, checkout rules, artwork below, asset conversion and automated checks.
+
+Pictures
+All image paths below are relative to assets/images/ in this room.
+
+ChatGPT (OpenAI) generated or edited the greenhouse paintings, tool and seed icons and transparent object layers for this project. These are WebP conversions of the project's original PNGs. The four transparent object layers were encoded losslessly.
+bean-packet-overlay.webp
+bean-packet.webp
+garden-twine.webp
+greenhouse-ledger-shelf.webp
+greenhouse-potting-bench-eight-packets.webp
+greenhouse-potting-bench-filed.webp
+greenhouse-seed-cupboard-lock.webp
+greenhouse-seed-cupboard-unlocked-empty-tin.webp
+greenhouse-seed-cupboard.webp
+greenhouse-tin-garden-twine.webp
+greenhouse-tin-ring-magnet.webp
+greenhouse-tool-tin-closed-blank.webp
+greenhouse-tool-tin-open-blank.webp
+magnet-on-twine.webp
+reserve-lock-unlocked.webp
+ring-magnet.webp
+steel-issue-tag-overlay.webp
+
+The following graphics were drawn programmatically for this room with OpenAI Codex and rendered to WebP using Sharp. They include the packet emblem and cartridge cover, both loan-card states, numbered rack labels and the returns form.
+ferry-lane-register.webp
+ledger-ink.webp
+ledger-issued.webp
+rack-filed.webp
+rack-slips.webp
+returns-form.webp
+
+Sound
+No audio files are distributed with this room. It uses the studio's shared interface sounds. The project's public/credits.txt lists the shared OpenGameArt packs for clicks, ring detents, keypad, keys, tools, wood and small items. Individual mappings and rights for those shared sounds have not been independently checked.
+https://github.com/quoppagames/escape.quoppa.xyz/blob/main/public/credits.txt
+
+Rights and provenance
+To the extent the contributor holds copyright and related rights in this room's original art and text, the contributor dedicates those rights to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This dedication covers only the contributor's rights. The original scene prompts called for original greenhouse art and matching views of this game's own scenes. AI attribution is retained. Review third-party rights and the applicable AI terms for CC0 eligibility before release.
+https://openai.com/policies/row-terms-of-use/
