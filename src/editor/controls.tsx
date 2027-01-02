@@ -1,5 +1,5 @@
 import { Plus, Trash2, Upload } from 'lucide-react';
-import { useId, useRef, type ReactNode } from 'react';
+import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { mimeOf, extOf } from '../engine/assets';
 import { uniqueId } from '../engine/edit';
 import { mapAssets } from '../engine/refs';
@@ -21,9 +21,29 @@ export function Slider({ label, value, min, max, step = 1, onChange, format = St
       <input type="range" className="mt-1.5 w-full accent-brass" {...{ min, max, step, value }} onChange={(e) => onChange(Number(e.target.value))} /></label>
   );
 }
-export function Num({ label, value, onChange, step = 1, min, max }: { label: string; value: number; onChange: (v: number) => void; step?: number; min?: number; max?: number }) {
-  return <Field label={label}><input type="number" className="field font-mono" {...{ step, min, max }} value={Number(value.toFixed(2))} onChange={(e) => { const n = e.target.valueAsNumber; if (!Number.isNaN(n)) onChange(Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n))); }} /></Field>;
+/**
+ * For a box whose text is not always ready to be saved while somebody is typing, such as "4" on the way to "440".
+ * It keeps the text as it was typed until they leave. After that it shows what is saved, so undo and opening another puzzle always reach it.
+ */
+export function useDraft(saved: string, { limit, type, leave }: { /** Cuts text that is too long. */ limit?: (text: string) => string; /** After every key. */ type?: (text: string) => void; /** Once, if anything was typed. */ leave?: (text: string) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return {
+    value: draft ?? saved,
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { const text = limit ? limit(e.target.value) : e.target.value; setDraft(text); type?.(text); },
+    onBlur: () => { if (draft === null) return; setDraft(null); leave?.(draft); },
+  };
 }
+/** Saves a number as soon as it is allowed. One that is too small or too large waits, and becomes the nearest allowed number on leaving. */
+export function Num({ label, value, onChange, step = 1, min, max }: { label: string; value: number; onChange: (v: number) => void; step?: number; min?: number; max?: number }) {
+  const fit = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
+  const box = useDraft(String(Number(value.toFixed(2))), {
+    type: (t) => { if (t && fit(Number(t)) === Number(t)) onChange(Number(t)); },
+    leave: (t) => { const n = fit(Number(t)); if (t && n !== Number(t) && n !== value) onChange(n); },
+  });
+  return <Field label={label}><input type="number" className="field font-mono" {...{ step, min, max }} {...box} /></Field>;
+}
+/** One entry for each line, without the empty ones. */
+export const toLines = (text: string, length: number, count: number) => text.split('\n').map((s) => s.trim().slice(0, length)).filter(Boolean).slice(0, count);
 export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return <section className="border-b border-line px-4 py-4"><header className="mb-2.5 flex min-h-7 items-center justify-between"><h3 className="text-[13px] font-semibold text-ivory">{title}</h3>{action}</header>{children}</section>;
 }

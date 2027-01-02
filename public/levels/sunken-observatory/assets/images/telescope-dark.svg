@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="dome" x2="0" y2="1"><stop stop-color="#0b1922"/><stop offset=".65" stop-color="#24363c"/><stop offset="1" stop-color="#111c22"/></linearGradient>
+    <linearGradient id="tube" x2="0" y2="1"><stop stop-color="#6b5838"/><stop offset=".24" stop-color="#292a24"/><stop offset=".55" stop-color="#9a7a43"/><stop offset=".7" stop-color="#383126"/><stop offset="1" stop-color="#151b1c"/></linearGradient>
+    <linearGradient id="brass" x2="1"><stop stop-color="#72542b"/><stop offset=".5" stop-color="#e1c17d"/><stop offset="1" stop-color="#70512a"/></linearGradient>
+    <radialGradient id="glass"><stop stop-color="#182d37"/><stop offset=".58" stop-color="#0d1d25"/><stop offset="1" stop-color="#050d13"/></radialGradient>
+    <pattern id="stone" width="180" height="96" patternUnits="userSpaceOnUse"><path d="M0 2h180M0 48h180M89 2v46M34 48v48M152 48v48" fill="none" stroke="#b9ad91" stroke-opacity=".12" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#dome)"/>
+  <path d="M0 0h1600v900H0z" fill="url(#stone)"/>
+  <path d="M95 0v770m1410-770v770M160 65h1280" stroke="#9b987f" stroke-opacity=".3" stroke-width="8"/>
+  <path d="M0 742h1600v158H0z" fill="#16242a"/>
+  <path d="M0 775q180-29 356 0t356 0 356 0 356 0 356 0" fill="none" stroke="#7aa2a1" stroke-opacity=".3" stroke-width="8"/>
+  <ellipse cx="802" cy="794" rx="663" ry="105" fill="#40717a" opacity=".13"/>
+  <path d="M464 573l350-211 110 182-350 210z" fill="url(#tube)" stroke="#b89a5c" stroke-width="9"/>
+  <path d="M500 568l292-176m-233 379 305-185" stroke="#1b201e" stroke-width="16"/>
+  <path d="M462 570l349-211m5 359 109-65" stroke="#c1a36a" stroke-width="11"/>
+  <path d="M466 545l-65-54 44-50 91 61zm410-247 46-27 53 89-62 38z" fill="url(#brass)" stroke="#352a1c" stroke-width="8"/>
+  <ellipse cx="423" cy="491" rx="46" ry="68" transform="rotate(-54 423 491)" fill="#a58952" stroke="#27251f" stroke-width="11"/>
+  <ellipse cx="423" cy="491" rx="25" ry="42" transform="rotate(-54 423 491)" fill="url(#glass)" stroke="#d6b66f" stroke-width="6"/>
+  <path d="M519 628l-91 168m288-272 89 174m-259 24h276" stroke="#765c35" stroke-width="30"/>
+  <path d="M483 801h163m190-17h149" stroke="#c2a15d" stroke-width="13"/>
+  <circle cx="717" cy="490" r="42" fill="#29251d" stroke="url(#brass)" stroke-width="13"/>
+  <circle cx="717" cy="490" r="20" fill="#111a1e" stroke="#d1b470" stroke-width="5"/>
+  <path d="M717 456v-20m0 108v-20m-34-34h-20m108 0h-20" stroke="#e2c47e" stroke-width="5"/>
+  <path d="M1080 182h377v444h-377z" fill="#171f22" stroke="#93764b" stroke-width="8"/>
+  <path d="M1116 218h305v363h-305z" fill="#101a20" stroke="#c0a267" stroke-opacity=".7" stroke-width="4"/>
+  <path d="M1180 436l12-21 12 21m-24 0 12-21 12 21m-24 0 12-21 12 21" fill="none" stroke="#e1cb9c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1313 338l-16 27m16-27 16 27m-32 0h32" fill="none" stroke="#e1cb9c" stroke-width="8" stroke-linecap="round"/>
+  <text x="1192" y="495" fill="#d0bf96" font-family="Georgia,serif" font-size="17" letter-spacing="4">TWIN WAKE</text>
+  <text x="1301" y="402" fill="#d0bf96" font-family="Georgia,serif" font-size="17" letter-spacing="4">CROWN</text>
+  <text x="1092" y="672" fill="#d3c39f" font-family="Georgia,serif" font-size="21" letter-spacing="5">ETCHED SIGHT MARKS</text>
+  <path d="M211 204q77-49 140 0t140 0m-280 28q77-49 140 0t140 0" fill="none" stroke="#6f8985" stroke-opacity=".37" stroke-width="4"/>
+  <text x="800" y="235" fill="#c5b58d" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="4">BLACK WATER ABOVE</text>
+  <path d="M808 365l-47 242m128-319 128 223" stroke="#c4aa71" stroke-opacity=".45" stroke-width="6"/>
+</svg>

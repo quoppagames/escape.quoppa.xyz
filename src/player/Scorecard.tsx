@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Check, Copy, Download, RotateCcw } from 'lucide-react';
-import { useState } from 'react';
+import { BookOpen, Check, CircleHelp, Copy, Download, RotateCcw } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, endingFor, formatTime, reportPages } from '../engine/logic';
+import { doorTotal, formatTime, reportPages } from '../engine/logic';
+import { endingId, MAIN, possibleEndings } from '../engine/endings';
+import { readEndings } from '../engine/progress';
 import { useGameStore } from '../store/useGameStore';
 import { readyToLeave } from '../store/useLibrary';
 import { Modal } from '../ui/Modal';
@@ -12,11 +14,16 @@ function load(src: string) {
   return new Promise<HTMLImageElement | null>((r) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 }
 
-export function Scorecard() {
-  const { won, level, elapsed, hintsUsed, play, reset, exitToHub, assets } = useGameStore();
+/** The card at the end. The editor can show it for one ending without playing, by naming it. */
+export function Scorecard({ preview, onClose }: { preview?: string; onClose?: () => void }) {
+  const { won: over, level, elapsed, hintsUsed, play, reset, exitToHub, assets, progress } = useGameStore();
+  const won = over || !!preview, possible = useMemo(() => (won && level?.victory.endings.length ? possibleEndings(level) : []), [won, level]);
   const [copied, setCopied] = useState(false), [reading, setReading] = useState(false);
   if (!level) return null;
-  const ending = endingFor(level, play), report = level.victory.report, pages = reportPages(level, play);
+  const now = preview ?? endingId(level, play), ends = [...level.victory.endings, { ...level.victory, id: MAIN, image: undefined }], ending = ends.find((e) => e.id === now)!;
+  const counted = ends.filter((e) => e.id === now || possible.includes(e.id)), found = new Set([now, ...(progress && !preview ? readEndings(progress.key) : [])]), count = counted.filter((e) => found.has(e.id)).length;
+  counted.sort((a, b) => Number(found.has(b.id)) - Number(found.has(a.id)));
+  const report = level.victory.report, pages = reportPages(level, play);
   const cover = ending.image ?? level.cover ?? level.views.find((v) => v.id === level.startView)?.layers[0].src;
   const puzzles = level.puzzles.filter((p) => p.type !== 'note');
   const solved = puzzles.filter((p) => play.solved.includes(p.id)).length;
@@ -53,7 +60,7 @@ export function Scorecard() {
     <AnimatePresence mode="wait">
       {won && reading && report && <Report key="report" title={report.title} pages={pages} onClose={() => setReading(false)} />}
       {won && !reading && (
-        <Modal key="card" label="You escaped" closeOnBackdrop={false} className="w-[620px] max-w-full overflow-hidden">
+        <Modal key="card" label="You escaped" closeOnBackdrop={false} onClose={onClose} className="w-[620px] max-w-full overflow-hidden">
           <div className="relative h-56 overflow-hidden phone:h-36" data-testid="victory">
             {cover && <motion.img src={assets.resolve(cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
             <div className="absolute inset-0 bg-linear-to-t from-[#0f1117] to-transparent" />
@@ -65,6 +72,16 @@ export function Scorecard() {
           <div className="px-8 pt-4 pb-8 phone:px-4 phone:pb-4">
             {ending.text && <p className="text-[15px] whitespace-pre-line text-ivory/85">{ending.text}</p>}
             {more && <p className="mt-3 text-[13px] text-mist">Your place is saved, so you can go on from here when the next chapter arrives.</p>}
+            {counted.length > 1 && (
+              <section className="mt-5" aria-label="Endings" data-testid="endings">
+                <h3 className="text-[13px] text-mist">{count === counted.length ? `You have found all ${count} endings` : `You have found ${count} of ${counted.length} endings`}</h3>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {counted.map((e) => (found.has(e.id)
+                    ? <li key={e.id} className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] text-ivory ${e.id === now ? 'border-brass' : 'border-line'}`}><Check size={14} className="shrink-0 text-brass-lit" />{e.title}</li>
+                    : <li key={e.id} className="flex items-center gap-1.5 rounded-full border border-dashed border-line px-3 py-1 text-[13px] text-mist"><CircleHelp size={14} className="shrink-0" />Not found yet</li>))}
+                </ul>
+              </section>
+            )}
             <dl className="mt-6 grid auto-cols-fr grid-flow-col divide-x divide-line rounded-lg border border-line bg-obsidian/60">
               {stats.map(([k, v], i) => (
                 <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-4 py-4 phone:px-2 phone:py-3">
@@ -77,12 +94,12 @@ export function Scorecard() {
                 <BookOpen size={20} className="shrink-0 text-brass-lit" /><span className="min-w-0"><span className="block font-display text-[17px] text-ivory">{report!.title}</span><span className="block text-[13px] text-mist">Everything that happened, page by page. Only if you want to know.</span></span>
               </button>
             )}
-            <div className="mt-6 flex flex-wrap gap-2">
+            {preview ? <button className="btn-brass mt-6" onClick={onClose}>Back to the editor</button> : <div className="mt-6 flex flex-wrap gap-2">
               <button className="btn-brass" onClick={download}><Download size={16} />Save card</button>
               <button className="btn-line" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy result'}</button>
               <button className="btn-quiet ml-auto" onClick={reset}><RotateCcw size={16} />Play again</button>
               <button className="btn-quiet" onClick={async () => { if (await readyToLeave()) exitToHub(); }}>All rooms</button>
-            </div>
+            </div>}
           </div>
         </Modal>
       )}

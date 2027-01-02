@@ -1,15 +1,18 @@
-import { useState } from 'react';
-import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves, Eraser, ListChecks, RotateCw, SlidersHorizontal } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowDown, ArrowUp, AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves, Eraser, ListChecks, RotateCw, SlidersHorizontal } from 'lucide-react';
+import { endingProblem, MAIN, possibleEndings } from '../engine/endings';
 import { mirrorAnswer, sluiceMoves, traceLight } from '../engine/solve';
 import type { Chapter, Hint, Item, LevelDefinition, MirrorsPuzzle, PlacePuzzle, Puzzle, SluicePuzzle, Task, TonesPuzzle, View } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
 import { itemIconSvg } from '../engine/placeholders';
 import { Board } from '../player/puzzles/Place';
+import { Scorecard } from '../player/Scorecard';
 import { ask, tell } from '../ui/Ask';
 import { useEditorStore } from '../store/useEditorStore';
 import { useGameStore } from '../store/useGameStore';
 import { GLYPH_NAMES } from '../ui/Glyph';
-import { AddButton, DeleteButton, Field, FlagInput, ImageField, Num, Section, Select, Slider, Text, UploadButton } from './controls';
+import { AddButton, DeleteButton, Field, FlagInput, ImageField, Num, Section, Select, Slider, Text, UploadButton, toLines, useDraft } from './controls';
 import { HandsOnFields } from './HandsOn';
 import { ActionList, ConditionList } from './Logic';
 import { ListRow } from './SceneTab';
@@ -130,7 +133,7 @@ export function PuzzlesInspector() {
           {p.type === 'dial' && <>
             <Num label="Rings" min={3} max={5} value={p.rings.length} onChange={(n) => set((d) => { if (d.type !== 'dial') return; n = Math.round(n); while (d.rings.length < n) { d.rings.push([...d.rings[0]]); d.solution.push(d.rings[0][0]); } d.rings.length = n; d.solution.length = n; })} />
             {p.rings.map((ring, i) => <div key={i} className="space-y-1.5 rounded-lg border border-line bg-raised/60 p-2.5">
-              <Field label={`Ring ${i + 1} symbols, separated by commas`}><RingInput key={ring.length} ring={ring} onCommit={(next) => set((d) => { if (d.type === 'dial') { d.rings[i] = next; if (!next.includes(d.solution[i])) d.solution[i] = next[0]; } })} /></Field>
+              <Field label={`Ring ${i + 1} symbols, separated by commas`}><RingInput ring={ring} onCommit={(next) => set((d) => { if (d.type === 'dial') { d.rings[i] = next; if (!next.includes(d.solution[i])) d.solution[i] = next[0]; } })} /></Field>
               <Field label="Opens on"><Select value={p.solution[i]} options={[...new Set(ring)].map((s) => [s, s] as const)} onChange={(s) => set((d) => { if (d.type === 'dial') d.solution[i] = s; })} /></Field>
             </div>)}
             <p className="text-xs text-mist">Engraved symbols: {GLYPH_NAMES.join(', ')}. Anything else is shown as text.</p>
@@ -252,7 +255,8 @@ function PlaceFields({ p, set }: { p: PlacePuzzle; set: (fn: (d: PlacePuzzle) =>
   );
 }
 function LinesInput({ lines, onCommit }: { lines: string[]; onCommit: (l: string[]) => void }) {
-  return <textarea className="field resize-y" rows={5} defaultValue={lines.join('\n')} onBlur={(e) => { const next = e.target.value.split('\n').map((s) => s.trim().slice(0, 240)).filter(Boolean).slice(0, 12); if (next.join('\n') !== lines.join('\n')) onCommit(next); }} />;
+  const box = useDraft(lines.join('\n'), { leave: (t) => { const next = toLines(t, 240, 12); if (next.join('\n') !== lines.join('\n')) onCommit(next); } });
+  return <textarea className="field resize-y" rows={5} {...box} />;
 }
 /** The board on the stage: choose a place, then click where it goes. */
 export function PlaceCanvas({ puzzle }: { puzzle: PlacePuzzle }) {
@@ -264,7 +268,8 @@ export function PlaceCanvas({ puzzle }: { puzzle: PlacePuzzle }) {
   return <div className={`w-full ${id ? 'cursor-crosshair' : ''}`} onClick={move}><Board puzzle={puzzle} assets={assets} render={(s) => <button data-edit-place={s.id} className={`rounded-md border px-2.5 py-1.5 text-xs text-[#fbeccb] ${id === s.id ? 'border-white bg-oxblood' : 'border-[#c79a4b] bg-[#3b2413]'}`} onClick={(e) => { e.stopPropagation(); select({ kind: 'place', id: s.id }); }}>{puzzle.pieces.find((p) => p.id === s.answer)?.label}</button>} /></div>;
 }
 function RingInput({ ring, onCommit }: { ring: string[]; onCommit: (r: string[]) => void }) {
-  return <input className="field" defaultValue={ring.join(', ')} onBlur={(e) => { const next = e.target.value.split(',').map((s) => s.trim().slice(0, 24)).filter(Boolean).slice(0, 16); if (next.length > 1 && next.join() !== ring.join()) onCommit(next); else e.target.value = ring.join(', '); }} />;
+  const box = useDraft(ring.join(', '), { leave: (t) => { const next = t.split(',').map((s) => s.trim().slice(0, 24)).filter(Boolean).slice(0, 16); if (next.length > 1 && next.join() !== ring.join()) onCommit(next); } });
+  return <input className="field" {...box} />;
 }
 
 /* Room settings */
@@ -344,7 +349,7 @@ export function RoomInspector() {
             <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.chapters.splice(i, 1); })}>Remove chapter</button>
           </div>); })}</div>
       </Section>
-      <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field><label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={level.victory.toBeContinued} onChange={(e) => edit((l) => { l.victory.toBeContinued = e.target.checked; })} />To be continued: keep the player's place for the next chapter</label></div></Section>
+      <EndingsSection><label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={level.victory.toBeContinued} onChange={(e) => edit((l) => { l.victory.toBeContinued = e.target.checked; })} />To be continued: keep the player's place for the next chapter</label></EndingsSection>
       <Section title="What really happened" action={<AddButton label="Page" onClick={() => edit((l) => { const r = (l.victory.report ??= { title: 'What really happened', pages: [] }); r.pages.push({ id: uniqueId('page', r.pages.map((p) => p.id)), heading: 'New page', when: [], text: 'Tell this part of the story.' }); })} />}>
         <p className="mb-2 text-[13px] text-mist">The whole story, for players who want to read it. It is offered on the scorecard once the room is over.</p>
         {report && <div className="space-y-3">
@@ -360,6 +365,49 @@ export function RoomInspector() {
         </div>}
       </Section>
     </>
+  );
+}
+/** Every way the room can end. The first one that fits is shown, and the main one when none does. */
+function EndingsSection({ children }: { children: ReactNode }) {
+  const level = useLevel(), edit = useEditorStore((s) => s.edit), { endings } = level.victory, flags = allFlags(level);
+  const [shown, setShown] = useState<string | null>(null), possible = useMemo(() => (endings.length ? possibleEndings(level) : []), [level, endings.length]);
+  const note = (id: string) => { const why = endings.length ? endingProblem(level, id, possible) : undefined; return why && <p className={`text-xs ${id === MAIN ? 'text-mist' : 'text-[#e58b84]'}`}>{why}</p>; };
+  const see = (id: string) => <button className="btn-line h-7 px-2 text-xs" onClick={() => setShown(id)}>See it on the scorecard</button>;
+  const swap = (i: number, j: number) => edit((l) => { const e = l.victory.endings; [e[i], e[j]] = [e[j], e[i]]; });
+  const add = () => {
+    if (endings.length >= 8) return tell('This room has eight more endings already', 'That is as many as a room can have.');
+    edit((l) => { l.victory.endings.push({ id: uniqueId('ending', endings.map((e) => e.id)), when: [{ type: 'flagEquals', flag: flags[0] ?? 'new_flag', value: true }], title: 'Another way out', text: '' }); });
+  };
+  return (
+    <Section title="Endings" action={<AddButton label="Ending" onClick={add} />}>
+      <div className="space-y-3">
+        <div className="space-y-2" data-ending={MAIN}>
+          <p className="text-[13px] text-mist">{endings.length ? 'The main ending. It is shown when none of the endings below fits.' : 'How the room ends. Add another ending if it can also end in a different way.'}</p>
+          {note(MAIN)}
+          <Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field>
+          <Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field>
+          {see(MAIN)}
+        </div>
+        {children}
+        {endings.length > 0 && <p className="text-[13px] text-mist">The first ending below that fits is the one the player gets. The scorecard says how many there are, and keeps the headlines of the others a secret.</p>}
+        {endings.map((e, i) => { const set = (fn: (x: typeof e) => void, k: string) => edit((l) => fn(l.victory.endings[i]), `ending-${e.id}-${k}`); return (
+          <div key={e.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5" data-ending={e.id}>
+            <div className="flex items-center gap-0.5 text-mist">
+              <span className="flex-1 text-xs font-semibold text-ivory">{i === 0 ? 'First, check' : 'Otherwise, check'}</span>
+              <button className="icon-btn !size-6" aria-label="Move ending up" disabled={i === 0} onClick={() => swap(i, i - 1)}><ArrowUp size={13} /></button>
+              <button className="icon-btn !size-6" aria-label="Move ending down" disabled={i === endings.length - 1} onClick={() => swap(i, i + 1)}><ArrowDown size={13} /></button>
+              <button className="icon-btn !size-6" aria-label="Remove ending" onClick={() => edit((l) => { l.victory.endings.splice(i, 1); })}><X size={14} /></button>
+            </div>
+            {note(e.id)}
+            <ConditionList empty="Choose at least one condition" value={e.when} onChange={(c) => { if (c.length) set((x) => { x.when = c; }, 'w'); }} />
+            <Field label="Headline"><Text value={e.title} maxLength={100} onChange={(v) => set((x) => { x.title = v; }, 't')} /></Field>
+            <Field label="Text"><Text area value={e.text} maxLength={1500} onChange={(v) => set((x) => { x.text = v; }, 'x')} /></Field>
+            {e.image ? <><ImageField label="Picture" src={e.image} onChange={(p) => set((x) => { x.image = p; }, 'i')} /><button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { delete l.victory.endings[i].image; })}>Remove picture</button></> : <UploadButton compact kind="image" label="Add a picture" onUploaded={(p) => set((x) => { x.image = p; }, 'i')} />}
+            {see(e.id)}
+          </div>); })}
+      </div>
+      {shown && createPortal(<Scorecard preview={shown} onClose={() => setShown(null)} />, document.body)}
+    </Section>
   );
 }
 /** The places something belongs to. */
