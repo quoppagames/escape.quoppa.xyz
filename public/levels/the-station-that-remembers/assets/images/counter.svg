@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a3b25"/>
+      <stop offset="100%" stop-color="#2b1b10"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#efe0be"/>
+      <stop offset="100%" stop-color="#d7be90"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="52%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fae098" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.62"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#desk)"/>
+  <!-- Wood grain lines -->
+  <g stroke="#24160d" stroke-width="3" opacity="0.45">
+    <line x1="0" y1="120" x2="1920" y2="128"/>
+    <line x1="0" y1="320" x2="1920" y2="314"/>
+    <line x1="0" y1="560" x2="1920" y2="568"/>
+    <line x1="0" y1="810" x2="1920" y2="804"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#lamp)"/>
+  <!-- Open Intake Ledger (hotspot x:22-72, y:18-82) -->
+  <g id="ledger">
+    <rect x="420" y="190" width="960" height="690" rx="14" fill="#3b2618" stroke="#1f130b" stroke-width="8"/>
+    <!-- Left page -->
+    <rect x="455" y="218" width="430" height="632" rx="4" fill="url(#paper)" stroke="#8c6e45" stroke-width="4"/>
+    <!-- Right page -->
+    <rect x="915" y="218" width="430" height="632" rx="4" fill="url(#paper)" stroke="#8c6e45" stroke-width="4"/>
+    <!-- Center spine -->
+    <rect x="885" y="218" width="30" height="632" fill="#82633e" opacity="0.5"/>
+    <!-- Left page ledger lines -->
+    <text x="670" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#3b2412">INTAKE LEDGER</text>
+    <line x1="495" y1="310" x2="845" y2="310" stroke="#7d5f3a" stroke-width="3"/>
+    <g fill="#4b321d" font-family="monospace" font-size="20">
+      <text x="500" y="365">#041  Jun 04 → Jun 06  [O]</text>
+      <text x="500" y="425">#047  Jun 02 → Jun 05  [R]</text>
+      <text x="500" y="485">#053  Jun 01 → Jun 09  [K]</text>
+      <text x="500" y="545">#059  Jun 07 → Jun 08  [W]</text>
+    </g>
+    <text x="670" y="750" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#6b4a2b">Click to read all 3 pages</text>
+    <!-- Right page receipt sketch -->
+    <text x="1130" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#3b2412">CLOSED RECEIPTS</text>
+    <line x1="955" y1="310" x2="1305" y2="310" stroke="#7d5f3a" stroke-width="3"/>
+    <g fill="#4b321d" font-family="monospace" font-size="20">
+      <text x="970" y="385">#062  May 10 → May 14</text>
+      <text x="970" y="425">      [A4W]  →  [A0R]</text>
+      <text x="970" y="515">#074  May 18 → May 21</text>
+      <text x="970" y="555">      [S3W]  →  [S0R]</text>
+    </g>
+    <rect x="965" y="615" width="330" height="150" rx="6" fill="none" stroke="#8a6539" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="1130" y="678" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#4b321d">Every tag keeps</text>
+    <text x="1130" y="716" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#4b321d">its own record.</text>
+  </g>
+  <!-- Inkwell & brass pen on upper left -->
+  <circle cx="240" cy="300" r="64" fill="#1b1815" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="240" cy="300" r="30" fill="#0d111a"/>
+  <rect x="190" y="420" width="24" height="320" rx="10" transform="rotate(-14 202 580)" fill="#2d1d12" stroke="url(#brass)" stroke-width="3"/>
+  <!-- Small brass date stamp on right -->
+  <rect x="1500" y="360" width="160" height="120" rx="10" fill="url(#brass)" stroke="#4f3510" stroke-width="5"/>
+  <rect x="1540" y="290" width="80" height="72" rx="14" fill="#3a2518" stroke="#1e130c" stroke-width="4"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

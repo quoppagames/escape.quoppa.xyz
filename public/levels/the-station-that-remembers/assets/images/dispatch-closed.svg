@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2329"/>
+      <stop offset="100%" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <!-- Left: dark misted Platform 2 window -->
+  <rect x="140" y="160" width="600" height="720" rx="12" fill="#101826" stroke="#4f3624" stroke-width="20"/>
+  <line x1="440" y1="160" x2="440" y2="880" stroke="#4f3624" stroke-width="14"/>
+  <line x1="140" y1="520" x2="740" y2="520" stroke="#4f3624" stroke-width="14"/>
+  <rect x="424" y="340" width="32" height="60" rx="6" fill="#232b36" stroke="#364152" stroke-width="4"/>
+  <text x="440" y="810" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="4" fill="#8999ad" opacity="0.6">PLATFORM 2 (DARK)</text>
+  <!-- Right: Brass Speaking-Tube & Dispatch Box (SHUTTER CLOSED) -->
+  <rect x="880" y="140" width="840" height="780" rx="22" fill="#2d2118" stroke="url(#brass)" stroke-width="16"/>
+  <text x="1300" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="5" fill="#f2cf7e">SPEAKING-TUBE</text>
+  <!-- Locked brass shutter covering speaker plate (hotspot x:52-84, y:24-62) -->
+  <rect x="1010" y="265" width="580" height="390" rx="14" fill="#4f3b1e" stroke="url(#brass)" stroke-width="12"/>
+  <circle cx="1300" cy="460" r="64" fill="#22190c" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="1300" cy="446" r="14" fill="#0d0905"/>
+  <rect x="1292" y="454" width="16" height="36" rx="3" fill="#0d0905"/>
+  <text x="1300" y="610" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="3" fill="#e5c680">SHUTTER LOCKED — NEEDS HATCH KEY</text>
+  <!-- Closed hatch slot below -->
+  <rect x="1050" y="720" width="500" height="84" rx="8" fill="#17120e" stroke="url(#brass)" stroke-width="6"/>
+  <text x="1300" y="772" text-anchor="middle" font-family="monospace" font-size="22" fill="#9a876c">CLAIM HATCH (EMPTY)</text>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

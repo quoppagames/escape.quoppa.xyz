@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2026"/>
+      <stop offset="100%" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f3523"/>
+      <stop offset="100%" stop-color="#2c1c12"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect x="0" y="810" width="1920" height="270" fill="#1a120d"/>
+  <!-- Left: Pigeonhole Sorting Wall -->
+  <g id="rack-frame">
+    <rect x="130" y="130" width="990" height="690" rx="8" fill="#2b1c12" stroke="#5b3e28" stroke-width="16"/>
+    <!-- Upper dusty rack (x:165-1085, y:165-350) -->
+    <rect x="165" y="165" width="920" height="185" fill="#1d140e" stroke="#47301f" stroke-width="6"/>
+    <text x="625" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#b49c79">UPPER RACK — UNCLAIMED</text>
+    <!-- Silhouettes on upper rack -->
+    <rect x="220" y="255" width="130" height="86" rx="6" fill="#513c2a"/>
+    <rect x="420" y="275" width="175" height="66" rx="6" fill="#3a453f"/>
+    <rect x="655" y="240" width="120" height="101" rx="6" fill="#463226"/>
+    <rect x="850" y="270" width="180" height="71" rx="6" fill="#574636"/>
+    <!-- Middle shelf divider -->
+    <rect x="145" y="362" width="960" height="22" fill="url(#wood)"/>
+    <!-- 4-Bay Sorting Rack (x:165-1085, y:395-790) -->
+    <rect x="165" y="395" width="215" height="390" fill="#1a120c" stroke="#47301f" stroke-width="5"/>
+    <rect x="398" y="395" width="215" height="390" fill="#1a120c" stroke="#47301f" stroke-width="5"/>
+    <rect x="631" y="395" width="215" height="390" fill="#1a120c" stroke="#47301f" stroke-width="5"/>
+    <rect x="864" y="395" width="215" height="390" fill="#1a120c" stroke="#47301f" stroke-width="5"/>
+    <!-- Brass bay labels -->
+    <rect x="200" y="420" width="145" height="44" rx="4" fill="#21170e" stroke="url(#brass)" stroke-width="3"/>
+    <text x="272" y="449" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#f2cf7e">HOLD (O)</text>
+    <rect x="433" y="420" width="145" height="44" rx="4" fill="#21170e" stroke="url(#brass)" stroke-width="3"/>
+    <text x="505" y="449" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#f2cf7e">RETURN (R)</text>
+    <rect x="666" y="420" width="145" height="44" rx="4" fill="#21170e" stroke="url(#brass)" stroke-width="3"/>
+    <text x="738" y="449" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#f2cf7e">LOCK (K)</text>
+    <rect x="899" y="420" width="145" height="44" rx="4" fill="#21170e" stroke="url(#brass)" stroke-width="3"/>
+    <text x="971" y="449" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#f2cf7e">WAIT (W)</text>
+    <!-- Unsorted parcels sitting on lower counter edge -->
+    <rect x="220" y="695" width="120" height="75" rx="4" fill="#8b6948" stroke="#4a3320" stroke-width="4"/>
+    <rect x="455" y="690" width="110" height="80" rx="4" fill="#6b5b47" stroke="#3c3124" stroke-width="4"/>
+    <rect x="690" y="705" width="118" height="65" rx="4" fill="#7c5642" stroke="#412b20" stroke-width="4"/>
+    <rect x="920" y="695" width="112" height="75" rx="4" fill="#5e6158" stroke="#353831" stroke-width="4"/>
+  </g>
+  <!-- Right: Brass Reclaim Locker (x:1260-1750, y:205-820) -->
+  <g id="reclaim-locker">
+    <rect x="1250" y="195" width="500" height="625" rx="12" fill="#2b2620" stroke="#4f4232" stroke-width="14"/>
+    <rect x="1282" y="228" width="436" height="560" rx="6" fill="#3a332b" stroke="#1e1a15" stroke-width="6"/>
+    <!-- Brass plaque -->
+    <rect x="1358" y="262" width="284" height="56" rx="6" fill="#1d1812" stroke="url(#brass)" stroke-width="4"/>
+    <text x="1500" y="299" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="3" fill="#f2cf7e">RECLAIM VAULT</text>
+    <!-- Dial wheel on door -->
+    <circle cx="1500" cy="495" r="78" fill="#201a14" stroke="url(#brass)" stroke-width="12"/>
+    <circle cx="1500" cy="495" r="46" fill="#382c1d" stroke="url(#brass)" stroke-width="5"/>
+    <circle cx="1500" cy="495" r="14" fill="url(#brass)"/>
+    <!-- Brass handle -->
+    <rect x="1324" y="458" width="18" height="78" rx="6" fill="url(#brass)"/>
+    <text x="1500" y="670" text-anchor="middle" font-family="monospace" font-size="22" fill="#cbb793">TICKET #088</text>
+  </g>
+  <!-- Back arrow sign -->
+  <g transform="translate(36,920)">
+    <rect x="0" y="0" width="190" height="54" rx="6" fill="#18120e" stroke="url(#brass)" stroke-width="4"/>
+    <text x="95" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="2" fill="#ecd9b0">← OFFICE</text>
+  </g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

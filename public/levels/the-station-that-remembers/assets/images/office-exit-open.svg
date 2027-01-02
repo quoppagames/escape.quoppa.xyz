@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wallBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22252a"/>
+      <stop offset="100%" stop-color="#111216"/>
+    </linearGradient>
+    <linearGradient id="wainscot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#422c1d"/>
+      <stop offset="100%" stop-color="#24170f"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#261b14"/>
+      <stop offset="100%" stop-color="#120d0a"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b4930"/>
+      <stop offset="100%" stop-color="#3e291a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="platformGlow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#ffe18d" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#e3a436" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e3a436" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="openDoorGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6c96c" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a86d1c" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="52%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.52"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="760" fill="url(#wallBg)"/>
+  <rect x="0" y="540" width="1920" height="220" fill="url(#wainscot)"/>
+  <rect x="0" y="532" width="1920" height="14" fill="#5b3e29"/>
+  <rect x="0" y="760" width="1920" height="320" fill="url(#floor)"/>
+  <rect x="520" y="72" width="440" height="86" rx="6" fill="#18120e" stroke="url(#brass)" stroke-width="6"/>
+  <text x="740" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="5" fill="#ecd9b0">ALDERWICK HALT</text>
+  <circle cx="240" cy="180" r="68" fill="#1a130e" stroke="url(#brass)" stroke-width="11"/>
+  <circle cx="240" cy="180" r="54" fill="#efe6d3"/>
+  <line x1="240" y1="180" x2="240" y2="142" stroke="#1b140d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="240" y1="180" x2="274" y2="188" stroke="#1b140d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="240" cy="180" r="5" fill="#1b140d"/>
+  <!-- Lit Platform 2 Window -->
+  <rect x="560" y="195" width="380" height="305" rx="8" fill="#202a3b" stroke="#5a3d29" stroke-width="16"/>
+  <circle cx="752" cy="318" r="190" fill="url(#platformGlow)"/>
+  <rect x="738" y="295" width="28" height="44" rx="4" fill="#ffe9a6" stroke="url(#brass)" stroke-width="4"/>
+  <line x1="750" y1="195" x2="750" y2="500" stroke="#5a3d29" stroke-width="10"/>
+  <line x1="560" y1="348" x2="940" y2="348" stroke="#5a3d29" stroke-width="10"/>
+  <!-- Speaking-tube answered -->
+  <rect x="990" y="255" width="175" height="225" rx="10" fill="#2c2017" stroke="url(#brass)" stroke-width="6"/>
+  <circle cx="1077" cy="322" r="40" fill="#161d14" stroke="url(#brass)" stroke-width="6"/>
+  <circle cx="1077" cy="322" r="14" fill="#7dffa0" opacity="0.85"/>
+  <rect x="1018" y="405" width="118" height="28" rx="4" fill="#14100d" stroke="url(#brass)" stroke-width="4"/>
+  <text x="1077" y="460" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="2" fill="#f2cf7e">E · 0 · R</text>
+  <!-- Left Desk -->
+  <polygon points="40,620 510,620 560,720 40,720" fill="url(#deskTop)" stroke="#2c1b10" stroke-width="6"/>
+  <rect x="40" y="720" width="520" height="220" fill="#322116" stroke="#22160e" stroke-width="6"/>
+  <polygon points="150,645 350,640 375,695 160,702" fill="#e9d8b4" stroke="#6f5331" stroke-width="4"/>
+  <rect x="430" y="646" width="56" height="14" rx="4" fill="url(#brass)"/>
+  <rect x="454" y="560" width="8" height="88" fill="url(#brass)"/>
+  <path d="M412 566 L504 566 L484 522 L432 522 Z" fill="#2c5c43" stroke="url(#brass)" stroke-width="4"/>
+  <ellipse cx="458" cy="568" rx="34" ry="8" fill="#fae29a"/>
+  <!-- UNLOCKED, AJAR Exit Door with warm golden Platform 2 light -->
+  <g id="exit-door-open">
+    <rect x="1290" y="195" width="330" height="605" rx="6" fill="url(#openDoorGlow)" stroke="#5a3d29" stroke-width="14"/>
+    <!-- Warm beam spilling onto floor -->
+    <polygon points="1310,790 1600,790 1740,1080 1120,1080" fill="#f6c96c" opacity="0.2"/>
+    <!-- Door swung ajar to the left edge -->
+    <polygon points="1308,212 1405,245 1405,765 1308,785" fill="#3a271b" stroke="#22160e" stroke-width="5"/>
+    <circle cx="1386" cy="512" r="10" fill="url(#brass)"/>
+    <text x="1495" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="4" fill="#fff2c8">PLATFORM 2</text>
+  </g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

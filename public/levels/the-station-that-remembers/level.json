@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "id": "the-station-that-remembers",
+  "title": "The Station That Remembers",
+  "subtitle": "Every tag obeys three rules—except the last one.",
+  "description": "Inside Alderwick Halt's abandoned lost-property office, former stationmaster Elias Bram invented a private marking system to remember every passenger's belongings. Learn his code from the intake ledger, uncover the one parcel where he broke his own rules, and send the reply the station has been waiting for.",
+  "author": "arpitpatel460606",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.svg",
+  "startView": "office",
+  "intro": "The office door latches behind you in the dusk.\n\nOutside the misted window, Platform 2 is dark and silent. Former stationmaster Elias Bram left a private marking system across these shelves—and one unanswered parcel still waiting for a reply.\n\nLearn his rules from the desk ledger, discover what broke them, and answer the station.",
+  "flags": {
+    "ledger_read": false,
+    "shelves_sorted": false,
+    "rack_searched": false,
+    "locker_open": false,
+    "tag_cleaned": false,
+    "hatch_key_made": false,
+    "understood_break": false,
+    "shutter_open": false,
+    "station_answered": false,
+    "reply_read": false,
+    "door_exited": false
+  },
+  "items": [
+    {
+      "id": "brass-collar",
+      "name": "Brass Collar",
+      "description": "The grooved ring half of a speaking-tube hatch key.",
+      "lore": "Stamped inside the rim with ALDERWICK—NO. 2. Its square socket is waiting for a matching pin.",
+      "icon": "assets/images/items/brass-collar.svg"
+    },
+    {
+      "id": "chamois-cloth",
+      "name": "Chamois Cloth",
+      "description": "A soft leather cloth folded in Bram's drawer.",
+      "lore": "Darkened at the corners with brass polish and coal soot. Just right for wiping engraved tags clean.",
+      "icon": "assets/images/items/chamois-cloth.svg"
+    },
+    {
+      "id": "dispatch-pin",
+      "name": "Dispatch Pin",
+      "description": "The toothed brass stem of a hatch key.",
+      "lore": "Tucked gently inside the lining of Clara Bram's satchel. It seats into a grooved collar.",
+      "icon": "assets/images/items/dispatch-pin.svg"
+    },
+    {
+      "id": "hatch-key",
+      "name": "Hatch Key",
+      "description": "Collar and pin joined into a complete brass key.",
+      "lore": "It fits the locked brass shutter on the Platform 2 speaking-tube beside the misted window.",
+      "icon": "assets/images/items/hatch-key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "forge-hatch-key",
+      "ingredients": ["brass-collar", "dispatch-pin"],
+      "result": "hatch-key",
+      "text": "The pin seats home in the brass collar with a sharp click. A hatch key, whole again.",
+      "actions": [
+        { "type": "setFlag", "flag": "hatch_key_made", "value": true }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "intake-ledger",
+      "type": "note",
+      "title": "Stationmaster's Intake Ledger",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "onSolve": [
+        { "type": "setFlag", "flag": "ledger_read", "value": true },
+        { "type": "addClue", "clueId": "clue_rules_1_3" },
+        { "type": "addClue", "clueId": "clue_closing_pattern" }
+      ],
+      "pages": [
+        {
+          "heading": "I. Early June Entries",
+          "glyph": "sun,moon",
+          "body": "• #041 Umbrella\n  Morning Eastbound\n  Found: Jun 04  ·  Logged: Jun 06\n  Tag: sun · 2 · O\n  Note: \"Owner expected this evening; left open on shelf.\"\n\n• #047 Mail Satchel\n  Night Westbound\n  Found: Jun 02  ·  Logged: Jun 05\n  Tag: moon · 3 · R\n  Note: \"Sent back on the next Westbound train.\""
+        },
+        {
+          "heading": "II. Further June Entries",
+          "glyph": "anchor,crown",
+          "body": "• #053 Tin Lunchbox\n  Coastline Freight\n  Found: Jun 01  ·  Logged: Jun 09\n  Tag: anchor · 8 · K\n  Note: \"Unclaimed past the week; moved into the vault.\"\n\n• #056 Leather Gloves\n  Night Westbound\n  Found: Jun 03  ·  Logged: Jun 10\n  Tag: moon · 7 · K\n  Note: \"Seven days without word; placed under lock.\"\n\n• #059 Brass Whistle\n  Mail Express\n  Found: Jun 07  ·  Logged: Jun 08\n  Tag: crown · 1 · W\n  Note: \"Address smudged; held open awaiting reply.\""
+        },
+        {
+          "heading": "III. Closed Receipts (Margin)",
+          "body": "Two older entries stamped closed once word arrived:\n\n• #062 Harbour Parcels\n  Coastline Freight\n  Found: May 10  ·  Logged: May 14\n  Open tag: A4W — \"Word sent to harbour master.\"\n  Receipt below: \"Returned at counter May 14. Slate wiped clean; no days left waiting.\"  →  A0R\n\n• #074 Mrs. Wren's Hatbox\n  Morning Eastbound\n  Found: May 18  ·  Logged: May 21\n  Open tag: S3W — \"Held for Mrs. Wren's reply.\"\n  Receipt below: \"Collected at dawn. Nothing left waiting. Returned to her hands.\"  →  S0R"
+        }
+      ]
+    },
+    {
+      "id": "shelf-sort",
+      "type": "place",
+      "title": "Sorting Rack — Four Bays",
+      "prompt": "Sort each parcel into the right bay using the dates and notes below.",
+      "image": "assets/images/sorting-board.svg",
+      "paper": "aged",
+      "showScore": true,
+      "notes": [
+        "#112 Morning Eastbound — Found Jun 10, Logged Jun 12. Owner coming today; leave on shelf.",
+        "#115 Night Westbound — Found Jun 08, Logged Jun 12. Forward back on tonight's train.",
+        "#118 Mail Express — Found Jun 01, Logged Jun 08. Unclaimed a full week.",
+        "#121 Coastline Freight — Found Jun 14, Logged Jun 15. Label smudged; inquiry sent."
+      ],
+      "wrongText": "One or more parcels are in the wrong bay. Compare their dates and notes against the ledger examples.",
+      "pieces": [
+        { "id": "p-hold", "label": "#112 · sun · Jun 10→12" },
+        { "id": "p-return", "label": "#115 · moon · Jun 08→12" },
+        { "id": "p-lock", "label": "#118 · crown · Jun 01→08" },
+        { "id": "p-wait", "label": "#121 · anchor · Jun 14→15" }
+      ],
+      "places": [
+        { "id": "bay-hold", "label": "HOLD (O)", "x": 12.5, "y": 55, "answer": "p-hold" },
+        { "id": "bay-return", "label": "RETURN (R)", "x": 37.5, "y": 55, "answer": "p-return" },
+        { "id": "bay-lock", "label": "LOCK (K)", "x": 62.5, "y": 55, "answer": "p-lock" },
+        { "id": "bay-wait", "label": "WAIT (W)", "x": 87.5, "y": 55, "answer": "p-wait" }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "shelves_sorted", "value": true },
+        { "type": "addClue", "clueId": "clue_rack_note" },
+        { "type": "showDialogue", "text": "The four bays click into order. A pencil note falls out pointing up to the dusty Upper Rack." }
+      ]
+    },
+    {
+      "id": "upper-rack",
+      "type": "clutter",
+      "title": "Upper Rack — Unclaimed Shelf",
+      "image": "assets/images/rack-clutter.svg",
+      "prompt": "Find the Brass Collar, the Chamois Cloth, and Ticket #088 hidden among the dust.",
+      "targets": [
+        {
+          "id": "t-collar",
+          "label": "Brass Collar",
+          "polygon": [
+            { "x": 15, "y": 44 },
+            { "x": 23, "y": 44 },
+            { "x": 23, "y": 60 },
+            { "x": 15, "y": 60 }
+          ]
+        },
+        {
+          "id": "t-cloth",
+          "label": "Chamois Cloth",
+          "polygon": [
+            { "x": 46, "y": 52 },
+            { "x": 58, "y": 52 },
+            { "x": 58, "y": 68 },
+            { "x": 46, "y": 68 }
+          ]
+        },
+        {
+          "id": "t-ticket",
+          "label": "Ticket #088",
+          "polygon": [
+            { "x": 73, "y": 39 },
+            { "x": 85, "y": 39 },
+            { "x": 85, "y": 59 },
+            { "x": 73, "y": 59 }
+          ]
+        }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "rack_searched", "value": true },
+        { "type": "giveItem", "itemId": "brass-collar" },
+        { "type": "giveItem", "itemId": "chamois-cloth" },
+        { "type": "addClue", "clueId": "clue_ticket_088" },
+        { "type": "showDialogue", "text": "You recovered a Brass Collar, a Chamois Cloth, and Ticket #088 for the Reclaim Vault." }
+      ]
+    },
+    {
+      "id": "reclaim-locker",
+      "type": "dial",
+      "title": "Reclaim Vault Dial",
+      "prompt": "Set the three-part Bram mark for Ticket #088.",
+      "rings": [
+        ["sun", "moon", "anchor", "crown", "eye"],
+        ["0", "2", "4", "6", "8", "9"],
+        ["O", "K", "R", "W"]
+      ],
+      "solution": ["anchor", "8", "K"],
+      "onSolve": [
+        { "type": "setFlag", "flag": "locker_open", "value": true },
+        { "type": "showDialogue", "text": "The heavy brass bolt slides back. Inside rests a single leather satchel—Parcel #104—with a soot-blackened brass tag." }
+      ]
+    },
+    {
+      "id": "satchel-slip",
+      "type": "rub",
+      "title": "Parcel #104 — Brass Tag",
+      "prompt": "Rub the coal soot away with the Chamois Cloth to uncover Bram's engraved marks.",
+      "image": "assets/images/satchel-tag-soot.svg",
+      "under": "assets/images/satchel-tag-clean.svg",
+      "brush": 7,
+      "spots": [
+        {
+          "id": "spot-glyph",
+          "x": 50,
+          "y": 27,
+          "rx": 14,
+          "ry": 10,
+          "text": "An unlisted fifth glyph: EYE (E) — 'Watching.'"
+        },
+        {
+          "id": "spot-wait",
+          "x": 50,
+          "y": 51,
+          "rx": 16,
+          "ry": 10,
+          "text": "Found Oct 14 · Logged Oct 14 — nine deep notches carved in the brass."
+        },
+        {
+          "id": "spot-status",
+          "x": 50,
+          "y": 75,
+          "rx": 14,
+          "ry": 10,
+          "text": "Engraved mark: ‖ W."
+        }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "tag_cleaned", "value": true },
+        { "type": "giveItem", "itemId": "dispatch-pin" },
+        { "type": "addClue", "clueId": "clue_parcel_104" },
+        { "type": "showDialogue", "text": "As the tag clears, a Dispatch Pin slips from the satchel pocket. Every single mark on #104 breaks the ledger's rules." }
+      ]
+    },
+    {
+      "id": "verify-break",
+      "type": "tell",
+      "title": "Parcel #104 — Why the Rules Broke",
+      "prompt": "Compare Clara Bram's tag against the Intake Ledger. Verify each contradiction.",
+      "steps": [
+        {
+          "id": "step-wait",
+          "label": "WAIT DIGIT",
+          "text": "Found Day is Oct 14 and Logged Day is Oct 14. What should the Wait digit be—and why did Bram carve 9?",
+          "choices": [
+            {
+              "text": "It should be 9; October always counts as 9.",
+              "right": false,
+              "reply": "Check the ledger formula: Wait = Logged Day − Found Day."
+            },
+            {
+              "text": "It should be 0, but he carved 9 because he refused to stop counting.",
+              "right": true,
+              "reply": "Yes. Oct 14 − Oct 14 = 0, yet he marked the maximum wait so her absence would never be forgotten."
+            },
+            {
+              "text": "It should be 7; he only skipped the date by mistake.",
+              "right": false,
+              "reply": "Look at the nine deliberate notches carved deep into the brass."
+            }
+          ]
+        },
+        {
+          "id": "step-glyph",
+          "label": "ROUTE GLYPH",
+          "text": "Why does Parcel #104 carry an Eye (E) instead of Sun, Moon, Anchor, or Crown?",
+          "choices": [
+            {
+              "text": "It belonged to the Eastbound morning express.",
+              "right": false,
+              "reply": "Eastbound is the Sun (S). No train stopped at Alderwick Halt that night."
+            },
+            {
+              "text": "No train stopped that night; he drew an eye to mean he was watching for her.",
+              "right": true,
+              "reply": "Right. He invented a fifth glyph—E—solely for Clara."
+            },
+            {
+              "text": "The brass engraver ran out of anchor stamps.",
+              "right": false,
+              "reply": "The anchor stamp sits untouched on the desk, and it is carved cleanly into the Vault dial."
+            }
+          ]
+        },
+        {
+          "id": "step-status",
+          "label": "STATUS MARK",
+          "text": "With Wait at 9 (≥ 7), what does Bram's rule require—and why did he mark W instead?",
+          "choices": [
+            {
+              "text": "It should be K (locked away), but he marked W so the station would keep waiting for an answer.",
+              "right": true,
+              "reply": "Exactly. He could not bear to lock Clara's satchel away and close the line."
+            },
+            {
+              "text": "It should be O (open on shelf) because it is only two days old.",
+              "right": false,
+              "reply": "Remember: any tag marked 7 or more must be locked as K."
+            },
+            {
+              "text": "It should be R (return on the next freight train).",
+              "right": false,
+              "reply": "The fog-bound line never returned. Only a reply closes a W tag."
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        { "type": "setFlag", "flag": "understood_break", "value": true },
+        { "type": "addClue", "clueId": "clue_clara_story" },
+        { "type": "showDialogue", "text": "You understand now: E · 9 · W is not a filing error. It is a father refusing to close the station without an answer." }
+      ]
+    },
+    {
+      "id": "platform-reply",
+      "type": "keypad",
+      "title": "Platform 2 Speaking-Tube",
+      "mode": "alphanumeric",
+      "finish": "voice",
+      "solution": "E0R",
+      "prompt": "Transmit the closing reply for tag E · 9 · W in the Bram Code.",
+      "onSolve": [
+        { "type": "setFlag", "flag": "station_answered", "value": true },
+        { "type": "showDialogue", "speaker": "Platform 2", "text": "A brass bell rings twice outside in the mist. The Platform 2 oil lantern flares warm gold, and a yellow reply slip slides out of the claim hatch." }
+      ]
+    },
+    {
+      "id": "reply-slip",
+      "type": "note",
+      "title": "Reply from Platform 2",
+      "style": "typewriter",
+      "paper": "aged",
+      "ink": "black",
+      "onSolve": [
+        { "type": "setFlag", "flag": "reply_read", "value": true },
+        { "type": "showDialogue", "text": "The heavy iron bar across the Platform 2 exit door lifts with a soft clank. You are free to leave." }
+      ],
+      "pages": [
+        {
+          "heading": "RECEIPT — PARCEL #104",
+          "glyph": "eye",
+          "body": "CODE RECEIVED:  E · 0 · R\n\nRoute kept:  E (Remembered)\nWait cleared:  0 (The waiting is over)\nStatus:  R (Returned)\n\n\"She came home.\nThank you for remembering.\"\n\n— E. Bram, Stationmaster"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "office",
+      "name": "Lost-Property Office",
+      "kind": "room",
+      "nav": { "right": "shelves" },
+      "lighting": { "vignette": 0.58, "warmth": 0.3, "dust": 0.45 },
+      "layers": [
+        {
+          "id": "office-bg",
+          "name": "Office",
+          "depth": "background",
+          "src": "assets/images/office.svg",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "reply_read", "value": true }],
+              "src": "assets/images/office-exit-open.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "station_answered", "value": true }],
+              "src": "assets/images/office-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to-counter",
+          "label": "Stationmaster's Desk",
+          "cursor": "inspect",
+          "layerId": "office-bg",
+          "polygon": [
+            { "x": 2, "y": 50 },
+            { "x": 29, "y": 50 },
+            { "x": 29, "y": 87 },
+            { "x": 2, "y": 87 }
+          ],
+          "rules": [
+            {
+              "id": "open-counter",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "counter" }]
+            }
+          ]
+        },
+        {
+          "id": "to-dispatch",
+          "label": "Platform 2 Speaking-Tube",
+          "cursor": "inspect",
+          "layerId": "office-bg",
+          "polygon": [
+            { "x": 51, "y": 23 },
+            { "x": 61, "y": 23 },
+            { "x": 61, "y": 45 },
+            { "x": 51, "y": 45 }
+          ],
+          "rules": [
+            {
+              "id": "open-dispatch",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "dispatch" }]
+            }
+          ]
+        },
+        {
+          "id": "to-shelves",
+          "label": "Pigeonhole Racks",
+          "cursor": "navigate",
+          "signpost": "Racks →",
+          "layerId": "office-bg",
+          "polygon": [
+            { "x": 87, "y": 36 },
+            { "x": 97, "y": 36 },
+            { "x": 97, "y": 44 },
+            { "x": 87, "y": 44 }
+          ],
+          "rules": [
+            {
+              "id": "go-shelves",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "shelves" }]
+            }
+          ]
+        },
+        {
+          "id": "exit-door",
+          "label": "Exit Door to Platform 2",
+          "cursor": "gear",
+          "layerId": "office-bg",
+          "polygon": [
+            { "x": 67, "y": 18 },
+            { "x": 85, "y": 18 },
+            { "x": 85, "y": 74 },
+            { "x": 67, "y": 74 }
+          ],
+          "rules": [
+            {
+              "id": "leave-station",
+              "when": [{ "type": "flagEquals", "flag": "reply_read", "value": true }],
+              "then": [
+                { "type": "setFlag", "flag": "door_exited", "value": true },
+                { "type": "showDialogue", "text": "You step onto Platform 2. The lantern burns steady through the mist." },
+                { "type": "winGame" }
+              ]
+            },
+            {
+              "id": "door-barred-reply",
+              "when": [{ "type": "flagEquals", "flag": "station_answered", "value": true }],
+              "then": [
+                { "type": "showDialogue", "text": "The lantern is lit, and a yellow reply slip is waiting in the Speaking-Tube hatch. Read it first." }
+              ]
+            },
+            {
+              "id": "door-barred",
+              "when": [],
+              "then": [
+                { "type": "showDialogue", "text": "The iron bar will not budge. Something in this office is still waiting for a reply." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shelves",
+      "name": "Pigeonhole Racks",
+      "kind": "room",
+      "nav": { "left": "office" },
+      "lighting": { "vignette": 0.6, "warmth": 0.24, "dust": 0.55 },
+      "layers": [
+        {
+          "id": "shelves-bg",
+          "name": "Pigeonhole Wall",
+          "depth": "background",
+          "src": "assets/images/shelves.svg",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "locker_open", "value": true }],
+              "src": "assets/images/shelves-locker-open.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "shelves_sorted", "value": true }],
+              "src": "assets/images/shelves-sorted.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "sorting-rack",
+          "label": "Sorting Rack",
+          "cursor": "gear",
+          "layerId": "shelves-bg",
+          "polygon": [
+            { "x": 8, "y": 36 },
+            { "x": 57, "y": 36 },
+            { "x": 57, "y": 74 },
+            { "x": 8, "y": 74 }
+          ],
+          "rules": [
+            {
+              "id": "already-sorted",
+              "when": [{ "type": "flagEquals", "flag": "shelves_sorted", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "All four bays are sorted: Hold (O), Return (R), Lock (K), and Wait (W)." }]
+            },
+            {
+              "id": "open-sort",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "shelf-sort" }]
+            }
+          ]
+        },
+        {
+          "id": "upper-rack-hotspot",
+          "label": "Upper Unclaimed Rack",
+          "cursor": "inspect",
+          "layerId": "shelves-bg",
+          "polygon": [
+            { "x": 8, "y": 15 },
+            { "x": 57, "y": 15 },
+            { "x": 57, "y": 33 },
+            { "x": 8, "y": 33 }
+          ],
+          "rules": [
+            {
+              "id": "rack-done",
+              "when": [{ "type": "flagEquals", "flag": "rack_searched", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "Only dust and old twine remain on the upper rack." }]
+            },
+            {
+              "id": "open-rack",
+              "when": [{ "type": "flagEquals", "flag": "shelves_sorted", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "upper-rack" }]
+            },
+            {
+              "id": "rack-hint",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "Sort the four lower bays first before climbing to the upper rack." }]
+            }
+          ]
+        },
+        {
+          "id": "to-locker",
+          "label": "Reclaim Vault",
+          "cursor": "inspect",
+          "layerId": "shelves-bg",
+          "polygon": [
+            { "x": 65, "y": 18 },
+            { "x": 91, "y": 18 },
+            { "x": 91, "y": 76 },
+            { "x": 65, "y": 76 }
+          ],
+          "rules": [
+            {
+              "id": "open-locker-view",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "locker" }]
+            }
+          ]
+        },
+        {
+          "id": "back-office",
+          "label": "Back to Office",
+          "cursor": "navigate",
+          "layerId": "shelves-bg",
+          "polygon": [
+            { "x": 2, "y": 85 },
+            { "x": 12, "y": 85 },
+            { "x": 12, "y": 91 },
+            { "x": 2, "y": 91 }
+          ],
+          "rules": [
+            {
+              "id": "go-office",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "office" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "name": "Stationmaster's Desk",
+      "kind": "closeup",
+      "parentId": "office",
+      "nav": { "back": "office" },
+      "lighting": { "vignette": 0.55, "warmth": 0.34, "dust": 0.35 },
+      "layers": [
+        {
+          "id": "counter-bg",
+          "name": "Desk Surface",
+          "depth": "background",
+          "src": "assets/images/counter.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "ledger-hotspot",
+          "label": "Intake Ledger",
+          "cursor": "inspect",
+          "layerId": "counter-bg",
+          "polygon": [
+            { "x": 21, "y": 17 },
+            { "x": 72, "y": 17 },
+            { "x": 72, "y": 82 },
+            { "x": 21, "y": 82 }
+          ],
+          "rules": [
+            {
+              "id": "read-ledger",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "intake-ledger" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locker",
+      "name": "Reclaim Vault",
+      "kind": "closeup",
+      "parentId": "shelves",
+      "nav": { "back": "shelves" },
+      "lighting": { "vignette": 0.62, "warmth": 0.28, "dust": 0.4 },
+      "layers": [
+        {
+          "id": "locker-bg",
+          "name": "Vault Door",
+          "depth": "background",
+          "src": "assets/images/locker-closed.svg",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "locker_open", "value": true }],
+              "src": "assets/images/locker-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "dial-hotspot",
+          "label": "Three-Ring Vault Dial",
+          "cursor": "gear",
+          "layerId": "locker-bg",
+          "visibleWhen": [{ "type": "flagEquals", "flag": "locker_open", "value": false }],
+          "polygon": [
+            { "x": 38, "y": 29 },
+            { "x": 62, "y": 29 },
+            { "x": 62, "y": 71 },
+            { "x": 38, "y": 71 }
+          ],
+          "rules": [
+            {
+              "id": "open-dial",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "reclaim-locker" }]
+            }
+          ]
+        },
+        {
+          "id": "tag-hotspot",
+          "label": "Sooty Brass Tag (#104)",
+          "cursor": "grab",
+          "layerId": "locker-bg",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "locker_open", "value": true },
+            { "type": "flagEquals", "flag": "tag_cleaned", "value": false }
+          ],
+          "polygon": [
+            { "x": 65, "y": 40 },
+            { "x": 82, "y": 40 },
+            { "x": 82, "y": 76 },
+            { "x": 65, "y": 76 }
+          ],
+          "rules": [
+            {
+              "id": "clean-tag",
+              "when": [{ "type": "hasItem", "itemId": "chamois-cloth" }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "satchel-slip" }]
+            },
+            {
+              "id": "need-cloth",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "The brass tag is thick with coal soot. You need a soft cloth from the upper rack to wipe it clean." }]
+            }
+          ]
+        },
+        {
+          "id": "verify-break-hotspot",
+          "label": "Examine Clara's Satchel & Tag",
+          "cursor": "inspect",
+          "layerId": "locker-bg",
+          "visibleWhen": [{ "type": "flagEquals", "flag": "tag_cleaned", "value": true }],
+          "polygon": [
+            { "x": 17, "y": 35 },
+            { "x": 68, "y": 35 },
+            { "x": 68, "y": 73 },
+            { "x": 17, "y": 73 }
+          ],
+          "rules": [
+            {
+              "id": "break-done",
+              "when": [{ "type": "flagEquals", "flag": "understood_break", "value": true }],
+              "then": [{ "type": "showDialogue", "text": "Parcel #104 — E · 9 · W. A father keeping the line open for Clara." }]
+            },
+            {
+              "id": "open-verify",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "verify-break" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "name": "Platform 2 Speaking-Tube",
+      "kind": "closeup",
+      "parentId": "office",
+      "nav": { "back": "office" },
+      "lighting": { "vignette": 0.56, "warmth": 0.3, "dust": 0.38 },
+      "layers": [
+        {
+          "id": "dispatch-bg",
+          "name": "Speaking-Tube",
+          "depth": "background",
+          "src": "assets/images/dispatch-closed.svg",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "station_answered", "value": true }],
+              "src": "assets/images/dispatch-answered.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "shutter_open", "value": true }],
+              "src": "assets/images/dispatch-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "shutter-hotspot",
+          "label": "Locked Brass Shutter",
+          "cursor": "gear",
+          "layerId": "dispatch-bg",
+          "visibleWhen": [{ "type": "flagEquals", "flag": "shutter_open", "value": false }],
+          "polygon": [
+            { "x": 52, "y": 24 },
+            { "x": 83, "y": 24 },
+            { "x": 83, "y": 61 },
+            { "x": 52, "y": 61 }
+          ],
+          "rules": [
+            {
+              "id": "unlock-shutter",
+              "when": [{ "type": "hasItem", "itemId": "hatch-key" }],
+              "then": [
+                { "type": "consumeItem", "itemId": "hatch-key" },
+                { "type": "setFlag", "flag": "shutter_open", "value": true },
+                { "type": "showDialogue", "text": "The hatch key turns and the brass shutter slides back, revealing the speaking-tube grille." }
+              ]
+            },
+            {
+              "id": "shutter-locked",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "The speaking-tube shutter is locked. You need a complete Hatch Key (combine the Brass Collar and Dispatch Pin)." }]
+            }
+          ]
+        },
+        {
+          "id": "reply-hotspot",
+          "label": "Transmit Reply",
+          "cursor": "talk",
+          "layerId": "dispatch-bg",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "shutter_open", "value": true },
+            { "type": "flagEquals", "flag": "station_answered", "value": false }
+          ],
+          "polygon": [
+            { "x": 52, "y": 24 },
+            { "x": 83, "y": 24 },
+            { "x": 83, "y": 61 },
+            { "x": 52, "y": 61 }
+          ],
+          "rules": [
+            {
+              "id": "open-reply",
+              "when": [{ "type": "flagEquals", "flag": "understood_break", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "platform-reply" }]
+            },
+            {
+              "id": "need-break",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "First examine Parcel #104 in the Reclaim Vault so you know which unanswered tag you are replying to." }]
+            }
+          ]
+        },
+        {
+          "id": "reply-slip-hotspot",
+          "label": "Yellow Reply Tag",
+          "cursor": "inspect",
+          "layerId": "dispatch-bg",
+          "visibleWhen": [{ "type": "flagEquals", "flag": "station_answered", "value": true }],
+          "polygon": [
+            { "x": 55, "y": 62 },
+            { "x": 78, "y": 62 },
+            { "x": 78, "y": 82 },
+            { "x": 55, "y": 82 }
+          ],
+          "rules": [
+            {
+              "id": "open-reply-slip",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "reply-slip" }]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-ledger",
+      "text": "Read the Intake Ledger on the desk",
+      "viewIds": ["office", "counter"],
+      "when": [],
+      "done": [{ "type": "flagEquals", "flag": "ledger_read", "value": true }]
+    },
+    {
+      "id": "task-sort",
+      "text": "Sort the four parcels on the Sorting Rack",
+      "viewIds": ["shelves"],
+      "when": [],
+      "done": [{ "type": "flagEquals", "flag": "shelves_sorted", "value": true }]
+    },
+    {
+      "id": "task-rack",
+      "text": "Search the dusty Upper Rack",
+      "viewIds": ["shelves"],
+      "when": [{ "type": "flagEquals", "flag": "shelves_sorted", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "rack_searched", "value": true }]
+    },
+    {
+      "id": "task-vault",
+      "text": "Decode Ticket #088 to open the Reclaim Vault",
+      "viewIds": ["shelves", "locker"],
+      "when": [{ "type": "flagEquals", "flag": "rack_searched", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "locker_open", "value": true }]
+    },
+    {
+      "id": "task-clean",
+      "text": "Clean the soot off Parcel #104's brass tag",
+      "viewIds": ["locker"],
+      "when": [{ "type": "flagEquals", "flag": "locker_open", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "tag_cleaned", "value": true }]
+    },
+    {
+      "id": "task-verify",
+      "text": "Check why Parcel #104 breaks the three rules",
+      "viewIds": ["locker"],
+      "when": [{ "type": "flagEquals", "flag": "tag_cleaned", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "understood_break", "value": true }]
+    },
+    {
+      "id": "task-key",
+      "text": "Combine the Brass Collar and Dispatch Pin",
+      "viewIds": ["locker", "office", "dispatch"],
+      "when": [{ "type": "flagEquals", "flag": "tag_cleaned", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "hatch_key_made", "value": true }]
+    },
+    {
+      "id": "task-shutter",
+      "text": "Unlock the Platform 2 speaking-tube shutter",
+      "viewIds": ["office", "dispatch"],
+      "when": [{ "type": "flagEquals", "flag": "hatch_key_made", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "shutter_open", "value": true }]
+    },
+    {
+      "id": "task-reply",
+      "text": "Transmit the closing Bram Code reply",
+      "viewIds": ["dispatch"],
+      "when": [{ "type": "flagEquals", "flag": "shutter_open", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "station_answered", "value": true }]
+    },
+    {
+      "id": "task-read-slip",
+      "text": "Read the yellow reply tag from the hatch",
+      "viewIds": ["dispatch"],
+      "when": [{ "type": "flagEquals", "flag": "station_answered", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "reply_read", "value": true }]
+    },
+    {
+      "id": "task-exit",
+      "text": "Step through the Exit Door to Platform 2",
+      "viewIds": ["office"],
+      "when": [{ "type": "flagEquals", "flag": "reply_read", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "door_exited", "value": true }]
+    }
+  ],
+  "journal": {
+    "look": "notebook",
+    "people": [
+      {
+        "id": "bram",
+        "name": "Elias Bram",
+        "role": "Former Stationmaster",
+        "about": "Kept Alderwick Halt's lost-property office by a strict three-part marking system.",
+        "known": true
+      },
+      {
+        "id": "clara",
+        "name": "Clara Bram",
+        "role": "Passenger — Oct 14",
+        "about": "Boarded the last fog-bound train and left Parcel #104 behind. Her father never closed her tag.",
+        "known": false
+      }
+    ],
+    "story": [
+      {
+        "id": "s-start",
+        "when": [],
+        "text": "The door to Alderwick Halt's lost-property office latched behind me. I need to learn Elias Bram's marking system."
+      },
+      {
+        "id": "s-vault",
+        "when": [{ "type": "flagEquals", "flag": "locker_open", "value": true }],
+        "text": "The Reclaim Vault opened to reveal Parcel #104—Clara Bram's leather satchel."
+      },
+      {
+        "id": "s-break",
+        "when": [{ "type": "flagEquals", "flag": "understood_break", "value": true }],
+        "text": "Bram broke every rule in his own ledger on Clara's tag: E · 9 · W. He left the station waiting for an answer."
+      },
+      {
+        "id": "s-answered",
+        "when": [{ "type": "flagEquals", "flag": "station_answered", "value": true }],
+        "text": "I sent E · 0 · R through the speaking-tube. Platform 2's lantern flared to life and a yellow receipt slid out."
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue_rules_1_3",
+        "title": "June Ledger Examples",
+        "personId": "bram",
+        "text": "#041 Umbrella (Morning Eastbound): Jun 04→06, sun·2·O (owner expected). #047 Satchel (Night Westbound): Jun 02→05, moon·3·R (sent back). #053 Lunchbox (Coastline Freight): Jun 01→09, anchor·8·K (unclaimed past week, vault). #056 Gloves (Night Westbound): Jun 03→10, moon·7·K (seven days, vault). #059 Whistle (Mail Express): Jun 07→08, crown·1·W (address smudged, awaiting reply)."
+      },
+      {
+        "id": "clue_closing_pattern",
+        "title": "Closing Receipts (#062 & #074)",
+        "personId": "bram",
+        "text": "Receipt #062 (May 10 → May 14): A4W closed as A0R ('Slate wiped clean; no days left waiting'). Receipt #074 (May 18 → May 21): S3W closed as S0R ('Nothing left waiting. Returned to her hands')."
+      },
+      {
+        "id": "clue_rack_note",
+        "title": "Upper Rack Note",
+        "text": "A pencil slip fell from the sorting rack: 'Spare hatch parts, polishing cloth, and Ticket #088 are tucked on the Upper Rack.'"
+      },
+      {
+        "id": "clue_ticket_088",
+        "title": "Ticket #088",
+        "text": "Coastline Freight (anchor). Found Day: May 11. Logged Day: May 19. No owner came within the week."
+      },
+      {
+        "id": "clue_parcel_104",
+        "title": "Parcel #104 — Brass Tag",
+        "personId": "clara",
+        "text": "Unlisted fifth glyph: eye (E) 'Watching.' Found Oct 14, Logged Oct 14 — carved with nine notches (9). Final engraved mark: ‖ W."
+      },
+      {
+        "id": "clue_clara_story",
+        "title": "Why He Broke His Rules",
+        "personId": "clara",
+        "text": "Elias Bram could not lock Clara's satchel away. He left E · 9 · W open so the station would keep remembering her until somebody sent the closing word."
+      }
+    ]
+  },
+  "hints": [
+    {
+      "id": "h-ledger",
+      "requiredFlagNotSet": "ledger_read",
+      "viewIds": ["office", "counter"],
+      "nudgeText": "Bram's marking rules are written by example on the desk.",
+      "explicitSolutionText": "Click the Stationmaster's Desk on the left, open the Intake Ledger, and read all three pages."
+    },
+    {
+      "id": "h-sort",
+      "requiredFlagNotSet": "shelves_sorted",
+      "viewIds": ["shelves"],
+      "nudgeText": "Go right to the Pigeonhole Racks. Compare each parcel's elapsed days and note against the June ledger examples.",
+      "explicitSolutionText": "Place #112 (Jun 10→12, owner coming) in HOLD (O), #115 (Jun 08→12, forward back) in RETURN (R), #118 (Jun 01→08, 7 days unclaimed) in LOCK (K), and #121 (Jun 14→15, inquiry sent) in WAIT (W)."
+    },
+    {
+      "id": "h-rack",
+      "requiredFlagNotSet": "rack_searched",
+      "viewIds": ["shelves"],
+      "nudgeText": "Now that the lower bays are sorted, check the dusty Upper Rack above them.",
+      "explicitSolutionText": "Click the Upper Rack and find the Brass Collar (left), Chamois Cloth (center), and Ticket #088 (right)."
+    },
+    {
+      "id": "h-vault",
+      "requiredFlagNotSet": "locker_open",
+      "viewIds": ["shelves", "locker"],
+      "nudgeText": "Apply the three Bram Code rules to Ticket #088 (Coastline, Found May 11, Logged May 19).",
+      "explicitSolutionText": "Coastline is anchor. May 19 − May 11 = 8. Since 8 ≥ 7, status is K. Open the Reclaim Vault and set the dial to anchor · 8 · K."
+    },
+    {
+      "id": "h-clean",
+      "requiredFlagNotSet": "tag_cleaned",
+      "viewIds": ["locker"],
+      "nudgeText": "The brass tag hanging on Clara's satchel is buried under coal soot.",
+      "explicitSolutionText": "With the Chamois Cloth in your inventory, click the sooty brass tag inside the vault and rub all three spots clean."
+    },
+    {
+      "id": "h-break",
+      "requiredFlagNotSet": "understood_break",
+      "viewIds": ["locker"],
+      "nudgeText": "Compare every mark on Parcel #104 against the ledger rules.",
+      "explicitSolutionText": "Click Clara's satchel and confirm the 3 contradictions: Wait should be 0 (not 9), Eye means he was watching (no train stopped), and Status should be K (not W)."
+    },
+    {
+      "id": "h-key",
+      "requiredFlagNotSet": "hatch_key_made",
+      "viewIds": ["locker", "office", "dispatch"],
+      "nudgeText": "You are carrying two brass halves that fit together.",
+      "explicitSolutionText": "Open your inventory bar and combine the Brass Collar with the Dispatch Pin to make the Hatch Key."
+    },
+    {
+      "id": "h-shutter",
+      "requiredFlagNotSet": "shutter_open",
+      "viewIds": ["office", "dispatch"],
+      "nudgeText": "The Platform 2 speaking-tube shutter beside the misted window is locked.",
+      "explicitSolutionText": "Go to the Platform 2 Speaking-Tube close-up and click the locked brass shutter while holding the Hatch Key."
+    },
+    {
+      "id": "h-reply",
+      "requiredFlagNotSet": "station_answered",
+      "viewIds": ["dispatch"],
+      "nudgeText": "Compare the two closed receipts on page 3 of the ledger: A4W → A0R and S3W → S0R.",
+      "explicitSolutionText": "Keep the line letter E, clear the wait digit to 0, and mark it Returned with R. Enter E0R into the speaking-tube."
+    },
+    {
+      "id": "h-slip",
+      "requiredFlagNotSet": "reply_read",
+      "viewIds": ["dispatch"],
+      "nudgeText": "A yellow reply tag just slid out of the claim hatch.",
+      "explicitSolutionText": "Click the yellow reply tag at the bottom of the Speaking-Tube view to read Bram's receipt."
+    },
+    {
+      "id": "h-exit",
+      "requiredFlagNotSet": "door_exited",
+      "viewIds": ["office"],
+      "nudgeText": "The iron bar on the Exit Door has lifted.",
+      "explicitSolutionText": "Step back to the main Lost-Property Office and click the open Exit Door to Platform 2."
+    }
+  ],
+  "victory": {
+    "title": "She Came Home",
+    "text": "Platform 2's lantern burns warm and steady through the dusk.\n\nBehind you, the last unanswered tag in Alderwick Halt finally reads E · 0 · R—remembered, no longer waiting, and returned."
+  }
+}

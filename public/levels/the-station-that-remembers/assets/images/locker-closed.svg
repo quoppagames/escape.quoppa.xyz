@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c3730"/>
+      <stop offset="55%" stop-color="#29241f"/>
+      <stop offset="100%" stop-color="#191613"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.68"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#181512"/>
+  <rect x="340" y="90" width="1240" height="900" rx="22" fill="url(#steel)" stroke="#5b4d3c" stroke-width="18"/>
+  <!-- Corner bolts -->
+  <circle cx="400" cy="150" r="16" fill="url(#brass)"/>
+  <circle cx="1520" cy="150" r="16" fill="url(#brass)"/>
+  <circle cx="400" cy="930" r="16" fill="url(#brass)"/>
+  <circle cx="1520" cy="930" r="16" fill="url(#brass)"/>
+  <!-- Nameplate -->
+  <rect x="650" y="160" width="620" height="96" rx="10" fill="#1d1812" stroke="url(#brass)" stroke-width="6"/>
+  <text x="960" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="38" letter-spacing="6" fill="#f2cf7e">RECLAIM VAULT</text>
+  <!-- Center 3-ring Cryptex dial target (hotspot x:35-65, y:28-72) -->
+  <circle cx="960" cy="540" r="220" fill="#1a1510" stroke="url(#brass)" stroke-width="22"/>
+  <circle cx="960" cy="540" r="150" fill="#2c241b" stroke="url(#brass)" stroke-width="10"/>
+  <circle cx="960" cy="540" r="82" fill="#3b2f21" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="960" cy="540" r="24" fill="url(#brass)"/>
+  <g font-family="Georgia, serif" font-size="26" fill="#e5c680" text-anchor="middle">
+    <text x="960" y="378">ROUTE</text>
+    <text x="960" y="454">WAIT</text>
+    <text x="960" y="720">STATUS</text>
+  </g>
+  <rect x="660" y="810" width="600" height="72" rx="8" fill="#16120e" stroke="#6f552e" stroke-width="4"/>
+  <text x="960" y="856" text-anchor="middle" font-family="monospace" font-size="28" fill="#cbb793">SET TO: TICKET #088</text>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

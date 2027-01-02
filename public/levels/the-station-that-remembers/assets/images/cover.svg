@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1321"/>
+      <stop offset="55%" stop-color="#1b263b"/>
+      <stop offset="100%" stop-color="#322c2a"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7c86a" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#d99b26" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e3422"/>
+      <stop offset="100%" stop-color="#2a1a11"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d2228"/>
+      <stop offset="100%" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="50%" stop-color="#c99335"/>
+      <stop offset="100%" stop-color="#7c5518"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <!-- Mist & distant station silhouette -->
+  <path d="M0 700 Q480 650 960 690 T1920 660 V1080 H0 Z" fill="#18202c" opacity="0.7"/>
+  <rect x="0" y="715" width="1920" height="16" fill="#2c2420"/>
+  <rect x="0" y="731" width="1920" height="8" fill="#121010"/>
+  <!-- Station awning -->
+  <polygon points="120,250 1800,250 1880,330 40,330" fill="#181c22" stroke="#3c434d" stroke-width="4"/>
+  <rect x="260" y="330" width="22" height="440" fill="#242930"/>
+  <rect x="1638" y="330" width="22" height="440" fill="#242930"/>
+  <!-- Arched lost-property office window -->
+  <rect x="460" y="290" width="1000" height="620" rx="18" fill="url(#wall)" stroke="#3f2b1d" stroke-width="18"/>
+  <rect x="520" y="340" width="430" height="330" rx="6" fill="#121a28" stroke="#5a3f2b" stroke-width="10"/>
+  <line x1="735" y1="340" x2="735" y2="670" stroke="#4a3322" stroke-width="8"/>
+  <line x1="520" y1="505" x2="950" y2="505" stroke="#4a3322" stroke-width="8"/>
+  <!-- Glowing brass lamp inside office -->
+  <circle cx="735" cy="495" r="240" fill="url(#lampGlow)"/>
+  <circle cx="735" cy="495" r="32" fill="#fce29a"/>
+  <rect x="719" y="460" width="32" height="14" rx="3" fill="url(#brass)"/>
+  <!-- Hanging luggage tag motif -->
+  <g transform="translate(1150,430) rotate(-6)">
+    <line x1="0" y1="-100" x2="0" y2="0" stroke="#d99b26" stroke-width="5"/>
+    <polygon points="-90,0 90,0 115,50 115,310 -115,310 -115,50" fill="#e6d3ad" stroke="#8f6d3d" stroke-width="6"/>
+    <circle cx="0" cy="34" r="14" fill="#1d2228" stroke="url(#brass)" stroke-width="5"/>
+    <!-- Eye glyph (foreshadowing) -->
+    <g transform="translate(-38,75) scale(1.6)" fill="#40281a">
+      <path fill-rule="evenodd" d="M24 10C13 10 5 18.5 2 24c3 5.5 11 14 22 14s19-8.5 22-14c-3-5.5-11-14-22-14zm0 5c8 0 13.5 5.5 16.3 9-2.8 3.5-8.3 9-16.3 9S10.5 27.5 7.7 24C10.5 20.5 16 15 24 15zm0 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/>
+    </g>
+    <text x="0" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#40281a">9 · W</text>
+    <line x1="-70" y1="248" x2="70" y2="248" stroke="#8f6d3d" stroke-width="3"/>
+    <text x="0" y="282" text-anchor="middle" font-family="monospace" font-size="24" fill="#5e3e22">TAG #104</text>
+  </g>
+  <!-- Wooden counter across bottom -->
+  <rect x="0" y="760" width="1920" height="320" fill="url(#wood)"/>
+  <rect x="0" y="746" width="1920" height="22" fill="#6b4a31"/>
+  <!-- Brass station clock & name plate -->
+  <circle cx="960" cy="185" r="78" fill="#18130e" stroke="url(#brass)" stroke-width="14"/>
+  <circle cx="960" cy="185" r="62" fill="#efe6d3"/>
+  <line x1="960" y1="185" x2="960" y2="142" stroke="#1b140d" stroke-width="7" stroke-linecap="round"/>
+  <line x1="960" y1="185" x2="998" y2="195" stroke="#1b140d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="960" cy="185" r="6" fill="#1b140d"/>
+  <rect x="610" y="90" width="700" height="0" fill="none"/>
+  <text x="960" y="880" text-anchor="middle" font-family="Georgia, serif" font-size="54" letter-spacing="8" fill="#f2cf7e">ALDERWICK HALT</text>
+  <text x="960" y="936" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="4" fill="#cbb793">LOST PROPERTY OFFICE</text>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

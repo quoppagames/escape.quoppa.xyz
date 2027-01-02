@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wallBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2228"/>
+      <stop offset="60%" stop-color="#17191d"/>
+      <stop offset="100%" stop-color="#111216"/>
+    </linearGradient>
+    <linearGradient id="wainscot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c281b"/>
+      <stop offset="100%" stop-color="#22160e"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#211812"/>
+      <stop offset="100%" stop-color="#120d0a"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#62432c"/>
+      <stop offset="100%" stop-color="#3a2618"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <linearGradient id="nightWin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="70%" stop-color="#192336"/>
+      <stop offset="100%" stop-color="#252c36"/>
+    </linearGradient>
+    <radialGradient id="deskLamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f8d27d" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#d99b26" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="50%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+  <!-- Walls & floor -->
+  <rect width="1920" height="760" fill="url(#wallBg)"/>
+  <rect x="0" y="540" width="1920" height="220" fill="url(#wainscot)"/>
+  <rect x="0" y="532" width="1920" height="14" fill="#5b3e29"/>
+  <rect x="0" y="760" width="1920" height="320" fill="url(#floor)"/>
+  <!-- Subtle vertical wainscoting panels -->
+  <g stroke="#2a1b12" stroke-width="4" opacity="0.7">
+    <line x1="160" y1="546" x2="160" y2="760"/>
+    <line x1="320" y1="546" x2="320" y2="760"/>
+    <line x1="480" y1="546" x2="480" y2="760"/>
+    <line x1="640" y1="546" x2="640" y2="760"/>
+    <line x1="800" y1="546" x2="800" y2="760"/>
+    <line x1="960" y1="546" x2="960" y2="760"/>
+    <line x1="1120" y1="546" x2="1120" y2="760"/>
+    <line x1="1280" y1="546" x2="1280" y2="760"/>
+    <line x1="1440" y1="546" x2="1440" y2="760"/>
+    <line x1="1600" y1="546" x2="1600" y2="760"/>
+    <line x1="1760" y1="546" x2="1760" y2="760"/>
+  </g>
+  <!-- Framed station sign -->
+  <rect x="520" y="72" width="440" height="86" rx="6" fill="#18120e" stroke="url(#brass)" stroke-width="6"/>
+  <text x="740" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="5" fill="#ecd9b0">ALDERWICK HALT</text>
+  <!-- Hanging clock -->
+  <circle cx="240" cy="180" r="68" fill="#1a130e" stroke="url(#brass)" stroke-width="11"/>
+  <circle cx="240" cy="180" r="54" fill="#efe6d3"/>
+  <line x1="240" y1="180" x2="240" y2="142" stroke="#1b140d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="240" y1="180" x2="274" y2="188" stroke="#1b140d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="240" cy="180" r="5" fill="#1b140d"/>
+  <!-- Misted Platform 2 Window (dark) -->
+  <g id="window">
+    <rect x="560" y="195" width="380" height="305" rx="8" fill="url(#nightWin)" stroke="#4f3624" stroke-width="16"/>
+    <!-- Mist & faint awning post outside -->
+    <rect x="640" y="210" width="18" height="280" fill="#111722" opacity="0.8"/>
+    <rect x="568" y="425" width="364" height="65" fill="#1a2029" opacity="0.7"/>
+    <!-- Dark unlit lantern silhouette -->
+    <rect x="740" y="295" width="24" height="40" rx="4" fill="#1e242d" stroke="#2c3542" stroke-width="3"/>
+    <line x1="752" y1="205" x2="752" y2="295" stroke="#1f252e" stroke-width="4"/>
+    <!-- Mullions -->
+    <line x1="750" y1="195" x2="750" y2="500" stroke="#4f3624" stroke-width="10"/>
+    <line x1="560" y1="348" x2="940" y2="348" stroke="#4f3624" stroke-width="10"/>
+    <!-- Soft mist streaks -->
+    <path d="M585 450 Q690 420 800 455 T920 440" fill="none" stroke="#8ea0b8" stroke-width="12" opacity="0.08"/>
+  </g>
+  <!-- Speaking-tube & Dispatch Box beside window (x:990-1180, y:245-485) -->
+  <g id="dispatch-box">
+    <rect x="990" y="255" width="175" height="225" rx="10" fill="#2c2017" stroke="url(#brass)" stroke-width="6"/>
+    <circle cx="1077" cy="322" r="40" fill="#18120c" stroke="url(#brass)" stroke-width="6"/>
+    <!-- Brass shutter closed -->
+    <rect x="1038" y="286" width="78" height="72" rx="4" fill="#4f391b" stroke="url(#brass)" stroke-width="4"/>
+    <circle cx="1077" cy="322" r="8" fill="#18120c"/>
+    <rect x="1073" y="322" width="8" height="18" fill="#18120c"/>
+    <!-- Claim hatch slot -->
+    <rect x="1018" y="405" width="118" height="28" rx="4" fill="#14100d" stroke="url(#brass)" stroke-width="4"/>
+    <text x="1077" y="460" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="2" fill="#e5c680">PLATFORM 2</text>
+  </g>
+  <!-- Left Desk / Stationmaster's Counter (x:60-520, y:560-870) -->
+  <g id="counter-area">
+    <ellipse cx="290" cy="600" rx="260" ry="180" fill="url(#deskLamp)"/>
+    <polygon points="40,620 510,620 560,720 40,720" fill="url(#deskTop)" stroke="#2c1b10" stroke-width="6"/>
+    <rect x="40" y="720" width="520" height="220" fill="#322116" stroke="#22160e" stroke-width="6"/>
+    <rect x="76" y="756" width="210" height="72" rx="4" fill="#432c1d" stroke="#22160e" stroke-width="4"/>
+    <circle cx="181" cy="792" r="8" fill="url(#brass)"/>
+    <rect x="314" y="756" width="210" height="72" rx="4" fill="#432c1d" stroke="#22160e" stroke-width="4"/>
+    <circle cx="419" cy="792" r="8" fill="url(#brass)"/>
+    <!-- Open Intake Ledger on desk -->
+    <polygon points="150,645 350,640 375,695 160,702" fill="#e9d8b4" stroke="#6f5331" stroke-width="4"/>
+    <line x1="255" y1="642" x2="265" y2="698" stroke="#7d5d36" stroke-width="3"/>
+    <line x1="175" y1="660" x2="240" y2="658" stroke="#5b4125" stroke-width="3"/>
+    <line x1="180" y1="676" x2="245" y2="674" stroke="#5b4125" stroke-width="3"/>
+    <line x1="278" y1="658" x2="342" y2="656" stroke="#5b4125" stroke-width="3"/>
+    <!-- Warm brass desk lamp -->
+    <rect x="430" y="646" width="56" height="14" rx="4" fill="url(#brass)"/>
+    <rect x="454" y="560" width="8" height="88" fill="url(#brass)"/>
+    <path d="M412 566 L504 566 L484 522 L432 522 Z" fill="#2c5c43" stroke="url(#brass)" stroke-width="4"/>
+    <ellipse cx="458" cy="568" rx="34" ry="8" fill="#fae29a"/>
+  </g>
+  <!-- Exit Door to Platform 2 (Right side, x:1300-1620, y:205-795) -->
+  <g id="exit-door">
+    <rect x="1290" y="195" width="330" height="605" rx="6" fill="#2b1e15" stroke="#4f3624" stroke-width="14"/>
+    <rect x="1315" y="220" width="280" height="560" fill="#3a271b" stroke="#22160e" stroke-width="6"/>
+    <!-- Upper frosted glass pane -->
+    <rect x="1352" y="262" width="206" height="175" rx="4" fill="#182233" stroke="#22160e" stroke-width="6"/>
+    <line x1="1455" y1="262" x2="1455" y2="437" stroke="#22160e" stroke-width="5"/>
+    <text x="1455" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="3" fill="#9fb0c8" opacity="0.65">EXIT</text>
+    <!-- Lower door panel -->
+    <rect x="1352" y="485" width="206" height="250" rx="4" fill="#312016" stroke="#22160e" stroke-width="5"/>
+    <!-- Heavy iron locking bar (barred state) -->
+    <rect x="1308" y="545" width="294" height="22" rx="4" fill="#3d424b" stroke="#181a1f" stroke-width="4"/>
+    <circle cx="1334" cy="556" r="6" fill="#181a1f"/>
+    <circle cx="1576" cy="556" r="6" fill="#181a1f"/>
+    <!-- Brass knob -->
+    <circle cx="1346" cy="505" r="14" fill="url(#brass)" stroke="#3b260c" stroke-width="3"/>
+  </g>
+  <!-- Archway sign to shelves on far right -->
+  <g id="shelf-hint" transform="translate(1690,410)">
+    <rect x="0" y="0" width="160" height="58" rx="6" fill="#18120e" stroke="url(#brass)" stroke-width="4"/>
+    <text x="80" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="2" fill="#ecd9b0">RACKS →</text>
+  </g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

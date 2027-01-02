@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="50%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#181410"/>
+  <polygon points="620,60 1300,60 1420,210 1420,1010 500,1010 500,210" fill="url(#brass)" stroke="#4f3510" stroke-width="14"/>
+  <circle cx="960" cy="145" r="36" fill="#181410" stroke="#4f3510" stroke-width="8"/>
+  <!-- SPOT 1 (top, y=27% / 292px): Unlisted EYE glyph (E) -->
+  <g transform="translate(864,205) scale(4)" fill="#2b1906">
+    <path fill-rule="evenodd" d="M24 10C13 10 5 18.5 2 24c3 5.5 11 14 22 14s19-8.5 22-14c-3-5.5-11-14-22-14zm0 5c8 0 13.5 5.5 16.3 9-2.8 3.5-8.3 9-16.3 9S10.5 27.5 7.7 24C10.5 20.5 16 15 24 15zm0 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/>
+  </g>
+  <text x="960" y="395" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="4" fill="#3a250b">EYE (E) — WATCHING</text>
+  <line x1="650" y1="432" x2="1270" y2="432" stroke="#6b4914" stroke-width="5"/>
+  <!-- SPOT 2 (middle, y=51% / 551px): Oct 14 / Oct 14 with 9 notches! -->
+  <text x="960" y="495" text-anchor="middle" font-family="monospace" font-size="34" font-weight="bold" fill="#2b1906">FOUND: OCT 14 · LOGGED: OCT 14</text>
+  <g fill="#2b1906">
+    <rect x="690" y="528" width="16" height="72" rx="3"/>
+    <rect x="750" y="528" width="16" height="72" rx="3"/>
+    <rect x="810" y="528" width="16" height="72" rx="3"/>
+    <rect x="870" y="528" width="16" height="72" rx="3"/>
+    <rect x="930" y="528" width="16" height="72" rx="3"/>
+    <rect x="990" y="528" width="16" height="72" rx="3"/>
+    <rect x="1050" y="528" width="16" height="72" rx="3"/>
+    <rect x="1110" y="528" width="16" height="72" rx="3"/>
+    <rect x="1170" y="528" width="16" height="72" rx="3"/>
+  </g>
+  <text x="960" y="646" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#3a250b">9 NOTCHES</text>
+  <line x1="650" y1="680" x2="1270" y2="680" stroke="#6b4914" stroke-width="5"/>
+  <!-- SPOT 3 (bottom, y=75% / 810px): engraved ‖ W -->
+  <text x="960" y="832" text-anchor="middle" font-family="Georgia, serif" font-size="118" font-weight="bold" fill="#2b1906">‖ W</text>
+  <text x="960" y="965" text-anchor="middle" font-family="monospace" font-size="30" fill="#3a250b">PARCEL #104 — CLARA BRAM</text>
+</svg>

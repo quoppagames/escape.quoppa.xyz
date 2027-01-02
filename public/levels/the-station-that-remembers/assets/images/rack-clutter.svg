@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221912"/>
+      <stop offset="100%" stop-color="#120d0a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="50%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Shelf plank -->
+  <rect x="0" y="690" width="1920" height="44" fill="#4f3523"/>
+  <rect x="0" y="734" width="1920" height="346" fill="#1a120d"/>
+  <!-- Background clutter props (distractors) -->
+  <rect x="90" y="390" width="190" height="300" rx="8" fill="#4c3828" stroke="#2c1d12" stroke-width="6"/>
+  <rect x="520" y="450" width="210" height="240" rx="10" fill="#3b453d" stroke="#222a24" stroke-width="6"/>
+  <ellipse cx="780" cy="645" rx="75" ry="45" fill="#594a3c" stroke="#2c2218" stroke-width="5"/>
+  <rect x="1140" y="360" width="220" height="330" rx="12" fill="#463226" stroke="#241811" stroke-width="6"/>
+  <rect x="1660" y="420" width="190" height="270" rx="8" fill="#4a4035" stroke="#26201a" stroke-width="6"/>
+  <!-- Scattered old paper bits -->
+  <polygon points="560,680 650,665 660,705 555,710" fill="#9c896a" opacity="0.6"/>
+  <polygon points="1220,670 1310,660 1315,700 1210,708" fill="#8f7e63" opacity="0.6"/>
+  <!-- TARGET 1: Brass Collar (x:15-23%, y:44-60%, center ~360, 560) -->
+  <g id="target-brass-collar" transform="translate(360,565)">
+    <circle cx="0" cy="0" r="56" fill="none" stroke="url(#brass)" stroke-width="24"/>
+    <circle cx="0" cy="0" r="32" fill="#1b140e" stroke="#6d4c17" stroke-width="4"/>
+    <rect x="-12" y="-76" width="24" height="32" rx="4" fill="url(#brass)" stroke="#4f3510" stroke-width="3"/>
+    <circle cx="0" cy="-60" r="5" fill="#1b140e"/>
+  </g>
+  <!-- TARGET 2: Chamois Cloth (x:46-58%, y:52-68%, center ~995, 645) -->
+  <g id="target-chamois-cloth" transform="translate(995,640)">
+    <path d="M-85 -35 Q-20 -75 65 -45 L95 25 Q25 65 -65 40 Z" fill="#dfc492" stroke="#8a6c40" stroke-width="5"/>
+    <path d="M-40 -20 Q10 -45 45 -10" fill="none" stroke="#b59460" stroke-width="4"/>
+    <path d="M-55 15 Q5 -5 60 20" fill="none" stroke="#b59460" stroke-width="4"/>
+  </g>
+  <!-- TARGET 3: Ticket #088 (x:73-85%, y:39-59%, center ~1515, 525) -->
+  <g id="target-ticket-088" transform="translate(1515,525) rotate(8)">
+    <rect x="-68" y="-92" width="136" height="184" rx="8" fill="#f0dfb8" stroke="#7d5c32" stroke-width="5"/>
+    <line x1="-50" y1="-48" x2="50" y2="-48" stroke="#7d5c32" stroke-width="3"/>
+    <text x="0" y="-58" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#3c2412">#088</text>
+    <!-- Tiny anchor icon -->
+    <text x="0" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#4f321c">COAST</text>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="16" fill="#5e3e22">F: May 11</text>
+    <text x="0" y="54" text-anchor="middle" font-family="monospace" font-size="16" fill="#5e3e22">L: May 19</text>
+  </g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

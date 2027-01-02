@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2329"/>
+      <stop offset="100%" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7e"/>
+      <stop offset="55%" stop-color="#c48d30"/>
+      <stop offset="100%" stop-color="#765114"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0.62"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect x="140" y="160" width="600" height="720" rx="12" fill="#101826" stroke="#4f3624" stroke-width="20"/>
+  <line x1="440" y1="160" x2="440" y2="880" stroke="#4f3624" stroke-width="14"/>
+  <line x1="140" y1="520" x2="740" y2="520" stroke="#4f3624" stroke-width="14"/>
+  <rect x="424" y="340" width="32" height="60" rx="6" fill="#232b36" stroke="#364152" stroke-width="4"/>
+  <text x="440" y="810" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="4" fill="#8999ad" opacity="0.6">PLATFORM 2 (WAITING)</text>
+  <!-- Open Speaking-Tube Box -->
+  <rect x="880" y="140" width="840" height="780" rx="22" fill="#2d2118" stroke="url(#brass)" stroke-width="16"/>
+  <text x="1300" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="5" fill="#f2cf7e">SPEAKING-TUBE — OPEN</text>
+  <!-- Brass speaking grille -->
+  <circle cx="1300" cy="430" r="145" fill="#18120c" stroke="url(#brass)" stroke-width="14"/>
+  <g stroke="#c48d30" stroke-width="5" opacity="0.7">
+    <line x1="1195" y1="365" x2="1405" y2="365"/>
+    <line x1="1175" y1="405" x2="1425" y2="405"/>
+    <line x1="1170" y1="445" x2="1430" y2="445"/>
+    <line x1="1185" y1="485" x2="1415" y2="485"/>
+    <line x1="1220" y1="525" x2="1380" y2="525"/>
+  </g>
+  <!-- Pinned Dispatch Card beside grille -->
+  <rect x="920" y="280" width="215" height="290" rx="6" fill="#e6d3ad" stroke="#856527" stroke-width="4"/>
+  <text x="1027" y="328" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3c2412">CLOSING</text>
+  <text x="1027" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4f321c">A W-tag stays</text>
+  <text x="1027" y="388" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4f321c">open until word</text>
+  <text x="1027" y="414" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4f321c">arrives that the</text>
+  <text x="1027" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4f321c">wait is over.</text>
+  <text x="1027" y="492" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#6d2e1e">E · 9 · W</text>
+  <text x="1027" y="538" text-anchor="middle" font-family="monospace" font-size="15" fill="#5e3e22">A4W→A0R · S3W→S0R</text>
+  <!-- Prompt button plaque -->
+  <rect x="1070" y="610" width="460" height="62" rx="8" fill="#18120c" stroke="url(#brass)" stroke-width="4"/>
+  <text x="1300" y="650" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f2cf7e">CLICK TO TRANSMIT REPLY</text>
+  <rect x="1050" y="720" width="500" height="84" rx="8" fill="#17120e" stroke="url(#brass)" stroke-width="6"/>
+  <text x="1300" y="772" text-anchor="middle" font-family="monospace" font-size="22" fill="#9a876c">CLAIM HATCH (EMPTY)</text>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
