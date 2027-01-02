@@ -71,11 +71,26 @@
   <!-- Small brass plate underneath explaining buoy digit key -->
   <rect x="256" y="458" width="608" height="206" rx="10" fill="#182026" stroke="url(#brass)" stroke-width="5"/>
   <text x="560" y="498" text-anchor="middle" fill="#f0d599" font-family="serif" font-size="20" letter-spacing="2">BUOY CODE TABLE</text>
-  <text x="560" y="542" text-anchor="middle" fill="#cad8e0" font-family="monospace" font-size="17">Deep = 4   ·   High = 8</text>
-  <text x="560" y="582" text-anchor="middle" fill="#cad8e0" font-family="monospace" font-size="17">Mid  = 2   ·   Bell = 6</text>
+  <text x="560" y="542" text-anchor="middle" fill="#cad8e0" font-family="monospace" font-size="17">Mid  = 2   ·   Deep = 4</text>
+  <text x="560" y="582" text-anchor="middle" fill="#cad8e0" font-family="monospace" font-size="17">Bell = 6   ·   High = 8</text>
   <text x="560" y="626" text-anchor="middle" fill="#a8b8c2" font-family="serif" font-size="15">Enter the first four chimes in order.</text>
   <rect x="926" y="196" width="408" height="468" rx="12" fill="#28353d" stroke="url(#brass)" stroke-width="7"/>
   <text x="1130" y="268" text-anchor="middle" fill="#eef4f7" font-family="serif" font-size="26" letter-spacing="2">CALL KEYPAD</text>
   <rect x="986" y="326" width="288" height="268" rx="10" fill="#141d24" stroke="#c99335" stroke-width="4"/>
+  <!-- 3x4 keypad buttons inside (986,326,288,268) -->
+  <g font-family="monospace" font-size="22" font-weight="bold" text-anchor="middle" fill="#eef4f7">
+    <rect x="1008" y="344" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1044" y="377">1</text>
+    <rect x="1094" y="344" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1130" y="377">2</text>
+    <rect x="1180" y="344" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1216" y="377">3</text>
+    <rect x="1008" y="406" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1044" y="439">4</text>
+    <rect x="1094" y="406" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1130" y="439">5</text>
+    <rect x="1180" y="406" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1216" y="439">6</text>
+    <rect x="1008" y="468" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1044" y="501">7</text>
+    <rect x="1094" y="468" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1130" y="501">8</text>
+    <rect x="1180" y="468" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1216" y="501">9</text>
+    <rect x="1008" y="530" width="72" height="50" rx="6" fill="#1e2a33" stroke="#6f8491" stroke-width="2"/><text x="1044" y="563" fill="#b4c4ce">*</text>
+    <rect x="1094" y="530" width="72" height="50" rx="6" fill="#24333d" stroke="#8aa0ad" stroke-width="2"/><text x="1130" y="563">0</text>
+    <rect x="1180" y="530" width="72" height="50" rx="6" fill="#1e2a33" stroke="#6f8491" stroke-width="2"/><text x="1216" y="563" fill="#b4c4ce">#</text>
+  </g>
   <rect width="1600" height="900" fill="url(#vignette)"/>
 </svg>
