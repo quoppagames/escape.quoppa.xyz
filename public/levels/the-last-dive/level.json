@@ -4,12 +4,13 @@
   "id": "my-room",
   "title": "The Last Dive",
   "subtitle": "",
-  "description": "",
-  "author": "",
-  "difficulty": "medium",
+  "description": "Your submarine has lost power. Get it back to the surface.",
+  "author": "Andrea Maria Joseph",
+  "difficulty": "easy",
   "estimatedMinutes": 10,
+  "cover": "assets/images/window-rising-5.svg",
   "startView": "room-1",
-  "intro": "",
+  "intro": "The lights flicker. Your research submarine is stuck on the sea floor. Find a way to restart it and surface.",
   "audio": {
     "ambience": []
   },
@@ -41,6 +42,15 @@
         {
           "type": "giveItem",
           "itemId": "item-2"
+        },
+        {
+          "type": "setFlag",
+          "flag": "sonar_done",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Echo matched. A compartment releases the control key."
         }
       ],
       "type": "tones",
@@ -93,6 +103,15 @@
         {
           "type": "giveItem",
           "itemId": "item"
+        },
+        {
+          "type": "setFlag",
+          "flag": "engine_done",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Engine running. The lamps turn green and the water outside brightens."
         }
       ],
       "type": "keypad",
@@ -201,73 +220,149 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/placeholder-view-room-1.svg",
+          "src": "assets/images/submarine-wall.svg",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
           "states": []
-        }
-      ],
-      "hotspots": [
+        },
         {
-          "id": "door",
-          "label": "Door",
-          "polygon": [
+          "id": "window-deep",
+          "name": "window-deep",
+          "depth": "background",
+          "src": "assets/images/window-deep.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 33,
+            "y": 14,
+            "w": 34.5,
+            "h": 55.5
+          },
+          "states": [
             {
-              "x": 63.65,
-              "y": 33.38
-            },
-            {
-              "x": 79.65,
-              "y": 33.38
-            },
-            {
-              "x": 79.65,
-              "y": 82.38
-            },
-            {
-              "x": 63.65,
-              "y": 82.38
-            }
-          ],
-          "cursor": "grab",
-          "visibleWhen": [],
-          "rules": [
-            {
-              "id": "rule-1",
-              "when": [],
-              "then": [
+              "when": [
                 {
-                  "type": "setFlag",
-                  "flag": "door_open",
-                  "value": true
-                },
-                {
-                  "type": "winGame"
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
                 }
-              ]
+              ],
+              "src": "assets/images/window-rising.svg"
             }
           ]
         },
+        {
+          "id": "engine-log",
+          "name": "engine-log",
+          "depth": "midground",
+          "src": "assets/images/engine-log-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": -4,
+            "y": 20,
+            "w": 35.5,
+            "h": 61.5
+          },
+          "states": []
+        },
+        {
+          "id": "pipes",
+          "name": "pipes",
+          "depth": "midground",
+          "src": "assets/images/pipes.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": -1,
+            "y": 69,
+            "w": 54.5,
+            "h": 31.5
+          },
+          "states": []
+        },
+        {
+          "id": "depth-gauge",
+          "name": "depth-gauge",
+          "depth": "midground",
+          "src": "assets/images/depth-gauge.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 66,
+            "y": 18,
+            "w": 36.5,
+            "h": 26.5
+          },
+          "states": []
+        },
+        {
+          "id": "lamp-red",
+          "name": "lamp-red",
+          "depth": "midground",
+          "src": "assets/images/lamp-red.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 34,
+            "y": 52,
+            "w": 101.5,
+            "h": 24.5
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                }
+              ],
+              "src": "assets/images/lamp-green.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
         {
           "id": "hotspot",
           "label": "Log",
           "polygon": [
             {
-              "x": 5.52,
-              "y": 12.56
+              "x": 3.29,
+              "y": 29.11
             },
             {
-              "x": 4.98,
-              "y": 45.65
+              "x": 2.94,
+              "y": 72.51
             },
             {
-              "x": 24.35,
-              "y": 46.23
+              "x": 25.02,
+              "y": 72.36
+            },
+            {
+              "x": 24.94,
+              "y": 61.89
+            },
+            {
+              "x": 24.85,
+              "y": 57.12
             },
             {
               "x": 24.68,
-              "y": 12.94
+              "y": 50.81
+            },
+            {
+              "x": 24.85,
+              "y": 36.34
+            },
+            {
+              "x": 21.13,
+              "y": 28.8
             }
           ],
           "cursor": "inspect",
@@ -306,10 +401,100 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/placeholder-view-room-1.svg",
+          "src": "assets/images/submarine-wall-2.svg",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
+          "states": []
+        },
+        {
+          "id": "sonar-screen",
+          "name": "sonar-screen",
+          "depth": "midground",
+          "src": "assets/images/sonar-screen-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 2,
+            "y": 20,
+            "w": 27.5,
+            "h": 60
+          },
+          "states": []
+        },
+        {
+          "id": "sonar-console",
+          "name": "sonar-console",
+          "depth": "midground",
+          "src": "assets/images/sonar-console-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 70,
+            "y": 20,
+            "w": 27.5,
+            "h": 60
+          },
+          "states": []
+        },
+        {
+          "id": "ballast-card",
+          "name": "ballast-card",
+          "depth": "midground",
+          "src": "assets/images/ballast-card-2.svg",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 6,
+            "y": 77,
+            "w": 50,
+            "h": 24.5
+          },
+          "states": []
+        },
+        {
+          "id": "window-deep",
+          "name": "window-deep",
+          "depth": "midground",
+          "src": "assets/images/window-deep-3.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 33.125,
+            "y": 12,
+            "w": 32.5,
+            "h": 60
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                }
+              ],
+              "src": "assets/images/window-rising-4.svg"
+            }
+          ]
+        },
+        {
+          "id": "pipes",
+          "name": "pipes",
+          "depth": "midground",
+          "src": "assets/images/pipes-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": -20,
+            "y": 8,
+            "w": 74.5,
+            "h": 24.5
+          },
           "states": []
         }
       ],
@@ -319,20 +504,20 @@
           "label": "Screen",
           "polygon": [
             {
-              "x": 2.27,
-              "y": 8.52
+              "x": 2.77,
+              "y": 32.49
             },
             {
-              "x": 2.16,
-              "y": 58.35
+              "x": 2.42,
+              "y": 67.12
             },
             {
-              "x": 24.68,
-              "y": 58.35
+              "x": 28.57,
+              "y": 67.28
             },
             {
-              "x": 25.11,
-              "y": 8.71
+              "x": 28.48,
+              "y": 32.65
             }
           ],
           "cursor": "inspect",
@@ -346,6 +531,11 @@
                 {
                   "type": "openPuzzle",
                   "puzzleId": "note"
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/success.mp3",
+                  "volume": 0.6
                 }
               ]
             }
@@ -356,20 +546,28 @@
           "label": "Console",
           "polygon": [
             {
-              "x": 67.64,
-              "y": 7.56
+              "x": 70.82,
+              "y": 33.42
             },
             {
-              "x": 68.18,
-              "y": 56.62
+              "x": 70.39,
+              "y": 51.12
             },
             {
-              "x": 95.24,
-              "y": 57
+              "x": 70.91,
+              "y": 67.43
             },
             {
-              "x": 95.02,
-              "y": 7.56
+              "x": 96.8,
+              "y": 67.12
+            },
+            {
+              "x": 96.97,
+              "y": 50.35
+            },
+            {
+              "x": 96.8,
+              "y": 33.26
             }
           ],
           "cursor": "inspect",
@@ -390,23 +588,35 @@
         },
         {
           "id": "hotspot-3",
-          "label": "New hotspot",
+          "label": "Ballast Card",
           "polygon": [
             {
-              "x": 32.03,
-              "y": 9.87
+              "x": 25.54,
+              "y": 77.74
             },
             {
-              "x": 32.03,
-              "y": 22.95
+              "x": 25.63,
+              "y": 88.52
             },
             {
-              "x": 50.65,
-              "y": 22.18
+              "x": 25.89,
+              "y": 99.75
             },
             {
-              "x": 50.65,
-              "y": 10.06
+              "x": 36.53,
+              "y": 100
+            },
+            {
+              "x": 36.62,
+              "y": 88.76
+            },
+            {
+              "x": 36.79,
+              "y": 81.53
+            },
+            {
+              "x": 33.85,
+              "y": 78.13
             }
           ],
           "cursor": "inspect",
@@ -445,11 +655,95 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/placeholder-view-room-1.svg",
+          "src": "assets/images/submarine-wall-3.svg",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
           "states": []
+        },
+        {
+          "id": "engine-panel",
+          "name": "engine-panel",
+          "depth": "midground",
+          "src": "assets/images/engine-panel-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 5,
+            "y": 25,
+            "w": 50,
+            "h": 50
+          },
+          "states": []
+        },
+        {
+          "id": "window-deep",
+          "name": "window-deep",
+          "depth": "midground",
+          "src": "assets/images/window-deep-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 56,
+            "y": 20,
+            "w": 33.75,
+            "h": 60
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                }
+              ],
+              "src": "assets/images/window-rising-2.svg"
+            }
+          ]
+        },
+        {
+          "id": "pipes",
+          "name": "pipes",
+          "depth": "midground",
+          "src": "assets/images/pipes-3.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 0,
+            "y": 69,
+            "w": 43.5,
+            "h": 35.55555555555556
+          },
+          "states": []
+        },
+        {
+          "id": "lamp-red",
+          "name": "lamp-red",
+          "depth": "midground",
+          "src": "assets/images/lamp-red-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 75,
+            "y": 11,
+            "w": 33.75,
+            "h": 22.5
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                }
+              ],
+              "src": "assets/images/lamp-green-2.svg"
+            }
+          ]
         }
       ],
       "hotspots": [
@@ -458,20 +752,20 @@
           "label": "Engine Panel",
           "polygon": [
             {
-              "x": 4.98,
-              "y": 37.38
+              "x": 12.38,
+              "y": 26.8
             },
             {
-              "x": 4.76,
-              "y": 62.58
+              "x": 11.77,
+              "y": 73.13
             },
             {
-              "x": 23.38,
-              "y": 62.58
+              "x": 48.05,
+              "y": 72.82
             },
             {
-              "x": 23.38,
-              "y": 37.19
+              "x": 47.45,
+              "y": 26.95
             }
           ],
           "cursor": "inspect",
@@ -530,10 +824,68 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/placeholder-view-room-1.svg",
+          "src": "assets/images/submarine-wall-4.svg",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
+          "states": []
+        },
+        {
+          "id": "window-deep",
+          "name": "window-deep",
+          "depth": "midground",
+          "src": "assets/images/window-deep-4.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 33.125,
+            "y": 20,
+            "w": 33.75,
+            "h": 60
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                }
+              ],
+              "src": "assets/images/window-rising-3.svg"
+            }
+          ]
+        },
+        {
+          "id": "valves",
+          "name": "valves",
+          "depth": "midground",
+          "src": "assets/images/valves-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 2,
+            "y": 18,
+            "w": 28.5,
+            "h": 60
+          },
+          "states": []
+        },
+        {
+          "id": "depth-gauge",
+          "name": "depth-gauge",
+          "depth": "midground",
+          "src": "assets/images/depth-gauge-2.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 73,
+            "y": 20,
+            "w": 33.75,
+            "h": 22.5
+          },
           "states": []
         }
       ],
@@ -543,20 +895,28 @@
           "label": "Valves",
           "polygon": [
             {
-              "x": 5.63,
-              "y": 20.45
+              "x": 3.12,
+              "y": 30.03
             },
             {
-              "x": 24.78,
-              "y": 20.45
+              "x": 29.7,
+              "y": 30.8
             },
             {
-              "x": 24.89,
-              "y": 45.46
+              "x": 29.52,
+              "y": 65.74
             },
             {
-              "x": 5.3,
-              "y": 44.5
+              "x": 15.58,
+              "y": 66.2
+            },
+            {
+              "x": 2.94,
+              "y": 65.74
+            },
+            {
+              "x": 2.68,
+              "y": 48.04
             }
           ],
           "cursor": "inspect",
@@ -618,8 +978,8 @@
   },
   "chapters": [],
   "victory": {
-    "title": "You escaped",
-    "text": "",
+    "title": "You surfaced!",
+    "text": "Water streams past the porthole as daylight appears. The Last Dive is over, and you are safe.",
     "toBeContinued": false,
     "endings": []
   }
