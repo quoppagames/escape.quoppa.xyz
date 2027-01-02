@@ -1,0 +1,14 @@
+The Monsoon Cinema by kaz004
+
+Original room artwork released under CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+booth0.svg, booth1.svg, booth2.svg, booth3.svg - projection booth and its repair states
+drive.svg - winding drum
+lamp.svg - lamp and cooling jacket
+gate.svg - film gate
+screen.svg - projection screen and exit
+handle.svg - inventory crank
+
+OpenAI Codex assisted with the story, puzzle design, level data, vector illustrations and testing.
+No third-party art or room-specific audio files are included.
