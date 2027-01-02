@@ -7,7 +7,7 @@
   "author": "Anjali K.S",
   "difficulty": "hard",
   "estimatedMinutes": 35,
-  "cover": "assets/images/tea-room.svg",
+  "cover": "assets/images/tearoom.png",
   "startView": "tea-room",
   "intro": "The rain has stopped, but the windows are still running with water. You step into Elowen Vey's abandoned tea room. A purple cup is warm. Every clock shows a different hour. The front door shuts behind you. On the table, a note reads: 'Do not trust the time. Trust the order.' Elowen disappeared seventeen years ago. Yet somebody has made tea tonight.",
   "audio": {
@@ -28,35 +28,35 @@
       "name": "Chipped purple teacup",
       "description": "A violet porcelain cup with a small crescent-shaped chip beside its handle.",
       "lore": "The inside is dry, but the cup is warm. Three tiny scratches beneath its base form a sequence: crescent, line, eye.",
-      "icon": "assets/images/purple-cup.svg"
+      "icon": "assets/images/purplecup.png"
     },
     {
       "id": "brass-winder",
       "name": "Brass winding bow",
       "description": "A small brass handle with a square empty socket.",
       "lore": "The metal is polished where a thumb would rest. It is only half of a winding key.",
-      "icon": "assets/images/brass-winder.svg"
+      "icon": "assets/images/brass-winder.png"
     },
     {
       "id": "steel-stem",
       "name": "Steel winding stem",
       "description": "A narrow steel stem with a square head.",
       "lore": "A note scratched into it reads: 'A handle without a purpose; a purpose without a hand.'",
-      "icon": "assets/images/steel-stem.svg"
+      "icon": "assets/images/steel-stem.png"
     },
     {
       "id": "whole-key",
       "name": "Clock winding key",
       "description": "The brass bow and steel stem joined into one working key.",
       "lore": "It fits the keyhole in the tall clock. The teeth are worn in a pattern of three short turns.",
-      "icon": "assets/images/whole-key.svg"
+      "icon": "assets/images/whole-key.png"
     },
     {
       "id": "glass-lens",
       "name": "Smoked glass lens",
       "description": "A dark lens from a broken pocket watch.",
       "lore": "When held over writing, it makes the pale ink visible. The lens is cold even beside the fire.",
-      "icon": "assets/images/glass-lens.svg"
+      "icon": "assets/images/glass-lens.png"
     }
   ],
   "combinations": [
