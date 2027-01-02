@@ -4,10 +4,17 @@
   "title": "The Sunken Observatory",
   "subtitle": "A light kept dark is still a light that can be found.",
   "description": "A storm has swallowed the coastal observatory's power. Read the keeper's last log, bring the dome back to life, and send a signal through the dark.",
-  "author": "OpenAI, with the repository contributor",
+  "author": "Rudraksh Singroul (GitHub: Rudraksh-wq)",
   "difficulty": "easy",
   "estimatedMinutes": 10,
   "cover": "assets/images/dome.svg",
+  "audio": {
+    "music": {
+      "src": "assets/audio/observatory-drone.wav",
+      "volume": 0.18
+    },
+    "ambience": []
+  },
   "startView": "dome",
   "intro": "The sea has found its way into the lower gallery. The keeper cut the power before flooded copper could start an electrical fire, and the observatory has been dark ever since. A weatherproof logbook is still open nearby. Restore the lights, follow the star chart, and aim the telescope at the surface buoy. If its lamp answers, someone above will know you are here.",
   "flags": {
