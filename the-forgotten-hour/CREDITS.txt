@@ -1,0 +1,12 @@
+The Forgotten Hour – A Secret Tea Room
+Author: Anjali K.S
+
+Artwork:
+- The SVG placeholder artwork in assets/images/ was created specifically for this room.
+- Replace these simple placeholder illustrations with finished original artwork before submitting a polished contribution.
+
+Audio:
+- No external audio assets are included in this starter pack.
+
+Fonts and other third-party assets:
+- None included.
