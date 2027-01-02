@@ -218,7 +218,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "422",
-      "prompt": ""
+      "prompt": "Count, then enter three digits."
     },
     {
       "id": "note-4",
@@ -1100,12 +1100,28 @@
   ],
   "hints": [
     {
+      "id": "hint-4",
+      "requiredFlagNotSet": "screen_read",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Start at the Sonar Station.",
+      "explicitSolutionText": "Click the round sonar screen and note the order of the bar sizes."
+    },
+    {
       "id": "hint-1",
       "requiredFlagNotSet": "sonar_done",
       "when": [],
       "viewIds": [],
       "nudgeText": "Compare the sonar screen with the console's sizes.",
       "explicitSolutionText": "Strike stone 2, then 1, then 3."
+    },
+    {
+      "id": "hint-5",
+      "requiredFlagNotSet": "log_read",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Look for a paper in the Control Room.",
+      "explicitSolutionText": "Open the Engine Log. Enter today's counts in the restart order it gives."
     },
     {
       "id": "hint",
@@ -1116,12 +1132,12 @@
       "explicitSolutionText": "Hold the Control Key, open the Engine Panel and enter 472."
     },
     {
-      "id": "hint-3",
-      "requiredFlagNotSet": "ballast_done",
+      "id": "hint-6",
+      "requiredFlagNotSet": "locker_open",
       "when": [],
       "viewIds": [],
-      "nudgeText": "Read the pressure gauge in the Engine Room, then follow the card.",
-      "explicitSolutionText": "Hold the Power Cell, open Valves and set 3, 5, 8."
+      "nudgeText": "The locker needs counts from every room.",
+      "explicitSolutionText": "Read the Inspection List in Ballast Controls. Count 4 portholes, 2 warning lamps and 2 depth gauges: enter 422."
     },
     {
       "id": "hint-2",
@@ -1132,20 +1148,12 @@
       "explicitSolutionText": "Open the Ballast Card. It shows how to work out each valve from the pressure gauge."
     },
     {
-      "id": "hint-4",
-      "requiredFlagNotSet": "screen_read",
+      "id": "hint-3",
+      "requiredFlagNotSet": "ballast_done",
       "when": [],
       "viewIds": [],
-      "nudgeText": "Start at the Sonar Station.",
-      "explicitSolutionText": "Click the round sonar screen and note the order of the bar sizes."
-    },
-    {
-      "id": "hint-5",
-      "requiredFlagNotSet": "log_read",
-      "when": [],
-      "viewIds": [],
-      "nudgeText": "Look for a paper in the Control Room.",
-      "explicitSolutionText": "Open the Engine Log. Enter today's counts in the restart order it gives."
+      "nudgeText": "Read the pressure gauge in the Engine Room, then follow the card.",
+      "explicitSolutionText": "Hold the Power Cell, open Valves and set 3, 5, 8."
     }
   ],
   "tasks": [],
