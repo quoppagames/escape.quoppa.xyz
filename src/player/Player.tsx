@@ -101,6 +101,9 @@ export function Player() {
       <Dread />
       <Tasks />
       <TopBar />
+      {g.saveConflict && <p role="alert" className="glass pointer-events-none absolute top-16 left-1/2 z-30 w-max max-w-[90%] -translate-x-1/2 rounded-lg px-4 py-2 text-sm text-ivory">
+        Another tab changed this save. Saving here is paused. Go back to all rooms to load the latest progress.
+      </p>}
       {view.nav.left && <Arrow side="left" next={way === 'left'} label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
       {view.nav.right && <Arrow side="right" inset={dockHint} next={way === 'right'} label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
