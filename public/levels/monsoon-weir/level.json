@@ -994,9 +994,9 @@
       "title": "Assemble the Dawn Record",
       "prompt": "Set each piece of evidence into its matching bay before committing to an ending.",
       "notes": [
-        "Bay 1: the official record sent upstream.",
-        "Bay 2: Hari’s private book of bypass openings.",
-        "Bay 3: the brass override key for the storm bypass."
+        "Left bay: the stamped sheets Inspector Rao will wire to headquarters at first light.",
+        "Centre bay: the unfiled midnight columns Hari hid beneath the floorboards.",
+        "Right slot: the cast-bronze turn-piece cut for the storm sluice."
       ],
       "showScore": true,
       "wrongText": "A plate refuses to seat in that bay.",
@@ -1012,6 +1012,14 @@
         {
           "id": "ev_key",
           "label": "Master Weir Key"
+        },
+        {
+          "id": "ev_shift_memo",
+          "label": "Unsigned Shift Memo"
+        },
+        {
+          "id": "ev_gauge_pin",
+          "label": "Culvert Gauge Pin"
         }
       ],
       "places": [
