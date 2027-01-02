@@ -1,18 +1,46 @@
-THE LAST SEED LEDGER - CREDITS (DRAFT)
+THE LAST SEED LEDGER
+Ferry Lane Seed Library | Mayanksuthar07
 
-Status: Work in progress, not a finished submission. This is the local repository copy; it does not sync automatically with the Studio project or existing ZIPs.
-AI assistance: Quoppa Escape Studio's AI Level Architect supplied the prompt and schema. ChatGPT by OpenAI helped develop the room concept, puzzle text and level JSON, and generated or edited the artwork below.
+Room design and text
+Quoppa Escape Studio's AI Level Architect supplied the original prompt and schema. ChatGPT (OpenAI) assisted with the concept, writing and level JSON. OpenAI Codex assisted with the lending-desk revision, including the filing pattern, clue text, journal, checkout rules, artwork below, asset conversion and automated checks.
 
-Art: All PNGs in assets/images of this draft were generated or edited with ChatGPT/OpenAI. They include the seed-librarians-greenhouse cover; ledger shelf; potting bench (initial and filed); seed cupboard and reserve-lock views (closed and open); tool tin (closed and open); magnet, twine and bean-packet inventory art; and transparent magnet, twine, bean-packet and steel-tag overlays. Files with -2 suffixes are additional exported copies of overlays.
+Pictures
+All image paths below are relative to assets/images/ in this room.
 
-Sound: No separate sound files are present in this room export. Quoppa's public/audio folder contains shared UI MP3s outside this room. Its public/credits.txt describes listed third-party sound sources as CC0 and links OpenGameArt packs for clicks and ring detents, keypad/keys/tools, and wood/small items. Exact mapping of each shared MP3 to a source has not been verified. See https://github.com/quoppagames/escape.quoppa.xyz/blob/main/public/credits.txt
+ChatGPT (OpenAI) generated or edited the greenhouse paintings, tool and seed icons and transparent object layers for this project. These are WebP conversions of the project's original PNGs. The four transparent object layers were encoded losslessly.
+bean-packet-overlay.webp
+bean-packet.webp
+garden-twine.webp
+greenhouse-ledger-shelf.webp
+greenhouse-potting-bench-eight-packets.webp
+greenhouse-potting-bench-filed.webp
+greenhouse-seed-cupboard-lock.webp
+greenhouse-seed-cupboard-unlocked-empty-tin.webp
+greenhouse-seed-cupboard.webp
+greenhouse-tin-garden-twine.webp
+greenhouse-tin-ring-magnet.webp
+greenhouse-tool-tin-closed-blank.webp
+greenhouse-tool-tin-open-blank.webp
+magnet-on-twine.webp
+reserve-lock-unlocked.webp
+ring-magnet.webp
+steel-issue-tag-overlay.webp
 
-Rights and release: To the extent the contributor holds copyright and related rights in this room's original art and text, the contributor dedicates those rights to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ . This does not dedicate anyone else's rights. AI attribution remains above; verify third-party rights and eligibility of every final asset before submission. Update these credits after edits or a new export.
-OpenAI terms reference: https://openai.com/policies/row-terms-of-use/ (effective 1 January 2026, Content / Ownership of content). As between the user and OpenAI and to the extent permitted by law, the terms say the user owns output; similar outputs may be generated for others. This does not establish third-party rights or a CC0 dedication.
+The following graphics were drawn programmatically for this room with OpenAI Codex and rendered to WebP using Sharp. They include the packet emblem and cartridge cover, both loan-card states, numbered rack labels and the returns form.
+ferry-lane-register.webp
+ledger-ink.webp
+ledger-issued.webp
+rack-filed.webp
+rack-slips.webp
+returns-form.webp
 
-Testing: Studio reported no problems. Internal playthroughs reached the ending, including a local-shelf run with 3/3 puzzles and 0 hints. npm test passed 10 files and 111 tests; a targeted room run passed 8 tests. npm run build passed. These checks do not replace an independent blind playtest, rights review or maintainer review. No PR has been sent.
+Sound
+No audio files are distributed with this room. It uses the studio's shared interface sounds. The project's public/credits.txt lists the shared OpenGameArt packs for clicks, ring detents, keypad, keys, tools, wood and small items. Individual mappings and rights for those shared sounds have not been independently checked.
+https://github.com/quoppagames/escape.quoppa.xyz/blob/main/public/credits.txt
 
-Asset inventory: each filename below is in assets/images/ and was generated or edited with ChatGPT/OpenAI for this room.
-bean-packet-overlay-2.pngbean-packet-overlay.pngbean-packet.pnggarden-twine.pnggreenhouse-ledger-shelf.pnggreenhouse-potting-bench-eight-packets.pnggreenhouse-potting-bench-filed.pnggreenhouse-seed-cupboard-lock.pnggreenhouse-seed-cupboard-unlocked-empty-tin.pnggreenhouse-seed-cupboard.pnggreenhouse-tin-garden-twine-2.pnggreenhouse-tin-garden-twine.pnggreenhouse-tin-ring-magnet.pnggreenhouse-tool-tin-closed-blank.pnggreenhouse-tool-tin-open-blank.pngmagnet-on-twine.pngreserve-lock-unlocked.pngring-magnet.pngseed-librarians-greenhouse.pngsteel-issue-tag-overlay-2.pngsteel-issue-tag-overlay.png
+Rights and provenance
+To the extent the contributor holds copyright and related rights in this room's original art and text, the contributor dedicates those rights to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
 
-Provenance review: the initial scene prompt requested an original greenhouse. Reviewed prompts for the bench, shelf, cupboard, tin, icons and overlays requested matching views or edits of the generated game art; they did not name a third-party artist or source. This is a limited provenance check, not proof that outputs cannot resemble protected material. The separate third-party rights and eligibility review remains open.
+This dedication covers only the contributor's rights. The original scene prompts called for original greenhouse art and matching views of this game's own scenes. AI attribution is retained. Review third-party rights and the applicable AI terms for CC0 eligibility before release.
+https://openai.com/policies/row-terms-of-use/

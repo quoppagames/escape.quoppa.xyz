@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "id": "the_last_seed_ledger",
   "title": "The Last Seed Ledger",
-  "subtitle": "Ferry Lane Seed Library · Planting Day",
-  "description": "A greenhouse workroom, four overdue returns and one last packet for the community garden.",
-  "author": "",
+  "subtitle": "Ferry Lane Seed Library · The morning shift",
+  "description": "The seed library opens in ten minutes. Four returns are waiting and the last loan is for a bean the catalogue says was lost.",
+  "author": "Mayanksuthar07",
   "difficulty": "easy",
   "estimatedMinutes": 10,
-  "cover": "assets/images/seed-librarians-greenhouse.png",
+  "cover": "assets/images/ferry-lane-register.webp",
   "startView": "shelf",
-  "intro": "The gates open soon for Community Planting Day. You're the first volunteer in the greenhouse. Fetch the reserve packet for Bed 4 and take it through the garden door. Your job slip says, ‘Start with the seed ledger.’",
-  "contentNote": "A quiet greenhouse puzzle about saving a local bean after a flood.",
+  "intro": "A pencil rolls off the empty lending desk. On the open ledger, a slip in wet ink reads…\n\n“First volunteer, please finish the returns. Check out the last packet for Bed 4 and take it through the garden door before we open.”",
+  "contentNote": "A quiet mystery about a community seed library after a flood.",
   "audio": {
     "ambience": []
   },
@@ -25,6 +25,7 @@
     "tagHung": false,
     "storeOpen": false,
     "packetTaken": false,
+    "loanRecorded": false,
     "departed": false
   },
   "items": [
@@ -33,28 +34,28 @@
       "name": "Ring magnet",
       "description": "Small enough to fit through the drain grate. The hole will take a length of garden twine.",
       "lore": "",
-      "icon": "assets/images/ring-magnet.png"
+      "icon": "assets/images/ring-magnet.webp"
     },
     {
       "id": "twine",
       "name": "Garden twine",
       "description": "A yard of waxed twine. Thread it through the ring magnet.",
       "lore": "",
-      "icon": "assets/images/garden-twine.png"
+      "icon": "assets/images/garden-twine.webp"
     },
     {
       "id": "line",
       "name": "Magnet on twine",
       "description": "A fishing line for steel objects. Try the drain grate at the potting bench.",
       "lore": "",
-      "icon": "assets/images/magnet-on-twine.png"
+      "icon": "assets/images/magnet-on-twine.webp"
     },
     {
       "id": "beans",
       "name": "Ferry Lane bean packet",
       "description": "Tin 26, lot 71. Twelve climbing beans for Bed 4. Keep dry until planting.",
-      "lore": "Inside the flap, in pencil\n‘Last dozen from the biscuit tin above the flood mark. Kept a row going behind the washhouse every year since. Save the first ripe pods.’",
-      "icon": "assets/images/bean-packet.png"
+      "lore": "Inside the flap, in pencil\n“Last dozen from the biscuit tin above the flood mark. Kept a row going behind the washhouse every year since. Save the first ripe pods.”",
+      "icon": "assets/images/bean-packet.webp"
     }
   ],
   "combinations": [
@@ -86,20 +87,25 @@
           "value": true
         },
         {
+          "type": "addClue",
+          "clueId": "rows",
+          "quiet": true
+        },
+        {
           "type": "showDialogue",
-          "text": "Four packets slide out of the back cover. You spread them on the tool tin beside the return rack at the potting bench."
+          "text": "You copy the two rows into your journal. Four loose returns are waiting on the tool tin at the potting bench."
         }
       ],
       "type": "note",
       "style": "typewriter",
       "pages": [
         {
-          "heading": "Ferry Lane · Loans and returns",
-          "body": "Borrow one packet. Bring back a spoonful after harvest.\n\nPlease dry the seeds first. The last page is growing.\n\nWITHDRAWN FROM LOANS\nFerry Lane climbing bean. Local stock lost in the flood.\n\nBED 4 · VOLUNTEER DUTY\nTake the four packets from the back cover to the potting bench. File returns before borrowing tools.\n\nThe steel issue tag is down the drain again."
+          "heading": "Ferry Lane · Lending desk",
+          "body": "Borrow one packet. Bring back a spoonful after harvest.\n\nPlease dry the seeds first. The last page is growing.\n\nBED 4 · FIRST SHIFT\nFour returns are on the tool tin at the potting bench. File them before borrowing tools.\n\nThe last packet stays locked away. Match the lot in the card index with the tin on its steel tag. The tag is down the drain again."
         },
         {
-          "heading": "Return rack · Copy of the two full rows",
-          "body": "TOP ROW · LEFT TO RIGHT\n\nLeek — sow January\nRadish — sow March\nBeet — sow April\nKale — sow June\n\nMIDDLE ROW · LEFT TO RIGHT\n\nPepper — sow February\nCarrot — sow March\nMarrow — sow May\nTurnip — sow July\n\nFill the bottom row the same way. The four packet stamps set the wheels on the tool tin."
+          "heading": "Return rack · Slip numbers",
+          "body": "A new number for each loan. Lower numbers are older.\n\nTop row      02   19   05   14\nMiddle row   03   22   08   16\n\nStart each row with its oldest slip. Notice which slip always gets the next pocket. File the four returns the same way.\n\nThe stamps on the bottom row set the four wheels, left to right.\n\nBring the reserve packet to the card index before leaving."
         }
       ]
     },
@@ -113,22 +119,28 @@
           "value": true
         },
         {
+          "type": "addClue",
+          "clueId": "stamps",
+          "quiet": true
+        },
+        {
           "type": "showDialogue",
-          "text": "The tool tin is clear. The packets now sit in four numbered pockets.\n\n1 Onion · 2 Pea · 3 Chard · 4 Squash\n\nThe return rack notes the stamp for each packet."
+          "text": "The tin lid is clear. You copy the stamp key into your journal.\n\nFiled from left to right\n04 Onion · 28 Pea · 09 Chard · 15 Squash\n\nStamp key\nChard — feather (shaped like a leaf)\nOnion — moon\nSquash — star\nPea — sun"
         }
       ],
       "type": "place",
-      "prompt": "Fill the bottom row the same way as the two full rows. Pocket 1 is on the left.",
+      "prompt": "File the four loose returns as the two rows above were filed. Start on the left.",
       "notes": [
-        "Top row (sowing months): Leek January, Radish March, Beet April, Kale June.",
-        "Middle row: Pepper February, Carrot March, Marrow May, Turnip July.",
-        "Squash · sow May · star stamp",
-        "Pea · sow March · sun stamp",
-        "Onion · sow February · moon stamp",
-        "Chard · sow April · feather stamp (leaf-shaped)"
+        "Lower numbers are older. Each row starts with its oldest slip.",
+        "Top row · 02  19  05  14",
+        "Middle row · 03  22  08  16",
+        "15  Squash · star",
+        "28  Pea · sun",
+        "04  Onion · moon",
+        "09  Chard · feather"
       ],
       "showScore": true,
-      "wrongText": "Look at how the sowing months run across both full rows.",
+      "wrongText": "Compare the first two pockets in each row. Which two slip numbers sit at the ends of the number line?",
       "bigPictures": false,
       "pieces": [
         {
@@ -153,35 +165,36 @@
           "id": "pocket1",
           "label": "1",
           "x": 14,
-          "y": 51,
+          "y": 61,
           "answer": "onion",
           "accepts": []
         },
         {
           "id": "pocket2",
           "label": "2",
-          "x": 36,
-          "y": 51,
+          "x": 38,
+          "y": 61,
           "answer": "pea",
           "accepts": []
         },
         {
           "id": "pocket3",
           "label": "3",
-          "x": 58,
-          "y": 51,
+          "x": 62,
+          "y": 61,
           "answer": "chard",
           "accepts": []
         },
         {
           "id": "pocket4",
           "label": "4",
-          "x": 80,
-          "y": 51,
+          "x": 86,
+          "y": 61,
           "answer": "squash",
           "accepts": []
         }
-      ]
+      ],
+      "image": "assets/images/returns-form.webp"
     },
     {
       "id": "tin_dials",
@@ -194,7 +207,7 @@
         },
         {
           "type": "showDialogue",
-          "text": "The lid lifts. A ring magnet holds down a coil of twine."
+          "text": "The lid lifts. A ring magnet sits in the tray. A strand of twine is caught under its rim."
         }
       ],
       "type": "dial",
@@ -234,7 +247,7 @@
         "feather",
         "star"
       ],
-      "prompt": "Use the filed packets' stamps, left to right. Feather looks like a leaf."
+      "prompt": "Match the four wheels to the filed packets from left to right. The stamp key is in your journal and on the rack. The feather looks like a leaf."
     },
     {
       "id": "release",
@@ -247,14 +260,14 @@
         },
         {
           "type": "showDialogue",
-          "text": "The storage door swings open. In tin 26 sits a single packet marked FERRY LANE CLIMBING BEAN. Someone has crossed out LOST."
+          "text": "The cupboard opens. Tin 26 holds one envelope marked FERRY LANE CLIMBING BEAN. A pencil line runs through the word LOST."
         }
       ],
       "type": "keypad",
       "mode": "numeric",
       "finish": "steel",
       "solution": "7126",
-      "prompt": "Enter LOT first, then TIN. Two digits each.\n\nSteel issue tag\nBED 4  /  TIN 26  /  LOT 71"
+      "prompt": "RESERVE STOCK\nLOT (card index) then TIN (steel tag). Two digits each. Both records must match Bed 4."
     }
   ],
   "views": [
@@ -271,11 +284,32 @@
           "id": "shelf_bg",
           "name": "Oak shelf and seed catalogues",
           "depth": "background",
-          "src": "assets/images/greenhouse-ledger-shelf.png",
+          "src": "assets/images/greenhouse-ledger-shelf.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": true,
           "states": []
+        },
+        {
+          "id": "desk_ink",
+          "name": "Ledger entries and loan card",
+          "depth": "midground",
+          "src": "assets/images/ledger-ink.webp",
+          "parallax": 0,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "loanRecorded",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/ledger-issued.webp"
+            }
+          ]
         }
       ],
       "hotspots": [
@@ -315,7 +349,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The return rack is at the potting bench. Its bottom row sets the tool tin wheels. The steel issue tag for Bed 4 fell down the drain.\n\nTop row, left to right — Leek (January), Radish (March), Beet (April), Kale (June).\n\nMiddle row, left to right — Pepper (February), Carrot (March), Marrow (May), Turnip (July).\n\nEach month is the packet's sowing month."
+                  "text": "Top row      02   19   05   14\nMiddle row   03   22   08   16\n\nLower numbers are older. The first pocket always gets the oldest slip. What goes beside it?\n\nFile the returns at the potting bench. Use their stamps on the tin, left to right. Check out the reserve packet at the card index."
                 }
               ]
             },
@@ -356,18 +390,48 @@
           "visibleWhen": [],
           "rules": [
             {
-              "id": "found_entry",
+              "id": "loan_copy",
               "when": [
                 {
                   "type": "flagEquals",
-                  "flag": "packetTaken",
+                  "flag": "loanRecorded",
                   "value": true
                 }
               ],
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Below the two LOST stamps there's just enough room for a fresh loan slip."
+                  "text": "FERRY LANE  /  ON LOAN\nBed 4 · Lot 71 · Tin 26\nBorrower — the whole street\nDue after harvest — one spoonful\n\nTake the packet through the garden door."
+                }
+              ]
+            },
+            {
+              "id": "found_entry",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "packetTaken",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "beans"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "loanRecorded",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "receipt",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You stamp ON LOAN across the old loss record. The ink is still wet.\n\nFERRY LANE  /  ON LOAN\nBed 4 · Lot 71 · Tin 26\nBorrower — the whole street\nDue after harvest — one spoonful\n\nThe garden door is beside the storage cupboard."
                 }
               ]
             },
@@ -376,8 +440,13 @@
               "when": [],
               "then": [
                 {
+                  "type": "addClue",
+                  "clueId": "file_card",
+                  "quiet": true
+                },
+                {
                   "type": "showDialogue",
-                  "text": "Ferry Lane climbing bean. Grown along the washhouse wall for sixty years.\n\nThe last entry is stamped twice.\nLOST IN FLOOD.\n\nThe pocket for the loan slip is empty."
+                  "text": "BED 4  /  LOT 71\nFerry Lane climbing bean\n\nLOST IN FLOOD. No loans since.\n\nA clean slip sticks out of the drawer. “To check out a packet, bring it back here.”"
                 }
               ]
             }
@@ -404,7 +473,7 @@
           "id": "bench_bg",
           "name": "Slatted potting bench",
           "depth": "background",
-          "src": "assets/images/greenhouse-potting-bench-eight-packets.png",
+          "src": "assets/images/greenhouse-potting-bench-eight-packets.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": true,
@@ -417,7 +486,28 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/greenhouse-potting-bench-filed.png"
+              "src": "assets/images/greenhouse-potting-bench-filed.webp"
+            }
+          ]
+        },
+        {
+          "id": "slips",
+          "name": "Numbered return slips",
+          "depth": "midground",
+          "src": "assets/images/rack-slips.webp",
+          "parallax": 0,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "returnsFiled",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/rack-filed.webp"
             }
           ]
         }
@@ -459,7 +549,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Bottom row in wheel order\n\n1 Onion · 2 Pea · 3 Chard · 4 Squash\n\nThe stamps in order are moon, sun, feather (leaf-shaped), star."
+                  "text": "Filed from left to right\n04 Onion · 28 Pea · 09 Chard · 15 Squash\n\nStamp key\nChard — feather (shaped like a leaf)\nOnion — moon\nSquash — star\nPea — sun\n\nUse each packet’s stamp on the matching wheel."
                 }
               ]
             },
@@ -485,7 +575,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Four empty pockets. A tab reads, ‘Loose returns in the back of the seed ledger.’"
+                  "text": "Four empty pockets, four loose packets. The two filled rows are copied in the seed ledger on the shelf."
                 }
               ]
             }
@@ -592,8 +682,13 @@
                   "value": true
                 },
                 {
+                  "type": "addClue",
+                  "clueId": "issue",
+                  "quiet": true
+                },
+                {
                   "type": "showDialogue",
-                  "text": "The magnet lifts the tag through the slats. You put the line away and hang the tag on the storage door hook. Its weight wakes the keypad.\n\nBED 4  /  TIN 26  /  LOT 71"
+                  "text": "Up comes the steel tag. You hang it on the storage door and the keypad lights up.\n\nBED 4  /  TIN 26\nThe lot number is on the card index at the ledger shelf."
                 }
               ]
             },
@@ -660,7 +755,7 @@
           "id": "tin_bg",
           "name": "Galvanised tool tin",
           "depth": "background",
-          "src": "assets/images/greenhouse-tool-tin-closed-blank.png",
+          "src": "assets/images/greenhouse-tool-tin-closed-blank.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": true,
@@ -673,7 +768,7 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/greenhouse-tool-tin-open-blank.png"
+              "src": "assets/images/greenhouse-tool-tin-open-blank.webp"
             }
           ]
         },
@@ -681,7 +776,7 @@
           "id": "art-ring",
           "name": "Ring magnet",
           "depth": "midground",
-          "src": "assets/images/greenhouse-tin-ring-magnet.png",
+          "src": "assets/images/greenhouse-tin-ring-magnet.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": false,
@@ -707,7 +802,7 @@
           "id": "art-coil",
           "name": "Garden twine",
           "depth": "midground",
-          "src": "assets/images/greenhouse-tin-garden-twine-2.png",
+          "src": "assets/images/greenhouse-tin-garden-twine.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": false,
@@ -725,7 +820,6 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/greenhouse-tin-garden-twine.png",
               "visible": true
             }
           ]
@@ -917,7 +1011,7 @@
           "id": "store_bg",
           "name": "Seed store and garden exit",
           "depth": "background",
-          "src": "assets/images/greenhouse-seed-cupboard.png",
+          "src": "assets/images/greenhouse-seed-cupboard.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": true,
@@ -930,7 +1024,7 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/greenhouse-seed-cupboard-unlocked-empty-tin.png"
+              "src": "assets/images/greenhouse-seed-cupboard-unlocked-empty-tin.webp"
             }
           ]
         }
@@ -1007,6 +1101,11 @@
                 {
                   "type": "hasItem",
                   "itemId": "beans"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "loanRecorded",
+                  "value": true
                 }
               ],
               "then": [
@@ -1017,6 +1116,22 @@
                 },
                 {
                   "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "record_first",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "packetTaken",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The garden loan slip is blank. Check the packet out at the card index on the ledger shelf first."
                 }
               ]
             },
@@ -1032,7 +1147,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The reserve packet is still in tin 26. Take it to Bed 4."
+                  "text": "The reserve packet is still in tin 26. Collect it and check it out at the card index."
                 }
               ]
             },
@@ -1069,7 +1184,7 @@
           "id": "panel_bg",
           "name": "Reserve store hatch",
           "depth": "background",
-          "src": "assets/images/greenhouse-seed-cupboard-lock.png",
+          "src": "assets/images/greenhouse-seed-cupboard-lock.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": true,
@@ -1082,7 +1197,7 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/reserve-lock-unlocked.png"
+              "src": "assets/images/reserve-lock-unlocked.webp"
             }
           ]
         },
@@ -1090,7 +1205,7 @@
           "id": "art-tag",
           "name": "Steel issue tag",
           "depth": "midground",
-          "src": "assets/images/steel-issue-tag-overlay.png",
+          "src": "assets/images/steel-issue-tag-overlay.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": false,
@@ -1103,7 +1218,6 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/steel-issue-tag-overlay-2.png",
               "visible": true
             }
           ]
@@ -1112,7 +1226,7 @@
           "id": "art-packet",
           "name": "Seed packet",
           "depth": "midground",
-          "src": "assets/images/bean-packet-overlay.png",
+          "src": "assets/images/bean-packet-overlay.webp",
           "parallax": 0,
           "opacity": 1,
           "visible": false,
@@ -1130,7 +1244,6 @@
                   "value": true
                 }
               ],
-              "src": "assets/images/bean-packet-overlay-2.png",
               "visible": true
             }
           ]
@@ -1173,7 +1286,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Lot 71 released. The last packet goes straight to Bed 4."
+                  "text": "Lot 71 released. Every loan goes through the card index on the ledger shelf."
                 }
               ]
             },
@@ -1199,7 +1312,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "LAST PACKETS\nKeep out of the lending trays.\n\nHang the steel issue tag on the hook to power the keypad. Enter LOT, then TIN. Two digits each.\n\nA pencil arrow points to the potting bench drain."
+                  "text": "RESERVE STOCK · Last packet of each variety. Match the loan record with the steel tag to prevent a mix-up.\n\nHang the tag to wake the keypad. A pencilled arrow points to the potting bench drain."
                 }
               ]
             }
@@ -1211,11 +1324,11 @@
           "polygon": [
             {
               "x": 12,
-              "y": 62
+              "y": 57.1
             },
             {
               "x": 32,
-              "y": 62
+              "y": 57.1
             },
             {
               "x": 32,
@@ -1241,7 +1354,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "BED 4  /  TIN 26  /  LOT 71\n\nThe keypad takes the lot number before the tin number."
+                  "text": "BED 4  /  TIN 26\nThe lot number is on the card index at the ledger shelf."
                 }
               ]
             }
@@ -1261,11 +1374,11 @@
             },
             {
               "x": 81,
-              "y": 63
+              "y": 65
             },
             {
               "x": 50,
-              "y": 63
+              "y": 65
             }
           ],
           "cursor": "grab",
@@ -1297,7 +1410,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "Twelve Ferry Lane beans. Inside the flap, in pencil\n\n‘Last dozen from the biscuit tin above the flood mark. Kept a row going behind the washhouse every year since. Save the first ripe pods.’\n\nTime to take them through the garden door."
+                  "text": "Inside the flap, in pencil\n“Last dozen from the biscuit tin above the flood mark. Kept a row going behind the washhouse every year since. Save the first ripe pods.”\n\nTake the packet to the card index on the ledger shelf to record the loan."
                 }
               ]
             }
@@ -1317,8 +1430,8 @@
       "id": "h1",
       "requiredFlagNotSet": "ledgerRead",
       "when": [],
-      "nudgeText": "Check where the seed loans are recorded. Loose things tend to collect inside the cover.",
-      "explicitSolutionText": "On the ledger shelf, open the Seed ledger. Read both pages and put it down to bring the four packets to the potting bench."
+      "nudgeText": "The first shift starts where loans are written down.",
+      "explicitSolutionText": "On the ledger shelf, open the Seed ledger. Read both pages and choose Put it down."
     },
     {
       "id": "h2",
@@ -1330,8 +1443,8 @@
           "value": true
         }
       ],
-      "nudgeText": "The names in the two full rows jump around the alphabet. What moves steadily forward in both?",
-      "explicitSolutionText": "Go to the potting bench and open the Return rack. File by sowing month, earliest first. Put Onion in 1, Pea in 2, Chard in 3 and Squash in 4."
+      "nudgeText": "Each row starts with the oldest slip. The newest always goes right beside it. Look at the two that are left.",
+      "explicitSolutionText": "Open the Return rack at the potting bench. Take the lowest number, then the highest, and repeat with the remaining pair. File Onion (04), Pea (28), Chard (09), Squash (15) in pockets 1 to 4. Choose Check."
     },
     {
       "id": "h3",
@@ -1343,8 +1456,8 @@
           "value": true
         }
       ],
-      "nudgeText": "The rack gives the order. Revisit the return rack to see the stamps in order.",
-      "explicitSolutionText": "Open the Tool tin at the potting bench. Select the Dial lock and set wheels 1 to 4 to moon, sun, feather, star."
+      "nudgeText": "The rack gives the order. Match each name to the stamp key on the rack or in your journal.",
+      "explicitSolutionText": "Open the Tool tin at the potting bench. Use the Dial lock. Set moon, sun, feather, star from left to right and pull the cylinder."
     },
     {
       "id": "h4",
@@ -1408,8 +1521,8 @@
           "value": true
         }
       ],
-      "nudgeText": "Read the two headings on the keypad. The tag lists them the other way round.",
-      "explicitSolutionText": "Go to the storage door view. Click Storage door, then Steel keypad. Enter 7126, lot 71 followed by tin 26."
+      "nudgeText": "Find Bed 4 in two places. The card index has the lot and the steel tag has the tin.",
+      "explicitSolutionText": "Inspect the Card index on the ledger shelf for lot 71. The steel tag says tin 26. Open the Storage door, select the Steel keypad and enter 7126, then confirm."
     },
     {
       "id": "h9",
@@ -1425,8 +1538,8 @@
       "explicitSolutionText": "In the open Storage door closeup, click the Seed packet in tin 26 to take the Ferry Lane beans."
     },
     {
-      "id": "h10",
-      "requiredFlagNotSet": "departed",
+      "id": "h_checkout",
+      "requiredFlagNotSet": "loanRecorded",
       "when": [
         {
           "type": "flagEquals",
@@ -1434,18 +1547,57 @@
           "value": true
         }
       ],
-      "nudgeText": "Those beans have a row of canes waiting outside.",
-      "explicitSolutionText": "With the beans in your inventory, go back from the reserve lock to the storage door view. Click the Garden door to leave for Bed 4."
+      "nudgeText": "A loan is only official once it has been recorded.",
+      "explicitSolutionText": "With the bean packet in your inventory, go back to the storage door view and move right to the ledger shelf. Click the Card index to stamp the loan."
+    },
+    {
+      "id": "h10",
+      "requiredFlagNotSet": "departed",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "loanRecorded",
+          "value": true
+        }
+      ],
+      "nudgeText": "The whole street has a row of canes waiting outside.",
+      "explicitSolutionText": "Go to the storage door view, to the left of the ledger shelf. Click the Garden door with the checked-out beans in your inventory."
     }
   ],
   "journal": {
     "people": [],
-    "clues": []
+    "clues": [
+      {
+        "id": "file_card",
+        "title": "Ferry Lane · Card index",
+        "text": "BED 4  /  LOT 71\nFerry Lane climbing bean\n\nLOST IN FLOOD. No loans since.\n\nA clean slip sticks out of the drawer. “To check out a packet, bring it back here.”"
+      },
+      {
+        "id": "rows",
+        "title": "Return slips",
+        "text": "Top row      02   19   05   14\nMiddle row   03   22   08   16\n\nThe slip numbers go up as loans are made. Each row starts with its oldest slip. Read the bottom row’s stamps from left to right to open the tool tin."
+      },
+      {
+        "id": "stamps",
+        "title": "Tool tin · Stamp key",
+        "text": "Filed from left to right\n04 Onion · 28 Pea · 09 Chard · 15 Squash\n\nStamp key\nChard — feather (shaped like a leaf)\nOnion — moon\nSquash — star\nPea — sun"
+      },
+      {
+        "id": "issue",
+        "title": "Steel issue tag",
+        "text": "BED 4  /  TIN 26\nThe lot number is on the card index at the ledger shelf."
+      },
+      {
+        "id": "receipt",
+        "title": "Loan receipt",
+        "text": "FERRY LANE  /  ON LOAN\nBed 4 · Lot 71 · Tin 26\nBorrower — the whole street\nDue after harvest — one spoonful"
+      }
+    ]
   },
   "chapters": [],
   "victory": {
     "title": "One spoonful due back",
-    "text": "You reach Bed 4 just before the gates open. Twelve canes, twelve beans. You mark the first two canes for seed.\n\nThat afternoon a fresh slip goes into the card index.\n\nFerry Lane climbing bean\nBorrower — the whole street\nDue after harvest — one spoonful",
+    "text": "You reach Bed 4 as the gate swings open. Twelve canes, twelve beans. You tie a scrap of red thread to the first two canes. Those pods will go back to the library.\n\nIn your pocket, the carbon copy of the loan slip has turned blue at the edges.\n\nDue after harvest — one spoonful.",
     "toBeContinued": false,
     "endings": []
   }
