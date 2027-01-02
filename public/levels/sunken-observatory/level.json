@@ -167,7 +167,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Keeper's log",
-                  "text": "The ninth storm tide flooded the lower gallery. Water reached the copper bus; I cut the dome lights before it could arc and start a fire. The emergency breaker code is 482: count the rivets on its three latches from top to bottom.\n\nI cut three permanent marks into the star wall before the lamps failed. Two parallel waves mean WEST; the three-point crown means NORTH; the open ring means EAST. Match the chart to those cuts.\n\nAt the telescope, read WEST, NORTH, EAST. Set each ring to the number of stars at that bearing. The buoy above us has a lamp. If the scope catches it, send the signal."
+                  "text": "The ninth storm tide flooded the lower gallery. Water reached the copper bus; I cut the dome lights before it could arc and start a fire. The emergency breaker code is 482, written here in top-to-bottom order.\n\nI cut three permanent marks into the star wall before the lamps failed. Two parallel waves mean WEST; the three-point crown means NORTH; the open ring means EAST. Match the chart to those cuts.\n\nAt the telescope, read WEST, NORTH, EAST. Set each ring to the number of stars at that bearing. The buoy above us has a lamp. If the scope catches it, send the signal."
                 }
               ]
             },
@@ -178,7 +178,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Keeper's log",
-                  "text": "Breaker: 482, counted top to bottom. Star-wall marks: twin waves at WEST, three-point crown at NORTH, open ring at EAST. Set the telescope WEST, NORTH, EAST to the star counts."
+                  "text": "Breaker code: 482, written top to bottom. Star-wall marks: twin waves at WEST, three-point crown at NORTH, open ring at EAST. Set the telescope WEST, NORTH, EAST to the star counts."
                 }
               ]
             }
@@ -561,8 +561,8 @@
       "id": "hint-breaker",
       "requiredFlagNotSet": "breaker_open",
       "viewIds": ["power-gallery"],
-      "nudgeText": "The three fasteners on the breaker cover are counted in the keeper's note.",
-      "explicitSolutionText": "Enter 482 on the emergency breaker keypad. The keeper says to count the three latch rivets from top to bottom."
+      "nudgeText": "The keeper wrote the emergency breaker code in the logbook.",
+      "explicitSolutionText": "Enter 482 on the emergency breaker keypad. The logbook gives the code in top-to-bottom order."
     },
     {
       "id": "hint-fuse",
