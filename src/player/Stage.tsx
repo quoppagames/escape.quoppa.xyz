@@ -123,14 +123,29 @@ interface ContentsProps {
 
 function ViewContents({ view, play, assets, box, sx, sy, frozen, hushed, hiddenLayers, hoverId, onHover, onHotspot }: ContentsProps) {
   const layers = useMemo(() => [...view.layers].sort((a, b) => DEPTH[a.depth] - DEPTH[b.depth]), [view.layers]);
+  // Retry a failed layer once with its original artwork, including on phones
+  // where the first request may have been for an optimized copy.
+  const [failures, setFailures] = useState<Record<string, number>>({});
+  const pictures = layers.filter((l) => !hiddenLayers?.has(l.id)).map((layer) => ({ layer, ...resolveLayer(layer, play) }));
+  const unavailable = pictures.some(({ visible, src }) => visible && failures[src] >= 2);
   const scale = box.w / 1920;
   return (
     <>
-      {layers.map((l) => (
-        <ParallaxGroup key={l.id} amount={frozen ? 0 : l.parallax * scale} sx={sx} sy={sy}>
-          {!hiddenLayers?.has(l.id) && <LayerImage layer={l} play={play} assets={assets} />}
-        </ParallaxGroup>
-      ))}
+      {pictures.map(({ layer, visible, opacity, src }) => {
+        const attempt = failures[src] ?? 0;
+        return (
+          <ParallaxGroup key={layer.id} amount={frozen ? 0 : layer.parallax * scale} sx={sx} sy={sy}>
+            <LayerImage layer={layer} visible={visible} opacity={opacity} url={attempt ? assets.resolve(src) : assets.picture(src)}
+              attempt={attempt} onError={() => setFailures((old) => ({ ...old, [src]: attempt + 1 }))} />
+          </ParallaxGroup>
+        );
+      })}
+      {unavailable && !frozen && (
+        <div role="alert" className="glass absolute top-1/2 left-1/2 z-10 flex -translate-1/2 flex-col items-center gap-2 rounded-lg p-3 text-sm text-ivory">
+          Part of this scene couldn't load.
+          <button className="btn-brass" onClick={() => setFailures({})}>Retry scene</button>
+        </div>
+      )}
       {!frozen && view.hotspots.filter((h) => isHotspotActive(h, play)).map((h) => {
         const layer = view.layers.find((l) => l.id === h.layerId) ?? layers[0];
         const act = (origin: { x: number; y: number }) => { audio.unlock(); onHotspot?.(h.id, origin); };
@@ -162,14 +177,15 @@ function ParallaxGroup({ amount, sx, sy, passThrough, children }: { amount: numb
   return <motion.div className={`absolute inset-0 ${passThrough ? 'pointer-events-none' : ''}`} style={{ x, y }}>{children}</motion.div>;
 }
 
-function LayerImage({ layer, play, assets }: { layer: Layer; play: PlayState; assets: AssetStore }) {
-  const { src, opacity, visible } = resolveLayer(layer, play);
+function LayerImage({ layer, visible, opacity, url, attempt, onError }: {
+  layer: Layer; visible: boolean; opacity: number; url: string; attempt: number; onError: () => void;
+}) {
   const r = layer.rect;
   const style = r ? { left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%` } : { inset: 0, width: '100%', height: '100%' };
   return (
     <AnimatePresence initial={false}>
-      {visible && (
-        <motion.img key={src} src={assets.picture(src)} alt="" draggable={false} data-layer={layer.id}
+      {visible && attempt < 2 && (
+        <motion.img key={`${url}:${attempt}`} src={url} onError={onError} alt="" draggable={false} data-layer={layer.id}
           initial={{ opacity: 0 }} animate={{ opacity }} exit={{ opacity: 0, transition: { duration: 0.9, delay: 0.25 } }} transition={{ duration: 0.7 }}
           className="pointer-events-none absolute object-fill" style={style} />
       )}

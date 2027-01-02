@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "id": "frostline-car-4",
+  "title": "Frostline Car No. 4",
+  "subtitle": "The last cable car of the season, stopped halfway across the gorge.",
+  "description": "Twilight settles over Pinecrest Gorge as Car No. 4 shudders to a halt mid-span. The power lamp is dead and the storm brake has clamped the haulage line. Learn the console, read the ridge beacons outside the window, and bring the car into Summit Station.",
+  "author": "srisai-murari",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/cover.svg",
+  "startView": "cabin-front",
+  "intro": "A sharp metallic clunk echoes overhead, and Car No. 4 swings to a halt above the pine gorge.\n\nThe cabin lights are out, the wind is rising, and the last run to Summit Station won't finish itself. See what the operator left behind and get the haulage line moving again.",
+  "audio": {
+    "ambience": [
+      {
+        "src": "assets/audio/wind-ambience.wav",
+        "volume": 0.22
+      }
+    ]
+  },
+  "flags": {
+    "satchel_searched": false,
+    "fuse_repaired": false,
+    "power_on": false,
+    "regulator_set": false,
+    "brake_released": false,
+    "departed": false,
+    "disembarked": false
+  },
+  "items": [
+    {
+      "id": "copper-coil",
+      "name": "Copper coil",
+      "description": "A tightly wound copper filament salvaged from the tool satchel.",
+      "lore": "Clean, bright copper wire—just the right gauge to bridge a blown cartridge fuse.",
+      "icon": "assets/images/items/copper-coil.svg"
+    },
+    {
+      "id": "brass-cap",
+      "name": "Brass fuse cap",
+      "description": "A heavy brass end-cap with a threaded core.",
+      "lore": "Stamped '40A — PINECREST HAULAGE'. It only needs a fresh copper coil inside.",
+      "icon": "assets/images/items/brass-cap.svg"
+    },
+    {
+      "id": "repaired-fuse",
+      "name": "Repaired main fuse",
+      "description": "Copper coil and brass cap joined into a working 40A cartridge fuse.",
+      "lore": "It fits the Main Fuse socket on the forward control console.",
+      "icon": "assets/images/items/repaired-fuse.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "make-fuse",
+      "ingredients": ["copper-coil", "brass-cap"],
+      "result": "repaired-fuse",
+      "text": "You thread the copper coil into the brass cap and twist it tight—a working main fuse.",
+      "actions": [
+        { "type": "setFlag", "flag": "fuse_repaired", "value": true },
+        { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.7 }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "satchel-search",
+      "type": "clutter",
+      "title": "Conductor's Tool Satchel",
+      "prompt": "Rummage through the satchel for anything that could mend the main fuse.",
+      "image": "assets/images/satchel-clutter.svg",
+      "targets": [
+        {
+          "id": "find-coil",
+          "label": "Copper coil",
+          "polygon": [
+            { "x": 26, "y": 49 },
+            { "x": 38, "y": 49 },
+            { "x": 38, "y": 64 },
+            { "x": 26, "y": 64 }
+          ]
+        },
+        {
+          "id": "find-cap",
+          "label": "Brass fuse cap",
+          "polygon": [
+            { "x": 63, "y": 37 },
+            { "x": 74, "y": 37 },
+            { "x": 74, "y": 52 },
+            { "x": 63, "y": 52 }
+          ]
+        }
+      ],
+      "onSolve": [
+        { "type": "giveItem", "itemId": "copper-coil" },
+        { "type": "giveItem", "itemId": "brass-cap" },
+        { "type": "setFlag", "flag": "satchel_searched", "value": true },
+        { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.7 },
+        {
+          "type": "showDialogue",
+          "text": "Inside the satchel you find a spare copper coil and a heavy brass fuse cap."
+        }
+      ]
+    },
+    {
+      "id": "operators-card",
+      "type": "note",
+      "title": "Cold-Start Card",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "For whoever takes the last run",
+          "body": "Old Ramudu still insists on running Car No. 4 by memory, even after the storm blew out the main 40 ampere cartridge last Tuesday. He tossed a spare copper coil and a brass cap into his leather satchel on the bench, saying he will twist them together himself when the wind drops.\n\nIf the cabin goes dark on you, start there. The amber lamp on the console will tell you when the line wakes up."
+        },
+        {
+          "heading": "Watching the ridge",
+          "body": "Ramudu never trusted the painted labels on the haulage regulator. Years ago he matched its three brass rings to the three beacon towers out across the gorge, reading them from left to right as the car climbs.\n\nPress close to the front glass if the fog rolls in. Spot all three beacons in order, and the clutch will catch on the first pull."
+        },
+        {
+          "heading": "The storm brake",
+          "body": "The brass override keypad was his daughter's idea, so no passenger could trip the clamp by mistake. She set the code to the altitude painted on the third tower near the summit, followed by this car's own number.\n\nOnce the green lamp says the clamp is free, pull the red lever forward and let the haulage cable carry you home.\n\nBheemudu"
+        }
+      ],
+      "onSolve": []
+    },
+    {
+      "id": "regulator-dial",
+      "type": "dial",
+      "title": "Haulage Regulator",
+      "prompt": "Match the three ridge pylon beacons outside the front window, left to right.",
+      "rings": [
+        ["sun", "moon", "star", "gear", "anchor"],
+        ["sun", "moon", "star", "gear", "anchor"],
+        ["sun", "moon", "star", "gear", "anchor"]
+      ],
+      "solution": ["sun", "moon", "star"],
+      "onSolve": [
+        { "type": "setFlag", "flag": "regulator_set", "value": true },
+        { "type": "playSound", "src": "assets/audio/latch.wav", "volume": 0.8 },
+        {
+          "type": "showDialogue",
+          "text": "A heavy metallic clunk echoes from the roof carriage. The regulator lamp turns green: READY."
+        }
+      ]
+    },
+    {
+      "id": "brake-keypad",
+      "type": "keypad",
+      "title": "Brake Override Console",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "4204",
+      "prompt": "Enter the override code.",
+      "onSolve": [
+        { "type": "setFlag", "flag": "brake_released", "value": true },
+        { "type": "playSound", "src": "assets/audio/chime.wav", "volume": 0.75 },
+        {
+          "type": "showDialogue",
+          "text": "Brake override accepted! Pull the red Departure Lever on the right to start the climb."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "cabin-front",
+      "name": "Forward Cabin",
+      "kind": "room",
+      "nav": {
+        "left": "cabin-rear",
+        "right": "cabin-rear"
+      },
+      "lighting": { "vignette": 0.5, "warmth": 0.25, "dust": 0.35 },
+      "layers": [
+        {
+          "id": "sky",
+          "name": "Gorge Sky",
+          "depth": "background",
+          "src": "assets/images/gorge-sky.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "src": "assets/images/summit-station.svg"
+            }
+          ]
+        },
+        {
+          "id": "cabin",
+          "name": "Cabin Interior",
+          "depth": "midground",
+          "src": "assets/images/cabin-front-dark.svg",
+          "parallax": 10,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "src": "assets/images/cabin-front-departed.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "brake_released", "value": true }],
+              "src": "assets/images/cabin-front-released.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+              "src": "assets/images/cabin-front-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "window-view",
+          "label": "Look out the frosted window",
+          "cursor": "inspect",
+          "layerId": "cabin",
+          "polygon": [
+            { "x": 16, "y": 10 },
+            { "x": 84, "y": 10 },
+            { "x": 84, "y": 55 },
+            { "x": 16, "y": 55 }
+          ],
+          "rules": [
+            {
+              "id": "arrive-summit",
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "then": [
+                { "type": "setFlag", "flag": "disembarked", "value": true },
+                { "type": "playSound", "src": "assets/audio/chime.wav", "volume": 0.8 },
+                { "type": "winGame" }
+              ]
+            },
+            {
+              "id": "zoom-window",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "window-closeup" }]
+            }
+          ]
+        },
+        {
+          "id": "console-zoom",
+          "label": "Inspect control console",
+          "cursor": "gear",
+          "layerId": "cabin",
+          "polygon": [
+            { "x": 20, "y": 59 },
+            { "x": 73, "y": 59 },
+            { "x": 73, "y": 93 },
+            { "x": 20, "y": 93 }
+          ],
+          "rules": [
+            {
+              "id": "zoom-console",
+              "when": [],
+              "then": [{ "type": "navigateToView", "viewId": "console-closeup" }]
+            }
+          ]
+        },
+        {
+          "id": "front-brake-lever",
+          "label": "Storm brake lever",
+          "cursor": "grab",
+          "layerId": "cabin",
+          "polygon": [
+            { "x": 75, "y": 59 },
+            { "x": 86, "y": 59 },
+            { "x": 86, "y": 92 },
+            { "x": 75, "y": 92 }
+          ],
+          "rules": [
+            {
+              "id": "already-departed",
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Car No. 4 has reached Summit Station! Click the lit station platform ahead—or open the rear boarding door—to step out."
+                }
+              ]
+            },
+            {
+              "id": "depart-now",
+              "when": [{ "type": "flagEquals", "flag": "brake_released", "value": true }],
+              "then": [
+                { "type": "setFlag", "flag": "departed", "value": true },
+                { "type": "playSound", "src": "assets/audio/latch.wav", "volume": 0.8 },
+                {
+                  "type": "showDialogue",
+                  "text": "The lever locks to the right! The haulage cable hums and Car No. 4 glides smoothly into Summit Station. Click the station platform ahead—or the rear boarding door—to step out."
+                }
+              ]
+            },
+            {
+              "id": "brake-clamped",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.5 },
+                {
+                  "type": "showDialogue",
+                  "text": "The storm brake lever is clamped fast. Inspect the control console to unlock the override first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cabin-rear",
+      "name": "Rear Cabin",
+      "kind": "room",
+      "nav": {
+        "left": "cabin-front",
+        "right": "cabin-front"
+      },
+      "lighting": { "vignette": 0.55, "warmth": 0.3, "dust": 0.35 },
+      "layers": [
+        {
+          "id": "rear-wall",
+          "name": "Rear Cabin",
+          "depth": "midground",
+          "src": "assets/images/cabin-rear-dark.svg",
+          "parallax": 8,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+              "src": "assets/images/cabin-rear-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tool-satchel",
+          "label": "Conductor's tool satchel",
+          "cursor": "grab",
+          "layerId": "rear-wall",
+          "polygon": [
+            { "x": 15, "y": 60 },
+            { "x": 36, "y": 60 },
+            { "x": 36, "y": 81 },
+            { "x": 15, "y": 81 }
+          ],
+          "rules": [
+            {
+              "id": "already-searched",
+              "when": [{ "type": "flagEquals", "flag": "satchel_searched", "value": true }],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nothing else in the satchel that will help restart the car."
+                }
+              ]
+            },
+            {
+              "id": "open-satchel",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "satchel-search" }]
+            }
+          ]
+        },
+        {
+          "id": "clipboard",
+          "label": "Cold-Start Card",
+          "cursor": "inspect",
+          "layerId": "rear-wall",
+          "polygon": [
+            { "x": 57, "y": 26 },
+            { "x": 71, "y": 26 },
+            { "x": 71, "y": 51 },
+            { "x": 57, "y": 51 }
+          ],
+          "rules": [
+            {
+              "id": "read-card",
+              "when": [],
+              "then": [{ "type": "openPuzzle", "puzzleId": "operators-card" }]
+            }
+          ]
+        },
+        {
+          "id": "rear-lantern",
+          "label": "Emergency lantern",
+          "cursor": "inspect",
+          "layerId": "rear-wall",
+          "polygon": [
+            { "x": 24, "y": 19 },
+            { "x": 30, "y": 19 },
+            { "x": 30, "y": 34 },
+            { "x": 24, "y": 34 }
+          ],
+          "rules": [
+            {
+              "id": "lantern-lit",
+              "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The emergency lantern glows steadily now that the main fuse is seated."
+                }
+              ]
+            },
+            {
+              "id": "lantern-dead",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Dead cold. It shares the same 40A circuit as the forward console."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boarding-door",
+          "label": "Boarding door",
+          "cursor": "inspect",
+          "layerId": "rear-wall",
+          "polygon": [
+            { "x": 39, "y": 17 },
+            { "x": 55, "y": 17 },
+            { "x": 55, "y": 86 },
+            { "x": 39, "y": 86 }
+          ],
+          "rules": [
+            {
+              "id": "door-summit",
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "then": [
+                { "type": "setFlag", "flag": "disembarked", "value": true },
+                { "type": "playSound", "src": "assets/audio/chime.wav", "volume": 0.8 },
+                { "type": "winGame" }
+              ]
+            },
+            {
+              "id": "door-locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Sealed tight while the car is suspended over the gorge. Get the car to Summit Station first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window-closeup",
+      "name": "Frosted Window — Ridge Pylons",
+      "kind": "closeup",
+      "parentId": "cabin-front",
+      "lighting": { "vignette": 0.4, "warmth": 0.15, "dust": 0.2 },
+      "layers": [
+        {
+          "id": "pylons",
+          "name": "Ridge Pylons",
+          "depth": "background",
+          "src": "assets/images/window-closeup.svg",
+          "parallax": 6
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "pylon-1",
+          "label": "Pylon I beacon",
+          "cursor": "inspect",
+          "layerId": "pylons",
+          "polygon": [
+            { "x": 18, "y": 32 },
+            { "x": 29, "y": 32 },
+            { "x": 29, "y": 65 },
+            { "x": 18, "y": 65 }
+          ],
+          "rules": [
+            {
+              "id": "read-p1",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "Pylon I on the west ridge carries a glowing SUN beacon." }]
+            }
+          ]
+        },
+        {
+          "id": "pylon-2",
+          "label": "Pylon II beacon",
+          "cursor": "inspect",
+          "layerId": "pylons",
+          "polygon": [
+            { "x": 45, "y": 28 },
+            { "x": 56, "y": 28 },
+            { "x": 56, "y": 62 },
+            { "x": 45, "y": 62 }
+          ],
+          "rules": [
+            {
+              "id": "read-p2",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "Pylon II mid-span carries a crescent MOON beacon." }]
+            }
+          ]
+        },
+        {
+          "id": "pylon-3",
+          "label": "Pylon III beacon",
+          "cursor": "inspect",
+          "layerId": "pylons",
+          "polygon": [
+            { "x": 70, "y": 22 },
+            { "x": 82, "y": 22 },
+            { "x": 82, "y": 58 },
+            { "x": 70, "y": 58 }
+          ],
+          "rules": [
+            {
+              "id": "read-p3",
+              "when": [],
+              "then": [{ "type": "showDialogue", "text": "Pylon III near the summit carries a STAR beacon and an enamel plate reading ALT 420." }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "console-closeup",
+      "name": "Control Console",
+      "kind": "closeup",
+      "parentId": "cabin-front",
+      "lighting": { "vignette": 0.45, "warmth": 0.3, "dust": 0.25 },
+      "layers": [
+        {
+          "id": "console-panel",
+          "name": "Console Panel",
+          "depth": "midground",
+          "src": "assets/images/console-dark.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "src": "assets/images/console-departed.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "brake_released", "value": true }],
+              "src": "assets/images/console-released.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "regulator_set", "value": true }],
+              "src": "assets/images/console-ready.svg"
+            },
+            {
+              "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+              "src": "assets/images/console-powered.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "fuse-socket",
+          "label": "Main fuse socket",
+          "cursor": "gear",
+          "layerId": "console-panel",
+          "polygon": [
+            { "x": 12, "y": 22 },
+            { "x": 30, "y": 22 },
+            { "x": 30, "y": 65 },
+            { "x": 12, "y": 65 }
+          ],
+          "rules": [
+            {
+              "id": "already-powered",
+              "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+              "then": [
+                { "type": "showDialogue", "text": "The repaired 40A fuse is seated and humming steadily." }
+              ]
+            },
+            {
+              "id": "insert-fuse",
+              "when": [{ "type": "itemEquipped", "itemId": "repaired-fuse" }],
+              "then": [
+                { "type": "consumeItem", "itemId": "repaired-fuse" },
+                { "type": "setFlag", "flag": "power_on", "value": true },
+                { "type": "playSound", "src": "assets/audio/hum.wav", "volume": 0.75 },
+                {
+                  "type": "showDialogue",
+                  "text": "You snap the repaired fuse into place. Cabin lamps flicker on and the console hums to life!"
+                }
+              ]
+            },
+            {
+              "id": "need-fuse",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.5 },
+                {
+                  "type": "showDialogue",
+                  "text": "The 40A main fuse socket is empty. You'll need a working cartridge fuse to restore power."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "regulator-dial-spot",
+          "label": "Haulage regulator",
+          "cursor": "gear",
+          "layerId": "console-panel",
+          "polygon": [
+            { "x": 34, "y": 22 },
+            { "x": 56, "y": 22 },
+            { "x": 56, "y": 65 },
+            { "x": 34, "y": 65 }
+          ],
+          "rules": [
+            {
+              "id": "regulator-done",
+              "when": [{ "type": "flagEquals", "flag": "regulator_set", "value": true }],
+              "then": [
+                { "type": "showDialogue", "text": "The Haulage Regulator is locked on Sun–Moon–Star. Gauge reads READY." }
+              ]
+            },
+            {
+              "id": "open-regulator",
+              "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "regulator-dial" }]
+            },
+            {
+              "id": "regulator-no-power",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.5 },
+                {
+                  "type": "showDialogue",
+                  "text": "The brass rings turn, but the clutch is dead. Restore main power first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keypad-spot",
+          "label": "Brake override keypad",
+          "cursor": "gear",
+          "layerId": "console-panel",
+          "polygon": [
+            { "x": 60, "y": 22 },
+            { "x": 80, "y": 22 },
+            { "x": 80, "y": 65 },
+            { "x": 60, "y": 65 }
+          ],
+          "rules": [
+            {
+              "id": "keypad-done",
+              "when": [{ "type": "flagEquals", "flag": "brake_released", "value": true }],
+              "then": [
+                { "type": "showDialogue", "text": "The display reads UNLOCKED. Pull the red lever on the right!" }
+              ]
+            },
+            {
+              "id": "open-keypad",
+              "when": [{ "type": "flagEquals", "flag": "regulator_set", "value": true }],
+              "then": [{ "type": "openPuzzle", "puzzleId": "brake-keypad" }]
+            },
+            {
+              "id": "keypad-locked",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.5 },
+                {
+                  "type": "showDialogue",
+                  "text": "The keypad is locked out until the Haulage Regulator reads READY."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "console-brake-lever",
+          "label": "Departure brake lever",
+          "cursor": "grab",
+          "layerId": "console-panel",
+          "polygon": [
+            { "x": 82, "y": 22 },
+            { "x": 94, "y": 22 },
+            { "x": 94, "y": 76 },
+            { "x": 82, "y": 76 }
+          ],
+          "rules": [
+            {
+              "id": "console-already-departed",
+              "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lever is locked forward and Car No. 4 has reached Summit Station! Step back and click the Summit Station platform (or rear boarding door) to disembark."
+                }
+              ]
+            },
+            {
+              "id": "pull-depart",
+              "when": [{ "type": "flagEquals", "flag": "brake_released", "value": true }],
+              "then": [
+                { "type": "setFlag", "flag": "departed", "value": true },
+                { "type": "playSound", "src": "assets/audio/latch.wav", "volume": 0.8 },
+                { "type": "navigateToView", "viewId": "cabin-front" },
+                {
+                  "type": "showDialogue",
+                  "text": "The lever locks forward and Car No. 4 glides into Summit Station! Click the lit station platform ahead (or the rear boarding door) to step out."
+                }
+              ]
+            },
+            {
+              "id": "lever-clamped",
+              "when": [],
+              "then": [
+                { "type": "playSound", "src": "assets/audio/click.wav", "volume": 0.5 },
+                {
+                  "type": "showDialogue",
+                  "text": "Clamped tight. Clear the Brake Override keypad before pulling this lever."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-satchel",
+      "requiredFlagNotSet": "satchel_searched",
+      "nudgeText": "Turn around to the Rear Cabin and check the conductor's satchel on the bench.",
+      "explicitSolutionText": "Go to the Rear Cabin, click the Conductor's Tool Satchel on the left bench, and pick up both the Copper coil and the Brass fuse cap."
+    },
+    {
+      "id": "hint-combine",
+      "requiredFlagNotSet": "fuse_repaired",
+      "when": [{ "type": "flagEquals", "flag": "satchel_searched", "value": true }],
+      "nudgeText": "You have two fuse parts in your inventory. Try combining them.",
+      "explicitSolutionText": "Combine the Copper coil and the Brass fuse cap in your inventory to create the Repaired main fuse."
+    },
+    {
+      "id": "hint-power",
+      "requiredFlagNotSet": "power_on",
+      "when": [{ "type": "flagEquals", "flag": "fuse_repaired", "value": true }],
+      "nudgeText": "Equip your repaired fuse and inspect the Control Console in the Forward Cabin.",
+      "explicitSolutionText": "Zoom into the Control Console, equip the Repaired main fuse, and click the Main fuse socket on the left."
+    },
+    {
+      "id": "hint-regulator",
+      "requiredFlagNotSet": "regulator_set",
+      "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
+      "nudgeText": "Read the Cold-Start Card on the rear wall, then look closely out the front window at the three ridge pylons.",
+      "explicitSolutionText": "Look out the Frosted Window to see Pylon I (Sun), Pylon II (Moon), and Pylon III (Star). Open the Haulage Regulator dial and set the rings to Sun, Moon, Star."
+    },
+    {
+      "id": "hint-keypad",
+      "requiredFlagNotSet": "brake_released",
+      "when": [{ "type": "flagEquals", "flag": "regulator_set", "value": true }],
+      "nudgeText": "The Cold-Start Card explains how to combine the third pylon's altitude with the car number.",
+      "explicitSolutionText": "Pylon III shows ALT 420 and this is Car No. 4, so enter 4204 into the Brake Override keypad."
+    },
+    {
+      "id": "hint-depart",
+      "requiredFlagNotSet": "departed",
+      "when": [{ "type": "flagEquals", "flag": "brake_released", "value": true }],
+      "nudgeText": "The storm brake is released! Pull the red lever on the right side of the console.",
+      "explicitSolutionText": "Click the Departure brake lever on the right side of the console to engage the haulage drive."
+    },
+    {
+      "id": "hint-disembark",
+      "requiredFlagNotSet": "disembarked",
+      "when": [{ "type": "flagEquals", "flag": "departed", "value": true }],
+      "nudgeText": "Car No. 4 has arrived at Summit Station! Step out onto the platform.",
+      "explicitSolutionText": "Return to the Forward Cabin and click the glowing Summit Station platform through the window (or open the Boarding door in the Rear Cabin)."
+    }
+  ],
+  "victory": {
+    "title": "Summit Station Reached",
+    "text": "The haulage cable hums back to life. Car No. 4 glides out of the twilight mist and settles into the warm timber platform of Summit Station, right on time for the final bell."
+  }
+}
