@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+<defs><linearGradient id="back" x2="0" y2="1"><stop stop-color="#243434"/><stop offset="1" stop-color="#11191a"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#aa7744"/><stop offset="1" stop-color="#624329"/></linearGradient></defs>
+<rect width="1200" height="760" rx="20" fill="url(#back)"/><path d="M56 104h1088M56 668h1088" stroke="#98714a" stroke-width="14"/><path d="M100 130h330v240H100zM459 130h319v240H459zM810 130h290v240H810z" fill="#30403b" stroke="#a67b4d" stroke-width="10"/>
+<g stroke="#312319" stroke-width="12" fill="url(#wood)"><path d="M125 211h354v306H125z"/><path d="M508 251h329v266H508z"/><path d="M866 197h214v320H866z"/><path d="M253 478h354v165H253z"/><path d="M638 474h420v169H638z"/></g>
+<g stroke="#402b1c" stroke-width="13" fill="none"><path d="m125 211 354 306M479 211 125 517M508 251l329 266M837 251 508 517M866 197l214 320M1080 197 866 517M253 478l354 165M607 478 253 643M638 474l420 169M1058 474 638 643"/></g>
+<g fill="#dfbd86" font-family="Georgia,serif" font-size="26" text-anchor="middle"><text x="303" y="296">LOT 08</text><text x="672" y="329">HOLD</text><text x="973" y="293">EMPTY</text><text x="430" y="562">TARE</text><text x="848" y="565">NILA · KEEP DRY</text></g>
+<circle cx="566" cy="350" r="34" fill="#28302b" stroke="#b89762" stroke-width="11"/><circle cx="566" cy="350" r="13" fill="#a77d4a"/><path d="M548 350h36M566 332v36" stroke="#d2ad76" stroke-width="5"/>
+<path d="M640 306h110v77H640z" fill="#d7c59a" stroke="#493324" stroke-width="8"/><path d="M654 323h82m-82 17h70m-70 17h76" stroke="#6b4a30" stroke-width="5"/><path d="M654 360h49" stroke="#a7533c" stroke-width="7"/>
+<path d="M706 386h112v82H706z" fill="#e0d0a8" stroke="#493324" stroke-width="9"/><path d="M723 406h80m-80 18h68m-68 18h76" stroke="#6b4a30" stroke-width="5"/><path d="M715 393l96 68" stroke="#9a754c" stroke-width="4"/>
+<path d="M271 586h103m466-2h115" stroke="#d6a365" stroke-width="7"/>
+</svg>

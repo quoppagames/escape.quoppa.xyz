@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#13232d"/><stop offset=".58" stop-color="#21333a"/><stop offset="1" stop-color="#101b22"/></linearGradient>
+    <linearGradient id="board" x2="0" y2="1"><stop stop-color="#3c3429"/><stop offset=".5" stop-color="#262720"/><stop offset="1" stop-color="#151b1c"/></linearGradient>
+    <linearGradient id="brass" x2="1"><stop stop-color="#73582f"/><stop offset=".5" stop-color="#dfbc75"/><stop offset="1" stop-color="#70532b"/></linearGradient>
+    <radialGradient id="faint"><stop stop-color="#fff3cd" stop-opacity=".18"/><stop offset="1" stop-color="#fff3cd" stop-opacity="0"/></radialGradient>
+    <pattern id="stone" width="178" height="96" patternUnits="userSpaceOnUse"><path d="M0 2h178M0 48h178M87 2v46M37 48v48M152 48v48" fill="none" stroke="#b9b08f" stroke-opacity=".15" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <path d="M0 0h1600v900H0z" fill="url(#stone)"/>
+  <path d="M0 0h1600v900H0z" fill="url(#stone)" opacity=".7"/>
+  <path d="M260 115h1080v668H260z" fill="#111a20" stroke="#a88a54" stroke-width="14"/>
+  <path d="M284 139h1032v620H284z" fill="url(#board)" stroke="#60492a" stroke-width="8"/>
+  <path d="M329 184h942v530H329z" fill="#1b201d" stroke="#a27e45" stroke-width="5"/>
+  <path d="M354 209h892v480H354z" fill="url(#faint)"/>
+  <circle cx="354" cy="209" r="10" fill="url(#brass)"/><circle cx="1246" cy="209" r="10" fill="url(#brass)"/>
+  <circle cx="354" cy="689" r="10" fill="url(#brass)"/><circle cx="1246" cy="689" r="10" fill="url(#brass)"/>
+  <path d="M475 525q105-88 210 0t210 0 210 0" fill="none" stroke="#667b79" stroke-opacity=".23" stroke-width="5"/>
+  <path d="M561 411l12-22 12 22m-24 0 12-22 12 22m-24 0 12-22 12 22" transform="translate(-197 66)" fill="none" stroke="#dbc58f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M886 327l-17 28m17-28 17 28m-34 0h34" transform="translate(-86 -7)" fill="none" stroke="#dbc58f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M755 561q28-30 56 0-28 30-56 0zm0 0h56" transform="translate(441 -84)" fill="none" stroke="#dbc58f" stroke-width="8"/>
+  <text x="800" y="160" fill="#cbb378" text-anchor="middle" font-family="Georgia,serif" font-size="29" letter-spacing="7">THE FIXED BEARINGS</text>
+  <path d="M480 557h192m-193 18h192m-192 18h192m129-56h156m-156 18h156m-156 18h156m125-56h190m-190 18h190m-190 18h190" stroke="#6b756d" stroke-opacity=".19" stroke-width="3"/>
+  <text x="800" y="837" fill="#cbb686" fill-opacity=".78" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="5">THREE CUTS STILL SHOW IN THE DARK</text>
+</svg>

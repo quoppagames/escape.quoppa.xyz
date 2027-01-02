@@ -366,6 +366,8 @@ const levelShape = z.object({
   tasks: z.array(taskSchema).max(200).default([]),
   /** The player's notebook. It is only shown in rooms that use it. */
   journal: z.object({ /** A notebook, or a case file that also shows how much is still missing. */ look: z.enum(['notebook', 'casefile']).default('notebook'), people: z.array(personSchema).max(30).default([]), /** What the player knows so far, in plain words. Each part is written down once its conditions pass, and the newest is what to go on. */ story: z.array(z.object({ id, when: z.array(conditionSchema).default([]), text: z.string().min(1).max(500) })).max(40).default([]), clues: z.array(clueSchema).max(200).default([]) }).default({ look: 'notebook', people: [], story: [], clues: [] }),
+  /** Views the home screen drifts between while the room is on display, with the flags that light them. The start view comes first by itself. */
+  showcase: z.array(z.object({ viewId: id, flags: z.record(z.string(), flagValueSchema).default({}) })).max(6).default([]),
   /** Long rooms can be split up. The first one is where the room begins. */
   chapters: z.array(z.object({ id, title: z.string().min(1).max(80), /** Stands above the title in place of "Chapter 2", such as a time or a place. */ above: z.string().max(40).optional(), text: z.string().max(1200).default(''), image: asset.optional() })).max(20).default([]),
   /** A plan the player can open. It is only offered in rooms that have one. */
@@ -496,6 +498,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     conds(t.when, ['tasks', i, 'when']); conds(t.done, ['tasks', i, 'done']);
     t.viewIds.forEach((v, k) => !views.has(v) && bad(['tasks', i, 'viewIds', k], `No view called "${v}"`));
   });
+  level.showcase.forEach((s, i) => !views.has(s.viewId) && bad(['showcase', i, 'viewId'], `No view called "${s.viewId}"`));
   level.journal.story.forEach((s, i) => conds(s.when, ['journal', 'story', i, 'when']));
   unique(level.journal.story, ['journal', 'story'], 'part of the story');
   level.journal.people.forEach((p, i) => p.later.forEach((x, k) => conds(x.when, ['journal', 'people', i, 'later', k, 'when'])));
