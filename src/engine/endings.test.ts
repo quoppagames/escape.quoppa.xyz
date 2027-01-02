@@ -88,7 +88,7 @@ describe('the endings somebody has found', () => {
   it('are remembered once each, for one room, and stay when somebody plays again', () => {
     for (const id of ['light', MAIN, 'light']) addEnding('one', id);
     const level = room([view('hall', [door])], []), save = openProgress('one', level);
-    save.commit({ play: initialPlay(level), elapsed: 1, hintsUsed: {}, unread: [] });
+    save.commit({ play: initialPlay(level), elapsed: 1, hintsUsed: {}, unread: [], log: [] });
     save.commit(null);
     expect(readEndings('one')).toEqual(['light', MAIN]);
     expect(readEndings('two')).toEqual([]);

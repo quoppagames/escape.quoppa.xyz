@@ -11,7 +11,7 @@ useGameStore.subscribe((s, p) => {
     if (s.level && s.progress) addEnding(s.progress.key, endingId(s.level, s.play));
     if (!s.level?.victory.toBeContinued) { s.progress?.commit(null); return; }
   }
-  if (s.play !== p.play || s.hintsUsed !== p.hintsUsed || s.unread !== p.unread || Math.floor(s.elapsed / 10_000) !== Math.floor(p.elapsed / 10_000)) saveNow();
+  if (s.play !== p.play || s.hintsUsed !== p.hintsUsed || s.unread !== p.unread || s.log !== p.log || Math.floor(s.elapsed / 10_000) !== Math.floor(p.elapsed / 10_000)) saveNow();
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
 window.addEventListener('pagehide', saveNow);
