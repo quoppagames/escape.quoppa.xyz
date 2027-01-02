@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#536064"/><stop offset=".38" stop-color="#344248"/><stop offset="1" stop-color="#17242c"/></linearGradient>
+    <linearGradient id="cabinet" x2="1" y2="1"><stop stop-color="#5a4633"/><stop offset=".48" stop-color="#332c24"/><stop offset="1" stop-color="#171a1a"/></linearGradient>
+    <linearGradient id="brass" x2="1"><stop stop-color="#6b4c23"/><stop offset=".42" stop-color="#e0b864"/><stop offset=".65" stop-color="#8a602b"/><stop offset="1" stop-color="#45321d"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#8fa3a0" stop-opacity=".18"/><stop offset="1" stop-color="#17242c" stop-opacity="0"/></radialGradient>
+    <pattern id="blocks" width="160" height="88" patternUnits="userSpaceOnUse"><path d="M0 2h160M0 44h160M80 2v42M31 44v44M133 44v44" fill="none" stroke="#d1c5a5" stroke-opacity=".12" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0b161d"/>
+  <path d="M0 0h1600v740H0z" fill="url(#stone)"/>
+  <path d="M0 0h1600v740H0z" fill="url(#blocks)"/>
+  <path d="M0 734h1600v166H0z" fill="#172329"/>
+  <path d="M0 741q160-22 324 0t324 0 324 0 324 0 324 0v159H0z" fill="#142831"/>
+  <ellipse cx="792" cy="604" rx="610" ry="280" fill="url(#glow)"/>
+  <path d="M235 151h853v505H235z" fill="#111a1e" stroke="#8c7852" stroke-width="13"/>
+  <path d="M260 177h804v455H260z" fill="url(#cabinet)" stroke="#c0a266" stroke-opacity=".65" stroke-width="6"/>
+  <path d="M303 219h718v286H303z" fill="#182126" stroke="#775a30" stroke-width="7"/>
+  <path d="M342 251h639v223H342z" fill="#0a1115" stroke="#ad8a4b" stroke-width="5"/>
+  <path d="M381 300h177v125H381z" fill="#171c1d" stroke="#b49155" stroke-width="5"/>
+  <text x="470" y="293" text-anchor="middle" fill="#d8bd7c" font-family="Georgia,serif" font-size="27" letter-spacing="3">EMERGENCY</text>
+  <text x="470" y="354" text-anchor="middle" fill="#c0a15e" font-family="monospace" font-size="27" letter-spacing="8">— — —</text>
+  <g fill="#d0b46f" stroke="#3c2b19" stroke-width="5">
+    <circle cx="388" cy="386" r="19"/><circle cx="468" cy="386" r="19"/><circle cx="548" cy="386" r="19"/>
+  </g>
+  <path d="M638 267h285v183H638z" fill="#101619" stroke="#8c703f" stroke-width="5"/>
+  <path d="M677 300h207v111H677z" fill="#253035" stroke="#c09e5c" stroke-width="4"/>
+  <path d="M699 390v-49l35 25 36-45 33 31 42-49" fill="none" stroke="#90aaa5" stroke-width="7"/>
+  <path d="M681 424h218" stroke="#85683b" stroke-width="6"/>
+  <path d="M330 526h650v70H330z" fill="#1c2528" stroke="#b79659" stroke-width="5"/>
+  <path d="M378 543h178m21 0h178m20 0h178" stroke="#87683d" stroke-width="11"/>
+  <path d="M658 530h191v61H658z" fill="#111719" stroke="#c6a45e" stroke-width="4"/>
+  <path d="M688 546h131v29" fill="none" stroke="#b59b68" stroke-opacity=".7" stroke-width="4"/>
+  <text x="754" y="578" text-anchor="middle" fill="#d9c18a" font-family="Georgia,serif" font-size="13" letter-spacing="2">FUSE HOLDER</text>
+  <path d="M415 602v56m513-56v56" stroke="#d0ae68" stroke-width="12"/>
+  <path d="M1110 224h364v395h-364z" fill="#302b24" stroke="#b19764" stroke-width="9"/>
+  <path d="M1142 259h300v311h-300z" fill="#171d1e" stroke="#80623a" stroke-width="5"/>
+  <path d="M1170 293h245v199h-245z" fill="#332b20" stroke="#b4955b" stroke-width="5"/>
+  <path d="M1202 316h181v157h-181z" fill="#201d19" stroke="#80623b" stroke-width="3"/>
+  <path d="M1258 335v118m-32-82h67m-52 97h78" stroke="#8b7b5c" stroke-opacity=".7" stroke-width="7"/>
+  <path d="M1264 347h78v91h-78z" fill="#eee0bb" stroke="#bd9b5b" stroke-width="6"/>
+  <path d="M1284 367v51m21-51v51m21-51v51" stroke="#322a1d" stroke-width="5"/>
+  <path d="M1159 529h266" stroke="#ad8750" stroke-width="7"/>
+  <text x="1279" y="603" text-anchor="middle" fill="#d1b16e" font-family="Georgia,serif" font-size="23" letter-spacing="4">DRY STORES</text>
+  <path d="M0 787q124-36 254 0t256 0 255 0 256 0 256 0 256 0" fill="none" stroke="#82a8a4" stroke-opacity=".34" stroke-width="7"/>
+  <path d="M90 815q80-19 154 0t152 0m784-6q89-19 171 0t159 0" fill="none" stroke="#91aaa1" stroke-opacity=".25" stroke-width="4"/>
+  <text x="260" y="131" fill="#e0c58c" font-family="Georgia,serif" font-size="24" letter-spacing="5">LOWER GALLERY · ABOVE THE FLOODLINE</text>
+  <circle cx="283" cy="202" r="11" fill="url(#brass)"/><circle cx="1040" cy="202" r="11" fill="url(#brass)"/>
+  <circle cx="283" cy="604" r="11" fill="url(#brass)"/><circle cx="1040" cy="604" r="11" fill="url(#brass)"/>
+</svg>

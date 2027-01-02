@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "id": "sunken-observatory",
+  "title": "The Sunken Observatory",
+  "subtitle": "A light kept dark is still a light that can be found.",
+  "description": "A storm has swallowed the coastal observatory's power. Read the keeper's last log, bring the dome back to life, and send a signal through the dark.",
+  "author": "OpenAI, with the repository contributor",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/dome.svg",
+  "startView": "dome",
+  "intro": "The sea has found its way into the lower gallery. The keeper cut the power before flooded copper could start an electrical fire, and the observatory has been dark ever since. A weatherproof logbook is still open nearby. Restore the lights, follow the star chart, and aim the telescope at the surface buoy. If its lamp answers, someone above will know you are here.",
+  "flags": {
+    "log_read": false,
+    "breaker_open": false,
+    "fuse_found": false,
+    "power_restored": false,
+    "chart_aligned": false,
+    "signal_sent": false
+  },
+  "items": [
+    {
+      "id": "ceramic-fuse",
+      "name": "Ceramic fuse",
+      "description": "A dry replacement fuse, wrapped in oilcloth.",
+      "lore": "The keeper stowed this spare above the waterline. It fits the empty holder in the lower gallery's emergency breaker.",
+      "icon": "assets/images/fuse.svg"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "breaker-code",
+      "type": "keypad",
+      "title": "Emergency breaker",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "482",
+      "prompt": "The keeper's three-step sequence, top to bottom.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "breaker_open",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "star-chart",
+      "type": "place",
+      "title": "The three fixed bearings",
+      "prompt": "Match each star marker to the brass cut that stayed visible in the dark.",
+      "image": "assets/images/chart-board.svg",
+      "paper": "aged",
+      "showScore": true,
+      "wrongText": "The marker and the chart's bearing do not match.",
+      "notes": [
+        "Two parallel wave cuts mark WEST.",
+        "The three-point crown marks NORTH.",
+        "The open ring marks EAST."
+      ],
+      "pieces": [
+        {
+          "id": "twin-wake",
+          "label": "Twin wake — two waves"
+        },
+        {
+          "id": "three-point-crown",
+          "label": "Three-point crown"
+        },
+        {
+          "id": "open-ring",
+          "label": "Open ring"
+        }
+      ],
+      "places": [
+        {
+          "id": "west",
+          "label": "WEST",
+          "x": 20,
+          "y": 53,
+          "answer": "twin-wake"
+        },
+        {
+          "id": "north",
+          "label": "NORTH",
+          "x": 50,
+          "y": 25,
+          "answer": "three-point-crown"
+        },
+        {
+          "id": "east",
+          "label": "EAST",
+          "x": 80,
+          "y": 53,
+          "answer": "open-ring"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "chart_aligned",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "telescope-rings",
+      "type": "dial",
+      "title": "The telescope sight",
+      "prompt": "In WEST, NORTH, EAST order, turn each ring to the number of stars at that bearing.",
+      "rings": [
+        ["1", "2", "3", "4"],
+        ["1", "2", "3", "4"],
+        ["1", "2", "3", "4"]
+      ],
+      "solution": ["2", "4", "1"],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "signal_sent",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "dome",
+      "name": "The dark dome",
+      "kind": "room",
+      "nav": {
+        "left": "telescope",
+        "right": "star-wall"
+      },
+      "layers": [
+        {
+          "id": "dome-scene",
+          "name": "Dome and keeper's desk",
+          "depth": "background",
+          "src": "assets/images/dome.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "keeper-log",
+          "label": "Read the keeper's logbook",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 7, "y": 59 },
+            { "x": 29, "y": 59 },
+            { "x": 32, "y": 91 },
+            { "x": 5, "y": 91 }
+          ],
+          "rules": [
+            {
+              "id": "read-log-first-time",
+              "when": [
+                { "type": "flagEquals", "flag": "log_read", "value": false }
+              ],
+              "then": [
+                { "type": "setFlag", "flag": "log_read", "value": true },
+                { "type": "addClue", "clueId": "keeper-log" },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Keeper's log",
+                  "text": "The ninth storm tide flooded the lower gallery. Water reached the copper bus; I cut the dome lights before it could arc and start a fire. The emergency breaker code is 482: count the rivets on its three latches from top to bottom.\n\nI cut three permanent marks into the star wall before the lamps failed. Two parallel waves mean WEST; the three-point crown means NORTH; the open ring means EAST. Match the chart to those cuts.\n\nAt the telescope, read WEST, NORTH, EAST. Set each ring to the number of stars at that bearing. The buoy above us has a lamp. If the scope catches it, send the signal."
+                }
+              ]
+            },
+            {
+              "id": "read-log-again",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Keeper's log",
+                  "text": "Breaker: 482, counted top to bottom. Star-wall marks: twin waves at WEST, three-point crown at NORTH, open ring at EAST. Set the telescope WEST, NORTH, EAST to the star counts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to-lower-gallery",
+          "label": "Descend to the lower power gallery",
+          "cursor": "navigate",
+          "signpost": "POWER",
+          "polygon": [
+            { "x": 34, "y": 72 },
+            { "x": 58, "y": 72 },
+            { "x": 61, "y": 94 },
+            { "x": 32, "y": 94 }
+          ],
+          "rules": [
+            {
+              "id": "enter-power-gallery",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "power-gallery" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "look-at-chart",
+          "label": "Inspect the marked star wall",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 61, "y": 24 },
+            { "x": 83, "y": 24 },
+            { "x": 84, "y": 58 },
+            { "x": 60, "y": 58 }
+          ],
+          "rules": [
+            {
+              "id": "open-star-wall",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "star-wall" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "look-at-telescope",
+          "label": "Inspect the telescope",
+          "cursor": "inspect",
+          "polygon": [
+            { "x": 67, "y": 48 },
+            { "x": 94, "y": 39 },
+            { "x": 99, "y": 73 },
+            { "x": 77, "y": 86 }
+          ],
+          "rules": [
+            {
+              "id": "open-telescope",
+              "when": [],
+              "then": [
+                { "type": "navigateToView", "viewId": "telescope" }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.62,
+        "warmth": 0.12,
+        "dust": 0.18
+      }
+    },
+    {
+      "id": "power-gallery",
+      "name": "Lower power gallery",
+      "kind": "closeup",
+      "parentId": "dome",
+      "layers": [
+        {
+          "id": "power-scene",
+          "name": "Breaker and spare fuse",
+          "depth": "background",
+          "src": "assets/images/power-gallery.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "take-fuse",
+          "label": "Take the dry ceramic fuse",
+          "cursor": "grab",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "fuse_found", "value": false }
+          ],
+          "polygon": [
+            { "x": 72, "y": 29 },
+            { "x": 92, "y": 29 },
+            { "x": 95, "y": 56 },
+            { "x": 72, "y": 56 }
+          ],
+          "rules": [
+            {
+              "id": "take-dry-fuse",
+              "when": [],
+              "then": [
+                { "type": "giveItem", "itemId": "ceramic-fuse" },
+                { "type": "setFlag", "flag": "fuse_found", "value": true },
+                {
+                  "type": "showDialogue",
+                  "text": "The spare fuse was kept above the floodline, wrapped in oilcloth. It is dry and intact."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "breaker-keypad",
+          "label": "Enter the emergency breaker code",
+          "cursor": "gear",
+          "polygon": [
+            { "x": 22, "y": 26 },
+            { "x": 40, "y": 26 },
+            { "x": 40, "y": 52 },
+            { "x": 22, "y": 52 }
+          ],
+          "rules": [
+            {
+              "id": "breaker-already-open",
+              "when": [
+                { "type": "flagEquals", "flag": "breaker_open", "value": true }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The coded cover is unlocked. The fuse holder is empty; a dry replacement is waiting on the high shelf."
+                }
+              ]
+            },
+            {
+              "id": "open-breaker-code",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "breaker-code" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fit-fuse",
+          "label": "Fit the fuse and restore the lights",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "breaker_open", "value": true }
+          ],
+          "polygon": [
+            { "x": 20, "y": 53 },
+            { "x": 62, "y": 53 },
+            { "x": 62, "y": 70 },
+            { "x": 20, "y": 70 }
+          ],
+          "rules": [
+            {
+              "id": "fit-equipped-fuse",
+              "when": [
+                { "type": "itemEquipped", "itemId": "ceramic-fuse" }
+              ],
+              "then": [
+                { "type": "consumeItem", "itemId": "ceramic-fuse" },
+                { "type": "setFlag", "flag": "power_restored", "value": true },
+                {
+                  "type": "showDialogue",
+                  "text": "The fuse seats with a firm click. The old circuits hum awake, and warm light climbs the dome."
+                }
+              ]
+            },
+            {
+              "id": "fit-fuse-not-equipped",
+              "when": [
+                { "type": "hasItem", "itemId": "ceramic-fuse" }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The fuse will fit. Select it in the inventory first, then click the open holder."
+                }
+              ]
+            },
+            {
+              "id": "fit-fuse-not-found",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The holder is ready, but there is no replacement fuse in it. Check the dry shelf above the floodline."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.18,
+        "dust": 0.12
+      }
+    },
+    {
+      "id": "star-wall",
+      "name": "The marked star wall",
+      "kind": "closeup",
+      "parentId": "dome",
+      "layers": [
+        {
+          "id": "star-wall-scene",
+          "name": "Star chart and fixed marks",
+          "depth": "background",
+          "src": "assets/images/star-wall-dark.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "power_restored", "value": true }
+              ],
+              "src": "assets/images/star-wall-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "align-star-chart",
+          "label": "Align the star markers to the fixed cuts",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "power_restored", "value": true },
+            { "type": "flagEquals", "flag": "chart_aligned", "value": false }
+          ],
+          "polygon": [
+            { "x": 18, "y": 17 },
+            { "x": 82, "y": 17 },
+            { "x": 85, "y": 83 },
+            { "x": 15, "y": 83 }
+          ],
+          "rules": [
+            {
+              "id": "solve-star-chart",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "star-chart" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "read-lit-chart",
+          "label": "Read the aligned star bearings",
+          "cursor": "inspect",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "chart_aligned", "value": true }
+          ],
+          "polygon": [
+            { "x": 18, "y": 17 },
+            { "x": 82, "y": 17 },
+            { "x": 85, "y": 83 },
+            { "x": 15, "y": 83 }
+          ],
+          "rules": [
+            {
+              "id": "read-bearing-counts",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The three bearings are in place. Count the stars by WEST, then NORTH, then EAST. Those counts set the telescope's rings."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.37,
+        "warmth": 0.42,
+        "dust": 0.42
+      }
+    },
+    {
+      "id": "telescope",
+      "name": "The telescope",
+      "kind": "closeup",
+      "parentId": "dome",
+      "layers": [
+        {
+          "id": "telescope-scene",
+          "name": "Telescope sight and engraved crown",
+          "depth": "background",
+          "src": "assets/images/telescope-dark.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                { "type": "flagEquals", "flag": "power_restored", "value": true }
+              ],
+              "src": "assets/images/telescope-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "align-telescope",
+          "label": "Set the telescope rings",
+          "cursor": "gear",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "power_restored", "value": true },
+            { "type": "flagEquals", "flag": "chart_aligned", "value": true },
+            { "type": "flagEquals", "flag": "signal_sent", "value": false }
+          ],
+          "polygon": [
+            { "x": 30, "y": 23 },
+            { "x": 74, "y": 23 },
+            { "x": 77, "y": 83 },
+            { "x": 27, "y": 83 }
+          ],
+          "rules": [
+            {
+              "id": "turn-telescope-rings",
+              "when": [],
+              "then": [
+                { "type": "openPuzzle", "puzzleId": "telescope-rings" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspect-telescope-before-chart",
+          "label": "Inspect the telescope sight",
+          "cursor": "inspect",
+          "visibleWhen": [
+            { "type": "flagEquals", "flag": "power_restored", "value": true },
+            { "type": "flagEquals", "flag": "chart_aligned", "value": false }
+          ],
+          "polygon": [
+            { "x": 30, "y": 23 },
+            { "x": 74, "y": 23 },
+            { "x": 77, "y": 83 },
+            { "x": 27, "y": 83 }
+          ],
+          "rules": [
+            {
+              "id": "telescope-needs-chart",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The rings turn, but the sight's bearings are unclear. Align the star wall first; its marked pattern will tell you what to set."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.3,
+        "warmth": 0.52,
+        "dust": 0.32
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-log",
+      "requiredFlagNotSet": "log_read",
+      "viewIds": ["dome"],
+      "nudgeText": "The keeper left a weatherproof log where it would stay above the flood.",
+      "explicitSolutionText": "Click the open logbook on the keeper's desk. It explains the blackout, gives the breaker code, and describes the star-wall cuts."
+    },
+    {
+      "id": "hint-breaker",
+      "requiredFlagNotSet": "breaker_open",
+      "viewIds": ["power-gallery"],
+      "nudgeText": "The three fasteners on the breaker cover are counted in the keeper's note.",
+      "explicitSolutionText": "Enter 482 on the emergency breaker keypad. The keeper says to count the three latch rivets from top to bottom."
+    },
+    {
+      "id": "hint-fuse",
+      "requiredFlagNotSet": "power_restored",
+      "when": [
+        { "type": "flagEquals", "flag": "breaker_open", "value": true }
+      ],
+      "viewIds": ["power-gallery"],
+      "nudgeText": "The flooded room has one dry place above the waterline.",
+      "explicitSolutionText": "Take the ceramic fuse from the high shelf, select it in your inventory, then click the open fuse holder below the keypad."
+    },
+    {
+      "id": "hint-chart",
+      "requiredFlagNotSet": "chart_aligned",
+      "when": [
+        { "type": "flagEquals", "flag": "power_restored", "value": true }
+      ],
+      "viewIds": ["star-wall"],
+      "nudgeText": "The brass cuts were made before the lamps failed. Match each star marker to the cut named in the log.",
+      "explicitSolutionText": "Place Twin wake — two waves at WEST, Three-point crown at NORTH, and Open ring at EAST."
+    },
+    {
+      "id": "hint-telescope",
+      "requiredFlagNotSet": "signal_sent",
+      "when": [
+        { "type": "flagEquals", "flag": "chart_aligned", "value": true }
+      ],
+      "viewIds": ["telescope"],
+      "nudgeText": "The star wall is a counting guide. Follow the three bearings in the keeper's order.",
+      "explicitSolutionText": "Set the rings to 2, 4, 1 from left to right: WEST has two stars, NORTH has four, and EAST has one."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "read-log",
+      "text": "Find out why the observatory went dark.",
+      "viewIds": ["dome"],
+      "done": [{ "type": "flagEquals", "flag": "log_read", "value": true }]
+    },
+    {
+      "id": "restore-light",
+      "text": "Open the emergency breaker and restore the lights.",
+      "viewIds": ["dome", "power-gallery"],
+      "done": [{ "type": "flagEquals", "flag": "power_restored", "value": true }]
+    },
+    {
+      "id": "align-chart",
+      "text": "Set the star markers to their fixed bearings.",
+      "viewIds": ["star-wall"],
+      "when": [{ "type": "flagEquals", "flag": "power_restored", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }]
+    },
+    {
+      "id": "send-signal",
+      "text": "Align the telescope and signal the surface buoy.",
+      "viewIds": ["telescope"],
+      "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "signal_sent", "value": true }]
+    }
+  ],
+  "journal": {
+    "look": "notebook",
+    "people": [],
+    "story": [],
+    "clues": [
+      {
+        "id": "keeper-log",
+        "title": "The keeper's last log",
+        "text": "Storm water reached the lower gallery's copper bus. The keeper cut the lights to prevent an electrical fire. Breaker code 482. The twin waves mark WEST, the three-point crown NORTH, and the open ring EAST. At the telescope, set WEST, NORTH, EAST to the number of stars at each bearing."
+      }
+    ]
+  },
+  "victory": {
+    "title": "A light answers",
+    "text": "The telescope catches the buoy's lens. A clean beam crosses the black water, and far above, the surface light answers with three steady flashes. The keeper did not abandon the observatory; they left a way to call for help. Soon, an engine sounds over the waves."
+  }
+}

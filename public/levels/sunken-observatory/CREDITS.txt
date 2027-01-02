@@ -1,0 +1,15 @@
+The Sunken Observatory
+Room author: OpenAI, with the repository contributor.
+
+My own original work, released under CC0:
+  level.json
+  assets/images/dome.svg
+  assets/images/power-gallery.svg
+  assets/images/star-wall-dark.svg
+  assets/images/star-wall-lit.svg
+  assets/images/telescope-dark.svg
+  assets/images/telescope-lit.svg
+  assets/images/chart-board.svg
+  assets/images/fuse.svg
+
+The original vector artwork was created for this room using Copilot SDK in VS Code. No third-party art, sound, fonts, or other assets are used.
