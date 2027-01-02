@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
+import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy, onPhone } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -533,20 +533,80 @@ async function tryOut(page, puzzles) {
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
 }
 
-/** What people say waits for a click, a key or Escape, and never leaves by itself. */
-export async function captions({ page, shot, expect }) {
-  const art = 'assets/images/hall.svg', say = (...lines) => [{ id: 'r', then: lines.map((text) => ({ type: 'showDialogue', text })) }];
-  const room = { schemaVersion: 1, id: 'try', title: 'Try out', startView: 'hall', views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots: [{ id: 'bell', label: 'Bell', polygon: [[40, 40], [60, 40], [60, 60], [40, 60]].map(([x, y]) => ({ x, y })), rules: say('One.', 'Two.', 'Three.') }] }] };
+/** A room with one bell that says three short lines, built and started. */
+async function ringBell(page) {
+  const room = { schemaVersion: 1, id: 'try', title: 'Try out', startView: 'hall', views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [{ id: 'bell', label: 'Bell', polygon: [[40, 40], [60, 40], [60, 60], [40, 60]].map(([x, y]) => ({ x, y })), rules: [{ id: 'r', then: ['One.', 'Two.', 'Three.'].map((text) => ({ type: 'showDialogue', text })) }] }] }] };
   await home(page); await page.getByText('AI Level Architect').click();
   await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
-  const line = (text) => page.getByTestId('dialogue').getByText(text);
+  return (text) => page.getByTestId('dialogue').getByText(text);
+}
+
+/** Unless the player asks for something else, what people say waits for a click, a key or Escape. */
+export async function captions({ page, shot, expect }) {
+  const line = await ringBell(page);
   await hot(page, 'bell'); await line('One.').waitFor();
   await page.waitForTimeout(6000);
   expect(await line('One.').isVisible(), 'a short line is still there after six seconds'); await shot('waiting');
   await line('One.').click(); await line('Two.').waitFor(); await line('One.').waitFor({ state: 'detached' });
   await page.getByTestId('dialogue').focus(); await page.keyboard.press('Enter'); await line('Three.').waitFor(); await line('Two.').waitFor({ state: 'detached' });
   await page.keyboard.press('Escape'); await page.getByTestId('dialogue').waitFor({ state: 'detached' });
+}
+
+const setting = (page, name) => page.getByRole('dialog', { name: 'Settings' }).getByRole('switch', { name });
+const isOn = async (page, name) => (await setting(page, name).getAttribute('aria-checked')) === 'true';
+const closeSettings = async (page) => { await page.keyboard.press('Escape'); await page.getByRole('dialog', { name: 'Settings' }).waitFor({ state: 'detached' }); };
+
+/** The switch for the moving home page, what it starts as, and that it is remembered. */
+export async function movingHome({ page, problems, shot, expect }) {
+  const name = 'Moving home page', gear = page.getByRole('button', { name: 'Settings', exact: true });
+  // Where the scene and the cover are, twice over: the same numbers mean that nothing moves.
+  const moves = async () => {
+    await page.waitForTimeout(2200);
+    const at = () => page.evaluate(() => [document.querySelector('[data-testid=stage]').parentElement, document.querySelector('.cart[aria-pressed=true] img')].map((e) => getComputedStyle(e).transform));
+    const a = await at(); await page.waitForTimeout(900); const b = await at();
+    expect((a[0] === b[0]) === (a[1] === b[1]), 'the scene and the cover move together or not at all');
+    return a[0] !== b[0];
+  };
+  const letters = () => page.locator('h1 [aria-hidden]').count();
+  await home(page); expect(await moves(), 'the home page moves to begin with'); expect(await letters() > 0, 'the title comes letter by letter');
+  const box = await gear.boundingBox(); expect(box.x + box.width <= page.viewportSize().width - 16, 'the gear is clear of the edge');
+  await gear.focus(); await page.keyboard.press('Enter'); await setting(page, name).waitFor(); expect(await isOn(page, name), 'the switch starts on'); await shot('open', 500);
+  await setting(page, name).focus(); await page.keyboard.press('Space'); expect(!(await isOn(page, name)), 'the space bar turns it off');
+  await closeSettings(page); expect(await gear.evaluate((e) => e === document.activeElement), 'the keyboard goes back to where it was');
+  expect(!(await moves()), 'the home page is still'); expect(await letters() === 0, 'the title is simply there');
+  if (!onPhone(page)) {
+    const cart = page.locator('.cart').nth(1), b = await cart.boundingBox(); await page.mouse.move(b.x + 20, b.y + 30, { steps: 4 });
+    expect((await cart.evaluate((e) => e.style.getPropertyValue('--ry'))) === '', 'cartridges do not lean');
+  }
+  await home(page); expect(!(await moves()), 'the choice is remembered'); await shot('still');
+
+  // Somebody whose device asks for less motion starts with it off, and can still turn it on.
+  await page.evaluate(() => localStorage.removeItem('quoppa-settings')); await page.emulateMedia({ reducedMotion: 'reduce' });
+  await home(page); expect(!(await moves()), 'still for people who asked for less motion');
+  await gear.click(); expect(!(await isOn(page, name)), 'the switch starts off for them'); await setting(page, name).click(); await closeSettings(page);
+  expect(await moves(), 'it moves once they turn it on'); await home(page); expect(await moves(), 'and that is remembered too');
+  // While developing, the animation library notes that the device asks for less motion. That is the point here.
+  problems.splice(0, problems.length, ...problems.filter((p) => !p.includes('You have Reduced Motion enabled on your device')));
+}
+
+/** The switch for captions, changed in the middle of a room and remembered. */
+export async function captionsLeave({ page, shot, expect }) {
+  const name = 'Captions leave by themselves', line = await ringBell(page), phone = onPhone(page);
+  const openSettings = async () => { if (phone) await page.getByLabel('More').tap(); const b = page.getByRole('button', { name: 'Settings', exact: true }); await (phone ? b.tap() : b.click()); await setting(page, name).waitFor(); };
+  await hot(page, 'bell'); await line('One.').waitFor();
+  await openSettings(); await shot('open', 500); expect(!(await isOn(page, name)), 'the switch starts off');
+  const box = await setting(page, name).boundingBox(), { width, height } = page.viewportSize();
+  expect(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height && box.height >= 44, 'the switch fits the screen and a finger');
+  if (phone) await setting(page, name).tap(); else { await setting(page, name).focus(); await page.keyboard.press('Space'); }
+  expect(await isOn(page, name), 'the switch is on');
+  const clock = () => page.getByTestId('timer').textContent(), before = await clock();
+  await page.waitForTimeout(4500); expect(await line('One.').count() === 1, 'nothing leaves while the settings are open'); expect(await clock() === before, 'the timer waits too');
+  await closeSettings(page); if (!phone) await page.mouse.move(640, 100);
+  await line('Two.').waitFor(); await page.waitForTimeout(2000);
+  expect(await line('Two.').isVisible() && await line('Three.').count() === 0, 'the next line gets its own time');
+  await line('Three.').waitFor(); await line('Two.').waitFor({ state: 'detached' }); await line('Three.').waitFor({ state: 'detached' });
+  await home(page); await page.getByRole('button', { name: 'Settings', exact: true }).click(); expect(await isOn(page, name), 'the choice is remembered, and is the same on the home page');
 }
 
 /** Tab stays in a puzzle after the focused button is disabled or removed. */

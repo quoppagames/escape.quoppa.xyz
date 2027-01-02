@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
 import { doorTotal, hasJournal, hasPlan, resolveLayer, scareWord, speakerFace, taskList, wayTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
+import { useSettings } from '../store/useSettings';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
 import { TopBar } from '../ui/TopBar';
@@ -68,7 +69,7 @@ export function Player() {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const s = useGameStore.getState();
-      if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.chapterOpen || s.won || s.introOpen || s.scare || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
+      if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.chapterOpen || s.won || s.introOpen || s.scare || useSettings.getState().open || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
       if (e.key === 'ArrowLeft' && view?.nav.left) s.navigate(view.nav.left, 'pan-left');
       if (e.key === 'ArrowRight' && view?.nav.right) s.navigate(view.nav.right, 'pan-right');
       if (e.key === 'Escape') { if (s.hintOpen) s.toggleHint(); else if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }

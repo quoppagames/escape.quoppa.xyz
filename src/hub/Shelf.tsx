@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent as PointerEventOf } from 'react';
 import type { Cartridge } from '../store/useLibrary';
+import { useMoving } from '../store/useSettings';
 import { usePhone } from '../ui/phone';
 
 const SHELLS = ['#5b3a22', '#2f5a50', '#6b2f2c', '#34435e', '#5a5233', '#4a3557'];
@@ -11,7 +12,7 @@ interface Props { rooms: Cartridge[]; selected: string; inserting: boolean; onSe
 
 /** Cartridges standing in a console. The chosen one is pulled up; playing it pushes it home. */
 export function Shelf({ rooms, selected, inserting, onSelect, onPlay, onCreate }: Props) {
-  const still = useReducedMotion(), phone = usePhone(), list = useRef<HTMLUListElement>(null);
+  const still = !useMoving(), phone = usePhone(), list = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const el = list.current, on = el?.querySelector<HTMLElement>('[aria-pressed="true"]'), behavior = still ? 'auto' : 'smooth';
     if (!el || !on) return;
