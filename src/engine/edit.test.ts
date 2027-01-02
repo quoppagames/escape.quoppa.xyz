@@ -72,4 +72,57 @@ describe('editing', () => {
     });
     expect(parseLevel(out).ok).toBe(true);
   });
+
+  it('strips only dead notHasItem conditions and keeps the entry', () => {
+    const box = [{ x: 0, y: 0 }, { x: 9, y: 0 }, { x: 9, y: 9 }];
+    const notK = { type: 'notHasItem' as const, itemId: 'k' };
+    const hasK = { type: 'hasItem' as const, itemId: 'k' };
+    const hasM = { type: 'hasItem' as const, itemId: 'm' };
+    const level = levelSchema.parse({
+      schemaVersion: 1, id: 'l', title: 'L', startView: 'a',
+      items: ['k', 'm'].map((id) => ({ id, name: id, icon: 'x' })),
+      views: [{
+        id: 'a', name: 'Study',
+        layers: [{ id: 'b', name: 'b', depth: 'background', src: 'x' }],
+        hotspots: [
+          { id: 'h-keep', label: 'Key spot', polygon: box, visibleWhen: [notK, hasM], rules: [] },
+          { id: 'h-drop', label: 'Locked box', polygon: box, visibleWhen: [notK, hasK], rules: [] },
+        ],
+      }],
+      map: {
+        rooms: [
+          { id: 'r-keep', name: 'Hall', polygon: box, viewIds: ['a'], when: [notK] },
+          { id: 'r-drop', name: 'Vault', polygon: box, viewIds: ['a'], when: [notK, hasK] },
+        ],
+        doors: [],
+      },
+      hints: [
+        { id: 'hint-keep', requiredFlagNotSet: 'f1', nudgeText: 'n', explicitSolutionText: 'e', viewIds: ['a'], when: [notK, hasM] },
+        { id: 'hint-drop', requiredFlagNotSet: 'f2', nudgeText: 'n', explicitSolutionText: 'e', viewIds: ['a'], when: [notK, hasK] },
+      ],
+      victory: {
+        title: 'Done', text: '',
+        report: {
+          title: 'What happened',
+          pages: [
+            { id: 'p-keep', heading: 'Keep', text: 'x', when: [notK] },
+            { id: 'p-drop', heading: 'Drop', text: 'x', when: [notK, hasK] },
+          ],
+        },
+      },
+    });
+    level.items = level.items.filter((i) => i.id !== 'k');
+    const dropped: Pruned = { hotspots: [], rooms: [] };
+    const out = pruneReferences(level, dropped);
+
+    expect(out.views[0].hotspots.map((h) => [h.id, h.visibleWhen])).toEqual([['h-keep', [hasM]]]);
+    expect(out.map!.rooms.map((r) => [r.id, r.when])).toEqual([['r-keep', []]]);
+    expect(out.hints.map((h) => [h.id, h.when])).toEqual([['hint-keep', [hasM]]]);
+    expect(out.victory.report!.pages.map((p) => [p.id, p.when])).toEqual([['p-keep', []]]);
+    expect(dropped).toEqual({
+      hotspots: ['Locked box (Study)'],
+      rooms: ['Vault'],
+    });
+    expect(parseLevel(out).ok).toBe(true);
+  });
 });
