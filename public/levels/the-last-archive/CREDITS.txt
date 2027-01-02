@@ -1,7 +1,6 @@
 The Last Archive, by Raunak Saha
 
-Made with an AI tool: Claude Code, by Anthropic. It helped write the story, the puzzles and the
-text, wrote the script that draws every picture as vector shapes and saves it as WebP, and
+Made with an AI tool: Claude Code, by Anthropic. It helped build the game the story, wrote the script that draws every picture as vector shapes and saves it as WebP, and
 synthesised the two sounds with FFmpeg. No image or audio generation model was used, and no
 third-party pictures, photographs or recordings.
 
