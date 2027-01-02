@@ -5,7 +5,7 @@
   "subtitle": "The last cable car of the season, stopped halfway across the gorge.",
   "description": "Twilight settles over Pinecrest Gorge as Car No. 4 shudders to a halt mid-span. The power lamp is dead and the storm brake has clamped the haulage line. Learn the console, read the ridge beacons outside the window, and bring the car into Summit Station.",
   "author": "srisai-murari",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "estimatedMinutes": 10,
   "cover": "assets/images/cover.svg",
   "startView": "cabin-front",
@@ -105,7 +105,7 @@
     {
       "id": "operators-card",
       "type": "note",
-      "title": "Note for the Evening Relief",
+      "title": "Cold-Start Card",
       "style": "parchment",
       "pages": [
         {
@@ -150,7 +150,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "4204",
-      "prompt": "Enter the 4-digit override code: Pylon III altitude + Car number.",
+      "prompt": "Enter the override code.",
       "onSolve": [
         { "type": "setFlag", "flag": "brake_released", "value": true },
         { "type": "playSound", "src": "assets/audio/chime.wav", "volume": 0.75 },
@@ -360,7 +360,7 @@
         },
         {
           "id": "clipboard",
-          "label": "Operator's cold-start card",
+          "label": "Cold-Start Card",
           "cursor": "inspect",
           "layerId": "rear-wall",
           "polygon": [
@@ -749,7 +749,7 @@
       "id": "hint-regulator",
       "requiredFlagNotSet": "regulator_set",
       "when": [{ "type": "flagEquals", "flag": "power_on", "value": true }],
-      "nudgeText": "Read the Operator's Cold-Start Card on the rear wall, then look closely out the front window at the three ridge pylons.",
+      "nudgeText": "Read the Cold-Start Card on the rear wall, then look closely out the front window at the three ridge pylons.",
       "explicitSolutionText": "Look out the Frosted Window to see Pylon I (Sun), Pylon II (Moon), and Pylon III (Star). Open the Haulage Regulator dial and set the rings to Sun, Moon, Star."
     },
     {
