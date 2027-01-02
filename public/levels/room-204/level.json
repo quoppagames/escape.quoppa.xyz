@@ -1,0 +1,790 @@
+{
+  "schemaVersion": 1,
+  "id": "room-204",
+  "title": "Room 204: The Night Before Finals",
+  "subtitle": "Block B Hostel · Power Cut Edition",
+  "author": "Dev Saxena",
+  "difficulty": "medium",
+  "estimatedMinutes": 8,
+  "cover": "assets/images/cover.webp",
+  "startView": "hostel-room",
+  "flags": {
+    "power_restored": false,
+    "timetable_read": false,
+    "tiffin_unlocked": false,
+    "almirah_open": false,
+    "escaped": false
+  },
+  "description": "11:42 PM in an Indian college hostel the night before an 8 AM Data Structures exam. A sudden power cut plunges Room 204 into darkness, and your admit card is locked inside the steel almirah. Restore the inverter backup, gather your roommate's clues, and make it out before morning.",
+  "intro": "Block B, Room 204 — 11:42 PM. The ceiling fan groans to a stop as another hostel power cut hits right before your 8 AM Data Structures exam. Your roommate Rohan stepped out for midnight chai, leaving your admit card and spare key locked inside the blue steel almirah 'for safekeeping'. First things first: get the inverter backup lamp working.",
+  "views": [
+    {
+      "id": "hostel-room",
+      "name": "Hostel Room 204",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Room Backdrop",
+          "depth": "background",
+          "src": "assets/images/room-dark.webp",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_restored",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/room-lit.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "stabilizer-dark",
+          "label": "Inverter stabilizer box",
+          "cursor": "gear",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": false
+            }
+          ],
+          "polygon": [
+            { "x": 3, "y": 23 },
+            { "x": 18, "y": 23 },
+            { "x": 18, "y": 48 },
+            { "x": 3, "y": 48 }
+          ],
+          "rules": [
+            {
+              "id": "stab-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "inverter-dial"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "desk-dark",
+          "label": "Study desk (in the dark)",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": false
+            }
+          ],
+          "polygon": [
+            { "x": 2, "y": 48 },
+            { "x": 30, "y": 48 },
+            { "x": 30, "y": 92 },
+            { "x": 2, "y": 92 }
+          ],
+          "rules": [
+            {
+              "id": "desk-dark-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Too dark to read Rohan's notes or the exam timetable. Flip the grey inverter voltage stabilizer box on the left wall first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "almirah-dark",
+          "label": "Steel almirah",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": false
+            }
+          ],
+          "polygon": [
+            { "x": 59, "y": 26 },
+            { "x": 79, "y": 26 },
+            { "x": 79, "y": 68 },
+            { "x": 59, "y": 68 }
+          ],
+          "rules": [
+            {
+              "id": "alm-dark-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Rohan locked your admit card inside the blue steel almirah. You can barely make out the brass padlock — get the study lamp on first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door-dark",
+          "label": "Corridor door",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": false
+            }
+          ],
+          "polygon": [
+            { "x": 84, "y": 12 },
+            { "x": 99, "y": 12 },
+            { "x": 99, "y": 94 },
+            { "x": 84, "y": 94 }
+          ],
+          "rules": [
+            {
+              "id": "door-dark-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Pitch dark outside too. You can't leave for an 8 AM exam without your admit card and spare room key."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stabilizer-lit",
+          "label": "Inverter stabilizer (ON)",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": true
+            }
+          ],
+          "polygon": [
+            { "x": 24, "y": 35 },
+            { "x": 32, "y": 35 },
+            { "x": 32, "y": 48 },
+            { "x": 24, "y": 48 }
+          ],
+          "rules": [
+            {
+              "id": "stab-lit-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The voltage stabilizer hums with a steady green light. Good thing nobody plugged an immersion rod into it tonight."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "desk-lit",
+          "label": "Inspect study desk",
+          "cursor": "navigate",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": true
+            }
+          ],
+          "polygon": [
+            { "x": 0, "y": 48 },
+            { "x": 35, "y": 48 },
+            { "x": 35, "y": 99 },
+            { "x": 0, "y": 99 }
+          ],
+          "rules": [
+            {
+              "id": "desk-lit-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "study-desk"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "almirah-lit",
+          "label": "Inspect steel almirah",
+          "cursor": "navigate",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": true
+            }
+          ],
+          "polygon": [
+            { "x": 71, "y": 22 },
+            { "x": 87, "y": 22 },
+            { "x": 87, "y": 79 },
+            { "x": 71, "y": 79 }
+          ],
+          "rules": [
+            {
+              "id": "alm-lit-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "almirah-corner"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door-lit",
+          "label": "Corridor door",
+          "cursor": "navigate",
+          "signpost": "Exit",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "power_restored",
+              "value": true
+            }
+          ],
+          "polygon": [
+            { "x": 88, "y": 7 },
+            { "x": 99, "y": 7 },
+            { "x": 99, "y": 95 },
+            { "x": 88, "y": 95 }
+          ],
+          "rules": [
+            {
+              "id": "door-exit-win",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "admit_card"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "escaped",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "door-exit-locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You can't walk into the 8 AM Data Structures exam without your admit card and spare key. Check the study desk and unlock the blue steel almirah first."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.45
+      }
+    },
+    {
+      "id": "study-desk",
+      "name": "Study Desk",
+      "kind": "closeup",
+      "parentId": "hostel-room",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Desk Backdrop",
+          "depth": "background",
+          "src": "assets/images/study-desk.webp",
+          "parallax": 3,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "timetable",
+          "label": "Read exam timetable",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "polygon": [
+            { "x": 42, "y": 1 },
+            { "x": 80, "y": 1 },
+            { "x": 80, "y": 40 },
+            { "x": 42, "y": 40 }
+          ],
+          "rules": [
+            {
+              "id": "tt-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "timetable-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tiffin",
+          "label": "Three-tier steel tiffin",
+          "cursor": "grab",
+          "layerId": "backdrop",
+          "polygon": [
+            { "x": 24, "y": 36 },
+            { "x": 44, "y": 36 },
+            { "x": 44, "y": 78 },
+            { "x": 24, "y": 78 }
+          ],
+          "rules": [
+            {
+              "id": "tiffin-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tiffin_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Rohan's folded sticky note is already in your pocket. Underneath the three stacked tiers, two warm aloo parathas wait for morning."
+                }
+              ]
+            },
+            {
+              "id": "tiffin-hint",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A classic stacked steel dabba. Rohan scribbled on the rim: 'Check our midnight study order in the spiral notebook first — I hid half the almirah code under this lid.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "notebook",
+          "label": "Open spiral notebook",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "polygon": [
+            { "x": 38, "y": 63 },
+            { "x": 74, "y": 63 },
+            { "x": 74, "y": 98 },
+            { "x": 38, "y": 98 }
+          ],
+          "rules": [
+            {
+              "id": "nb-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tiffin_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Chai & Maggi first, Binary Trees second, Mock Paper last. Everything is in order — inspect Rohan's tiffin slip in your bag if you need the digits."
+                }
+              ]
+            },
+            {
+              "id": "nb-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "study-plan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chai-kettle",
+          "label": "Kettle and cutting chai",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "polygon": [
+            { "x": 72, "y": 33 },
+            { "x": 96, "y": 33 },
+            { "x": 96, "y": 86 },
+            { "x": 72, "y": 86 }
+          ],
+          "rules": [
+            {
+              "id": "chai-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Still lukewarm. Every hostel exam night runs on ginger chai and instant noodles boiled in a borrowed electric kettle."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.35,
+        "warmth": 0.35,
+        "dust": 0.35
+      }
+    },
+    {
+      "id": "almirah-corner",
+      "name": "Steel Almirah",
+      "kind": "closeup",
+      "parentId": "hostel-room",
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Almirah Backdrop",
+          "depth": "background",
+          "src": "assets/images/almirah-closed.webp",
+          "parallax": 3,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "almirah_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/almirah-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "padlock",
+          "label": "Brass combination padlock",
+          "cursor": "gear",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "almirah_open",
+              "value": false
+            }
+          ],
+          "polygon": [
+            { "x": 42, "y": 40 },
+            { "x": 58, "y": 40 },
+            { "x": 58, "y": 81 },
+            { "x": 42, "y": 81 }
+          ],
+          "rules": [
+            {
+              "id": "lock-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "almirah-lock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wall-notice",
+          "label": "Hostel notice and calendar",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "almirah_open",
+              "value": false
+            }
+          ],
+          "polygon": [
+            { "x": 70, "y": 12 },
+            { "x": 96, "y": 12 },
+            { "x": 96, "y": 56 },
+            { "x": 70, "y": 56 }
+          ],
+          "rules": [
+            {
+              "id": "notice-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Block B Hostel Notice: Main gate shuts at 10:30 PM. Quiet hours after 11:00 PM. Mess breakfast at 7:00 AM sharp (Poha & chai). No immersion rods on inverter lines!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "open-shelf",
+          "label": "Admit card shelf",
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "almirah_open",
+              "value": true
+            }
+          ],
+          "polygon": [
+            { "x": 34, "y": 30 },
+            { "x": 66, "y": 30 },
+            { "x": 66, "y": 64 },
+            { "x": 34, "y": 64 }
+          ],
+          "rules": [
+            {
+              "id": "shelf-msg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You've got your laminated admit card and the spare brass room key. Step back to the room and head out the corridor door!"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.38,
+        "warmth": 0.3,
+        "dust": 0.3
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "tiffin_slip",
+      "name": "Rohan's Tiffin Slip",
+      "icon": "assets/images/items/tiffin-slip.svg",
+      "description": "A yellow sticky note pulled from under the steel tiffin lid.",
+      "lore": "Written in blue ballpoint: 'First digit = our hostel floor number (from Room 204). Second digit = how many stacked tiers this steel dabba has. Last two digits = the preponed Data Structures exam day (DD) from the corkboard! P.S. Eat the parathas before they go cold.'"
+    },
+    {
+      "id": "admit_card",
+      "name": "Admit Card & Spare Key",
+      "icon": "assets/images/items/admit-card.svg",
+      "description": "Your laminated exam admit card and the brass key on a red lanyard.",
+      "lore": "Data Structures — 08 January, 08:00 AM, Seat 14. Everything you need to walk out of Room 204 ready for tomorrow."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "inverter-dial",
+      "type": "dial",
+      "title": "Inverter Stabilizer Backup",
+      "prompt": "Power-cut sticker: First shut off the dead mains, pull power from the backup battery, and avoid heavy appliances (fans or immersion rods) so the fuse doesn't blow.",
+      "rings": [
+        ["ON", "TRIP", "OFF"],
+        ["GRID", "CHG", "BATT"],
+        ["ROD", "FAN", "LAMP"]
+      ],
+      "solution": ["OFF", "BATT", "LAMP"],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "power_restored",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Click! The stabilizer hums green and the study lamp floods Room 204 in warm amber light. Now inspect your study desk and the blue steel almirah."
+        }
+      ]
+    },
+    {
+      "id": "timetable-note",
+      "type": "note",
+      "title": "Exam Timetable & Roommate Note",
+      "style": "typewriter",
+      "paper": "spiral",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "Finals Schedule (Printed)",
+          "body": "• 10 Jan — Data Structures  [08:00 AM · Seat 14]\n• 12 Jan — Operating Systems  [08:00 AM]\n• 14 Jan — DBMS  [08:00 AM]\n\nHostel Notice: Main gate closes at 10:30 PM. Mess breakfast (poha & chai) starts at 07:00 AM. Strictly no immersion rods on inverter backup."
+        },
+        {
+          "heading": "Correction Slip & Rohan's Note",
+          "body": "UPDATE (red marker): Data Structures has been PREPONED by 2 days from the printed schedule! Same 08:00 AM slot.\n\n— Rohan: Bro, went downstairs to the night canteen for cutting chai. Locked your admit card and spare key in the blue almirah so they don't vanish under your notes again.\n\nAlmirah padlock (4 digits):\n1) First 2 digits → check the note hidden under the steel tiffin lid.\n2) Last 2 digits → the NEW Data Structures exam day (DD)."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "timetable_read",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Good thing you read the correction slip — Data Structures moved two days earlier! Now open the spiral notebook on the desk to unlock Rohan's steel tiffin note."
+        }
+      ]
+    },
+    {
+      "id": "study-plan",
+      "type": "place",
+      "title": "Midnight Study Checklist",
+      "paper": "spiral",
+      "notes": [
+        "Rohan's rule for surviving exam night power cuts:",
+        "We vowed zero scrolling on reels until after the mock paper.",
+        "Chai and Maggi came first, before any revision.",
+        "We studied binary trees right after chai."
+      ],
+      "pieces": [
+        { "id": "chai", "label": "Chai & Maggi" },
+        { "id": "trees", "label": "Binary Trees" },
+        { "id": "mock", "label": "Mock Paper" },
+        { "id": "reels", "label": "Scrolling Reels" }
+      ],
+      "places": [
+        { "id": "slot1", "label": "10:00 PM", "x": 19, "y": 50, "answer": "chai" },
+        { "id": "slot2", "label": "11:00 PM", "x": 50, "y": 50, "answer": "trees" },
+        { "id": "slot3", "label": "12:00 AM", "x": 81, "y": 50, "answer": "mock" }
+      ],
+      "wrongText": "No reels until after midnight! Chai kicks things off, then binary trees, then the mock paper.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tiffin_unlocked",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "tiffin_slip"
+        },
+        {
+          "type": "showDialogue",
+          "text": "That matches the dabba latch! You pull out Rohan's sticky note from under the lid. Inspect 'Rohan's Tiffin Slip' in your inventory for the first two digits."
+        }
+      ]
+    },
+    {
+      "id": "almirah-lock",
+      "type": "keypad",
+      "mode": "numeric",
+      "finish": "brass",
+      "title": "Blue Steel Almirah Padlock",
+      "prompt": "A heavy brass 4-digit padlock. Piece together Rohan's clues from the study desk to crack it.",
+      "solution": "2308",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "almirah_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "admit_card"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Clack! The heavy brass padlock drops open. Inside sit your laminated admit card and spare room key. Step back to Room 204 and head out the corridor door!"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-power",
+      "requiredFlagNotSet": "power_restored",
+      "viewIds": ["hostel-room"],
+      "nudgeText": "It's too dark to inspect anything. Look at the wall-mounted grey stabilizer box on the left.",
+      "explicitSolutionText": "Click the inverter stabilizer box on the left wall and set the three dials to OFF, BATT, and LAMP."
+    },
+    {
+      "id": "hint-timetable",
+      "requiredFlagNotSet": "timetable_read",
+      "viewIds": ["hostel-room", "study-desk"],
+      "nudgeText": "Now that the lamp is lit, inspect the study desk and read BOTH pages of the pinned timetable on the corkboard.",
+      "explicitSolutionText": "Open the Study Desk close-up and click the corkboard exam timetable. Data Structures was printed for 10 Jan and preponed by 2 days → 08 Jan (08)."
+    },
+    {
+      "id": "hint-tiffin",
+      "requiredFlagNotSet": "tiffin_unlocked",
+      "viewIds": ["study-desk"],
+      "nudgeText": "Rohan hid the first two padlock digits under the steel tiffin lid, tied to tonight's study order in the spiral notebook. Skip the distraction!",
+      "explicitSolutionText": "Click the open spiral notebook. Leave Scrolling Reels unused; place Chai & Maggi at 10:00 PM, Binary Trees at 11:00 PM, and Mock Paper at 12:00 AM, then press Check."
+    },
+    {
+      "id": "hint-almirah",
+      "requiredFlagNotSet": "almirah_open",
+      "viewIds": ["hostel-room", "almirah-corner"],
+      "nudgeText": "Combine three clues: your hostel floor (Room 204), how many stacked tiers the steel tiffin has, and the preponed Data Structures exam day (DD).",
+      "explicitSolutionText": "Go to the Steel Almirah close-up, click the brass padlock, and enter 2308 (floor 2 + 3 tiffin tiers + preponed exam day 08)."
+    },
+    {
+      "id": "hint-exit",
+      "requiredFlagNotSet": "escaped",
+      "viewIds": ["hostel-room", "almirah-corner"],
+      "nudgeText": "You already have your admit card and spare key — head back to the main room and check the wooden corridor door.",
+      "explicitSolutionText": "Step back to Hostel Room 204 and click the corridor door on the far right (Exit) to finish."
+    }
+  ],
+  "victory": {
+    "title": "Ready for 8 AM!",
+    "text": "The corridor latch clicks open just as Rohan comes strolling back up the stairs with two steaming glasses of cutting chai. You pat the laminated admit card tucked safely in your pocket and grab a glass. The lights flicker back on overhead — you're ready for Data Structures!",
+    "endings": [
+      {
+        "id": "ready-for-finals",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "escaped",
+            "value": true
+          }
+        ],
+        "title": "Ready for 8 AM!",
+        "image": "assets/images/cover.webp",
+        "text": "The corridor latch clicks open just as Rohan comes strolling back up the stairs with two steaming glasses of cutting chai. You pat the laminated admit card tucked safely in your pocket and grab a glass. The lights flicker back on overhead — you're ready for Data Structures!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="100%" stop-color="#f3df9b"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6b8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#d9c07a" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="18" width="88" height="92" rx="6" transform="rotate(-4 64 64)" fill="#2a1f16" opacity="0.28"/>
+  <rect x="20" y="18" width="88" height="92" rx="5" transform="rotate(-4 64 64)" fill="url(#paper)" stroke="#9a7b3b" stroke-width="2.5"/>
+  <rect x="46" y="10" width="36" height="16" rx="2" transform="rotate(2 64 18)" fill="url(#tape)" stroke="#b39a56" stroke-width="1"/>
+  <line x1="34" y1="44" x2="90" y2="40" stroke="#7c6340" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  <line x1="35" y1="58" x2="88" y2="54" stroke="#7c6340" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  <text x="64" y="83" text-anchor="middle" transform="rotate(-4 64 78)" font-family="monospace" font-size="24" font-weight="bold" fill="#1e3a8a">? ? -</text>
+  <line x1="38" y1="92" x2="88" y2="88" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
