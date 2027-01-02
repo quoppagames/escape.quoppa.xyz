@@ -1,0 +1,1432 @@
+{
+  "schemaVersion": 1,
+  "id": "projection-booth",
+  "title": "The Projection Booth",
+  "subtitle": "The Rex shut in 1961 and never opened again",
+  "description": "The booth of a small cinema on the morning it is being cleared. The projectionist was blamed for the fire of 1961 and never came back. Three things in here were damaged to keep that story standing.",
+  "author": "Sohail Mulla",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/booth.svg",
+  "startView": "booth",
+  "intro": "You have come to clear the booth of the Rex before the building comes down. The last projectionist, Walter Nunn, was blamed for the fire here in 1961 and was never seen again. The booth has been shut since the morning after. Somebody has been at the things in it: a frame torn into pieces, a poster pasted over something, a tape wound so badly that it will not speak.",
+  "contentNote": "No flashing images, no sudden sounds. One dark room, a film about a fire, and a voice under noise.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "spool_taken": false,
+    "tape_played": false,
+    "still_read": false,
+    "poster_rubbed": false,
+    "cabinet_open": false,
+    "reel_taken": false,
+    "reel_loaded": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "tape-spool",
+      "name": "Tape spool",
+      "description": "A full spool of quarter-inch tape, wound on backwards.",
+      "icon": "assets/images/tape-spool.svg",
+      "lore": "It was in the rewinder's drawer, under a rag, as if somebody meant to come back for it."
+    },
+    {
+      "id": "last-reel",
+      "name": "The last reel",
+      "description": "A small reel in a plain can, unlabelled.",
+      "icon": "assets/images/last-reel.svg",
+      "lore": "Every other can in the booth is labelled. This one was kept in a locked cabinet."
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "drawer",
+      "type": "clutter",
+      "title": "The rewinder's drawer",
+      "prompt": "Clear the drawer. One thing in here carries a voice.",
+      "image": "assets/images/bench-drawer.svg",
+      "targets": [
+        {
+          "id": "rag",
+          "label": "Oily rag",
+          "polygon": [
+            {
+              "x": 11,
+              "y": 62
+            },
+            {
+              "x": 22,
+              "y": 58
+            },
+            {
+              "x": 25,
+              "y": 72
+            },
+            {
+              "x": 13,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "id": "twine",
+          "label": "Ball of twine",
+          "polygon": [
+            {
+              "x": 33,
+              "y": 65
+            },
+            {
+              "x": 41,
+              "y": 65
+            },
+            {
+              "x": 41,
+              "y": 77
+            },
+            {
+              "x": 33,
+              "y": 77
+            }
+          ]
+        },
+        {
+          "id": "screwdriver",
+          "label": "Screwdriver",
+          "polygon": [
+            {
+              "x": 17,
+              "y": 37
+            },
+            {
+              "x": 35,
+              "y": 39
+            },
+            {
+              "x": 35,
+              "y": 45
+            },
+            {
+              "x": 17,
+              "y": 43
+            }
+          ]
+        },
+        {
+          "id": "spool",
+          "label": "Spool of tape",
+          "polygon": [
+            {
+              "x": 56,
+              "y": 42
+            },
+            {
+              "x": 68,
+              "y": 42
+            },
+            {
+              "x": 68,
+              "y": 56
+            },
+            {
+              "x": 56,
+              "y": 56
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "tape-spool"
+        },
+        {
+          "type": "setFlag",
+          "flag": "spool_taken",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "spool"
+        },
+        {
+          "type": "showDialogue",
+          "text": "A spool of tape, wound on backwards and pushed under a rag. Somebody wanted it kept, not found."
+        }
+      ]
+    },
+    {
+      "id": "still",
+      "type": "turn",
+      "title": "The torn still",
+      "prompt": "Somebody tore this frame into pieces. Click a piece to turn it.",
+      "image": "assets/images/still.svg",
+      "crop": {
+        "x": 17,
+        "y": 4,
+        "w": 66
+      },
+      "cut": "squares",
+      "cols": 4,
+      "rows": 3,
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "still_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "still-slate"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The frame comes back together: the Rex, 1961, and a slate along the bottom that reads REEL 6, FRAME 21."
+        },
+        {
+          "type": "showDialogue",
+          "text": "Whoever tore it up tore it the short way, across the slate. They wanted the figures gone, not the picture."
+        }
+      ]
+    },
+    {
+      "id": "poster",
+      "type": "rub",
+      "title": "The poster on the wall",
+      "prompt": "The poster is pasted flat, and the paste is still soft. Press and rub it away.",
+      "image": "assets/images/poster.svg",
+      "under": "assets/images/poster-under.svg",
+      "brush": 7,
+      "spots": [
+        {
+          "id": "lamp",
+          "x": 50,
+          "y": 37,
+          "rx": 17,
+          "ry": 7,
+          "text": "Under the paste there is paper, not wall. The lamp is kept below nine on the dial. The booth is safe to work."
+        },
+        {
+          "id": "lock",
+          "x": 50,
+          "y": 56,
+          "rx": 18,
+          "ry": 9,
+          "text": "The cabinet is locked to the last still: the reel, then the frame. Four figures."
+        },
+        {
+          "id": "name",
+          "x": 50,
+          "y": 81,
+          "rx": 15,
+          "ry": 6,
+          "text": "Signed at the bottom: E. VANE, MANAGER, 1961. The manager pasted his own notice over the booth's certificate."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "poster_rubbed",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "notice"
+        },
+        {
+          "type": "showDialogue",
+          "text": "It is the booth's own certificate, in date, with the lamp well under its mark. Somebody pasted the manager's notice over it, face out."
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "type": "tune",
+      "title": "The tape on the deck",
+      "prompt": "The spools have stretched. Slide the three controls until the two lines lie together.",
+      "knobs": [
+        {
+          "id": "speed",
+          "label": "Speed",
+          "start": 18,
+          "answer": 64
+        },
+        {
+          "id": "volume",
+          "label": "Volume",
+          "start": 90,
+          "answer": 46
+        },
+        {
+          "id": "place",
+          "label": "Place",
+          "start": 12,
+          "answer": 72
+        }
+      ],
+      "lines": [
+        "\"Edgar Vane here. It is the twenty-third of October, nineteen sixty-one.",
+        "The nitrate is out of my office and into the passage behind the screen.",
+        "If anybody asks, it was never in my office at all.",
+        "The booth is clean. Nunn can say what he likes about the lamp.",
+        "Nobody looks at a projectionist after a fire. They look at the film stock.\""
+      ],
+      "onSolve": [
+        {
+          "type": "consumeItem",
+          "itemId": "tape-spool"
+        },
+        {
+          "type": "setFlag",
+          "flag": "tape_played",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "tape-voice"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The manager's own voice, recorded the night before the fire. He moved his nitrate out of his office and made sure the booth would be blamed."
+        }
+      ]
+    },
+    {
+      "id": "cabinet",
+      "type": "keypad",
+      "title": "The steel cabinet",
+      "mode": "numeric",
+      "finish": "brass",
+      "prompt": "Four figures. The still gives three, and the notice says how they are read.",
+      "solution": "0621",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cabinet_open",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "flag": "reel_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "last-reel"
+        },
+        {
+          "type": "addClue",
+          "clueId": "cabinet"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Reel six, frame twenty-one, and the cabinet gives. Inside there is one can, with no label on it at all."
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "type": "tell",
+      "title": "What the reel shows",
+      "prompt": "The film is running on the wall. Say what it proves, and the booth will let you go.",
+      "steps": [
+        {
+          "id": "who",
+          "label": "Who took the blame",
+          "text": "The film runs. On it, men are carrying cans out of the manager's office, and the fire starts behind the screen. Who was blamed for this?",
+          "choices": [
+            {
+              "text": "Walter Nunn, the projectionist",
+              "right": true,
+              "reply": "Yes. The booth lamp was the story, and the booth lamp was in order."
+            },
+            {
+              "text": "Edgar Vane, the manager",
+              "right": false,
+              "reply": "No. He is the one who made sure the blame went the other way."
+            },
+            {
+              "text": "Nobody. It was called an accident",
+              "right": false,
+              "reply": "No. Somebody was named for it, and it was not the manager."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "label": "What the film shows",
+          "text": "Look at where the fire begins.",
+          "choices": [
+            {
+              "text": "At the manager's desk, with his nitrate",
+              "right": true,
+              "reply": "Yes. The cans are his, and they were moved the night before, as he says on the tape."
+            },
+            {
+              "text": "At the booth lamp",
+              "right": false,
+              "reply": "No. The certificate under the poster says the lamp was under its mark."
+            },
+            {
+              "text": "In the auditorium seats",
+              "right": false,
+              "reply": "No. The seats are empty in every frame."
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "label": "Why the notice",
+          "text": "Why paste the manager's notice over the booth's certificate?",
+          "choices": [
+            {
+              "text": "To hide that the booth was safe, so the blame would stay on it",
+              "right": true,
+              "reply": "Yes. A certificate in date would have ended the story on the first morning."
+            },
+            {
+              "text": "To keep the wall tidy",
+              "right": false,
+              "reply": "No. He signed the notice himself and pasted it face out."
+            },
+            {
+              "text": "Because the certificate had expired",
+              "right": false,
+              "reply": "No. It is in date, and the lamp reading is well under the mark."
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The bolt draws back. Behind you the film runs on, showing the men with the cans, over and over."
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    },
+    {
+      "id": "booth-log",
+      "type": "note",
+      "title": "The projectionist's log",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "October, 1961",
+          "body": "The lamp is running sweet. I have the certificate in my hand this morning and I will pin it up where the manager can see it, since he keeps asking whether the booth is safe.\n\nThe nitrate is not mine and never has been. Mr Vane keeps his own stock in the office behind the screen and will not hear of it being stored anywhere else."
+        },
+        {
+          "heading": "The morning after",
+          "body": "The fire began behind the screen, where his cans were, and by the time I got down the passage the passage was gone.\n\nThey asked me about the lamp. Nobody asked me about the cans. Mr Vane has put his own notice up on my wall, over my certificate, and the police have read it and gone home.\n\nI am not staying to be the story. I have left the last reel where it will keep, and the tape where it will keep. If anybody ever wants the truth of it, it is all still in the booth."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "log"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Nunn's own log. He pinned his certificate up the morning of the fire, and by the next morning the manager's notice was over it."
+        }
+      ]
+    },
+    {
+      "id": "fire-log",
+      "type": "note",
+      "title": "The fire log",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Brigade copy, 24 October 1961",
+          "body": "Called to the Rex at 2.10 a.m. Fire confined to the passage behind the screen and the manager's office. The auditorium is smoke-damaged only.\n\nCause given as an electrical fault in the projection booth. No further inquiry. Signed off by the manager, E. Vane."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "brigade"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The brigade copy says the fire was in the passage and the office. The cause written down is the booth, and the manager signed it off himself."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "booth",
+      "name": "The projection booth",
+      "kind": "room",
+      "nav": {
+        "right": "corridor"
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "The booth",
+          "depth": "background",
+          "src": "assets/images/booth.svg",
+          "parallax": 6
+        },
+        {
+          "id": "projector",
+          "name": "The projector",
+          "depth": "midground",
+          "src": "assets/images/projector.svg",
+          "parallax": 14,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "reel_loaded",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/projector-lit.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Foreground",
+          "depth": "foreground",
+          "src": "assets/images/booth-near.svg",
+          "parallax": 26
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-projector",
+          "label": "The projector",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 22.4,
+              "y": 20
+            },
+            {
+              "x": 36,
+              "y": 20
+            },
+            {
+              "x": 36,
+              "y": 81
+            },
+            {
+              "x": 22.4,
+              "y": 81
+            }
+          ],
+          "rules": [
+            {
+              "id": "projector-running",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "reel_loaded",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lamp is lit and the film is running on the wall. Men are carrying cans out of the manager's office."
+                }
+              ]
+            },
+            {
+              "id": "projector-load",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "last-reel"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "last-reel"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "reel_loaded",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "film"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You thread the reel and strike the lamp. The film runs: cans going out of the manager's office, and then the passage behind the screen going up."
+                }
+              ]
+            },
+            {
+              "id": "projector-empty",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The projector is threaded and empty. Whatever was on it last is not on it now."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-poster",
+          "label": "A poster on the wall",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 36.5,
+              "y": 16.7
+            },
+            {
+              "x": 52,
+              "y": 16.7
+            },
+            {
+              "x": 52,
+              "y": 55.5
+            },
+            {
+              "x": 36.5,
+              "y": 55.5
+            }
+          ],
+          "rules": [
+            {
+              "id": "poster-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "poster"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-cabinet",
+          "label": "A steel cabinet",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 52.6,
+              "y": 23
+            },
+            {
+              "x": 61.5,
+              "y": 23
+            },
+            {
+              "x": 61.5,
+              "y": 55.5
+            },
+            {
+              "x": 52.6,
+              "y": 55.5
+            }
+          ],
+          "rules": [
+            {
+              "id": "cabinet-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cabinet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tape",
+          "label": "A tape deck on its table",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 56.8,
+              "y": 57.4
+            },
+            {
+              "x": 74,
+              "y": 57.4
+            },
+            {
+              "x": 74,
+              "y": 70
+            },
+            {
+              "x": 56.8,
+              "y": 70
+            }
+          ],
+          "rules": [
+            {
+              "id": "tape-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "tape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bench",
+          "label": "The rewinder's bench",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 40.6,
+              "y": 66.7
+            },
+            {
+              "x": 56,
+              "y": 66.7
+            },
+            {
+              "x": 56,
+              "y": 83
+            },
+            {
+              "x": 40.6,
+              "y": 83
+            }
+          ],
+          "rules": [
+            {
+              "id": "bench-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "bench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-door",
+          "label": "The booth door",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 13,
+              "y": 43.5
+            },
+            {
+              "x": 26.6,
+              "y": 43.5
+            },
+            {
+              "x": 26.6,
+              "y": 82.4
+            },
+            {
+              "x": 13,
+              "y": 82.4
+            }
+          ],
+          "rules": [
+            {
+              "id": "door-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "corridor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-lightbox",
+          "label": "A light table under the port",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 76,
+              "y": 61
+            },
+            {
+              "x": 94,
+              "y": 61
+            },
+            {
+              "x": 94,
+              "y": 82
+            },
+            {
+              "x": 76,
+              "y": 82
+            }
+          ],
+          "rules": [
+            {
+              "id": "lightbox-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "lightbox"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "The rewinder's bench",
+      "kind": "closeup",
+      "parentId": "booth",
+      "layers": [
+        {
+          "id": "bench",
+          "name": "Bench",
+          "depth": "background",
+          "src": "assets/images/bench.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-drawer",
+          "label": "The bench drawer",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 37,
+              "y": 63
+            },
+            {
+              "x": 64,
+              "y": 63
+            },
+            {
+              "x": 64,
+              "y": 88
+            },
+            {
+              "x": 37,
+              "y": 88
+            }
+          ],
+          "rules": [
+            {
+              "id": "drawer-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "spool_taken",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Empty now, but for a rag and a length of twine."
+                }
+              ]
+            },
+            {
+              "id": "drawer-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "drawer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-log",
+          "label": "A log book, open",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 46
+            },
+            {
+              "x": 88,
+              "y": 46
+            },
+            {
+              "x": 88,
+              "y": 66
+            },
+            {
+              "x": 70,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "log-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "booth-log"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lightbox",
+      "name": "The light table",
+      "kind": "closeup",
+      "parentId": "booth",
+      "layers": [
+        {
+          "id": "lightbox",
+          "name": "Light table",
+          "depth": "background",
+          "src": "assets/images/lightbox.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-still",
+          "label": "A frame in pieces",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 24,
+              "y": 20
+            },
+            {
+              "x": 76,
+              "y": 20
+            },
+            {
+              "x": 76,
+              "y": 80
+            },
+            {
+              "x": 24,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "still-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "still_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The frame lies whole on the glass. REEL 6, FRAME 21, and the Rex, 1961."
+                }
+              ]
+            },
+            {
+              "id": "still-turn",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "still"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poster",
+      "name": "The poster",
+      "kind": "closeup",
+      "parentId": "booth",
+      "layers": [
+        {
+          "id": "poster",
+          "name": "Poster",
+          "depth": "background",
+          "src": "assets/images/poster.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-poster-wall",
+          "label": "The pasted poster",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 29,
+              "y": 11
+            },
+            {
+              "x": 71,
+              "y": 11
+            },
+            {
+              "x": 71,
+              "y": 89
+            },
+            {
+              "x": 29,
+              "y": 89
+            }
+          ],
+          "rules": [
+            {
+              "id": "poster-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "poster_rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The certificate is bare on the wall now, with the manager's signature under it."
+                }
+              ]
+            },
+            {
+              "id": "poster-rub",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "poster"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "name": "The tape deck",
+      "kind": "closeup",
+      "parentId": "booth",
+      "layers": [
+        {
+          "id": "deck",
+          "name": "Tape deck",
+          "depth": "background",
+          "src": "assets/images/tape-deck.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-deck",
+          "label": "The tape deck",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 19,
+              "y": 17
+            },
+            {
+              "x": 81,
+              "y": 17
+            },
+            {
+              "x": 81,
+              "y": 67
+            },
+            {
+              "x": 19,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "deck-played",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tape_played",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The tape has run to the end and is turning slowly on the empty spool."
+                }
+              ]
+            },
+            {
+              "id": "deck-load",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "tape-spool"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tape"
+                }
+              ]
+            },
+            {
+              "id": "deck-empty",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The deck has no spool on it. There is a take-up reel, and nothing to take up."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cabinet",
+      "name": "The steel cabinet",
+      "kind": "closeup",
+      "parentId": "booth",
+      "layers": [
+        {
+          "id": "cabinet",
+          "name": "Cabinet",
+          "depth": "background",
+          "src": "assets/images/cabinet.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-keypad",
+          "label": "A keypad on the cabinet",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 41,
+              "y": 37
+            },
+            {
+              "x": 59,
+              "y": 37
+            },
+            {
+              "x": 59,
+              "y": 76
+            },
+            {
+              "x": 41,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "keypad-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cabinet_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The cabinet hangs open and empty, but for the mark where a can has stood for sixty years."
+                }
+              ]
+            },
+            {
+              "id": "keypad-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cabinet"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "The passage behind the screen",
+      "kind": "room",
+      "nav": {
+        "left": "booth"
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "The passage",
+          "depth": "background",
+          "src": "assets/images/corridor.svg",
+          "parallax": 6
+        },
+        {
+          "id": "near",
+          "name": "Foreground",
+          "depth": "foreground",
+          "src": "assets/images/corridor-near.svg",
+          "parallax": 24
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-firelog",
+          "label": "A notice board",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 30
+            },
+            {
+              "x": 23,
+              "y": 30
+            },
+            {
+              "x": 23,
+              "y": 61
+            },
+            {
+              "x": 8,
+              "y": 61
+            }
+          ],
+          "rules": [
+            {
+              "id": "firelog-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "fire-log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-exit",
+          "label": "The way out",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 35
+            },
+            {
+              "x": 59,
+              "y": 35
+            },
+            {
+              "x": 59,
+              "y": 74
+            },
+            {
+              "x": 42,
+              "y": 74
+            }
+          ],
+          "rules": [
+            {
+              "id": "exit-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door stands open to the lane."
+                }
+              ]
+            },
+            {
+              "id": "exit-film",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "reel_loaded",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "tape_played",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "door"
+                }
+              ]
+            },
+            {
+              "id": "exit-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You are not leaving with half of it. Not until you have heard him and seen what the reel shows."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-spool_taken",
+      "requiredFlagNotSet": "spool_taken",
+      "nudgeText": "A tape is no use without a spool, and spools live in drawers.",
+      "explicitSolutionText": "Go to the rewinder's bench under the port, open the drawer and clear it. The spool of tape is the round thing on the right."
+    },
+    {
+      "id": "hint-tape_played",
+      "requiredFlagNotSet": "tape_played",
+      "nudgeText": "The deck wants a spool, and the spool is in your bag.",
+      "explicitSolutionText": "Click the tape deck with the spool in your things. It threads itself, and then slide the three controls until the bright line lies on the pale one."
+    },
+    {
+      "id": "hint-poster_rubbed",
+      "requiredFlagNotSet": "poster_rubbed",
+      "nudgeText": "He said the certificate was pinned up. There is a poster where it should be.",
+      "explicitSolutionText": "Open the poster and rub the paste away over the middle and the bottom of the sheet. The booth's certificate is underneath, with the manager's name on it."
+    },
+    {
+      "id": "hint-still_read",
+      "requiredFlagNotSet": "still_read",
+      "nudgeText": "The still on the light table is in pieces. Torn across the slate, not along it.",
+      "explicitSolutionText": "Click the frame in pieces on the light table and turn each piece until the picture is whole. The slate reads REEL 6, FRAME 21."
+    },
+    {
+      "id": "hint-cabinet_open",
+      "requiredFlagNotSet": "cabinet_open",
+      "nudgeText": "The notice says what the cabinet answers to: the last still, reel then frame.",
+      "explicitSolutionText": "On the cabinet keypad enter 0621: reel six as two figures, then frame twenty-one."
+    },
+    {
+      "id": "hint-reel_loaded",
+      "requiredFlagNotSet": "reel_loaded",
+      "nudgeText": "A reel does nothing in your hands.",
+      "explicitSolutionText": "Take the unlabelled reel to the projector in the booth and click the projector. It threads, and the lamp strikes."
+    },
+    {
+      "id": "hint-door_open",
+      "requiredFlagNotSet": "door_open",
+      "nudgeText": "You have his voice and you have his film. The way out wants you to say what they prove.",
+      "explicitSolutionText": "At the way out, answer: Walter Nunn was blamed; the fire began at the manager's desk with the nitrate he had moved; and the notice was pasted up to hide that the booth was safe."
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "person-1",
+        "name": "Walter Nunn",
+        "note": "The last projectionist. Blamed for the fire of 1961, and never came back."
+      },
+      {
+        "id": "person-2",
+        "name": "Edgar Vane",
+        "note": "The manager in 1961. He kept his own nitrate behind the screen, and signed the brigade's report himself."
+      }
+    ],
+    "clues": [
+      {
+        "id": "spool",
+        "title": "The spool",
+        "text": "A spool of tape, wound on backwards, hidden under a rag in the rewinder's drawer."
+      },
+      {
+        "id": "still-slate",
+        "title": "The slate",
+        "text": "The torn still is REEL 6, FRAME 21, the Rex, 1961. It was torn across the slate, not along it."
+      },
+      {
+        "id": "notice",
+        "title": "The certificate",
+        "text": "Under the poster: the booth's certificate, in date, lamp below nine. The cabinet is locked to the last still, reel then frame. Signed E. Vane, manager, 1961."
+      },
+      {
+        "id": "tape-voice",
+        "title": "Vane's voice",
+        "text": "The nitrate is out of my office and into the passage behind the screen. Nobody looks at a projectionist after a fire."
+      },
+      {
+        "id": "log",
+        "title": "Nunn's log",
+        "text": "He pinned his certificate up the morning of the fire. By the next morning the manager's notice was over it."
+      },
+      {
+        "id": "brigade",
+        "title": "The brigade copy",
+        "text": "Fire in the passage and the manager's office, called at 2.10 a.m. Cause given as the booth, signed off by the manager."
+      },
+      {
+        "id": "cabinet",
+        "title": "The unlabelled can",
+        "text": "One reel in the cabinet, with no label on it, while every other can in the booth is labelled."
+      },
+      {
+        "id": "film",
+        "title": "The last reel",
+        "text": "Cans carried out of the manager's office, and then the passage behind the screen going up. The fire never started in the booth."
+      }
+    ]
+  },
+  "victory": {
+    "title": "Out on the lane",
+    "text": "The booth door gives and the lane outside smells of rain on hot stone. Behind you the film runs on in the empty room, showing the same thirty seconds: men with cans, and the passage taking the fire. In the morning the building comes down, but the reel goes with you.",
+    "toBeContinued": false,
+    "endings": []
+  }
+}
