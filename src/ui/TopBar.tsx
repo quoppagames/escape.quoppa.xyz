@@ -1,6 +1,6 @@
-import { ArrowLeft, Ellipsis, Flashlight, Ghost, Lightbulb, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Ellipsis, Flashlight, Ghost, Lightbulb, ListChecks, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { formatTime, hasJournal, hasScares } from '../engine/logic';
+import { formatTime, hasJournal, hasPlan, scareWord } from '../engine/logic';
 import { hasStarted } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 import { useGameStore } from '../store/useGameStore';
@@ -13,13 +13,14 @@ const SAVE_TEXT = { idle: 'Your changes will be saved as a new room', saving: 'S
 export function TopBar({ children }: { children?: ReactNode }) {
   const g = useGameStore(), saving = useLibrary((s) => s.saving);
   const [muted, setMuted] = useState(audio.isMuted), [more, setMore] = useState(false), phone = usePhone();
-  const editing = g.mode === 'edit', scary = !!g.level && hasScares(g.level);
+  const editing = g.mode === 'edit', scary = g.level ? scareWord(g.level) : '';
   const view = g.level?.views.find((v) => v.id === g.play.viewId);
   const leave = async () => { if (await readyToLeave()) g.exitToHub(); };
   const restart = async () => {
     const losing = !editing && !g.won && g.level && hasStarted(g.play, g.level);
     if (!losing || await ask({ title: 'Start this room again?', body: 'You will lose your place, your things and your time.', confirm: 'Start again', danger: true })) g.reset();
   };
+  const plan = !!g.level && (editing ? !!g.level.map : hasPlan(g.level, g.play));
   const mute = () => { audio.unlock(); audio.setMuted(!muted); setMuted(!muted); };
   const fullScreen = () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
   if (phone && !editing) {
@@ -32,8 +33,9 @@ export function TopBar({ children }: { children?: ReactNode }) {
           <p className="truncate font-display text-[14px] font-bold text-ivory wide:sr-only">{g.level?.title}</p>
           <p className="flex gap-2 text-xs text-mist"><span className="truncate wide:sr-only">{view?.name}</span>{g.showTimer && <time className="font-mono font-semibold text-ivory tabular-nums wide:text-[11px]" data-testid="timer">{formatTime(g.elapsed)}</time>}</p>
         </div>
+        {!!g.level?.tasks.length && <button className={`${main} ${g.tasksOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.tasksOpen} onClick={g.toggleTasks} aria-label="Checklist"><ListChecks size={20} /></button>}
         {g.level && hasJournal(g.level) && <button className={`${main} relative`} onClick={g.openJournal} aria-label={newClues ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={20} />{newClues && <span className="absolute top-1.5 right-1.5 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
-        {g.level?.map && <button className={main} onClick={g.openMap} aria-label="Map"><MapIcon size={20} /></button>}
+        {plan && <button className={main} onClick={g.openMap} aria-label="Map"><MapIcon size={20} /></button>}
         <button className={`${main} ${g.hintOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.hintOpen} onClick={g.toggleHint} aria-label="Hint"><Lightbulb size={20} /></button>
         <button className={main} aria-expanded={more} onClick={() => setMore(!more)} aria-label="More"><Ellipsis size={20} /></button>
         {more && (
@@ -43,7 +45,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
               {row(Flashlight, g.lantern ? 'Put the torch away' : 'Use the torch', g.toggleLantern)}
               {row(Timer, g.showTimer ? 'Hide timer' : 'Show timer', g.toggleTimer)}
               {row(muted ? VolumeX : Volume2, muted ? 'Turn sound on' : 'Turn sound off', mute)}
-              {scary && row(Ghost, g.calm ? 'Turn sudden scares on' : 'Turn sudden scares off', g.toggleCalm)}
+              {scary && row(Ghost, g.calm ? `Turn ${scary} on` : `Turn ${scary} off`, g.toggleCalm)}
               {document.fullscreenEnabled && row(Maximize, 'Full screen', fullScreen)}
               {row(RotateCcw, 'Start again', () => void restart())}
             </div>
@@ -81,10 +83,10 @@ export function TopBar({ children }: { children?: ReactNode }) {
         <button className="icon-btn" onClick={restart} aria-label={editing ? 'Reset playtest state' : 'Start again'} title={editing ? 'Reset playtest state' : 'Start again'}><RotateCcw size={17} /></button>
         {!editing && (
           <>
-            {scary && <button className={`icon-btn ${g.calm ? 'opacity-45' : ''}`} onClick={g.toggleCalm} aria-pressed={!g.calm} aria-label="Sudden scares" title={g.calm ? 'Sudden scares are off' : 'Sudden scares are on'}><Ghost size={18} /></button>}
+            {scary && <button className={`icon-btn ${g.calm ? 'opacity-45' : ''}`} onClick={g.toggleCalm} aria-pressed={!g.calm} aria-label={`${scary[0].toUpperCase()}${scary.slice(1)}`} title={`${scary[0].toUpperCase()}${scary.slice(1)} are ${g.calm ? 'off' : 'on'}`}><Ghost size={18} /></button>}
             <button className="icon-btn" onClick={fullScreen} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
             {g.level && hasJournal(g.level) && <button className="btn relative ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openJournal} aria-label={g.unread.length ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={16} />Journal{g.unread.length > 0 && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
-            {g.level?.map && <button className="btn ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openMap}><MapIcon size={16} />Map</button>}
+            {plan && <button className="btn ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openMap}><MapIcon size={16} />Map</button>}
             <button className={`btn ml-1 h-9 ${g.hintOpen ? 'bg-brass/25 text-brass-lit' : 'bg-white/6 hover:bg-white/12'}`} aria-expanded={g.hintOpen} onClick={g.toggleHint}><Lightbulb size={16} />Hint</button>
           </>
         )}

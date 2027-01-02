@@ -39,7 +39,8 @@
 html, body, #root { height: 100%; height: 100dvh; }
 body { margin: 0; background: var(--color-obsidian); color: var(--color-ivory); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow: hidden; }
 button { cursor: pointer; }
-button, .hotspot { touch-action: manipulation; }
+/* In the base layer, so that a touch-* class on a button can still override it. */
+@layer base { button, .hotspot { touch-action: manipulation; } }
 button:disabled { cursor: not-allowed; opacity: .45; }
 :focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
 [role=dialog]:focus-visible { outline: none; }
@@ -64,6 +65,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .plate { position: relative; box-shadow: inset 0 2px 1px rgb(255 245 215 / .65), inset 0 -3px 6px rgb(0 0 0 / .45), 0 34px 70px -18px #000; }
 .plate-brass { background: repeating-linear-gradient(92deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 3px), linear-gradient(155deg, #e3b967, #b9863a 38%, #cf9f4e 60%, #8d6124); }
 .plate-steel { background: repeating-linear-gradient(92deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 3px), linear-gradient(155deg, #d5dade, #969da5 40%, #b8bfc6 62%, #707780); }
+.plate-voice { background: radial-gradient(120% 90% at 50% 0%, #2a2219f2, #0d0a08f2 70%); border: 1px solid #ffffff14; box-shadow: 0 34px 70px -18px #000; }
+.plate-voice .keycap { background: #ffffff0a; border-color: #ffffff12; box-shadow: none; text-shadow: none; }
 .screw { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(48deg, transparent 43%, #2a1a07 43% 57%, transparent 57%), radial-gradient(circle at 35% 30%, #ffe9b8, #8d6426); box-shadow: 0 1px 2px #0009; }
 .keycap { border-radius: 10px; color: #f6d793; background: radial-gradient(circle at 50% 25%, #4a3620, #20150b 75%); border: 1px solid #0d0703; box-shadow: inset 0 1px 0 #8f6f42, 0 4px 0 #120a04, 0 7px 12px #0009; font-weight: 700; text-shadow: 0 1px 2px #000; }
 .keycap:hover { color: #fff0c9; filter: brightness(1.18); }
@@ -87,3 +90,30 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .cart-blank { align-items: center; justify-content: center; gap: 8px; padding-bottom: 14%; text-align: center; font-size: 13px; font-weight: 500; color: var(--color-ivory); background: rgb(13 15 21 / .94); border: 1.5px dashed rgb(243 200 113 / .5); box-shadow: none; filter: none; }
 .cart-blank:hover { color: var(--color-brass-lit); border-color: var(--color-brass-lit); filter: none; }
 .cart:focus-visible { outline-offset: -4px; outline-color: var(--color-brass-lit); }
+
+/* Pages torn out of a spiral notebook. */
+.spiral-sheet { background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .5)) drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
+.spiral-lines { line-height: var(--rule); background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), rgb(86 108 150 / .36) calc(var(--rule) - 1px) var(--rule)) 0 -6px local; scrollbar-color: #9c8c74 transparent; }
+@variant wide { .spiral-sheet { background-size: 100% auto; } }
+.tape { position: absolute; width: 52px; height: 17px; background: linear-gradient(90deg, rgb(255 246 205 / .55), rgb(236 220 160 / .42) 40%, rgb(255 246 205 / .5)); box-shadow: 0 1px 2px rgb(50 30 10 / .25); clip-path: polygon(0 12%, 4% 0, 8% 14%, 96% 6%, 100% 30%, 97% 60%, 100% 88%, 95% 100%, 5% 92%, 0 76%, 3% 46%); }
+
+/* Somebody is standing there. */
+.dread { background: radial-gradient(75% 80% at 50% 50%, transparent 38%, rgb(1 2 6 / .62) 74%, rgb(0 0 2 / .93)); }
+.dread-beat { animation: dread 1.15s cubic-bezier(.3, 0, .4, 1) infinite; }
+@keyframes dread { 0%, 100% { opacity: .72; } 12% { opacity: 1; } 24% { opacity: .78; } 34% { opacity: .95; } 60% { opacity: .72; } }
+
+/* The sign on a way out. */
+.signpost { animation: signpost 3.2s ease-in-out infinite; }
+@keyframes signpost { 0%, 100% { box-shadow: 0 0 0 0 rgb(243 200 113 / .35), 0 4px 16px #000a; } 50% { box-shadow: 0 0 0 9px rgb(243 200 113 / 0), 0 4px 16px #000a; } }
+
+/* Captions: words on the picture, with only a breath of dark behind them. */
+.caption { text-shadow: 0 1px 2px #000, 0 0 14px #000, 0 0 30px rgb(0 0 0 / .8); isolation: isolate; }
+.caption::before { content: ''; position: absolute; z-index: -1; inset: -14px -46px; background: radial-gradient(closest-side, rgb(4 5 8 / .74), rgb(4 5 8 / .52) 60%, transparent); }
+
+/* The case file: black leather under one lamp. */
+.casefile { position: relative; overflow: hidden; border: 1px solid #000; background: radial-gradient(90% 120% at 50% -10%, rgb(255 214 150 / .10), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32 .38' numOctaves='3' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23474039' surfaceScale='1.1'%3E%3CfeDistantLight azimuth='235' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23l)' opacity='.5'/%3E%3C/svg%3E"), #14110f; box-shadow: inset 0 0 0 7px rgb(0 0 0 / .35), inset 0 0 0 8px rgb(217 155 38 / .16), inset 0 0 120px rgb(0 0 0 / .75), 0 40px 100px -20px #000; }
+.casefile::before { content: ''; position: absolute; inset: 14px; border: 1px dashed rgb(200 170 120 / .17); border-radius: 7px; pointer-events: none; }
+.casefile-lamp { position: absolute; inset: 0; z-index: 20; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(circle at var(--lx, 66%) var(--ly, 40%), #fff 0 260px, #e2dacd 470px, #958d83 900px); }
+.redacted { display: block; border-radius: 1px; background: linear-gradient(90deg, #050505, #0c0b0a 30%, #040404 70%, #0a0909); box-shadow: 0 0 0 1px rgb(255 240 210 / .04); transform: skewX(-4deg); }
+.stamp { padding: 0 9px; rotate: 6deg; border: 2px solid #9c2b26; border-radius: 3px; color: #9c2b26; font: 600 13px/25px var(--font-mono); letter-spacing: .08em; opacity: .62; }
+@media (pointer: coarse) { .casefile-lamp { display: none; } }

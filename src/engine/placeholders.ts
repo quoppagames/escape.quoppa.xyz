@@ -41,6 +41,11 @@ function room(view: View, hotspots: Hotspot[], lit: boolean): string {
     : `<rect width="1920" height="860" fill="${wall}"/>${motif}<rect y="664" width="1920" height="196" fill="${dark}"/>${panels}<rect y="652" width="1920" height="16" fill="${floor}"/><rect y="856" width="1920" height="224" fill="${floor}"/><g transform="translate(0 216)" clip-path="inset(640px 0 0 0)">${boards}</g><rect y="850" width="1920" height="12" fill="#000" fill-opacity=".5"/>`;
   return svg(1920, 1080, `${DEFS}${base}<rect width="1920" height="1080" fill="url(#l)" opacity="${lit ? 1 : 0.6}"/>${hotspots.map(shape).join('')}`);
 }
+/** The drawing behind a puzzle, with its parts in it. */
+const closeup = (p: { id: string; title: string }, parts: { id: string; label: string; polygon: Hotspot['polygon'] }[]) =>
+  room({ id: `${p.id}-scene`, name: p.title, kind: 'closeup', layers: [], hotspots: [], nav: {}, onEnter: [], lighting: { vignette: 0, warmth: 0, dust: 0 } }, parts.map((x) => ({ ...x, cursor: 'inspect', visibleWhen: [], rules: [] })), true);
+/** Things with a clear top and bottom, so it shows which way round a piece of the picture is. */
+const TILES = Array.from({ length: 40 }, (_, i) => { const x = (i % 8) * 12.5 + 0.6, y = Math.floor(i / 8) * 20 + 1; return { id: `tile-${i}`, label: ['key', 'door', 'lamp', 'bottle', 'note'][(i * 3 + Math.floor(i / 8)) % 5], polygon: [{ x, y }, { x: x + 11.3, y }, { x: x + 11.3, y: y + 18 }, { x, y: y + 18 }] }; });
 export const itemIconSvg = (name: string) => svg(256, 256, `${DEFS}<circle cx="128" cy="128" r="104" fill="#1c140d" stroke="url(#b)" stroke-width="9" filter="url(#s)"/><g transform="translate(128 128) scale(1.5)" stroke="url(#b)" fill="#c08a3a" stroke-linecap="round" stroke-linejoin="round">${emblem(name)}</g>`);
 
 const EMPTY = svg(16, 9, '');
@@ -61,24 +66,32 @@ export function fillMissingArt(source: LevelDefinition, assets: AssetStore, miss
   const level = structuredClone(source);
   const put = (name: string, body: string) => { const path = `assets/images/placeholder-${name}.svg`; assets.add(path, blob(body)); report.drawn.push(path); return path; };
 
-  const quiet = (list: Action[]) => list.filter((a) => a.type !== 'playSound' || !isMissing(a.src) || (report.dropped.push(a.src), false));
+  const quiet = (list: Action[]) => list.filter((a) => a.type !== 'playSound' || !isMissing(a.src) || (report.dropped.push(a.src), false)).map((a) => { if (a.type === 'dread' && a.sound && isMissing(a.sound)) { report.dropped.push(a.sound); delete a.sound; } return a; });
   if (level.audio.music && isMissing(level.audio.music.src)) { report.dropped.push(level.audio.music.src); delete level.audio.music; }
   level.audio.ambience = level.audio.ambience.filter((a) => !isMissing(a.src) || (report.dropped.push(a.src), false));
   level.combinations.forEach((c) => (c.actions = quiet(c.actions)));
   level.puzzles.forEach((p) => {
     p.onSolve = quiet(p.onSolve);
-    if (p.type === 'clutter' && isMissing(p.image)) {
-      const fake = { id: `${p.id}-scene`, name: p.title, kind: 'closeup', layers: [], hotspots: [], nav: {}, onEnter: [], lighting: { vignette: 0, warmth: 0, dust: 0 } } as View;
-      p.image = put(`puzzle-${p.id}`, room(fake, p.targets.map((t) => ({ id: t.id, label: t.label, polygon: t.polygon, cursor: 'inspect', visibleWhen: [], rules: [] })), true));
+    if (p.type === 'clutter' && isMissing(p.image)) p.image = put(`puzzle-${p.id}`, closeup(p, p.targets));
+    if (p.type === 'turn' && isMissing(p.image)) p.image = put(`puzzle-${p.id}`, closeup(p, TILES));
+    if (p.type === 'rub') {
+      // What has to be rubbed out is drawn on the upper picture only.
+      const spots = p.spots.map(({ id, x, y, rx, ry, text }) => ({ id, label: text, polygon: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ x: x + a * rx, y: y + b * ry })) }));
+      const missingUnder = isMissing(p.under);
+      if (isMissing(p.image)) p.image = put(`puzzle-${p.id}`, closeup(p, spots));
+      if (missingUnder) p.under = put(`puzzle-${p.id}-under`, closeup(p, []));
     }
+    if (p.type === 'tune' && p.sound && isMissing(p.sound)) { report.dropped.push(p.sound); delete p.sound; }
+    if (p.type === 'tell') p.steps.forEach((x) => { if (x.image && isMissing(x.image)) { delete x.image; delete x.focus; } });
     if (p.type === 'note') p.pages.forEach((g) => { if (g.image && isMissing(g.image)) delete g.image; });
   });
+  level.victory.report?.pages.forEach((g) => { if (g.image && isMissing(g.image)) delete g.image; });
   level.items.forEach((i) => {
     if (isMissing(i.icon)) i.icon = put(`item-${i.id}`, itemIconSvg(i.name));
     if (i.spin && isMissing(i.spin.src)) delete i.spin;
   });
   level.views.forEach((v) => {
-    v.hotspots.forEach((h) => h.rules.forEach((r) => (r.then = quiet(r.then))));
+    [...v.onEnter, ...v.hotspots.flatMap((h) => h.rules)].forEach((r) => (r.then = quiet(r.then)));
     const base = v.layers.find((l) => l.depth === 'background') ?? v.layers[0];
     const drawScene = isMissing(base.src);
     if (drawScene) {

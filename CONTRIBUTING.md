@@ -94,6 +94,14 @@ Time means a new player who hasn't seen the answers. The maintainer sets the lev
 
 The level is about how much there is to build. The easy, medium or hard on the cartridge is about how tricky the puzzles are, so a Beginner room can still be a hard one.
 
+**Changes to the studio** use the same three levels:
+
+- **Beginner:** one small fix, a missing test, or clearer instructions.
+- **Intermediate:** several related fixes, or one complete feature with its tests.
+- **Advanced:** a large feature that works in the player, the editor and the AI prompt, with tests for each.
+
+Each merged pull request counts once, at one level. Please don't split one change into pieces to get more points. The maintainer sets the level during review.
+
 ### Art and sound
 
 Only submit files that are one of these:
@@ -184,6 +192,16 @@ Stuck, or not sure about an idea? Ask in a comment on the brief. We would rather
 ## Improve the studio
 
 For anything larger than a small fix, open an issue first so we can agree on the approach. The [README](README.md) explains how the code is organised.
+
+### Before you ask for a bug or an improvement
+
+- Check that the issue is still open, and that nobody is assigned or has a pull request open for it. Room briefs are different: several people can take the same one.
+- Tell us briefly, in your own words, how you plan to fix it.
+- You are welcome to use AI, but understand and test your work, and be ready to explain it.
+
+Requests on closed issues, or without a plan, may not get a reply.
+
+### Before you open a pull request
 
 - No component may know about a particular room. If a room needs something new, add it to the schema so every room can use it.
 - Run `npm test` and `npm run build` before you open the pull request.
