@@ -1,8 +1,8 @@
 import { motion, useAnimationControls } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { audio } from '../../audio/AudioManager';
 import type { AssetStore } from '../../engine/assets';
-import { rightlyPlaced } from '../../engine/logic';
+import { rightlyPlaced, trayOrder } from '../../engine/logic';
 import type { PlacePuzzle } from '../../types/level.schema';
 import { usePhone } from '../../ui/phone';
 import { SpiralSheet } from '../../ui/Spiral';
@@ -15,7 +15,8 @@ interface Props { puzzle: PlacePuzzle; assets: AssetStore; placed: Record<string
 export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
   const [held, setHeld] = useState<string | null>(null), [verdict, setVerdict] = useState(''), [done, setDone] = useState(false);
   const shake = useAnimationControls(), dragged = useRef(false), phone = usePhone();
-  const waiting = puzzle.pieces.filter((p) => !Object.values(placed).includes(p.id)), full = puzzle.places.every((s) => placed[s.id]);
+  const tray = useMemo(() => trayOrder(puzzle), [puzzle]);
+  const waiting = tray.filter((p) => !Object.values(placed).includes(p.id)), full = puzzle.places.every((s) => placed[s.id]);
   const move = (piece: string, place: string | null) => { audio.ui(place ? 'detent' : 'click'); setVerdict(''); setHeld(null); onPlace(piece, place); };
   const drop = (piece: string, x: number, y: number) => {
     const at = document.elementsFromPoint(x, y), slot = at.find((e) => e instanceof HTMLElement && e.dataset.place) as HTMLElement | undefined;
