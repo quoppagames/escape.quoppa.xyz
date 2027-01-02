@@ -528,6 +528,38 @@
               ]
             },
             {
+              "id": "door-needs-stones",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "stones_set",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door will not shift. The gap rings above still stand at their old setting, and the door answers to the mill, not to the hand."
+                }
+              ]
+            },
+            {
+              "id": "door-needs-drive",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drive_set",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door will not shift. The gear pit is still in pieces, so the wheel turns nothing; set the train before the door will answer."
+                }
+              ]
+            },
+            {
               "id": "door-locked",
               "when": [],
               "then": [
