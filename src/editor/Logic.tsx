@@ -4,7 +4,7 @@ import type { Action, Condition, FlagValue, LevelDefinition, Rule } from '../typ
 import { allFlags, uniqueId } from '../engine/edit';
 import { tell } from '../ui/Ask';
 import { useGameStore } from '../store/useGameStore';
-import { AddButton, FlagInput, Num, Select, Slider, Text, UploadButton } from './controls';
+import { AddButton, FlagInput, Num, Select, Slider, Text, UploadButton, useDraft } from './controls';
 
 const CONDITIONS = [['hasItem', 'Player has'], ['notHasItem', 'Player does not have'], ['itemEquipped', 'Player is holding'], ['flagEquals', 'Flag is'], ['puzzleSolved', 'Puzzle is solved'], ['clueFound', 'Clue is in the journal'], ['doorFound', 'Door is on the map'], ['doorsFound', 'Number of doors found']] as const;
 const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['markDoor', 'Mark door on the map'], ['playSound', 'Play sound'], ['startChapter', 'Start chapter'], ['scare', 'Sudden scare'], ['dread', 'Somebody is there'], ['winGame', 'Win the game']] as const;
@@ -41,10 +41,11 @@ const needs = (t: string) => { const [what, tab] = /puzzle/i.test(t) ? ['puzzles
 
 function FlagValueInput({ value, onChange }: { value: FlagValue; onChange: (v: FlagValue) => void }) {
   const kind = typeof value === 'boolean' ? String(value) : 'other';
+  const box = useDraft(String(value), { type: (v) => onChange(v !== '' && !Number.isNaN(Number(v)) ? Number(v) : v) });
   return (
     <div className="flex gap-1.5">
       <Select aria-label="Flag value" value={kind} options={[['true', 'on'], ['false', 'off'], ['other', 'a value']]} onChange={(v) => onChange(v === 'other' ? 1 : v === 'true')} />
-      {kind === 'other' && <Text aria-label="Value" value={String(value)} onChange={(v) => onChange(v !== '' && !Number.isNaN(Number(v)) ? Number(v) : v)} />}
+      {kind === 'other' && <input aria-label="Value" className="field" {...box} />}
     </div>
   );
 }

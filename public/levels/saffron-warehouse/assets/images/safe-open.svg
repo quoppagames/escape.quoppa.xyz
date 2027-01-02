@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<!-- Open safe overlay - shows door swung open -->
+<!-- Safe frame (same position as in clerk-office.svg) -->
+<path d="M1380 430h250v285h-250z" fill="#54402d" stroke="#c09862" stroke-width="13"/>
+<!-- Open door showing interior -->
+<g transform="translate(-120, 0)">
+  <path d="M1260 430h120v285h-120z" fill="#4a3828" stroke="#c09862" stroke-width="10"/>
+  <path d="M1280 456h80v101h-80zm0 119h80v109h-80z" fill="#88613b"/>
+  <circle cx="1320" cy="510" r="8" fill="#30261e"/>
+  <circle cx="1320" cy="631" r="8" fill="#30261e"/>
+</g>
+<!-- Inner safe compartment visible -->
+<path d="M1406 456h198v101h-198zm0 119h198v109h-198z" fill="#2b2118" stroke="#392a20" stroke-width="8"/>
+<!-- Papers inside -->
+<rect x="1425" y="475" width="160" height="70" fill="#e8d4a8" stroke="#3d2f22" stroke-width="3"/>
+<text x="1505" y="515" text-anchor="middle" fill="#4a3828" font-family="Georgia,serif" font-size="14">TRUE COPY</text>
+</svg>
