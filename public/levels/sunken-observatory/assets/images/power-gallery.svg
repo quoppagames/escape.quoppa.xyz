@@ -47,7 +47,8 @@
   <text x="1279" y="603" text-anchor="middle" fill="#d1b16e" font-family="Georgia,serif" font-size="23" letter-spacing="4">DRY STORES</text>
   <path d="M0 787q124-36 254 0t256 0 255 0 256 0 256 0 256 0" fill="none" stroke="#82a8a4" stroke-opacity=".34" stroke-width="7"/>
   <path d="M90 815q80-19 154 0t152 0m784-6q89-19 171 0t159 0" fill="none" stroke="#91aaa1" stroke-opacity=".25" stroke-width="4"/>
-  <text x="800" y="205" fill="#e0c58c" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="5">LOWER GALLERY · ABOVE THE FLOODLINE</text>
+  <text x="800" y="190" fill="#e0c58c" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="4">LOWER GALLERY</text>
+  <text x="800" y="212" fill="#e0c58c" text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="3">ABOVE THE FLOODLINE</text>
   <circle cx="283" cy="202" r="11" fill="url(#brass)"/><circle cx="1040" cy="202" r="11" fill="url(#brass)"/>
   <circle cx="283" cy="604" r="11" fill="url(#brass)"/><circle cx="1040" cy="604" r="11" fill="url(#brass)"/>
 </svg>

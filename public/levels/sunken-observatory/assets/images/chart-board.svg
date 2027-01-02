@@ -19,7 +19,7 @@
     <text x="376" y="626">WEST</text><text x="800" y="538">NORTH</text><text x="1224" y="626">EAST</text>
   </g>
   <path d="M376 568v24m424-112v24m424 64v24" stroke="#6a583b" stroke-width="4"/>
-  <text x="800" y="201" fill="#55452c" text-anchor="middle" font-family="Georgia,serif" font-size="33" letter-spacing="8">PELAGIC · FIXED SIGHTLINES</text>
+  <text x="800" y="155" fill="#55452c" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="7">PELAGIC · FIXED SIGHTLINES</text>
   <text x="800" y="724" fill="#5a4930" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="4">SET THE BEARINGS, THEN COUNT THE STARS</text>
   <path d="M194 165h1212M194 744h1212" stroke="#776342" stroke-opacity=".45" stroke-width="3"/>
   <g fill="#d2b573"><circle cx="174" cy="145" r="8"/><circle cx="1426" cy="145" r="8"/><circle cx="174" cy="755" r="8"/><circle cx="1426" cy="755" r="8"/></g>

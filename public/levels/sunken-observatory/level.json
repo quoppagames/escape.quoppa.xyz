@@ -62,16 +62,16 @@
       "wrongText": "The marker and the chart's bearing do not match.",
       "pieces": [
         {
+          "id": "open-ring",
+          "label": "Open ring"
+        },
+        {
           "id": "twin-wake",
           "label": "Twin wake — two waves"
         },
         {
           "id": "three-point-crown",
           "label": "Three-point crown"
-        },
-        {
-          "id": "open-ring",
-          "label": "Open ring"
         }
       ],
       "places": [
