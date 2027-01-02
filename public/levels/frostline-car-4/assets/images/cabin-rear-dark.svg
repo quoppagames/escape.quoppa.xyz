@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1d13"/>
+      <stop offset="100%" stop-color="#19100a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8a248"/>
+      <stop offset="100%" stop-color="#875c1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <!-- Plank lines -->
+  <g stroke="#140c07" stroke-width="4" opacity="0.6">
+    <line x1="240" y1="0" x2="240" y2="1080"/><line x1="480" y1="0" x2="480" y2="1080"/>
+    <line x1="1440" y1="0" x2="1440" y2="1080"/><line x1="1680" y1="0" x2="1680" y2="1080"/>
+  </g>
+  <!-- Boarding Door (center) -->
+  <rect x="760" y="185" width="300" height="745" rx="10" fill="#3b2619" stroke="url(#brass)" stroke-width="10"/>
+  <rect x="805" y="235" width="210" height="250" rx="8" fill="#182438" stroke="#875c1d" stroke-width="6"/>
+  <circle cx="1015" cy="565" r="18" fill="url(#brass)"/>
+  <!-- Emergency Lantern (left wall) -->
+  
+  <rect x="475" y="210" width="80" height="150" rx="12" fill="#272c36" stroke="url(#brass)" stroke-width="5"/>
+  <rect x="490" y="245" width="50" height="80" rx="6" fill="#404856"/>
+  <!-- Conductor's Bench + Satchel (left bottom) -->
+  <rect x="180" y="760" width="540" height="230" rx="10" fill="#462b1b" stroke="#24150c" stroke-width="6"/>
+  <rect x="295" y="655" width="390" height="215" rx="22" fill="#5e3a21" stroke="#311d10" stroke-width="6"/>
+  <path d="M295,720 Q490,770 685,720" fill="none" stroke="#b9832c" stroke-width="6"/>
+  <rect x="465" y="730" width="50" height="36" rx="6" fill="url(#brass)"/>
+  <!-- Operator's Clipboard (right wall) -->
+  <rect x="1110" y="290" width="250" height="260" rx="12" fill="#4c3320" stroke="#875c1d" stroke-width="6"/>
+  <rect x="1135" y="325" width="200" height="205" rx="4" fill="#e7dcc4"/>
+  <rect x="1190" y="275" width="90" height="36" rx="6" fill="url(#brass)"/>
+  <g stroke="#5b4a36" stroke-width="4" opacity="0.7">
+    <line x1="1160" y1="365" x2="1310" y2="365"/>
+    <line x1="1160" y1="400" x2="1290" y2="400"/>
+    <line x1="1160" y1="435" x2="1305" y2="435"/>
+    <line x1="1160" y1="470" x2="1265" y2="470"/>
+  </g>
+</svg>

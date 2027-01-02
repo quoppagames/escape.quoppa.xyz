@@ -5,7 +5,7 @@ import { audio } from '../audio/AudioManager';
 import { createBlankRoom } from '../engine/blank';
 import { ImportError, importJson, importZip, type Imported } from '../engine/bundle';
 import { formatTime, initialPlay } from '../engine/logic';
-import { clearProgress, hasStarted, readProgress } from '../engine/progress';
+import { openProgress } from '../engine/progress';
 import { Stage } from '../player/Stage';
 import { useGameStore } from '../store/useGameStore';
 import { BUILT_IN, loadCartridge, roomPath, useLibrary, type Loaded } from '../store/useLibrary';
@@ -34,7 +34,8 @@ export function Hub() {
   const rooms = useMemo(() => [...BUILT_IN, ...mine], [mine]);
   const room = rooms.find((r) => r.key === selected);
   const ready = loaded?.key === selected ? loaded : null;
-  const place = useMemo(() => { const p = ready && readProgress(ready.key, ready.level); return p && hasStarted(p.play, ready.level) ? p : null; }, [ready]);
+  const slot = useMemo(() => ready && openProgress(ready.key, ready.level), [ready]);
+  const place = slot?.from;
   const chapters = place && ready ? ready.level.chapters : [], at = chapters.findIndex((c) => c.id === place?.play.chapter);
   // A chapter with words of its own above it goes by its title, not by a number.
   const chapter = chapters[at]?.above ? chapters[at].title : chapters.length && !chapters[0].above ? `Chapter ${Math.max(0, at) + 1}` : '';
@@ -46,18 +47,22 @@ export function Hub() {
     return () => { gone = true; if (mineNow && !taken.current) mineNow.assets.dispose(); };
   }, [selected, listed]);
 
-  const enter = (mode: 'play' | 'edit', from = place) => {
+  const enter = (mode: 'play' | 'edit') => {
     if (!ready || inserting) return;
     audio.unlock(); audio.ui('drawer');
-    const go = () => { taken.current = true; loadLevel(ready.level, ready.assets, mode, ready.key.startsWith('/') ? null : ready.key, mode === 'play' ? { key: ready.key, from } : undefined); };
+    const go = () => { taken.current = true; loadLevel(ready.level, ready.assets, mode, ready.key.startsWith('/') ? null : ready.key, mode === 'play' ? ready.key : undefined); };
     if (still) return go();
     setInserting(true);
     window.setTimeout(go, 480);
   };
   const startAgain = async () => {
     if (!ready || !await ask({ title: 'Start this room again?', body: 'You will lose your place, your things and your time.', confirm: 'Start again', danger: true })) return;
-    clearProgress(ready.key);
-    enter('play', null);
+    if (!slot?.commit(null)) {
+      setLoaded({ ...ready });
+      setNotes({ key: ready.key, text: 'Another tab changed this save. Review the latest progress before starting again.' });
+      return;
+    }
+    enter('play');
   };
   const choose = (key: string) => { if (inserting || key === selected) return; audio.unlock(); audio.ui('click'); select(key); };
   const copyLink = async (key: string) => {

@@ -1,0 +1,77 @@
+The Blank Line, by Raunak Saha
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story, the puzzles and the
+text, wrote the script that draws every picture as vector shapes and saves it as WebP, and
+synthesised the two sounds with FFmpeg. No image or audio generation model was used, and no
+third-party pictures, photographs or recordings.
+
+The lettering in the pictures is set in Cinzel and EB Garamond, the typefaces the studio itself
+ships, both under the SIL Open Font License.
+
+Wenlow, the river Ame and everybody in the story are invented.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+  assets/audio/chisel.mp3
+  assets/audio/latch.mp3
+  assets/images/bench-top.webp
+  assets/images/ch-dawn.webp
+  assets/images/ch-shed.webp
+  assets/images/ch-store.webp
+  assets/images/cover.webp
+  assets/images/easel-clean.webp
+  assets/images/easel-dusty.webp
+  assets/images/end-blank.webp
+  assets/images/end-name.webp
+  assets/images/end-rang.webp
+  assets/images/hester-here.webp
+  assets/images/hook-bare.webp
+  assets/images/hook-sheet.webp
+  assets/images/items/brush.webp
+  assets/images/items/charcoal.webp
+  assets/images/items/chisel.webp
+  assets/images/items/lamp.webp
+  assets/images/items/letter.webp
+  assets/images/items/litlamp.webp
+  assets/images/items/mallet.webp
+  assets/images/items/matches.webp
+  assets/images/items/paper.webp
+  assets/images/items/rubkit.webp
+  assets/images/items/sheet.webp
+  assets/images/items/storekey.webp
+  assets/images/items/tools.webp
+  assets/images/map-board.webp
+  assets/images/order-board.webp
+  assets/images/people/bet.webp
+  assets/images/people/crane.webp
+  assets/images/people/ewan.webp
+  assets/images/people/hester.webp
+  assets/images/people/ruth.webp
+  assets/images/people/vell.webp
+  assets/images/rub-back-top.webp
+  assets/images/rub-back.webp
+  assets/images/rub-face-top.webp
+  assets/images/rub-face.webp
+  assets/images/ruth-here.webp
+  assets/images/setting.webp
+  assets/images/shed-bg.webp
+  assets/images/shed-charcoal.webp
+  assets/images/shed-fg.webp
+  assets/images/shed-paper.webp
+  assets/images/shed-things.webp
+  assets/images/stone-bg.webp
+  assets/images/stone-dust.webp
+  assets/images/stone-face.webp
+  assets/images/stone-templates.webp
+  assets/images/store-bg-lit.webp
+  assets/images/store-bg.webp
+  assets/images/store-dark.webp
+  assets/images/store-fg.webp
+  assets/images/store-lamp-hook.webp
+  assets/images/store-lamp.webp
+  assets/images/store-things.webp
+  assets/images/workshop-bg.webp
+  assets/images/workshop-fg.webp
+  assets/images/workshop-things-open.webp
+  assets/images/workshop-things.webp

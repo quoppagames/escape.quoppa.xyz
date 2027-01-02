@@ -1,0 +1,4739 @@
+{
+ "schemaVersion": 1,
+ "id": "the-last-archive",
+ "title": "The Last Archive",
+ "subtitle": "The building comes down at seven. The map says nothing happened.",
+ "description": "A records officer spends the last night in a municipal archive due for demolition, and finds that an old conviction rests on a map. Prove it before morning, then decide who has to pay for the proof.",
+ "author": "Raunak Saha",
+ "difficulty": "medium",
+ "estimatedMinutes": 49,
+ "cover": "assets/images/cover.webp",
+ "startView": "reading",
+ "contentNote": "A wrongful conviction, pressure put on poor families, and an adoption kept secret.",
+ "intro": "The Vessary Record Office is to be demolished in the morning. You are its records officer, shut in overnight with the porter to finish the inventory of what is being thrown away.\n\nThe street main has been cut, the front door is sealed until seven, and one drawer in the card cabinet has not been listed by anybody in nearly sixty years.",
+ "flags": {
+  "desk_done": false,
+  "powered": false,
+  "photo_done": false,
+  "cards_done": false,
+  "miriam_done": false,
+  "trust": false,
+  "map_open": false,
+  "in_map": false,
+  "drawer_done": false,
+  "bulb_in": false,
+  "tracing_on": false,
+  "overlay_done": false,
+  "register_read": false,
+  "households_done": false,
+  "pumped": false,
+  "in_stacks": false,
+  "memo_done": false,
+  "tin_done": false,
+  "reel_on": false,
+  "tape_done": false,
+  "film_done": false,
+  "told": false,
+  "bram_done": false,
+  "truth": false,
+  "end_pub": false,
+  "end_red": false,
+  "end_seal": false
+ },
+ "items": [
+  {
+   "id": "fuse",
+   "name": "Fuse",
+   "description": "A ceramic cartridge fuse for an old lamp circuit.",
+   "lore": "",
+   "icon": "assets/images/items/fuse.webp"
+  },
+  {
+   "id": "loupe",
+   "name": "Reading glass",
+   "description": "Brings up scratches and pen dents.",
+   "lore": "",
+   "icon": "assets/images/items/loupe.webp"
+  },
+  {
+   "id": "wax",
+   "name": "Sealing wax",
+   "description": "Red office wax. Used with the seal.",
+   "lore": "",
+   "icon": "assets/images/items/wax.webp"
+  },
+  {
+   "id": "seal",
+   "name": "Office seal",
+   "description": "Vessary Record Office. Used with the wax.",
+   "lore": "",
+   "icon": "assets/images/items/seal.webp"
+  },
+  {
+   "id": "sealkit",
+   "name": "Wax and seal",
+   "description": "Everything needed to close a deposit.",
+   "lore": "",
+   "icon": "assets/images/items/sealkit.webp"
+  },
+  {
+   "id": "card",
+   "name": "Sturt index card",
+   "description": "STURT, Jonah. 15 Cooper's Stair.",
+   "lore": "Convicted June 1968 of forging a deed. Filed with Sheet 07. Map room keypad: ward number, sheet number (two figures), house number.",
+   "icon": "assets/images/items/card.webp"
+  },
+  {
+   "id": "bulb",
+   "name": "Lamp bulb",
+   "description": "Fits a light table.",
+   "lore": "",
+   "icon": "assets/images/items/bulb.webp"
+  },
+  {
+   "id": "tracing",
+   "name": "1958 tracing",
+   "description": "Sheet 7 as A. Penn surveyed it.",
+   "lore": "",
+   "icon": "assets/images/items/tracing.webp"
+  },
+  {
+   "id": "reel",
+   "name": "Tape reel",
+   "description": "Mrs Ellis, before the hearing.",
+   "lore": "",
+   "icon": "assets/images/items/reel.webp"
+  },
+  {
+   "id": "printout",
+   "name": "Signed statement",
+   "description": "Lena Ellis swears the yard never reached the water.",
+   "lore": "A note in another hand: infant son has fever of the lungs. Dry flat offered.",
+   "icon": "assets/images/items/printout.webp"
+  },
+  {
+   "id": "dossier",
+   "name": "The dossier",
+   "description": "Both sheets, the memo, the register, the tape and your account.",
+   "lore": "",
+   "icon": "assets/images/items/dossier.webp"
+  }
+ ],
+ "combinations": [
+  {
+   "id": "sealing",
+   "ingredients": [
+    "wax",
+    "seal"
+   ],
+   "result": "sealkit",
+   "text": "Wax and seal together."
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "notice",
+   "type": "note",
+   "title": "Demolition order",
+   "pages": [
+    {
+     "heading": "Corporation of Vessary",
+     "body": "The Municipal Record Office will be taken down from seven in the morning.\n\nRecords listed for transfer have left the building. All other records are to be treated as waste.\n\nOne records officer and one porter may remain overnight to complete the inventory.\n\nSigned for the Corporation,\nA. Vale, demolition officer"
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "desk",
+   "type": "clutter",
+   "title": "The intake desk",
+   "image": "assets/images/desk-top.webp",
+   "prompt": "Find what you may need before seven.",
+   "targets": [
+    {
+     "id": "fuse",
+     "label": "Fuse",
+     "polygon": [
+      {
+       "x": 12.81,
+       "y": 62.22
+      },
+      {
+       "x": 27.19,
+       "y": 62.22
+      },
+      {
+       "x": 27.19,
+       "y": 80
+      },
+      {
+       "x": 12.81,
+       "y": 80
+      }
+     ]
+    },
+    {
+     "id": "loupe",
+     "label": "Reading glass",
+     "polygon": [
+      {
+       "x": 64.38,
+       "y": 17.78
+      },
+      {
+       "x": 79.38,
+       "y": 17.78
+      },
+      {
+       "x": 79.38,
+       "y": 45.56
+      },
+      {
+       "x": 64.38,
+       "y": 45.56
+      }
+     ]
+    },
+    {
+     "id": "wax",
+     "label": "Stick of wax",
+     "polygon": [
+      {
+       "x": 39.38,
+       "y": 62.22
+      },
+      {
+       "x": 54.38,
+       "y": 62.22
+      },
+      {
+       "x": 54.38,
+       "y": 82.22
+      },
+      {
+       "x": 39.38,
+       "y": 82.22
+      }
+     ]
+    },
+    {
+     "id": "seal",
+     "label": "Office seal",
+     "polygon": [
+      {
+       "x": 83.75,
+       "y": 61.67
+      },
+      {
+       "x": 94.06,
+       "y": 61.67
+      },
+      {
+       "x": 94.06,
+       "y": 85.56
+      },
+      {
+       "x": 83.75,
+       "y": 85.56
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "desk_done",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "fuse"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "loupe"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "wax"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "seal"
+    }
+   ]
+  },
+  {
+   "id": "photo",
+   "type": "turn",
+   "title": "The photograph on the wall",
+   "prompt": "The frame has fallen and the print is in twelve pieces. Turn each until the street is whole.",
+   "image": "assets/images/photo.webp",
+   "crop": {
+    "x": 20,
+    "y": 10,
+    "w": 60
+   },
+   "cols": 4,
+   "rows": 3,
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "photo_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_photo"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Cooper's Stair, River Ward, spring 1968. Three doors: 14 with a fish, 15 with an anchor, 16 with a key. Behind them, the river."
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "type": "dial",
+   "title": "The Wharfside card cabinet",
+   "prompt": "Three wheels, one for each door on the Stair",
+   "rings": [
+    [
+     "fish",
+     "anchor",
+     "star",
+     "key",
+     "lotus"
+    ],
+    [
+     "fish",
+     "anchor",
+     "star",
+     "key",
+     "lotus"
+    ],
+    [
+     "fish",
+     "anchor",
+     "star",
+     "key",
+     "lotus"
+    ]
+   ],
+   "solution": [
+    "fish",
+    "anchor",
+    "key"
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "cards_done",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "card"
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_card"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/buzzer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "showDialogue",
+     "text": "One drawer slides out. In it, a single card for Sturt, J. Then the street intercom by the door begins to buzz."
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "indexcard"
+    }
+   ]
+  },
+  {
+   "id": "indexcard",
+   "type": "note",
+   "title": "Index card",
+   "pages": [
+    {
+     "heading": "STURT, Jonah. 15 Cooper's Stair",
+     "body": "June 1968. Convicted of forging a deed which claimed a yard running to the river wall. Two years.\n\nDeed returned to file.\n\nFiled with: Sheet 07 of the town survey.\n\nMap room keypad follows the card: ward number, sheet number (two figures), house number."
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "map-door",
+   "type": "keypad",
+   "title": "The map room",
+   "prompt": "Ward, sheet, house",
+   "solution": "30715",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "map_open",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/drawer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "showDialogue",
+     "text": "The bolt draws back."
+    }
+   ]
+  },
+  {
+   "id": "drawer",
+   "type": "clutter",
+   "title": "The bottom of the plan chest",
+   "image": "assets/images/drawer.webp",
+   "prompt": "The light table needs a lamp, and Sheet 7 had an older issue.",
+   "targets": [
+    {
+     "id": "tracing",
+     "label": "The 1958 tracing",
+     "polygon": [
+      {
+       "x": 23.13,
+       "y": 47.78
+      },
+      {
+       "x": 56.25,
+       "y": 47.78
+      },
+      {
+       "x": 56.25,
+       "y": 75.56
+      },
+      {
+       "x": 23.13,
+       "y": 75.56
+      }
+     ]
+    },
+    {
+     "id": "bulb",
+     "label": "Lamp bulb",
+     "polygon": [
+      {
+       "x": 71.88,
+       "y": 16.67
+      },
+      {
+       "x": 83.13,
+       "y": 16.67
+      },
+      {
+       "x": 83.13,
+       "y": 43.33
+      },
+      {
+       "x": 71.88,
+       "y": 43.33
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "drawer_done",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "tracing"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "bulb"
+    }
+   ]
+  },
+  {
+   "id": "sheet68",
+   "type": "note",
+   "title": "Sheet 7, adopted 1968",
+   "pages": [
+    {
+     "heading": "Sheet 7",
+     "body": "As it stands, the yards of 14, 15 and 16 stop at Cooper's Lane. Everything between the lane and the river wall is marked Corporation land.\n\nWas it always so? An older issue of this sheet, laid over this one on a lit table, would say.",
+     "image": "assets/images/sheet-1968.webp"
+    }
+   ]
+  },
+  {
+   "id": "overlay",
+   "type": "rub",
+   "title": "One sheet over the other",
+   "prompt": "Rub the upper sheet (1968) to see through to the tracing (1958).",
+   "image": "assets/images/sheet-1968.webp",
+   "under": "assets/images/sheet-1958.webp",
+   "brush": 7,
+   "spots": [
+    {
+     "id": "p14",
+     "x": 34.1,
+     "y": 64.4,
+     "rx": 7.4,
+     "ry": 11.1,
+     "text": "1958: the yard of No. 14 runs to the river wall."
+    },
+    {
+     "id": "p15",
+     "x": 49.7,
+     "y": 64.4,
+     "rx": 7.4,
+     "ry": 11.1,
+     "text": "1958: the yard of No. 15 runs to the river wall."
+    },
+    {
+     "id": "p16",
+     "x": 65.3,
+     "y": 64.4,
+     "rx": 7.4,
+     "ry": 11.1,
+     "text": "1958: the yard of No. 16 runs to the river wall."
+    },
+    {
+     "id": "stamp",
+     "x": 80.6,
+     "y": 11.7,
+     "rx": 13.1,
+     "ry": 6.1,
+     "text": "This issue was surveyed in 1958 and signed A. Penn."
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "overlay_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_overlay"
+    },
+    {
+     "type": "showDialogue",
+     "text": "In 1958 all three yards ran to the river. Ten years later they stop at the lane. Now find out whose yards they were: the rate book is on the lectern."
+    }
+   ]
+  },
+  {
+   "id": "register-close",
+   "type": "note",
+   "title": "Amendments register, under the glass",
+   "pages": [
+    {
+     "heading": "Sheet 7",
+     "body": "The word \"none\" is written over a scraping. The glass finds the pen dents underneath:\n\n\"4 March 1968. Line moved to the lane by order. I have not surveyed it. A.P.\"\n\nThe same initials stand in ink beside \"none\"."
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "type": "note",
+   "title": "Rate book, 1958",
+   "pages": [
+    {
+     "heading": "Cooper's Stair, River Ward",
+     "body": "Each pays on house and yard to the river wall.\n\nMrs L. Ellis ...... the upstream end\nJ. Sturt ...... the middle house\nH. Quint ...... next to Sturt, downstream"
+    },
+    {
+     "heading": "Note in the margin",
+     "body": "The Sallow runs past the Stair from west to east: upstream is the left hand of any sheet.\n\nSurveys of this ward: A. Penn, surveyor. Sheets are adopted by the Town Clerk."
+    }
+   ]
+  },
+  {
+   "id": "households",
+   "type": "place",
+   "title": "Whose yard was whose?",
+   "prompt": "Put each name where the records put it.",
+   "image": "assets/images/households.webp",
+   "notes": [
+    "The rate book says who held which house.",
+    "The river runs west to east, so upstream is on the left.",
+    "One person measured the ground. Another adopted the sheet."
+   ],
+   "pieces": [
+    {
+     "id": "quint",
+     "label": "H. Quint"
+    },
+    {
+     "id": "vale",
+     "label": "C. Vale"
+    },
+    {
+     "id": "ellis",
+     "label": "L. Ellis"
+    },
+    {
+     "id": "penn",
+     "label": "A. Penn"
+    },
+    {
+     "id": "sturt",
+     "label": "J. Sturt"
+    }
+   ],
+   "places": [
+    {
+     "id": "p14",
+     "label": "No. 14",
+     "x": 34,
+     "y": 64,
+     "answer": "ellis"
+    },
+    {
+     "id": "p15",
+     "label": "No. 15",
+     "x": 49.7,
+     "y": 64,
+     "answer": "sturt"
+    },
+    {
+     "id": "p16",
+     "label": "No. 16",
+     "x": 65.3,
+     "y": 64,
+     "answer": "quint"
+    },
+    {
+     "id": "sur",
+     "label": "",
+     "x": 9.4,
+     "y": 46,
+     "answer": "penn"
+    },
+    {
+     "id": "ado",
+     "label": "",
+     "x": 90.6,
+     "y": 46,
+     "answer": "vale"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "households_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_households"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/buzzer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "showDialogue",
+     "text": "Three households, three yards, all paid for to the river. And yet two of these neighbours swore to a tribunal that the yards never reached it. Their papers are in the basement. The telephone on the wall is ringing."
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "type": "sluice",
+   "title": "The stair pump",
+   "prompt": "Water stands at 6 on the stair. At 1 you can wade through.",
+   "start": 6,
+   "max": 9,
+   "goal": 1,
+   "gates": [
+    {
+     "id": "pump",
+     "label": "Pump",
+     "change": -4
+    },
+    {
+     "id": "siphon",
+     "label": "Siphon feed",
+     "change": 3
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "pumped",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "The siphon catches and the stair empties down to the last step."
+    }
+   ]
+  },
+  {
+   "id": "memo",
+   "type": "place",
+   "title": "A torn memo from the Clerk's basket",
+   "prompt": "Put the four strips back in order.",
+   "image": "assets/images/blotter.webp",
+   "showScore": true,
+   "notes": [
+    "It begins by saying who it is for, and when.",
+    "It is signed at the very end."
+   ],
+   "pieces": [
+    {
+     "id": "s3",
+     "label": "at the lane. The strip is ours,"
+    },
+    {
+     "id": "s1",
+     "label": "For the draughtsman. 4 March."
+    },
+    {
+     "id": "s4",
+     "label": "and nothing is owed. C.V."
+    },
+    {
+     "id": "s2",
+     "label": "Redraw sheet 7: stop the yards"
+    }
+   ],
+   "places": [
+    {
+     "id": "a",
+     "label": "",
+     "x": 36,
+     "y": 20,
+     "answer": "s1"
+    },
+    {
+     "id": "b",
+     "label": "",
+     "x": 36,
+     "y": 40,
+     "answer": "s2"
+    },
+    {
+     "id": "c",
+     "label": "",
+     "x": 36,
+     "y": 60,
+     "answer": "s3"
+    },
+    {
+     "id": "d",
+     "label": "",
+     "x": 36,
+     "y": 80,
+     "answer": "s4"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "memo_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_memo"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Torn across and dropped in a basket, and never burnt."
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "memo-read"
+    }
+   ]
+  },
+  {
+   "id": "memo-read",
+   "type": "note",
+   "title": "The memo, mended",
+   "pages": [
+    {
+     "heading": "For the draughtsman. 4 March.",
+     "body": "Redraw sheet 7: stop the yards at the lane. The strip is ours, and nothing is owed.\n\nC.V."
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "tin",
+   "type": "keypad",
+   "title": "TRIBUNAL, STURT",
+   "prompt": "Chalked on the lid: \"the day the line was ordered moved\" (day, month)",
+   "solution": "0403",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "tin_done",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "reel"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/drawer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "showDialogue",
+     "text": "A reel of recording tape, labelled: Mrs Ellis, before the hearing."
+    }
+   ]
+  },
+  {
+   "id": "tune",
+   "type": "tune",
+   "title": "The tape of Mrs Ellis",
+   "prompt": "The tape has stretched. Move the three controls until the bright line lies on the pale one.",
+   "knobs": [
+    {
+     "id": "speed",
+     "label": "Speed",
+     "start": 82,
+     "answer": 36
+    },
+    {
+     "id": "level",
+     "label": "Level",
+     "start": 18,
+     "answer": 68
+    },
+    {
+     "id": "head",
+     "label": "Head",
+     "start": 12,
+     "answer": 55
+    }
+   ],
+   "lines": [
+    "\"I was told the yard never reached the water.\"",
+    "\"I am to say that I am sure of it.\"",
+    "\"The man from the Clerk says there is a dry flat,",
+    "for the baby's chest. I am sure of it.\""
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "tape_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_tape"
+    },
+    {
+     "type": "showDialogue",
+     "text": "The transcript kept her last sentence and none of the rest. Behind you, Bram has stopped moving."
+    }
+   ]
+  },
+  {
+   "id": "tape-heard",
+   "type": "note",
+   "title": "What is on the tape",
+   "pages": [
+    {
+     "heading": "Mrs Ellis, before the hearing",
+     "body": "\"I was told the yard never reached the water. I am to say that I am sure of it. The man from the Clerk says there is a dry flat, for the baby's chest. I am sure of it.\""
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "mirrors",
+   "type": "mirrors",
+   "light": "lamp",
+   "title": "Inside the microfilm reader",
+   "prompt": "Turn the little glasses until the lamp reaches the film gate.",
+   "litText": "A page swims up on the screen.",
+   "cols": 6,
+   "rows": 4,
+   "source": {
+    "col": 0,
+    "row": 0,
+    "dir": "right"
+   },
+   "target": {
+    "col": 5,
+    "row": 3,
+    "label": "film gate"
+   },
+   "mirrors": [
+    {
+     "id": "m1",
+     "col": 3,
+     "row": 0,
+     "turned": false
+    },
+    {
+     "id": "m2",
+     "col": 3,
+     "row": 2,
+     "turned": true
+    },
+    {
+     "id": "m3",
+     "col": 1,
+     "row": 2,
+     "turned": true
+    },
+    {
+     "id": "m4",
+     "col": 1,
+     "row": 3,
+     "turned": false
+    },
+    {
+     "id": "m5",
+     "col": 4,
+     "row": 1
+    },
+    {
+     "id": "m6",
+     "col": 2,
+     "row": 1
+    }
+   ],
+   "walls": [
+    {
+     "col": 4,
+     "row": 0
+    },
+    {
+     "col": 0,
+     "row": 2
+    },
+    {
+     "col": 5,
+     "row": 1
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "film_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_statements"
+    },
+    {
+     "type": "giveItem",
+     "itemId": "printout"
+    },
+    {
+     "type": "showDialogue",
+     "text": "The statements, filmed and forgotten. The reader prints one page for you: Mrs Ellis, signed."
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "statements"
+    }
+   ]
+  },
+  {
+   "id": "statements",
+   "type": "note",
+   "title": "Statements for the tribunal, on film",
+   "pages": [
+    {
+     "heading": "Mrs Lena Ellis, No. 14",
+     "body": "\"The yard never reached the water.\"\n\nClerk's note: infant son has fever of the lungs. Dry flat offered."
+    },
+    {
+     "heading": "Mr H. Quint, No. 16",
+     "body": "\"The yard never reached the water.\"\n\nClerk's note: owes eleven weeks' rent. Girl not his by birth, and does not know it. Will sign.\n\nRehoused at 4 Lantern Rise, where the daughter still lives."
+    }
+   ],
+   "style": "typewriter",
+   "ink": "black"
+  },
+  {
+   "id": "tell",
+   "type": "tell",
+   "title": "The account",
+   "prompt": "Set down only what the papers can carry.",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "1958",
+     "text": "Where did the yard of 15 Cooper's Stair end?",
+     "image": "assets/images/sheet-1958.webp",
+     "focus": {
+      "x": 50,
+      "y": 60,
+      "zoom": 1.7
+     },
+     "choices": [
+      {
+       "text": "At the river wall",
+       "right": true,
+       "reply": "Surveyed, signed, and paid for in the rate book."
+      },
+      {
+       "text": "At Cooper's Lane",
+       "reply": "That is the 1968 sheet, not the 1958 one."
+      },
+      {
+       "text": "Nobody ever measured it",
+       "reply": "A. Penn did, and signed it."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "4 March 1968",
+     "text": "How did it come to end at the lane?",
+     "image": "assets/images/sheet-1968.webp",
+     "focus": {
+      "x": 50,
+      "y": 55,
+      "zoom": 1.7
+     },
+     "choices": [
+      {
+       "text": "The river flooded and took the strip",
+       "reply": "No paper says so. The wall is where it was."
+      },
+      {
+       "text": "The Town Clerk ordered the sheet redrawn",
+       "right": true,
+       "reply": "His own memo, and a scraped entry dated the same day."
+      },
+      {
+       "text": "The surveyor found an old mistake",
+       "reply": "\"I have not surveyed it.\""
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "June",
+     "text": "What, then, was Jonah Sturt's deed?",
+     "image": "assets/images/photo.webp",
+     "focus": {
+      "x": 50,
+      "y": 60,
+      "zoom": 1.6
+     },
+     "choices": [
+      {
+       "text": "A forgery, as the tribunal found",
+       "reply": "It agreed with the survey of 1958."
+      },
+      {
+       "text": "Nobody can tell",
+       "reply": "The survey and the rate book both tell."
+      },
+      {
+       "text": "A true deed",
+       "right": true,
+       "reply": "He went to prison for being right."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "label": "The witnesses",
+     "text": "Why did his neighbours swear against him?",
+     "choices": [
+      {
+       "text": "They were frightened or in need, and the Clerk knew how",
+       "right": true,
+       "reply": "A sick baby. A debt, and a secret about a child."
+      },
+      {
+       "text": "They had always believed the yards stopped at the lane",
+       "reply": "Mrs Ellis: \"I am to say that I am sure of it.\""
+      },
+      {
+       "text": "Sturt had wronged them",
+       "reply": "Not a word of that anywhere."
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "label": "Since then",
+     "text": "Who knew the sheet was changed, and wrote it down?",
+     "choices": [
+      {
+       "text": "Nobody but the Clerk",
+       "reply": "Somebody made the dents under the word \"none\"."
+      },
+      {
+       "text": "A. Penn, who then scraped the entry out",
+       "right": true,
+       "reply": "Wrote it, unwrote it, and kept quiet."
+      },
+      {
+       "text": "Bram Ellis",
+       "reply": "He was a baby with a bad chest."
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "truth",
+     "value": true
+    },
+    {
+     "type": "giveItem",
+     "itemId": "dossier"
+    },
+    {
+     "type": "addClue",
+     "clueId": "c_truth"
+    },
+    {
+     "type": "startChapter",
+     "chapterId": "ch4"
+    },
+    {
+     "type": "navigateToView",
+     "viewId": "reading"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Six o'clock. The account is in a folder with the sheets behind it. The dispatch table is your own intake desk."
+    }
+   ]
+  },
+  {
+   "id": "send",
+   "type": "tell",
+   "title": "The envelope",
+   "prompt": "Nothing is done until you say so.",
+   "steps": [
+    {
+     "id": "sure",
+     "text": "Send all of it, as it is? Jonah Sturt is cleared. Lena Ellis and H. Quint are named, and so is a daughter who does not know she was adopted.",
+     "choices": [
+      {
+       "text": "Yes. All of it.",
+       "right": true,
+       "reply": "The envelope goes into the night post chute."
+      },
+      {
+       "text": "Not yet.",
+       "reply": "Nothing has left your hands. Close this and think."
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "end_pub",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/drawer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "winGame"
+    }
+   ]
+  },
+  {
+   "id": "redact",
+   "type": "clutter",
+   "title": "Black out what is private",
+   "image": "assets/images/page.webp",
+   "prompt": "Strike what would hurt people who did no harm. Leave what clears Jonah Sturt.",
+   "targets": [
+    {
+     "id": "name",
+     "label": "A frightened witness",
+     "polygon": [
+      {
+       "x": 25,
+       "y": 16.89
+      },
+      {
+       "x": 75,
+       "y": 16.89
+      },
+      {
+       "x": 75,
+       "y": 24.22
+      },
+      {
+       "x": 25,
+       "y": 24.22
+      }
+     ]
+    },
+    {
+     "id": "child",
+     "label": "A child's illness",
+     "polygon": [
+      {
+       "x": 25,
+       "y": 36.89
+      },
+      {
+       "x": 75,
+       "y": 36.89
+      },
+      {
+       "x": 75,
+       "y": 44.22
+      },
+      {
+       "x": 25,
+       "y": 44.22
+      }
+     ]
+    },
+    {
+     "id": "debt",
+     "label": "A family's debt",
+     "polygon": [
+      {
+       "x": 25,
+       "y": 56.89
+      },
+      {
+       "x": 75,
+       "y": 56.89
+      },
+      {
+       "x": 75,
+       "y": 64.22
+      },
+      {
+       "x": 25,
+       "y": 64.22
+      }
+     ]
+    },
+    {
+     "id": "girl",
+     "label": "A secret about a daughter",
+     "polygon": [
+      {
+       "x": 25,
+       "y": 76.89
+      },
+      {
+       "x": 75,
+       "y": 76.89
+      },
+      {
+       "x": 75,
+       "y": 84.22
+      },
+      {
+       "x": 25,
+       "y": 84.22
+      }
+     ]
+    },
+    {
+     "id": "address",
+     "label": "Where a family lives now",
+     "polygon": [
+      {
+       "x": 25,
+       "y": 86.89
+      },
+      {
+       "x": 75,
+       "y": 86.89
+      },
+      {
+       "x": 75,
+       "y": 94.22
+      },
+      {
+       "x": 25,
+       "y": 94.22
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "end_red",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/drawer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "winGame"
+    }
+   ]
+  },
+  {
+   "id": "seal",
+   "type": "tell",
+   "title": "The deposit box",
+   "prompt": "Nothing is done until you say so.",
+   "steps": [
+    {
+     "id": "sure",
+     "text": "Seal it for sixty years? No innocent family will be touched. Jonah Sturt stays a forger until everyone who knew him is dead.",
+     "choices": [
+      {
+       "text": "Yes. Seal it.",
+       "right": true,
+       "reply": "The wax takes the print of the office."
+      },
+      {
+       "text": "Not yet.",
+       "reply": "Nothing has left your hands. Close this and think."
+      }
+     ]
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "end_seal",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/drawer.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "winGame"
+    }
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "reading",
+   "name": "The reading room",
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/reading-bg.webp",
+     "parallax": 5,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/reading-things.webp",
+     "parallax": 11,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        }
+       ],
+       "src": "assets/images/reading-things-open.webp"
+      }
+     ]
+    },
+    {
+     "id": "intercom",
+     "name": "intercom",
+     "depth": "midground",
+     "src": "assets/images/intercom-off.webp",
+     "parallax": 11,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "miriam_done",
+         "value": false
+        }
+       ],
+       "src": "assets/images/intercom-on.webp"
+      }
+     ]
+    },
+    {
+     "id": "fusebox",
+     "name": "fusebox",
+     "depth": "midground",
+     "src": "assets/images/fuse-empty.webp",
+     "parallax": 11,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": true
+        }
+       ],
+       "src": "assets/images/fuse-in.webp"
+      }
+     ]
+    },
+    {
+     "id": "bram",
+     "name": "bram",
+     "depth": "midground",
+     "src": "assets/images/bram-reading.webp",
+     "parallax": 16,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "in_stacks",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "truth",
+         "value": false
+        }
+       ],
+       "visible": false
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "name": "dim",
+     "depth": "foreground",
+     "src": "assets/images/reading-dim.webp",
+     "parallax": 0,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": true
+        }
+       ],
+       "visible": false
+      }
+     ]
+    },
+    {
+     "id": "fg",
+     "name": "fg",
+     "depth": "foreground",
+     "src": "assets/images/reading-fg.webp",
+     "parallax": 28,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "front",
+     "label": "Front door",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 2.75,
+       "y": 19.56
+      },
+      {
+       "x": 14.63,
+       "y": 19.56
+      },
+      {
+       "x": 14.63,
+       "y": 75.56
+      },
+      {
+       "x": 2.75,
+       "y": 75.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Bolted from outside until the crew comes at seven. Whatever you decide about the papers, decide it at the dispatch table first."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Chained, sealed and bolted from outside. The crew opens it at seven. Nothing that is still in this building at seven will ever be read."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "intercom",
+     "label": "Street intercom",
+     "layerId": "intercom",
+     "polygon": [
+      {
+       "x": 16.13,
+       "y": 36.89
+      },
+      {
+       "x": 20.88,
+       "y": 36.89
+      },
+      {
+       "x": 20.88,
+       "y": 51.11
+      },
+      {
+       "x": 16.13,
+       "y": 51.11
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "miriam_done",
+         "value": false
+        },
+        {
+         "type": "itemEquipped",
+         "itemId": "card"
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "trust",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "miriam_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_miriam_told"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You read her the card. For a long moment there is only rain. \"Nineteen sixty-eight,\" she says. \"I was seven. I will stay by this door. If you need somebody to swear to his deed, I can: I held it.\"",
+         "speaker": "Miriam Sturt"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "miriam_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_miriam"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"Please. My name is Miriam Sturt. I saw the lamps. My father was Jonah Sturt, fifteen Cooper's Stair. Is there anything of his in there?\"",
+         "speaker": "Miriam Sturt"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Your choice. To tell her, pick up the index card below and click the intercom. To tell her nothing, turn the switch under it off."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "trust",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"Still here,\" says Miriam. \"Take your time. Only not past seven.\"",
+         "speaker": "Miriam Sturt"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "miriam_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The intercom is switched off."
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The street intercom. Nobody should be outside at this hour."
+        }
+       ]
+      }
+     ],
+     "cursor": "talk"
+    },
+    {
+     "id": "off",
+     "label": "Intercom switch",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 16.38,
+       "y": 54.67
+      },
+      {
+       "x": 20.63,
+       "y": 54.67
+      },
+      {
+       "x": 20.63,
+       "y": 59.56
+      },
+      {
+       "x": 16.38,
+       "y": 59.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "miriam_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "miriam_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_miriam_off"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"The archive is sealed,\" you say. \"I'm sorry.\" The lamp goes out while she is still speaking."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It cuts off the street intercom."
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "notice",
+     "label": "Demolition order",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 22,
+       "y": 21.11
+      },
+      {
+       "x": 31.63,
+       "y": 21.11
+      },
+      {
+       "x": 31.63,
+       "y": 44.67
+      },
+      {
+       "x": 22,
+       "y": 44.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_notice",
+         "quiet": true
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "notice"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "photo",
+     "label": "Broken photograph frame",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 33.75,
+       "y": 39.33
+      },
+      {
+       "x": 47,
+       "y": 39.33
+      },
+      {
+       "x": 47,
+       "y": 55.56
+      },
+      {
+       "x": 33.75,
+       "y": 55.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A framed photograph, too dark to make out."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "photo_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Cooper's Stair, spring 1968. Number 14 has a fish for a knocker, 15 an anchor, 16 a key."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "photo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "label": "Intake desk",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 27,
+       "y": 55.11
+      },
+      {
+       "x": 49.5,
+       "y": 55.11
+      },
+      {
+       "x": 49.5,
+       "y": 67.56
+      },
+      {
+       "x": 27,
+       "y": 67.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "desk_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "desk"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "table"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The intake desk. Your inventory stops halfway down a page."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bram",
+     "label": "Bram Ellis, night porter",
+     "layerId": "bram",
+     "polygon": [
+      {
+       "x": 53.25,
+       "y": 45.56
+      },
+      {
+       "x": 62.5,
+       "y": 45.56
+      },
+      {
+       "x": 62.5,
+       "y": 85.56
+      },
+      {
+       "x": 53.25,
+       "y": 85.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"Your name goes on whatever you send,\" says Bram. \"Send it with your eyes open.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "desk_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_bram"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"Power went when they cut the street main. The old lamp circuit still works if you find it a fuse. Try your own desk.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"That fuse goes in the box on the wall, by the ward plan.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_stair"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"Cooper's Stair? I was born there, not that I remember it. Mum always said the house with the anchor on the door had the bad luck. Three doors, three knockers.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"I'm not leaving till the last box does,\" says Bram.",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      }
+     ],
+     "cursor": "talk",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "in_stacks",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": "bram-after",
+     "label": "Bram Ellis, night porter",
+     "layerId": "bram",
+     "polygon": [
+      {
+       "x": 53.25,
+       "y": 45.56
+      },
+      {
+       "x": 62.5,
+       "y": 45.56
+      },
+      {
+       "x": 62.5,
+       "y": 85.56
+      },
+      {
+       "x": 53.25,
+       "y": 85.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"Your name goes on whatever you send,\" says Bram. \"Send it with your eyes open.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      }
+     ],
+     "cursor": "talk",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": "wardplan",
+     "label": "Ward plan",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 66.38,
+       "y": 15.56
+      },
+      {
+       "x": 78.63,
+       "y": 15.56
+      },
+      {
+       "x": 78.63,
+       "y": 38.89
+      },
+      {
+       "x": 66.38,
+       "y": 38.89
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_wards",
+         "quiet": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "The town's wards, numbered: 1 Hill, 2 Market, 3 River, 4 Mill. Wharfside is written inside number 3."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "labelcard",
+     "label": "Card on the cabinet",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 68.25,
+       "y": 39.33
+      },
+      {
+       "x": 78.63,
+       "y": 39.33
+      },
+      {
+       "x": 78.63,
+       "y": 43.33
+      },
+      {
+       "x": 68.25,
+       "y": 43.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_wheels",
+         "quiet": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"Wharfside cards: set the wheels to the knockers on the Stair, low number first.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cabinet",
+     "label": "Wharfside card cabinet",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 66.75,
+       "y": 43.56
+      },
+      {
+       "x": 80,
+       "y": 43.56
+      },
+      {
+       "x": 80,
+       "y": 83.33
+      },
+      {
+       "x": 66.75,
+       "y": 83.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A cabinet of little drawers with a wheel lock. You cannot see the wheels."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "indexcard"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "cards"
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "fusebox",
+     "label": "Lamp circuit box",
+     "layerId": "fusebox",
+     "polygon": [
+      {
+       "x": 79.5,
+       "y": 40.67
+      },
+      {
+       "x": 84.25,
+       "y": 40.67
+      },
+      {
+       "x": 84.25,
+       "y": 52.67
+      },
+      {
+       "x": 79.5,
+       "y": 52.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "fuse"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "fuse"
+        },
+        {
+         "type": "setFlag",
+         "flag": "powered",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/buzzer.mp3",
+         "volume": 0.35
+        },
+        {
+         "type": "showDialogue",
+         "text": "The old lamps come up one after another, yellow and steady."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The fuse is holding."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "LAMPS, says the label. One of the two fuse holders is empty."
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "map-door",
+     "label": "Map room door",
+     "layerId": "bg",
+     "polygon": [
+      {
+       "x": 85.88,
+       "y": 19.56
+      },
+      {
+       "x": 97.38,
+       "y": 19.56
+      },
+      {
+       "x": 97.38,
+       "y": 75.56
+      },
+      {
+       "x": 85.88,
+       "y": 75.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "cards_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "miriam_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The intercom lamp is still lit. Answer her first."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "map_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "map"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "powered",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The keypad by the map room is dead."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "map-door"
+        }
+       ]
+      }
+     ],
+     "cursor": "navigate",
+     "signpost": "Map room"
+    }
+   ],
+   "onEnter": []
+  },
+  {
+   "id": "map",
+   "name": "The map room",
+   "nav": {
+    "back": "reading"
+   },
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/map-bg.webp",
+     "parallax": 5,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/map-things.webp",
+     "parallax": 11,
+     "visible": true,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tracing_on",
+         "value": true
+        }
+       ],
+       "src": "assets/images/map-things-both.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "bulb_in",
+         "value": true
+        }
+       ],
+       "src": "assets/images/map-things-lit.webp"
+      }
+     ]
+    },
+    {
+     "id": "fg",
+     "name": "fg",
+     "depth": "foreground",
+     "src": "assets/images/map-fg.webp",
+     "parallax": 28,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "vale",
+     "label": "Town Clerk's portrait",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 10,
+       "y": 15.78
+      },
+      {
+       "x": 21.88,
+       "y": 15.78
+      },
+      {
+       "x": 21.88,
+       "y": 46.67
+      },
+      {
+       "x": 10,
+       "y": 46.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_vale",
+         "quiet": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "C. Vale, Town Clerk from 1961 to 1979. A brass plate thanks him for the new quay road and the riverside flats."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "drawer",
+     "label": "Plan chest",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 4.25,
+       "y": 56.44
+      },
+      {
+       "x": 27,
+       "y": 56.44
+      },
+      {
+       "x": 27,
+       "y": 83.33
+      },
+      {
+       "x": 4.25,
+       "y": 83.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "drawer_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "drawer"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Sheets one to four are already gone. Nothing else of Sheet 7 is left in here."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "register",
+     "label": "Amendments register",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 16.25,
+       "y": 50.67
+      },
+      {
+       "x": 25.38,
+       "y": 50.67
+      },
+      {
+       "x": 25.38,
+       "y": 55.56
+      },
+      {
+       "x": 16.25,
+       "y": 55.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "loupe"
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "register_read",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_register"
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "register-close"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "register_read",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "register-close"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Sheet 7: \"Amendments, none.\" The paper under the word \"none\" is rough and thin. A reading glass would help."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phone",
+     "label": "Wall telephone",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 30.38,
+       "y": 32.44
+      },
+      {
+       "x": 34.88,
+       "y": 32.44
+      },
+      {
+       "x": 34.88,
+       "y": 46.67
+      },
+      {
+       "x": 30.38,
+       "y": 46.67
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "households_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_ada"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"This is Ada Vale, demolition officer. I signed for seven o'clock and I can't unsign it. I hear you have Sheet 7 out. My grandfather drew this town, you know. I was brought up to be proud of that. Is there something I should hear before I read it in the paper?\"",
+         "speaker": "Ada Vale"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The line to the demolition office. It is quiet."
+        }
+       ]
+      }
+     ],
+     "cursor": "talk"
+    },
+    {
+     "id": "table",
+     "label": "Light table",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 35.38,
+       "y": 55.56
+      },
+      {
+       "x": 64.63,
+       "y": 55.56
+      },
+      {
+       "x": 64.63,
+       "y": 67.78
+      },
+      {
+       "x": 35.38,
+       "y": 67.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "bulb"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "bulb_in",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "bulb"
+        },
+        {
+         "type": "setFlag",
+         "flag": "bulb_in",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "The table glows. On it lies Sheet 7, as the town adopted it in 1968."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "bulb_in",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A light table with an empty socket underneath. Sheet 7, the 1968 issue, is still taped to the glass."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "households_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Both sheets, one over the other. Three yards lose their river end between 1958 and 1968."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "overlay_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "households"
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tracing_on",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "overlay"
+        }
+       ]
+      },
+      {
+       "id": "r6",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "tracing"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "tracing"
+        },
+        {
+         "type": "setFlag",
+         "flag": "tracing_on",
+         "value": true
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "overlay"
+        }
+       ]
+      },
+      {
+       "id": "r7",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "sheet68"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rates",
+     "label": "Rate book, 1958",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 65.88,
+       "y": 59.11
+      },
+      {
+       "x": 76.25,
+       "y": 59.11
+      },
+      {
+       "x": 76.25,
+       "y": 70.22
+      },
+      {
+       "x": 65.88,
+       "y": 70.22
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_rates"
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "rates"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pump",
+     "label": "Stair pump",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 76.75,
+       "y": 36.89
+      },
+      {
+       "x": 83.63,
+       "y": 36.89
+      },
+      {
+       "x": 83.63,
+       "y": 54.44
+      },
+      {
+       "x": 76.75,
+       "y": 54.44
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "pumped",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The stair is clear."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "households_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "pump"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The basement stair is under water: the crew cut a main. The pump can wait until you know what you are looking for down there."
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "stair",
+     "label": "Basement door",
+     "layerId": "bg",
+     "polygon": [
+      {
+       "x": 85.88,
+       "y": 19.56
+      },
+      {
+       "x": 97.38,
+       "y": 19.56
+      },
+      {
+       "x": 97.38,
+       "y": 75.56
+      },
+      {
+       "x": 85.88,
+       "y": 75.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "pumped",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "stacks"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Black water stands halfway up the stair behind this door."
+        }
+       ]
+      }
+     ],
+     "cursor": "navigate",
+     "signpost": "Basement"
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "r1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "in_map",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "in_map",
+       "value": true
+      },
+      {
+       "type": "startChapter",
+       "chapterId": "ch2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stacks",
+   "name": "The basement stacks",
+   "nav": {
+    "back": "map"
+   },
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/stacks-bg.webp",
+     "parallax": 5,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/stacks-things.webp",
+     "parallax": 11,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "film",
+     "name": "film",
+     "depth": "midground",
+     "src": "assets/images/stacks-film.webp",
+     "parallax": 11,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "film_done",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "tin",
+     "name": "tin",
+     "depth": "midground",
+     "src": "assets/images/stacks-tin.webp",
+     "parallax": 11,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "tape",
+     "name": "tape",
+     "depth": "midground",
+     "src": "assets/images/stacks-tape.webp",
+     "parallax": 11,
+     "visible": false,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "reel_on",
+         "value": true
+        }
+       ],
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": "bram",
+     "name": "bram",
+     "depth": "midground",
+     "src": "assets/images/bram-stacks.webp",
+     "parallax": 16,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "fg",
+     "name": "fg",
+     "depth": "foreground",
+     "src": "assets/images/stacks-fg.webp",
+     "parallax": 28,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "reader",
+     "label": "Microfilm reader",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 8.5,
+       "y": 46.22
+      },
+      {
+       "x": 21.5,
+       "y": 46.22
+      },
+      {
+       "x": 21.5,
+       "y": 67.33
+      },
+      {
+       "x": 8.5,
+       "y": 67.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "film_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "statements"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "mirrors"
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "tin",
+     "label": "Locked tape tin",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 29.38,
+       "y": 37.78
+      },
+      {
+       "x": 37.5,
+       "y": 37.78
+      },
+      {
+       "x": 37.5,
+       "y": 45.78
+      },
+      {
+       "x": 29.38,
+       "y": 45.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tin_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "An empty tin. Its lid says: TRIBUNAL, STURT."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tin"
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "tape",
+     "label": "Tape machine",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 28.25,
+       "y": 56.89
+      },
+      {
+       "x": 40.25,
+       "y": 56.89
+      },
+      {
+       "x": 40.25,
+       "y": 69.78
+      },
+      {
+       "x": 28.25,
+       "y": 69.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tape-heard"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "reel_on",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tune"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "reel"
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "reel"
+        },
+        {
+         "type": "setFlag",
+         "flag": "reel_on",
+         "value": true
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tune"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A tape machine with one empty spindle. A typed slip is stuck to it: TRANSCRIPT. Mrs Ellis: \"The yard never reached the water. I am sure of it.\""
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_transcript"
+        }
+       ]
+      }
+     ],
+     "cursor": "gear"
+    },
+    {
+     "id": "bay",
+     "label": "Bay 7: the Clerk's basket",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 45.63,
+       "y": 62.22
+      },
+      {
+       "x": 56.38,
+       "y": 62.22
+      },
+      {
+       "x": 56.38,
+       "y": 75.56
+      },
+      {
+       "x": 45.63,
+       "y": 75.56
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "memo_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "memo-read"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "memo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "label": "The account",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 63,
+       "y": 61.11
+      },
+      {
+       "x": 80.75,
+       "y": 61.11
+      },
+      {
+       "x": 80.75,
+       "y": 72.22
+      },
+      {
+       "x": 63,
+       "y": 72.22
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It is written."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "film_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "bram_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Bram is waiting for an answer. Give him one before you write anything down."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "memo_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "bram_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "register_read",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tell"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "register_read",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Not yet. You cannot say who knew until you have read what is under the word \"none\" in the register upstairs, with a glass."
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A clean sheet and a lamp. Write the account when you have heard every side: the Clerk's basket, the tape and the microfilm."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bram",
+     "label": "Bram Ellis",
+     "layerId": "bram",
+     "polygon": [
+      {
+       "x": 81.88,
+       "y": 46.67
+      },
+      {
+       "x": 91.25,
+       "y": 46.67
+      },
+      {
+       "x": 91.25,
+       "y": 87.78
+      },
+      {
+       "x": 81.88,
+       "y": 87.78
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "film_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "bram_done",
+         "value": false
+        },
+        {
+         "type": "itemEquipped",
+         "itemId": "printout"
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "told",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "bram_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_bram_told"
+        },
+        {
+         "type": "showDialogue",
+         "text": "He reads it to the end, and then the date, and counts on his fingers. \"That was my chest,\" he says at last. \"She did that for my chest.\" He gives it back. \"Put it where it belongs. Only don't you call her a liar and stop there.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "film_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "bram_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "addClue",
+         "clueId": "c_bram_ask"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"That voice. That was my mum.\" He has taken his cap off. \"What was she saying it for? Is there more, with her name on?\"",
+         "speaker": "Bram Ellis"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Your choice. To show him, pick up her signed statement below and click him. To spare him, click the sodden crate and tell him that box is spoiled."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "told",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"Get on with it,\" says Bram, gently enough.",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "\"Never liked it down here,\" says Bram. \"Mind the wet.\"",
+         "speaker": "Bram Ellis"
+        }
+       ]
+      }
+     ],
+     "cursor": "talk"
+    },
+    {
+     "id": "crate",
+     "label": "Sodden crate",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 90.88,
+       "y": 74.22
+      },
+      {
+       "x": 98.5,
+       "y": 74.22
+      },
+      {
+       "x": 98.5,
+       "y": 85.33
+      },
+      {
+       "x": 90.88,
+       "y": 85.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "film_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "bram_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "bram_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "c_bram_kept"
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"The rest of that box is pulp,\" you tell him. He looks at the crate, and then for a long time at you. \"Right,\" says Bram. \"Pulp.\""
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A crate of papers turned to porridge. Nothing in it can be saved."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "r1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "in_stacks",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "in_stacks",
+       "value": true
+      },
+      {
+       "type": "startChapter",
+       "chapterId": "ch3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "name": "The dispatch table",
+   "kind": "closeup",
+   "parentId": "reading",
+   "layers": [
+    {
+     "id": "bg",
+     "name": "bg",
+     "depth": "background",
+     "src": "assets/images/table-bg.webp",
+     "parallax": 4,
+     "visible": true,
+     "states": []
+    },
+    {
+     "id": "things",
+     "name": "things",
+     "depth": "midground",
+     "src": "assets/images/table-things.webp",
+     "parallax": 8,
+     "visible": true,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "envelope",
+     "label": "Envelope to the newspaper",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 9.38,
+       "y": 31.33
+      },
+      {
+       "x": 33.13,
+       "y": 31.33
+      },
+      {
+       "x": 33.13,
+       "y": 61.11
+      },
+      {
+       "x": 9.38,
+       "y": 61.11
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "dossier"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "send"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Everything, as it is, names and all, to the morning paper. Jonah Sturt is cleared past arguing, and every private thing in those statements goes with it. Hold the dossier if this is the way."
+        }
+       ]
+      }
+     ],
+     "cursor": "grab"
+    },
+    {
+     "id": "redact",
+     "label": "Statements and black marker",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 39.75,
+       "y": 27.78
+      },
+      {
+       "x": 60.38,
+       "y": 27.78
+      },
+      {
+       "x": 60.38,
+       "y": 71.33
+      },
+      {
+       "x": 39.75,
+       "y": 71.33
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "trust",
+         "value": true
+        },
+        {
+         "type": "itemEquipped",
+         "itemId": "dossier"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "redact"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "trust",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Black out every private thing first, then send it. With the names gone it needs a living witness, and Miriam is by the door. Hold the dossier if this is the way."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "With the names struck out nobody can check the statements. It would need somebody living to swear to the deed, and you sent that person away."
+        }
+       ]
+      }
+     ],
+     "cursor": "grab"
+    },
+    {
+     "id": "deposit",
+     "label": "County deposit box",
+     "layerId": "things",
+     "polygon": [
+      {
+       "x": 66.63,
+       "y": 34.22
+      },
+      {
+       "x": 90.88,
+       "y": 34.22
+      },
+      {
+       "x": 90.88,
+       "y": 70
+      },
+      {
+       "x": 66.63,
+       "y": 70
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "sealkit"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "seal"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Closed for sixty years: safe from the crane, and read by nobody now alive. It must go sealed. That takes the stick of wax and the office seal together, held."
+        }
+       ]
+      }
+     ],
+     "cursor": "grab"
+    }
+   ],
+   "onEnter": []
+  }
+ ],
+ "hints": [
+  {
+   "id": "h-desk",
+   "requiredFlagNotSet": "desk_done",
+   "when": [],
+   "viewIds": [
+    "reading"
+   ],
+   "nudgeText": "A records officer keeps odds and ends on her desk, or his.",
+   "explicitSolutionText": "Click the intake desk and find the fuse, the reading glass, the wax and the office seal."
+  },
+  {
+   "id": "h-fuse",
+   "requiredFlagNotSet": "powered",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "desk_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "reading"
+   ],
+   "nudgeText": "You have a fuse, and one holder on the wall is empty.",
+   "explicitSolutionText": "Hold the fuse and click the lamp circuit box, right of the ward plan."
+  },
+  {
+   "id": "h-photo",
+   "requiredFlagNotSet": "photo_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "powered",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "reading"
+   ],
+   "nudgeText": "The fallen photograph is of the street people keep mentioning.",
+   "explicitSolutionText": "Click the photograph frame and turn each piece until the picture is upright."
+  },
+  {
+   "id": "h-cards",
+   "requiredFlagNotSet": "cards_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "photo_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "reading"
+   ],
+   "nudgeText": "Read the card on the cabinet, then look at the three doors in the photograph.",
+   "explicitSolutionText": "Set the wheels to fish, anchor, key (the knockers of 14, 15 and 16)."
+  },
+  {
+   "id": "h-miriam",
+   "requiredFlagNotSet": "miriam_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "cards_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "reading"
+   ],
+   "nudgeText": "Somebody is at the intercom. Either she hears what you found or she does not.",
+   "explicitSolutionText": "Hold the index card and click the intercom to tell her. Or click the switch under it to send her away."
+  },
+  {
+   "id": "h-mapdoor",
+   "requiredFlagNotSet": "map_open",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "miriam_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "reading"
+   ],
+   "nudgeText": "The card says how its keypad is built. The wards are numbered on the wall.",
+   "explicitSolutionText": "River Ward is 3, the sheet is 07, the house is 15: enter 30715."
+  },
+  {
+   "id": "h-drawer",
+   "requiredFlagNotSet": "drawer_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "map_open",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "map"
+   ],
+   "nudgeText": "An older issue of the sheet, and a lamp for the table, would be in the plan chest.",
+   "explicitSolutionText": "Click the plan chest and find the tracing tube and the bulb."
+  },
+  {
+   "id": "h-table",
+   "requiredFlagNotSet": "overlay_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "drawer_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "map"
+   ],
+   "nudgeText": "Light the table, then lay one sheet over the other.",
+   "explicitSolutionText": "Hold the bulb and click the light table. Hold the tracing and click it again. Rub all three yards and the stamp at the top right."
+  },
+  {
+   "id": "h-households",
+   "requiredFlagNotSet": "households_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "overlay_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "map"
+   ],
+   "nudgeText": "The rate book on the lectern names every house.",
+   "explicitSolutionText": "Click the light table again: Ellis on 14, Sturt on 15, Quint on 16, Penn on \"surveyed by\" and Vale on \"adopted by\"."
+  },
+  {
+   "id": "h-register",
+   "requiredFlagNotSet": "register_read",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "overlay_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "map"
+   ],
+   "nudgeText": "Something has been scraped out of the register on the plan chest.",
+   "explicitSolutionText": "Hold the reading glass and click the register."
+  },
+  {
+   "id": "h-pump",
+   "requiredFlagNotSet": "pumped",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "households_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "map"
+   ],
+   "nudgeText": "The pump takes out four, the siphon feed puts back three. You want one step left.",
+   "explicitSolutionText": "Turn the pump, then the siphon feed, then the pump again."
+  },
+  {
+   "id": "h-memo",
+   "requiredFlagNotSet": "memo_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "pumped",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stacks"
+   ],
+   "nudgeText": "Start with the strip that says who it is for.",
+   "explicitSolutionText": "In order: For the draughtsman... / Redraw sheet 7... / at the lane... / and nothing is owed..."
+  },
+  {
+   "id": "h-tin",
+   "requiredFlagNotSet": "tin_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "memo_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stacks"
+   ],
+   "nudgeText": "The lid wants the date on the mended memo.",
+   "explicitSolutionText": "4 March: enter 0403."
+  },
+  {
+   "id": "h-tune",
+   "requiredFlagNotSet": "tape_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tin_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stacks"
+   ],
+   "nudgeText": "Put the reel on the machine and make the two lines meet.",
+   "explicitSolutionText": "Hold the reel and click the tape machine. Move each control until it says \"close\"."
+  },
+  {
+   "id": "h-mirrors",
+   "requiredFlagNotSet": "film_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "pumped",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stacks"
+   ],
+   "nudgeText": "The microfilm reader has its lamp, but its glasses are knocked askew.",
+   "explicitSolutionText": "Click the reader and turn the four glasses along the path: the fourth square of the top row, the one two below it, the one two left of that, and the one under it."
+  },
+  {
+   "id": "h-bram",
+   "requiredFlagNotSet": "bram_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tape_done",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "film_done",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stacks"
+   ],
+   "nudgeText": "Bram has asked you something. Either answer will do.",
+   "explicitSolutionText": "Hold the signed statement and click Bram to show him. Or click the sodden crate to spare him."
+  },
+  {
+   "id": "h-tell",
+   "requiredFlagNotSet": "truth",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "bram_done",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "memo_done",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "register_read",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "stacks"
+   ],
+   "nudgeText": "Write the account at the desk with the lamp. A wrong line says why.",
+   "explicitSolutionText": "River wall; the Town Clerk ordered it redrawn; a true deed; frightened or in need; A. Penn."
+  },
+  {
+   "id": "h-choose",
+   "requiredFlagNotSet": "end_any",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "truth",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "table",
+    "reading"
+   ],
+   "nudgeText": "There is no wrong answer, only a price. Click your desk upstairs.",
+   "explicitSolutionText": "Publish all: hold the dossier, click the envelope. Publish without private details (only if you told Miriam): hold the dossier, click the statements, strike the five private lines. Seal: combine wax and seal, hold them, click the deposit box."
+  }
+ ],
+ "journal": {
+  "look": "casefile",
+  "people": [
+   {
+    "id": "bram",
+    "name": "Bram Ellis",
+    "role": "Night porter",
+    "about": "Born on Cooper's Stair. Will not leave until the last box does.",
+    "portrait": "assets/images/people/bram.webp"
+   },
+   {
+    "id": "jonah",
+    "name": "Jonah Sturt",
+    "role": "15 Cooper's Stair",
+    "about": "Convicted in 1968 of forging a deed. Died in 1974.",
+    "portrait": "assets/images/people/jonah.webp",
+    "known": false,
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "truth",
+        "value": true
+       }
+      ],
+      "role": "Wrongly convicted",
+      "about": "His deed was true. The map was changed to make it look false."
+     }
+    ]
+   },
+   {
+    "id": "miriam",
+    "name": "Miriam Sturt",
+    "role": "His daughter",
+    "about": "Seven in 1968. Came when she saw the lamps.",
+    "portrait": "assets/images/people/miriam.webp",
+    "known": false
+   },
+   {
+    "id": "vale",
+    "name": "C. Vale",
+    "role": "Town Clerk, 1961 to 1979",
+    "about": "Thanked on a brass plate for the quay road.",
+    "portrait": "assets/images/people/vale.webp",
+    "known": false,
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "memo_done",
+        "value": true
+       }
+      ],
+      "about": "Ordered Sheet 7 redrawn so that the Corporation would owe nothing."
+     }
+    ]
+   },
+   {
+    "id": "penn",
+    "name": "A. Penn",
+    "role": "Town surveyor",
+    "about": "Surveyed Sheet 7 in 1958.",
+    "portrait": "assets/images/people/penn.webp",
+    "known": false,
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "register_read",
+        "value": true
+       }
+      ],
+      "about": "Recorded the order to move the line, then scraped his own entry out."
+     }
+    ]
+   },
+   {
+    "id": "lena",
+    "name": "Lena Ellis",
+    "role": "14 Cooper's Stair",
+    "about": "Bram's mother.",
+    "portrait": "assets/images/people/lena.webp",
+    "known": false,
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "tape_done",
+        "value": true
+       }
+      ],
+      "about": "Bram's mother. Swore what she was told to swear, for a dry flat for her sick baby."
+     }
+    ]
+   },
+   {
+    "id": "ada",
+    "name": "Ada Vale",
+    "role": "Demolition officer",
+    "about": "Granddaughter of the Town Clerk. Had nothing to do with 1968.",
+    "portrait": "assets/images/people/ada.webp",
+    "known": false
+   }
+  ],
+  "story": [
+   {
+    "id": "now",
+    "when": [],
+    "text": "The Record Office comes down at seven. Finish the inventory. The lamps are out."
+   },
+   {
+    "id": "card",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "cards_done",
+      "value": true
+     }
+    ],
+    "text": "There is a card for Jonah Sturt, convicted of forging a deed. It points to Sheet 7 in the map room."
+   },
+   {
+    "id": "map",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "map_open",
+      "value": true
+     }
+    ],
+    "text": "Find out whether Sheet 7 always said what it says now."
+   },
+   {
+    "id": "moved",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "overlay_done",
+      "value": true
+     }
+    ],
+    "text": "The yards reached the river in 1958 and stopped at the lane in 1968. Find out who held them."
+   },
+   {
+    "id": "down",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "households_done",
+      "value": true
+     }
+    ],
+    "text": "The neighbours swore the yards never reached the river. Their statements are in the basement."
+   },
+   {
+    "id": "write",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "bram_done",
+      "value": true
+     }
+    ],
+    "text": "Write the account at the desk in the basement. Every line must be something the papers can carry."
+   },
+   {
+    "id": "choose",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "truth",
+      "value": true
+     }
+    ],
+    "text": "Decide at the dispatch table: publish everything, publish with the private things struck out, or seal it for sixty years."
+   }
+  ],
+  "clues": [
+   {
+    "id": "c_notice",
+    "title": "Seven o'clock",
+    "text": "Anything not already transferred is waste at seven. Signed A. Vale.",
+    "personId": "ada"
+   },
+   {
+    "id": "c_bram",
+    "title": "The lamp circuit",
+    "text": "The old lamps still work if the circuit gets a fuse.",
+    "personId": "bram"
+   },
+   {
+    "id": "c_stair",
+    "title": "Three doors",
+    "text": "The house with the anchor on the door had the bad luck.",
+    "personId": "bram",
+    "said": true
+   },
+   {
+    "id": "c_photo",
+    "title": "Cooper's Stair, 1968",
+    "text": "No. 14: a fish. No. 15: an anchor. No. 16: a key. The river behind."
+   },
+   {
+    "id": "c_wheels",
+    "title": "The card wheels",
+    "text": "The knockers on the Stair, low number first."
+   },
+   {
+    "id": "c_wards",
+    "title": "Ward numbers",
+    "text": "1 Hill, 2 Market, 3 River (with Wharfside), 4 Mill."
+   },
+   {
+    "id": "c_card",
+    "title": "The Sturt card",
+    "text": "Sheet 07. House 15. Keypad: ward, sheet (two figures), house.",
+    "personId": "jonah"
+   },
+   {
+    "id": "c_miriam",
+    "title": "At the door",
+    "text": "My father was Jonah Sturt. Is there anything of his in there?",
+    "personId": "miriam",
+    "said": true
+   },
+   {
+    "id": "c_miriam_told",
+    "title": "You told Miriam",
+    "text": "She is waiting by the door, and can swear to her father's deed.",
+    "personId": "miriam"
+   },
+   {
+    "id": "c_miriam_off",
+    "title": "You sent her away",
+    "text": "Miriam Sturt went home knowing nothing.",
+    "personId": "miriam"
+   },
+   {
+    "id": "c_vale",
+    "title": "The brass plate",
+    "text": "C. Vale, Town Clerk: the quay road and the riverside flats.",
+    "personId": "vale"
+   },
+   {
+    "id": "c_overlay",
+    "title": "The moved line",
+    "text": "Surveyed 1958: yards to the river wall. Adopted 1968: yards to the lane.",
+    "personId": "penn"
+   },
+   {
+    "id": "c_register",
+    "title": "Under the word \"none\"",
+    "text": "4 March 1968. Line moved to the lane by order. I have not surveyed it. A.P.",
+    "personId": "penn",
+    "said": true
+   },
+   {
+    "id": "c_rates",
+    "title": "The rate book",
+    "text": "Ellis upstream, Sturt in the middle, Quint downstream. All paid to the river wall."
+   },
+   {
+    "id": "c_households",
+    "title": "Three yards",
+    "text": "14 Ellis, 15 Sturt, 16 Quint. Surveyed by Penn, adopted by Vale."
+   },
+   {
+    "id": "c_ada",
+    "title": "Ada Vale rings",
+    "text": "My grandfather drew this town. Is there something I should hear?",
+    "personId": "ada",
+    "said": true
+   },
+   {
+    "id": "c_transcript",
+    "title": "The typed transcript",
+    "text": "The yard never reached the water. I am sure of it.",
+    "personId": "lena",
+    "said": true
+   },
+   {
+    "id": "c_memo",
+    "title": "The Clerk's memo",
+    "text": "4 March: redraw Sheet 7, and nothing is owed. Signed C.V.",
+    "personId": "vale"
+   },
+   {
+    "id": "c_tape",
+    "title": "The tape",
+    "text": "I was told the yard never reached the water. I am to say that I am sure of it.",
+    "personId": "lena",
+    "said": true
+   },
+   {
+    "id": "c_statements",
+    "title": "The filmed statements",
+    "text": "Ellis had a sick baby. Quint had a debt, and a daughter who does not know she was adopted.",
+    "personId": "lena"
+   },
+   {
+    "id": "c_bram_ask",
+    "title": "Bram asks",
+    "text": "That was my mum. Is there more, with her name on?",
+    "personId": "bram",
+    "said": true
+   },
+   {
+    "id": "c_bram_told",
+    "title": "You showed Bram",
+    "text": "He knows what his mother did, and why.",
+    "personId": "bram"
+   },
+   {
+    "id": "c_bram_kept",
+    "title": "You spared Bram",
+    "text": "You told him the rest of the box was pulp.",
+    "personId": "bram"
+   },
+   {
+    "id": "c_truth",
+    "title": "The account",
+    "text": "A true deed, a redrawn map, two frightened witnesses and a surveyor who kept quiet.",
+    "personId": "jonah"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "ch1",
+   "title": "The unlisted drawer",
+   "above": "Nine at night",
+   "image": "assets/images/cover.webp"
+  },
+  {
+   "id": "ch2",
+   "title": "Sheet Seven",
+   "above": "Midnight",
+   "text": "Maps are kept flat, in the dark, and hardly ever looked at twice.",
+   "image": "assets/images/ch-map.webp"
+  },
+  {
+   "id": "ch3",
+   "title": "What the neighbours said",
+   "above": "Three in the morning",
+   "text": "The water has left a line on every shelf.",
+   "image": "assets/images/ch-stacks.webp"
+  },
+  {
+   "id": "ch4",
+   "title": "Before seven",
+   "above": "Six in the morning",
+   "text": "You can prove it now. Proof has other people in it.",
+   "image": "assets/images/ch-dawn.webp"
+  }
+ ],
+ "victory": {
+  "title": "Seven o'clock",
+  "text": "The crew arrives.",
+  "endings": [
+   {
+    "id": "pub-mt",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_pub",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "trust",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "told",
+      "value": true
+     }
+    ],
+    "title": "The Open Record",
+    "image": "assets/images/end-publish.webp",
+    "text": "The paper runs it on the front page with both sheets, side by side. Nobody can argue with the lines. By noon Jonah Sturt is not a forger.\n\nMiriam reads it standing in the road while the first wall comes down. \"He always said the map was wrong,\" she tells you. Then she reads page three, and stops smiling.\n\nBram buys two copies. His mother is on page three, sick baby and all. \"She did it for me,\" he says to anybody who asks, and they do ask. A woman at 4 Lantern Rise learns over breakfast whose child she is not."
+   },
+   {
+    "id": "pub-mk",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_pub",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "trust",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "told",
+      "value": false
+     }
+    ],
+    "title": "The Open Record",
+    "image": "assets/images/end-publish.webp",
+    "text": "The paper runs it on the front page with both sheets, side by side. Nobody can argue with the lines. By noon Jonah Sturt is not a forger.\n\nMiriam reads it standing in the road while the first wall comes down. \"He always said the map was wrong,\" she tells you. Then she reads page three, and stops smiling.\n\nBram finds his mother on page three. You had told him the box was pulp. He does not speak to you again, and a woman at 4 Lantern Rise learns over breakfast whose child she is not."
+   },
+   {
+    "id": "pub-at",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_pub",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "trust",
+      "value": false
+     },
+     {
+      "type": "flagEquals",
+      "flag": "told",
+      "value": true
+     }
+    ],
+    "title": "The Open Record",
+    "image": "assets/images/end-publish.webp",
+    "text": "The paper runs it on the front page with both sheets, side by side. Nobody can argue with the lines. By noon Jonah Sturt is not a forger.\n\nMiriam Sturt learns it from a newspaper, a stranger's account of her own father, from the person who switched her off at the door. \n\nBram buys two copies. His mother is on page three, sick baby and all. \"She did it for me,\" he says to anybody who asks, and they do ask. A woman at 4 Lantern Rise learns over breakfast whose child she is not."
+   },
+   {
+    "id": "pub-ak",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_pub",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "trust",
+      "value": false
+     },
+     {
+      "type": "flagEquals",
+      "flag": "told",
+      "value": false
+     }
+    ],
+    "title": "The Open Record",
+    "image": "assets/images/end-publish.webp",
+    "text": "The paper runs it on the front page with both sheets, side by side. Nobody can argue with the lines. By noon Jonah Sturt is not a forger.\n\nMiriam Sturt learns it from a newspaper, a stranger's account of her own father, from the person who switched her off at the door. \n\nBram finds his mother on page three. You had told him the box was pulp. He does not speak to you again, and a woman at 4 Lantern Rise learns over breakfast whose child she is not."
+   },
+   {
+    "id": "red-t",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_red",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "told",
+      "value": true
+     }
+    ],
+    "title": "The Black Bars",
+    "image": "assets/images/end-redact.webp",
+    "text": "The paper prints the two sheets and the memo, with black bars where the neighbours were. The Corporation calls it half a story. Then Miriam swears to the deed in her own name, and answers every question they can think of, for nine days.\n\nHer father is cleared, late and grudgingly. Nobody at 4 Lantern Rise is troubled. Bram walks into the newspaper office on the tenth day of his own accord and says which witness was his mother, and why. It is his to say. You did not say it for him."
+   },
+   {
+    "id": "red-k",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_red",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "told",
+      "value": false
+     }
+    ],
+    "title": "The Black Bars",
+    "image": "assets/images/end-redact.webp",
+    "text": "The paper prints the two sheets and the memo, with black bars where the neighbours were. The Corporation calls it half a story. Then Miriam swears to the deed in her own name, and answers every question they can think of, for nine days.\n\nHer father is cleared, late and grudgingly. Nobody at 4 Lantern Rise is troubled. Bram reads it in the porters' room, sees a black bar where a name should be, and tells Miriam how wicked it was of those people, whoever they were. You were there when he said it."
+   },
+   {
+    "id": "seal-t",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_seal",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "trust",
+      "value": true
+     }
+    ],
+    "title": "Sixty Years",
+    "image": "assets/images/end-seal.webp",
+    "text": "The county van takes the box at a quarter to seven. It will be opened in sixty years by somebody who has never heard of Cooper's Stair.\n\nMiriam watches the van go. \"You told me,\" she says. \"You told me it was true, and then you shut the lid.\" She will spend what is left of her life asking a court to open it, and you will be her only witness."
+   },
+   {
+    "id": "seal-a",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "end_seal",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "trust",
+      "value": false
+     }
+    ],
+    "title": "Sixty Years",
+    "image": "assets/images/end-seal.webp",
+    "text": "The county van takes the box at a quarter to seven. It will be opened in sixty years by somebody who has never heard of Cooper's Stair.\n\nNobody is hurt this morning who was not hurt already. Miriam Sturt still lives under her father's conviction, and does not know that for one night it was in your hand."
+   }
+  ]
+ }
+}

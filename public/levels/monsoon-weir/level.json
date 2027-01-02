@@ -1,0 +1,3374 @@
+{
+  "schemaVersion": 1,
+  "id": "monsoon-weir",
+  "title": "The Monsoon Weir",
+  "subtitle": "One estuary, two tide books, and a launch arriving at dawn.",
+  "description": "On the last cyclone night before decommissioning, you enter an aging coastal sluice station to reconcile two conflicting tide schedules. Warning a ferry skipper, balancing the storm pit, and deciding which ledger meets Inspector Meera Rao at dawn will each cost somebody dearly.",
+  "author": "Omganesh Matiwade",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.webp",
+  "startView": "gatehouse",
+  "intro": "Rain hammers the shutters of Estuary Weir No. 4. In four hours, District Inspector Meera Rao arrives by launch to sign the decommissioning papers. Retiring keeper Hari Menon left the gate unlocked—and two tide books that cannot both be true.",
+  "contentNote": "Storm tension and a moral dilemma about flood risk and whistleblowing. No gore or jump scares.",
+  "audio": {
+    "ambience": [
+      {
+        "src": "assets/audio/monsoon-rain.wav",
+        "volume": 0.36
+      },
+      {
+        "src": "assets/audio/weir-hum.wav",
+        "volume": 0.16
+      }
+    ]
+  },
+  "flags": {
+    "read_shift_note": false,
+    "found_lantern": false,
+    "bench_cleared": false,
+    "beacon_lit": false,
+    "gauge_room_open": false,
+    "read_almanac": false,
+    "gauge_open": false,
+    "silt_sorted": false,
+    "radio_tuned": false,
+    "radio_unlocked": false,
+    "radio_choice_made": false,
+    "warned_ferry_skipper": false,
+    "valve_pit_open": false,
+    "sluice_balanced": false,
+    "culvert_searched": false,
+    "has_lockbox_clue": false,
+    "lockbox_open": false,
+    "evidence_ready": false,
+    "ending_choice": "",
+    "ch2_started": false,
+    "ch3_started": false,
+    "ch4_started": false,
+    "lantern_fixed": false
+  },
+  "items": [
+    {
+      "id": "broken_lantern",
+      "name": "Keeper's Lantern",
+      "description": "A heavy brass oil lantern with a blown thermal fuse.",
+      "lore": "Stencilled \"WEIR-4 NIGHT WATCH\". Fit a 15A brass fuse and it will pierce the culvert darkness.",
+      "icon": "assets/images/items/broken-lantern.svg"
+    },
+    {
+      "id": "brass_fuse",
+      "name": "15A Brass Fuse",
+      "description": "A spare high-current fuse recovered from the breaker bench.",
+      "lore": "Stamped 15A — the exact rating printed inside the storm lantern base.",
+      "icon": "assets/images/items/brass-fuse.svg"
+    },
+    {
+      "id": "working_lantern",
+      "name": "Lit Storm Lantern",
+      "description": "The beacon lantern burns steady and amber in the rain.",
+      "lore": "Strong enough to light both the shuttered mirror track and the wet valve pit below the quay.",
+      "icon": "assets/images/items/working-lantern.svg"
+    },
+    {
+      "id": "official_log",
+      "name": "Official Canal Log",
+      "description": "The ledger sent upstream to the District Canal Office.",
+      "lore": "Every monsoon peak looks neatly averaged. The dates match—yet the silt depths do not.",
+      "icon": "assets/images/items/official-log.svg"
+    },
+    {
+      "id": "radio_key",
+      "name": "Loft Stairs Key",
+      "description": "A cool steel key marked \"SIGNAL LOFT\".",
+      "lore": "Left behind the sorted silt-survey plates inside the Tide-Gauge Room.",
+      "icon": "assets/images/items/radio-key.svg"
+    },
+    {
+      "id": "pit_key",
+      "name": "Valve Pit Key",
+      "description": "A heavy iron key hanging beside the shortwave transceiver.",
+      "lore": "Unlocks the maintenance hatch leading down to the surge tank.",
+      "icon": "assets/images/items/pit-key.svg"
+    },
+    {
+      "id": "silt_tag",
+      "name": "Stamped Silt Tag",
+      "description": "A brass plate stamped \"12 ft\" pulled from the culvert silt.",
+      "lore": "Someone measured twelve feet of sediment below the official zero line.",
+      "icon": "assets/images/items/silt-tag.svg"
+    },
+    {
+      "id": "brass_pin",
+      "name": "Spare Brass Pin",
+      "description": "A machined counterweight pin matching the silt tag notch.",
+      "lore": "On the collar is scratched the first cyclone year: 1994.",
+      "icon": "assets/images/items/brass-pin.svg"
+    },
+    {
+      "id": "calibrated_weight",
+      "name": "Calibrated Weight",
+      "description": "Silt tag and pin joined—revealing Hari's number: 1294.",
+      "lore": "Twelve feet of silt, cyclone year ’94. Together they stamp the lockbox code: 1294.",
+      "icon": "assets/images/items/calibrated-weight.svg"
+    },
+    {
+      "id": "shadow_ledger",
+      "name": "Shadow Tide Ledger",
+      "description": "Hari Menon's private 20-year record of emergency bypass openings.",
+      "lore": "Every night he spared the downstream fishing village, two inches of silt stayed in the canal.",
+      "icon": "assets/images/items/shadow-ledger.svg"
+    },
+    {
+      "id": "weir_key",
+      "name": "Master Weir Key",
+      "description": "The brass override key for the storm bypass switch.",
+      "lore": "Turns the third lever on the Control Desk—locking the bypass open permanently.",
+      "icon": "assets/images/items/weir-key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "fix_lantern",
+      "ingredients": [
+        "broken_lantern",
+        "brass_fuse"
+      ],
+      "result": "working_lantern",
+      "text": "The 15A fuse seats with a crisp click. Amber light spills across the rain-slick bench.",
+      "actions": [
+        {
+          "type": "addClue",
+          "clueId": "c_lantern_ready"
+        },
+        {
+          "type": "setFlag",
+          "flag": "lantern_fixed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "assemble_weight",
+      "ingredients": [
+        "silt_tag",
+        "brass_pin"
+      ],
+      "result": "calibrated_weight",
+      "text": "The pin locks into the \"12 ft\" silt tag. Across the seam, two stamps align: 12 · 94.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "has_lockbox_clue",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_lockbox_code"
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Chapter I — The Stopped Gauge",
+      "text": "The storm killed the wall beacon. Restore the keeper’s lantern and align the mirrors to wake the Tide-Gauge Room."
+    },
+    {
+      "id": "ch2",
+      "title": "Chapter II — Two Schedules",
+      "text": "Inside the Tide-Gauge Room, two records disagree. Decode the harbor buoy call—and decide whether Ferry Skipper Dev hears your warning."
+    },
+    {
+      "id": "ch3",
+      "title": "Chapter III — Under the Quay",
+      "text": "Descend into the Valve Pit before peak surge. Balance the weir tank and search the culvert for the proof Hari buried in silt."
+    },
+    {
+      "id": "ch4",
+      "title": "Chapter IV — Before the Dawn Boat",
+      "text": "The launch horn echoes across the bar. Open Hari’s lockbox, assemble the full record, and decide who pays when dawn breaks."
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "hari_menon",
+        "name": "Hari Menon",
+        "role": "Retiring sluice keeper (20 years)",
+        "about": "Ran Weir No. 4 alone through two decades of monsoons. Left the gate unlocked tonight with a short note.",
+        "known": true,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "lockbox_open",
+                "value": true
+              }
+            ],
+            "role": "Keeper who chose the village twice a year",
+            "about": "Opened the downstream bypass off the books whenever the fishing village faced surge flooding. He kept the shadow ledger because he knew one day someone would have to judge it."
+          },
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "read_almanac",
+                "value": true
+              }
+            ],
+            "role": "Retiring keeper keeping two tide books",
+            "about": "His margin notes inside the almanac contradict the official canal report—every peak crest was quietly redirected downstream."
+          }
+        ]
+      },
+      {
+        "id": "meera_rao",
+        "name": "Meera Rao",
+        "role": "District Inspector",
+        "about": "Arrives on the dawn launch to certify decommissioning and approve next season’s canal dredging budget.",
+        "known": true
+      },
+      {
+        "id": "dev_kulkarni",
+        "name": "Dev Kulkarni",
+        "role": "Estuary ferry skipper",
+        "about": "Runs the overnight mail boat across the outer sandbar. His crew depends on the shortwave dawn-watch warning.",
+        "known": false,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "warned_ferry_skipper",
+                "value": true
+              }
+            ],
+            "about": "Held his ferry outside the bar after your warning. Safe—though the harbor office logged your radio call."
+          },
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "radio_choice_made",
+                "value": true
+              }
+            ],
+            "about": "Never received a warning during radio silence. His crossing will have to fight the outer swell alone."
+          }
+        ]
+      },
+      {
+        "id": "sana_nair",
+        "name": "Sana Nair",
+        "role": "Downstream quay cooperative lead",
+        "about": "Organized the fishing families below Weir No. 4. Her waterproofed letter explains why the village owed Hari its dry roofs.",
+        "known": false
+      }
+    ],
+    "clues": [
+      {
+        "id": "c_shift_note",
+        "title": "Shift notice pinned to the pegboard",
+        "text": "\"The Tide-Gauge Room shutter will not release without light on the wall sensor. Grab my lantern off the hook, fit a 15A fuse from the breaker tray, and bounce the beam off the bench mirrors.\"",
+        "personId": "hari_menon",
+        "said": true
+      },
+      {
+        "id": "c_lantern_ready",
+        "title": "Storm lantern restored",
+        "text": "The 15A brass fuse lit the keeper’s lantern. Use it to fire the mirror bench and search the dark culvert later."
+      },
+      {
+        "id": "c_beacon_lit",
+        "title": "Wall sensor energized",
+        "text": "The mirror beam struck the sensor above the steel door. The Gauge Room bolt slid back."
+      },
+      {
+        "id": "c_two_ledgers",
+        "title": "Margin note inside the Almanac",
+        "text": "Cylinder riddle: tide-puller (Moon), mooring hook (Anchor), lower-weir swimmers (Fish), dawn launch light (Sun). Storm order: Cyclone I, Dry Crest, North Break, Silt Surge, Last Watch.",
+        "personId": "hari_menon",
+        "said": true
+      },
+      {
+        "id": "c_silt_proof",
+        "title": "Sorted silt timeline",
+        "text": "Between 1994 and 2026 the canal bed rose three feet every decade—exactly when the bypass was opened during storms."
+      },
+      {
+        "id": "c_buoy_freq",
+        "title": "Buoy chime frequency decoded",
+        "text": "The echo trace matched: Deep (4), High (8), Mid (2), Bell (6), Deep (4). Use the brass code table beside the transceiver keypad for the first four chimes."
+      },
+      {
+        "id": "c_dev_warned",
+        "title": "Warning sent to Dev Kulkarni",
+        "text": "\"Hold outside the bar until slack water, Dev.\" His ferry is safe—and the harbor log now shows somebody is awake inside Weir No. 4.",
+        "personId": "dev_kulkarni"
+      },
+      {
+        "id": "c_radio_silent",
+        "title": "Kept radio silence",
+        "text": "You left the transceiver silent to buy time with the records. Dev’s boat crosses the swell unwarned.",
+        "personId": "dev_kulkarni"
+      },
+      {
+        "id": "c_bypass_note",
+        "title": "Balanced surge tank",
+        "text": "At step 7, the manual bypass valve holds the peak surge off both banks. The Master Weir Key inside Hari’s quarters can lock it open permanently."
+      },
+      {
+        "id": "c_sana_letter",
+        "title": "Waterproofed letter in the culvert",
+        "text": "\"Tell Inspector Rao the village never asked for charity. Every monsoon Hari saved our boats—if you bury the canal budget again, the north wall won’t hold next year.\"",
+        "personId": "sana_nair",
+        "said": true
+      },
+      {
+        "id": "c_lockbox_code",
+        "title": "Calibrated weight stamps",
+        "text": "Joining the silt tag (\"12 ft\") and spare brass pin (\"1994\") gives Hari’s lockbox code: 1294."
+      },
+      {
+        "id": "c_hari_confession",
+        "title": "Note inside the Shadow Ledger",
+        "text": "\"I kept both books because erasing one would erase the people who paid for it. Dawn is yours now.\"",
+        "personId": "hari_menon",
+        "said": true
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "p_shift_note",
+      "type": "note",
+      "title": "Hari's Shift Notice",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "ESTUARY WEIR NO. 4 — LAST WATCH",
+          "body": "Breaker tripped during the 21:00 squall. Without the mirror beam striking the wall sensor above the steel door, the Tide-Gauge Room stays bolted.\n\nMy lantern hangs on the peg hook beside this board. It needs a spare 15A brass fuse from the breaker tray on the workbench."
+        },
+        {
+          "heading": "AFTER YOU RESTORE THE LIGHT",
+          "body": "Combine the lantern and fuse in your satchel, then turn the mirrors on the bench so the amber beam lands squarely on the Gauge Sensor.\n\nWhen Inspector Rao arrives at dawn, check both books before you sign."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "read_shift_note",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_shift_note"
+        }
+      ]
+    },
+    {
+      "id": "p_breaker_clutter",
+      "type": "clutter",
+      "title": "Breaker Bench Tray",
+      "image": "assets/images/clutter/breaker-tray.svg",
+      "prompt": "Find the 15A brass fuse, the tide chalk, and the rain-hood key among the loose fittings.",
+      "targets": [
+        {
+          "id": "t_fuse",
+          "label": "15A Brass Fuse",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 24
+            },
+            {
+              "x": 49,
+              "y": 24
+            },
+            {
+              "x": 49,
+              "y": 36
+            },
+            {
+              "x": 36,
+              "y": 36
+            }
+          ]
+        },
+        {
+          "id": "t_key",
+          "label": "Rain-Hood Key",
+          "polygon": [
+            {
+              "x": 73,
+              "y": 40
+            },
+            {
+              "x": 87,
+              "y": 40
+            },
+            {
+              "x": 87,
+              "y": 52
+            },
+            {
+              "x": 73,
+              "y": 52
+            }
+          ]
+        },
+        {
+          "id": "t_chalk",
+          "label": "Tide Chalk",
+          "polygon": [
+            {
+              "x": 18.5,
+              "y": 45
+            },
+            {
+              "x": 31.5,
+              "y": 45
+            },
+            {
+              "x": 31.5,
+              "y": 55
+            },
+            {
+              "x": 18.5,
+              "y": 55
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "bench_cleared",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass_fuse"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Found the 15A brass fuse. Combine it with the Keeper’s Lantern in your satchel."
+        }
+      ]
+    },
+    {
+      "id": "p_lantern_mirror",
+      "type": "mirrors",
+      "title": "Beacon Mirror Track",
+      "prompt": "Turn the angled mirrors to bounce the lantern beam around the pillars to the Gauge Sensor.",
+      "cols": 6,
+      "rows": 4,
+      "source": {
+        "col": 0,
+        "row": 1,
+        "dir": "right"
+      },
+      "target": {
+        "col": 5,
+        "row": 2,
+        "label": "Sensor"
+      },
+      "mirrors": [
+        {
+          "id": "m1",
+          "col": 2,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "m2",
+          "col": 2,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 4,
+          "row": 3,
+          "turned": true
+        },
+        {
+          "id": "m4",
+          "col": 4,
+          "row": 2,
+          "turned": true
+        }
+      ],
+      "walls": [
+        {
+          "col": 3,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 2
+        },
+        {
+          "col": 1,
+          "row": 3
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "beacon_lit",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "flag": "gauge_room_open",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_beacon_lit"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The amber beam strikes the sensor. A heavy bolt slides back on the Gauge Room door."
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/radio-chime.wav",
+          "volume": 0.48
+        }
+      ]
+    },
+    {
+      "id": "p_almanac_note",
+      "type": "note",
+      "title": "Estuary Tide Almanac (Margin Notes)",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "CYLINDER RIDDLE — HARI’S MARGIN NOTE",
+          "body": "Four marks unlock the Brass Tide-Gauge drawer:\n\n  1. First, the silver tide-puller that lifts the spring crest.\n  2. Next, the iron hook dropped at mooring slack.\n  3. Then, the silver swimmers spared below the weir.\n  4. Last, the rising light of the Inspector’s dawn launch."
+        },
+        {
+          "heading": "TWENTY-YEAR STORM NAMES (EARLIEST TO LATEST)",
+          "body": "Cross-check the five storm surveys in order:\n\n  1994 — Cyclone I\n  2001 — Dry Crest\n  2009 — North Break\n  2016 — Silt Surge\n  2026 — Last Watch\n\nNotice each decade the canal lost three feet — the Official Log hides why."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "read_almanac",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_two_ledgers"
+        }
+      ]
+    },
+    {
+      "id": "p_gauge_dial",
+      "type": "dial",
+      "title": "Brass Tide-Gauge Cylinder",
+      "prompt": "Align the four engraved brass rings to match Hari’s margin note from the almanac.",
+      "rings": [
+        [
+          "sun",
+          "moon",
+          "star",
+          "hourglass"
+        ],
+        [
+          "crown",
+          "key",
+          "anchor",
+          "eye"
+        ],
+        [
+          "lion",
+          "fish",
+          "turtle",
+          "feather"
+        ],
+        [
+          "gear",
+          "eagle",
+          "sun",
+          "moon"
+        ]
+      ],
+      "solution": [
+        "moon",
+        "anchor",
+        "fish",
+        "sun"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "gauge_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "official_log"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The drawer slides open, revealing the Official Canal Log."
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/brass-latch.wav",
+          "volume": 0.62
+        }
+      ]
+    },
+    {
+      "id": "p_tide_ledger_place",
+      "type": "place",
+      "title": "Silt-Depth Survey Rack",
+      "prompt": "Match all five unmarked storm plates to chronological order using the Almanac.",
+      "notes": [
+        "Order earliest storm (1994) to tonight (2026).",
+        "Cross-check the storm names from Hari’s Almanac.",
+        "Each decade the canal bed lost 3 ft of depth."
+      ],
+      "showScore": true,
+      "wrongText": "A survey plate clanks out of order.",
+      "pieces": [
+        {
+          "id": "pl_1994",
+          "label": "Cyclone I — 18 ft"
+        },
+        {
+          "id": "pl_2001",
+          "label": "Dry Crest — 15 ft"
+        },
+        {
+          "id": "pl_2009",
+          "label": "North Break — 12 ft"
+        },
+        {
+          "id": "pl_2016",
+          "label": "Silt Surge — 9 ft"
+        },
+        {
+          "id": "pl_2026",
+          "label": "Last Watch — 6 ft"
+        }
+      ],
+      "places": [
+        {
+          "id": "s1",
+          "label": "1st",
+          "x": 14,
+          "y": 50,
+          "answer": "pl_1994",
+          "accepts": []
+        },
+        {
+          "id": "s2",
+          "label": "2nd",
+          "x": 32,
+          "y": 50,
+          "answer": "pl_2001",
+          "accepts": []
+        },
+        {
+          "id": "s3",
+          "label": "3rd",
+          "x": 50,
+          "y": 50,
+          "answer": "pl_2009",
+          "accepts": []
+        },
+        {
+          "id": "s4",
+          "label": "4th",
+          "x": 68,
+          "y": 50,
+          "answer": "pl_2016",
+          "accepts": []
+        },
+        {
+          "id": "s5",
+          "label": "5th",
+          "x": 86,
+          "y": 50,
+          "answer": "pl_2026",
+          "accepts": []
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "silt_sorted",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "radio_key"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_silt_proof"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Behind the sorted plates hangs the Loft Stairs Key."
+        }
+      ]
+    },
+    {
+      "id": "p_radio_tones",
+      "type": "tones",
+      "title": "Outer Harbor Buoy Chimes",
+      "prompt": "Match the five-bar echo trace posted in the Radio Loft (ripple rings show pitch).",
+      "pillars": [
+        {
+          "id": "deep",
+          "label": "Deep",
+          "hz": 196,
+          "size": 1
+        },
+        {
+          "id": "mid",
+          "label": "Mid",
+          "hz": 294,
+          "size": 0.65
+        },
+        {
+          "id": "bell",
+          "label": "Bell",
+          "hz": 392,
+          "size": 0.4
+        },
+        {
+          "id": "high",
+          "label": "High",
+          "hz": 523,
+          "size": 0.2
+        }
+      ],
+      "solution": [
+        "deep",
+        "high",
+        "mid",
+        "bell",
+        "deep"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "radio_tuned",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_buoy_freq"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Static clears into a crisp carrier tone. Match the four echo voices against the brass code table beside the keypad."
+        }
+      ]
+    },
+    {
+      "id": "p_radio_keypad",
+      "type": "keypad",
+      "title": "Shortwave Channel Lock",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "4826",
+      "prompt": "Translate the first four buoy chimes using the brass code table.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "radio_unlocked",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The transceiver lights up. Dev Kulkarni’s ferry is nearing the outer sandbar—do you warn him or keep radio silence?"
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/radio-chime.wav",
+          "volume": 0.55
+        }
+      ]
+    },
+    {
+      "id": "p_valve_sluice",
+      "type": "sluice",
+      "title": "Surge Tank Weir Balance",
+      "prompt": "Bring the tank from step 3 to exact step 7 without overflowing (max 11) or draining dry.",
+      "start": 3,
+      "max": 11,
+      "goal": 7,
+      "gates": [
+        {
+          "id": "intake",
+          "label": "Main Intake",
+          "change": 5
+        },
+        {
+          "id": "side",
+          "label": "Side Weir",
+          "change": 3
+        },
+        {
+          "id": "drain",
+          "label": "Drain Cut",
+          "change": -4
+        },
+        {
+          "id": "bleed",
+          "label": "Bypass Bleed",
+          "change": -2
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "sluice_balanced",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_bypass_note"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The surge level settles cleanly at step 7. Now check the culvert grating with your lit lantern."
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/brass-latch.wav",
+          "volume": 0.62
+        }
+      ]
+    },
+    {
+      "id": "p_culvert_clutter",
+      "type": "clutter",
+      "title": "Culvert Debris",
+      "image": "assets/images/clutter/culvert-debris.svg",
+      "prompt": "In the lantern beam, find the stamped silt tag, the spare brass pin, and Sana Nair’s letter.",
+      "targets": [
+        {
+          "id": "t_tag",
+          "label": "Stamped Silt Tag",
+          "polygon": [
+            {
+              "x": 24,
+              "y": 46
+            },
+            {
+              "x": 36,
+              "y": 46
+            },
+            {
+              "x": 36,
+              "y": 59
+            },
+            {
+              "x": 24,
+              "y": 59
+            }
+          ]
+        },
+        {
+          "id": "t_pin",
+          "label": "Spare Brass Pin",
+          "polygon": [
+            {
+              "x": 64,
+              "y": 51
+            },
+            {
+              "x": 78,
+              "y": 51
+            },
+            {
+              "x": 78,
+              "y": 61
+            },
+            {
+              "x": 64,
+              "y": 61
+            }
+          ]
+        },
+        {
+          "id": "t_letter",
+          "label": "Sana's Letter",
+          "polygon": [
+            {
+              "x": 43,
+              "y": 40
+            },
+            {
+              "x": 57,
+              "y": 40
+            },
+            {
+              "x": 57,
+              "y": 56
+            },
+            {
+              "x": 43,
+              "y": 56
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "culvert_searched",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "silt_tag"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass_pin"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_sana_letter"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Recovered the silt tag, spare pin, and Sana Nair’s letter. Try combining the tag and pin in your satchel."
+        }
+      ]
+    },
+    {
+      "id": "p_lockbox_keypad",
+      "type": "keypad",
+      "title": "Hari's Dual-Schedule Lockbox",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "1294",
+      "prompt": "Enter the 4-digit code from the silt tag and brass pin (or combine them in your satchel first).",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lockbox_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "shadow_ledger"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "weir_key"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c_hari_confession"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Inside lie the Shadow Tide Ledger and the Master Weir Key. Head to the Control Desk before the launch sounds."
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/brass-latch.wav",
+          "volume": 0.62
+        }
+      ]
+    },
+    {
+      "id": "p_final_place",
+      "type": "place",
+      "title": "Assemble the Dawn Record",
+      "prompt": "Set each piece of evidence into its matching bay before committing to an ending.",
+      "notes": [
+        "Bay 1: the official record sent upstream.",
+        "Bay 2: Hari’s private book of bypass openings.",
+        "Bay 3: the brass override key for the storm bypass."
+      ],
+      "showScore": true,
+      "wrongText": "A plate refuses to seat in that bay.",
+      "pieces": [
+        {
+          "id": "ev_official",
+          "label": "Official Canal Log"
+        },
+        {
+          "id": "ev_shadow",
+          "label": "Shadow Tide Ledger"
+        },
+        {
+          "id": "ev_key",
+          "label": "Master Weir Key"
+        }
+      ],
+      "places": [
+        {
+          "id": "b1",
+          "label": "Archive Bay",
+          "x": 22,
+          "y": 50,
+          "answer": "ev_official",
+          "accepts": []
+        },
+        {
+          "id": "b2",
+          "label": "Shadow Bay",
+          "x": 50,
+          "y": 50,
+          "answer": "ev_shadow",
+          "accepts": []
+        },
+        {
+          "id": "b3",
+          "label": "Bypass Slot",
+          "x": 78,
+          "y": 50,
+          "answer": "ev_key",
+          "accepts": []
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "evidence_ready",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "All three levers are live. There is no clean exit—choose who pays when Inspector Rao steps ashore."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "gatehouse",
+      "name": "Gatehouse",
+      "kind": "room",
+      "nav": {},
+      "layers": [
+        {
+          "id": "gh_bg",
+          "name": "Gatehouse",
+          "depth": "background",
+          "src": "assets/images/gatehouse-bg.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "gh_lantern",
+          "name": "Hanging Lantern",
+          "depth": "midground",
+          "src": "assets/images/gatehouse-lantern-hanging.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "found_lantern",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "gh_beacon",
+          "name": "Beacon Beam",
+          "depth": "foreground",
+          "src": "assets/images/gatehouse-beacon-on.svg",
+          "parallax": 12,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "beacon_lit",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_shift_note",
+          "label": "Hari's shift notice",
+          "polygon": [
+            {
+              "x": 9.5,
+              "y": 22
+            },
+            {
+              "x": 16,
+              "y": 22
+            },
+            {
+              "x": 16,
+              "y": 36.5
+            },
+            {
+              "x": 9.5,
+              "y": 36.5
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_note",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_shift_note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_take_lantern",
+          "label": "Take keeper's lantern",
+          "polygon": [
+            {
+              "x": 18.5,
+              "y": 26
+            },
+            {
+              "x": 23,
+              "y": 26
+            },
+            {
+              "x": 23,
+              "y": 36.5
+            },
+            {
+              "x": 18.5,
+              "y": 36.5
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "found_lantern",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_lantern",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "found_lantern",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "broken_lantern"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The glass is intact, but the thermal fuse inside is blown."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_bench_zoom",
+          "label": "Inspect breaker bench",
+          "polygon": [
+            {
+              "x": 14,
+              "y": 56
+            },
+            {
+              "x": 40,
+              "y": 56
+            },
+            {
+              "x": 40,
+              "y": 68
+            },
+            {
+              "x": 14,
+              "y": 68
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_bench",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gatehouse_bench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_mirror_track",
+          "label": "Beacon mirror track",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 51
+            },
+            {
+              "x": 54,
+              "y": 51
+            },
+            {
+              "x": 54,
+              "y": 61
+            },
+            {
+              "x": 42,
+              "y": 61
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "beacon_lit",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_mirror_go",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "working_lantern"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_lantern_mirror"
+                }
+              ]
+            },
+            {
+              "id": "r_mirror_dark",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The mirrors sit in shadow. Restore the keeper’s lantern with a 15A fuse first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_gauge_door",
+          "label": "Gauge Room door",
+          "polygon": [
+            {
+              "x": 74.5,
+              "y": 18
+            },
+            {
+              "x": 90.5,
+              "y": 18
+            },
+            {
+              "x": 90.5,
+              "y": 78
+            },
+            {
+              "x": 74.5,
+              "y": 78
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_door_open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gauge_room_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gauge_room"
+                }
+              ]
+            },
+            {
+              "id": "r_door_locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Bolted from inside. The optical sensor above the door is dark."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.62,
+        "warmth": 0.2,
+        "dust": 0.45
+      }
+    },
+    {
+      "id": "gatehouse_bench",
+      "name": "Breaker Bench",
+      "kind": "closeup",
+      "parentId": "gatehouse",
+      "nav": {
+        "back": "gatehouse"
+      },
+      "layers": [
+        {
+          "id": "gb_bg",
+          "name": "Bench",
+          "depth": "background",
+          "src": "assets/images/gatehouse-bench-bg.svg",
+          "parallax": 4,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_open_tray",
+          "label": "Search breaker tray",
+          "polygon": [
+            {
+              "x": 55,
+              "y": 22
+            },
+            {
+              "x": 86,
+              "y": 22
+            },
+            {
+              "x": 86,
+              "y": 72
+            },
+            {
+              "x": 55,
+              "y": 72
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "bench_cleared",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_tray",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_breaker_clutter"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.3,
+        "dust": 0.4
+      }
+    },
+    {
+      "id": "gauge_room",
+      "name": "Tide-Gauge Room",
+      "kind": "room",
+      "nav": {
+        "left": "gatehouse"
+      },
+      "layers": [
+        {
+          "id": "gr_bg",
+          "name": "Gauge Room",
+          "depth": "background",
+          "src": "assets/images/gauge-room-bg.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "gr_open",
+          "name": "Open Drawer",
+          "depth": "midground",
+          "src": "assets/images/gauge-room-open.svg",
+          "parallax": 8,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gauge_open",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_almanac",
+          "label": "Read tide almanac",
+          "polygon": [
+            {
+              "x": 7,
+              "y": 43
+            },
+            {
+              "x": 24,
+              "y": 43
+            },
+            {
+              "x": 24,
+              "y": 56
+            },
+            {
+              "x": 7,
+              "y": 56
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_alm",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_almanac_note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_gauge_zoom",
+          "label": "Inspect tide-gauge cylinder",
+          "polygon": [
+            {
+              "x": 28,
+              "y": 12
+            },
+            {
+              "x": 72,
+              "y": 12
+            },
+            {
+              "x": 72,
+              "y": 60
+            },
+            {
+              "x": 28,
+              "y": 60
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "gauge_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_gz",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gauge_board"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_silt_rack",
+          "label": "Silt-depth survey rack",
+          "polygon": [
+            {
+              "x": 76,
+              "y": 23
+            },
+            {
+              "x": 94,
+              "y": 23
+            },
+            {
+              "x": 94,
+              "y": 53
+            },
+            {
+              "x": 76,
+              "y": 53
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "silt_sorted",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_silt",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_tide_ledger_place"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_to_radio",
+          "label": "Climb to Radio Loft",
+          "polygon": [
+            {
+              "x": 76,
+              "y": 56
+            },
+            {
+              "x": 94,
+              "y": 56
+            },
+            {
+              "x": 94,
+              "y": 72
+            },
+            {
+              "x": 76,
+              "y": 72
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_radio_go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "silt_sorted",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "official_log"
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "radio_loft"
+                }
+              ]
+            },
+            {
+              "id": "r_radio_need_log",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "silt_sorted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Unlock the Brass Tide-Gauge Cylinder and take the Official Canal Log first — you need both tide books."
+                }
+              ]
+            },
+            {
+              "id": "r_radio_wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Take the Official Canal Log from the Tide-Gauge Cylinder and sort all five storm survey plates first."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r_ch2",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "ch2_started",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "ch2_started",
+              "value": true
+            },
+            {
+              "type": "startChapter",
+              "chapterId": "ch2"
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.52,
+        "warmth": 0.36,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "gauge_board",
+      "name": "Gauge Cylinder",
+      "kind": "closeup",
+      "parentId": "gauge_room",
+      "nav": {
+        "back": "gauge_room"
+      },
+      "layers": [
+        {
+          "id": "gbd_bg",
+          "name": "Board",
+          "depth": "background",
+          "src": "assets/images/gauge-board-bg.svg",
+          "parallax": 4,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_dial_lock",
+          "label": "Turn brass cylinder rings",
+          "polygon": [
+            {
+              "x": 57,
+              "y": 26
+            },
+            {
+              "x": 83,
+              "y": 26
+            },
+            {
+              "x": 83,
+              "y": 74
+            },
+            {
+              "x": 57,
+              "y": 74
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "gauge_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_dial",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_gauge_dial"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.48,
+        "warmth": 0.42,
+        "dust": 0.35
+      }
+    },
+    {
+      "id": "radio_loft",
+      "name": "Radio Loft",
+      "kind": "room",
+      "nav": {
+        "left": "gauge_room"
+      },
+      "layers": [
+        {
+          "id": "rl_bg",
+          "name": "Radio Loft",
+          "depth": "background",
+          "src": "assets/images/radio-loft-bg.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "rl_warned",
+          "name": "Warned Beacon",
+          "depth": "foreground",
+          "src": "assets/images/radio-loft-warned.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "radio_choice_made",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "warned_ferry_skipper",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "rl_silent",
+          "name": "Silent Radio",
+          "depth": "foreground",
+          "src": "assets/images/radio-loft-silent.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "radio_choice_made",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "warned_ferry_skipper",
+                  "value": false
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_buoy_chart",
+          "label": "Play harbor buoy chimes",
+          "polygon": [
+            {
+              "x": 60,
+              "y": 50
+            },
+            {
+              "x": 82,
+              "y": 50
+            },
+            {
+              "x": 82,
+              "y": 74
+            },
+            {
+              "x": 60,
+              "y": 74
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "radio_tuned",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_tones",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_radio_tones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_radio_panel",
+          "label": "Inspect shortwave transceiver",
+          "polygon": [
+            {
+              "x": 16,
+              "y": 50
+            },
+            {
+              "x": 54,
+              "y": 50
+            },
+            {
+              "x": 54,
+              "y": 75
+            },
+            {
+              "x": 16,
+              "y": 75
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "radio_unlocked",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_rpanel_go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "radio_tuned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "radio_panel"
+                }
+              ]
+            },
+            {
+              "id": "r_rpanel_wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The channel lock needs the buoy chime pattern decoded first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_warn_dev",
+          "label": "Warn ferry skipper Dev",
+          "polygon": [
+            {
+              "x": 18,
+              "y": 52
+            },
+            {
+              "x": 36,
+              "y": 52
+            },
+            {
+              "x": 36,
+              "y": 68
+            },
+            {
+              "x": 18,
+              "y": 68
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "radio_unlocked",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "radio_choice_made",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_warn",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "warned_ferry_skipper",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "radio_choice_made",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "valve_pit_open",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "pit_key"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "c_dev_warned"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Dev Kulkarni",
+                  "text": "Copy, Weir-4! Holding off the outer bar till slack water. Harbor office is going to ask who lit that lamp, though. I grabbed the Valve Pit key."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_keep_silent",
+          "label": "Keep radio silence",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 52
+            },
+            {
+              "x": 56,
+              "y": 52
+            },
+            {
+              "x": 56,
+              "y": 68
+            },
+            {
+              "x": 38,
+              "y": 68
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "radio_unlocked",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "radio_choice_made",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_silent",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "warned_ferry_skipper",
+                  "value": false
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "radio_choice_made",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "valve_pit_open",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "pit_key"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "c_radio_silent"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You kill the transmit switch. The harbor stays quiet—and Dev crosses the storm swell blind. You pocket the Valve Pit key."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_to_pit",
+          "label": "Descend to Valve Pit",
+          "polygon": [
+            {
+              "x": 82,
+              "y": 52
+            },
+            {
+              "x": 96,
+              "y": 52
+            },
+            {
+              "x": 96,
+              "y": 74
+            },
+            {
+              "x": 82,
+              "y": 74
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_pit_go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "valve_pit_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "valve_pit"
+                }
+              ]
+            },
+            {
+              "id": "r_pit_wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Unlock the transceiver and choose whether to warn Dev before descending."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.58,
+        "warmth": 0.22,
+        "dust": 0.4
+      }
+    },
+    {
+      "id": "radio_panel",
+      "name": "Transceiver Dial",
+      "kind": "closeup",
+      "parentId": "radio_loft",
+      "nav": {
+        "back": "radio_loft"
+      },
+      "layers": [
+        {
+          "id": "rp_bg",
+          "name": "Panel",
+          "depth": "background",
+          "src": "assets/images/radio-panel-bg.svg",
+          "parallax": 4,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_radio_key",
+          "label": "Enter channel frequency",
+          "polygon": [
+            {
+              "x": 58,
+              "y": 22
+            },
+            {
+              "x": 83,
+              "y": 22
+            },
+            {
+              "x": 83,
+              "y": 73
+            },
+            {
+              "x": 58,
+              "y": 73
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "radio_unlocked",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_rkey",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_radio_keypad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.18,
+        "dust": 0.35
+      }
+    },
+    {
+      "id": "valve_pit",
+      "name": "Valve Pit",
+      "kind": "room",
+      "nav": {
+        "left": "radio_loft"
+      },
+      "layers": [
+        {
+          "id": "vp_bg",
+          "name": "Valve Pit",
+          "depth": "background",
+          "src": "assets/images/valve-pit-bg.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "vp_bal",
+          "name": "Balanced Tank",
+          "depth": "midground",
+          "src": "assets/images/valve-pit-balanced.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sluice_balanced",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_sluice",
+          "label": "Balance surge tank gates",
+          "polygon": [
+            {
+              "x": 56,
+              "y": 38
+            },
+            {
+              "x": 78,
+              "y": 38
+            },
+            {
+              "x": 78,
+              "y": 54
+            },
+            {
+              "x": 56,
+              "y": 54
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "sluice_balanced",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_sluice",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_valve_sluice"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_culvert_zoom",
+          "label": "Inspect culvert grating",
+          "polygon": [
+            {
+              "x": 57,
+              "y": 67
+            },
+            {
+              "x": 87,
+              "y": 67
+            },
+            {
+              "x": 87,
+              "y": 89
+            },
+            {
+              "x": 57,
+              "y": 89
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "culvert_searched",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_culv_ok",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sluice_balanced",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "culvert_close"
+                }
+              ]
+            },
+            {
+              "id": "r_culv_wet",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Storm water surges over the grating. Balance the tank at step 7 first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_to_quarters",
+          "label": "Stairs to Keeper's Quarters",
+          "polygon": [
+            {
+              "x": 82,
+              "y": 22
+            },
+            {
+              "x": 96,
+              "y": 22
+            },
+            {
+              "x": 96,
+              "y": 52
+            },
+            {
+              "x": 82,
+              "y": 52
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_q_go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "culvert_searched",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "keepers_quarters"
+                }
+              ]
+            },
+            {
+              "id": "r_q_wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Search the culvert grating first before leaving the Valve Pit."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r_ch3",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "ch3_started",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "ch3_started",
+              "value": true
+            },
+            {
+              "type": "startChapter",
+              "chapterId": "ch3"
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.68,
+        "warmth": 0.14,
+        "dust": 0.55
+      }
+    },
+    {
+      "id": "culvert_close",
+      "name": "Culvert Grating",
+      "kind": "closeup",
+      "parentId": "valve_pit",
+      "nav": {
+        "back": "valve_pit"
+      },
+      "layers": [
+        {
+          "id": "cc_bg",
+          "name": "Culvert",
+          "depth": "background",
+          "src": "assets/images/culvert-close-bg.svg",
+          "parallax": 4,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_culvert_search",
+          "label": "Search culvert debris",
+          "polygon": [
+            {
+              "x": 14,
+              "y": 22
+            },
+            {
+              "x": 86,
+              "y": 22
+            },
+            {
+              "x": 86,
+              "y": 80
+            },
+            {
+              "x": 14,
+              "y": 80
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "culvert_searched",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_csearch",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_culvert_clutter"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.28,
+        "dust": 0.45
+      }
+    },
+    {
+      "id": "keepers_quarters",
+      "name": "Keeper's Quarters",
+      "kind": "room",
+      "nav": {
+        "left": "valve_pit"
+      },
+      "layers": [
+        {
+          "id": "kq_bg",
+          "name": "Quarters",
+          "depth": "background",
+          "src": "assets/images/keepers-quarters-bg.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "kq_open",
+          "name": "Open Lockbox",
+          "depth": "midground",
+          "src": "assets/images/keepers-lockbox-open.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lockbox_open",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_lockbox",
+          "label": "Open Hari's lockbox",
+          "polygon": [
+            {
+              "x": 51,
+              "y": 37
+            },
+            {
+              "x": 66,
+              "y": 37
+            },
+            {
+              "x": 66,
+              "y": 50
+            },
+            {
+              "x": 51,
+              "y": 50
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "lockbox_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_lb_ok",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_lockbox_keypad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_desk_door",
+          "label": "Go to Control Desk",
+          "polygon": [
+            {
+              "x": 85,
+              "y": 18
+            },
+            {
+              "x": 97,
+              "y": 18
+            },
+            {
+              "x": 97,
+              "y": 76
+            },
+            {
+              "x": 85,
+              "y": 76
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r_desk_go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lockbox_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "control_desk"
+                }
+              ]
+            },
+            {
+              "id": "r_desk_wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Open Hari’s lockbox first—you need the Shadow Ledger and Master Weir Key."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r_ch4",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "ch4_started",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "ch4_started",
+              "value": true
+            },
+            {
+              "type": "startChapter",
+              "chapterId": "ch4"
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.54,
+        "warmth": 0.4,
+        "dust": 0.45
+      }
+    },
+    {
+      "id": "control_desk",
+      "name": "Control Desk",
+      "kind": "room",
+      "nav": {
+        "left": "keepers_quarters"
+      },
+      "layers": [
+        {
+          "id": "cd_bg",
+          "name": "Control Desk",
+          "depth": "background",
+          "src": "assets/images/control-desk-bg.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "cd_ready",
+          "name": "Ready Console",
+          "depth": "foreground",
+          "src": "assets/images/control-desk-ready.svg",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "evidence_ready",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h_assemble",
+          "label": "Assemble the dawn record",
+          "polygon": [
+            {
+              "x": 35.4,
+              "y": 54
+            },
+            {
+              "x": 64.6,
+              "y": 54
+            },
+            {
+              "x": 64.6,
+              "y": 68.4
+            },
+            {
+              "x": 35.4,
+              "y": 68.4
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "evidence_ready",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_ev",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "official_log"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "lockbox_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p_final_place"
+                }
+              ]
+            },
+            {
+              "id": "r_ev_wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You need both the Official Canal Log (Gauge Room cylinder) and Hari’s Shadow Ledger (lockbox) before assembling the record."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_end_seal",
+          "label": "Seal the tide ledger",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 57.5
+            },
+            {
+              "x": 30,
+              "y": 57.5
+            },
+            {
+              "x": 30,
+              "y": 83.5
+            },
+            {
+              "x": 10,
+              "y": 83.5
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "evidence_ready",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_seal",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "ending_choice",
+                  "value": "seal"
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_end_expose",
+          "label": "Transmit both records",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 57.5
+            },
+            {
+              "x": 90,
+              "y": 57.5
+            },
+            {
+              "x": 90,
+              "y": 83.5
+            },
+            {
+              "x": 70,
+              "y": 83.5
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "evidence_ready",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_expose",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "ending_choice",
+                  "value": "expose"
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h_end_divert",
+          "label": "Lock the bypass open",
+          "polygon": [
+            {
+              "x": 39.7,
+              "y": 70.9
+            },
+            {
+              "x": 60.300000000000004,
+              "y": 70.9
+            },
+            {
+              "x": 60.300000000000004,
+              "y": 83.80000000000001
+            },
+            {
+              "x": 39.7,
+              "y": 83.80000000000001
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "evidence_ready",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "r_divert",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "ending_choice",
+                  "value": "divert"
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.32,
+        "dust": 0.35
+      }
+    }
+  ],
+  "map": {
+    "title": "Estuary Weir No. 4",
+    "travel": true,
+    "rooms": [
+      {
+        "id": "mr_gate",
+        "name": "Gatehouse",
+        "polygon": [
+          {
+            "x": 6,
+            "y": 36
+          },
+          {
+            "x": 21,
+            "y": 36
+          },
+          {
+            "x": 21,
+            "y": 64
+          },
+          {
+            "x": 6,
+            "y": 64
+          }
+        ],
+        "viewIds": [
+          "gatehouse",
+          "gatehouse_bench"
+        ],
+        "secret": false
+      },
+      {
+        "id": "mr_gauge",
+        "name": "Gauge Room",
+        "polygon": [
+          {
+            "x": 23,
+            "y": 36
+          },
+          {
+            "x": 38,
+            "y": 36
+          },
+          {
+            "x": 38,
+            "y": 64
+          },
+          {
+            "x": 23,
+            "y": 64
+          }
+        ],
+        "viewIds": [
+          "gauge_room",
+          "gauge_board"
+        ],
+        "secret": false
+      },
+      {
+        "id": "mr_radio",
+        "name": "Radio Loft",
+        "polygon": [
+          {
+            "x": 40,
+            "y": 16
+          },
+          {
+            "x": 55,
+            "y": 16
+          },
+          {
+            "x": 55,
+            "y": 44
+          },
+          {
+            "x": 40,
+            "y": 44
+          }
+        ],
+        "viewIds": [
+          "radio_loft",
+          "radio_panel"
+        ],
+        "secret": false
+      },
+      {
+        "id": "mr_pit",
+        "name": "Valve Pit",
+        "polygon": [
+          {
+            "x": 40,
+            "y": 52
+          },
+          {
+            "x": 55,
+            "y": 52
+          },
+          {
+            "x": 55,
+            "y": 80
+          },
+          {
+            "x": 40,
+            "y": 80
+          }
+        ],
+        "viewIds": [
+          "valve_pit",
+          "culvert_close"
+        ],
+        "secret": false
+      },
+      {
+        "id": "mr_quarters",
+        "name": "Quarters",
+        "polygon": [
+          {
+            "x": 58,
+            "y": 36
+          },
+          {
+            "x": 73,
+            "y": 36
+          },
+          {
+            "x": 73,
+            "y": 64
+          },
+          {
+            "x": 58,
+            "y": 64
+          }
+        ],
+        "viewIds": [
+          "keepers_quarters"
+        ],
+        "secret": false
+      },
+      {
+        "id": "mr_desk",
+        "name": "Control Desk",
+        "polygon": [
+          {
+            "x": 76,
+            "y": 36
+          },
+          {
+            "x": 92,
+            "y": 36
+          },
+          {
+            "x": 92,
+            "y": 64
+          },
+          {
+            "x": 76,
+            "y": 64
+          }
+        ],
+        "viewIds": [
+          "control_desk"
+        ],
+        "secret": false
+      }
+    ],
+    "doors": []
+  },
+  "hints": [
+    {
+      "id": "h_1a_lantern",
+      "requiredFlagNotSet": "found_lantern",
+      "when": [],
+      "nudgeText": "Something brass hangs right beside Hari’s shift notice on the Gatehouse pegboard.",
+      "explicitSolutionText": "Read the shift notice if you like, then click the Keeper’s Lantern hanging on the pegboard hook to pick it up."
+    },
+    {
+      "id": "h_1b_bench",
+      "requiredFlagNotSet": "bench_cleared",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "found_lantern",
+          "value": true
+        }
+      ],
+      "nudgeText": "The lantern needs a replacement 15A fuse. Check the workbench below the storm window.",
+      "explicitSolutionText": "Click the Breaker Bench, open the tray, and click the 15A Brass Fuse, Rain-Hood Key, and Tide Chalk."
+    },
+    {
+      "id": "h_1c_combine",
+      "requiredFlagNotSet": "lantern_fixed",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "bench_cleared",
+          "value": true
+        }
+      ],
+      "nudgeText": "You now have both a blown lantern and a 15A fuse in your satchel.",
+      "explicitSolutionText": "Drag the Keeper’s Lantern onto the 15A Brass Fuse (or tap one then the other) to craft the Lit Storm Lantern."
+    },
+    {
+      "id": "h_1d_mirrors",
+      "requiredFlagNotSet": "beacon_lit",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lantern_fixed",
+          "value": true
+        }
+      ],
+      "nudgeText": "Step back to the Gatehouse and open the mirror rack on the right edge of the workbench.",
+      "explicitSolutionText": "Open the Beacon Mirror Track and click mirrors m1, m2, m3, and m4 once each so the beam wraps around the pillars to the Sensor."
+    },
+    {
+      "id": "h_2_gauge",
+      "requiredFlagNotSet": "gauge_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "beacon_lit",
+          "value": true
+        }
+      ],
+      "nudgeText": "Read the Tide Almanac on the lectern inside the Gauge Room and match the four riddles to engravings on the brass cylinder.",
+      "explicitSolutionText": "Open the Brass Tide-Gauge Cylinder close-up and turn the rings to: Moon, Anchor, Fish, Sun."
+    },
+    {
+      "id": "h_3_silt",
+      "requiredFlagNotSet": "silt_sorted",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "gauge_open",
+          "value": true
+        }
+      ],
+      "nudgeText": "Cross-check the unmarked storm plates against Hari’s storm-name list in the Almanac (1994 to 2026).",
+      "explicitSolutionText": "Place them left to right: Cyclone I (18 ft), Dry Crest (15 ft), North Break (12 ft), Silt Surge (9 ft), Last Watch (6 ft)."
+    },
+    {
+      "id": "h_4a_tones",
+      "requiredFlagNotSet": "radio_tuned",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "silt_sorted",
+          "value": true
+        }
+      ],
+      "nudgeText": "Look at the Buoy Echo Trace chart in the Radio Loft — each column’s ripple count matches a pillar’s pitch.",
+      "explicitSolutionText": "Strike the chimes in order: Deep (1 ripple), High (4), Mid (2), Bell (3), Deep (1)."
+    },
+    {
+      "id": "h_4b_keypad",
+      "requiredFlagNotSet": "radio_unlocked",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "radio_tuned",
+          "value": true
+        }
+      ],
+      "nudgeText": "Use the brass code table beneath the transceiver dial to translate the first four chimes into digits.",
+      "explicitSolutionText": "Deep = 4, High = 8, Mid = 2, Bell = 6 -> enter 4826 on the steel keypad."
+    },
+    {
+      "id": "h_5_choice",
+      "requiredFlagNotSet": "radio_choice_made",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "radio_unlocked",
+          "value": true
+        }
+      ],
+      "nudgeText": "Choose whether to warn ferry skipper Dev Kulkarni or keep radio silence.",
+      "explicitSolutionText": "Click either \"Warn ferry skipper Dev\" or \"Keep radio silence\" on the transceiver desk — both give the Valve Pit key and alter every ending."
+    },
+    {
+      "id": "h_6_sluice",
+      "requiredFlagNotSet": "sluice_balanced",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "radio_choice_made",
+          "value": true
+        }
+      ],
+      "nudgeText": "Move the Valve Pit surge tank from step 3 to exact step 7 without overflowing (max 11).",
+      "explicitSolutionText": "Turn Main Intake (+5 -> 8), Side Weir (+3 -> 11), then Drain Cut (-4 -> 7)."
+    },
+    {
+      "id": "h_7a_culvert_search",
+      "requiredFlagNotSet": "culvert_searched",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "sluice_balanced",
+          "value": true
+        }
+      ],
+      "nudgeText": "Inspect the drained culvert grating in the floor and search the silt debris.",
+      "explicitSolutionText": "Find the Stamped Silt Tag, Spare Brass Pin, and Sana’s Letter."
+    },
+    {
+      "id": "h_7b_combine_weight",
+      "requiredFlagNotSet": "has_lockbox_clue",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "culvert_searched",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "lockbox_open",
+          "value": false
+        }
+      ],
+      "nudgeText": "Two brass pieces from the culvert share a notched seam.",
+      "explicitSolutionText": "Combine the Stamped Silt Tag (12 ft) with the Spare Brass Pin (1994) in your satchel to stamp 1294."
+    },
+    {
+      "id": "h_8_lockbox",
+      "requiredFlagNotSet": "lockbox_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "has_lockbox_clue",
+          "value": true
+        }
+      ],
+      "nudgeText": "Use the 4-digit stamp from the calibrated weight on Hari’s lockbox in Keeper’s Quarters.",
+      "explicitSolutionText": "Click the lockbox and enter 1294."
+    },
+    {
+      "id": "h_9_finale",
+      "requiredFlagNotSet": "evidence_ready",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lockbox_open",
+          "value": true
+        }
+      ],
+      "nudgeText": "At the Control Desk, seat both logs and the override key into their matching bays.",
+      "explicitSolutionText": "Place Official Canal Log in Archive Bay, Shadow Tide Ledger in Shadow Bay, and Master Weir Key in Bypass Slot. Then pull one of the three ending levers."
+    }
+  ],
+  "victory": {
+    "title": "Dawn at Estuary Weir No. 4",
+    "text": "The launch horn sounds through breaking cloud.",
+    "toBeContinued": false,
+    "endings": [
+      {
+        "id": "seal_warned",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "ending_choice",
+            "value": "seal"
+          },
+          {
+            "type": "flagEquals",
+            "flag": "warned_ferry_skipper",
+            "value": true
+          }
+        ],
+        "title": "Ending A — Seal the Tide Ledger",
+        "text": "You lock the shadow ledger inside the archive box and hand Inspector Rao a tidy storm report. The downstream fishing village keeps its bypass and Hari Menon retires in peace—while upstream canal crews lose another season of dredging.\n\nBecause you warned Dev Kulkarni on the dawn band, his ferry rides safe at anchor off the bar. Yet the harbor log carries one quiet line: a midnight transmission nobody inside Weir No. 4 can explain."
+      },
+      {
+        "id": "seal_silent",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "ending_choice",
+            "value": "seal"
+          },
+          {
+            "type": "flagEquals",
+            "flag": "warned_ferry_skipper",
+            "value": false
+          }
+        ],
+        "title": "Ending A — Seal the Tide Ledger",
+        "text": "You lock the shadow ledger inside the archive box and hand Inspector Rao a tidy storm report. The downstream fishing village keeps its bypass and Hari Menon retires in peace—while upstream canal crews lose another season of dredging.\n\nDev Kulkarni’s ferry makes the quay forty minutes late with a cracked rail and soaked mail sacks. You never tell him how close the lantern stayed to the switch."
+      },
+      {
+        "id": "expose_warned",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "ending_choice",
+            "value": "expose"
+          },
+          {
+            "type": "flagEquals",
+            "flag": "warned_ferry_skipper",
+            "value": true
+          }
+        ],
+        "title": "Ending B — Open the Full Record",
+        "text": "Both logbooks go ashore in Inspector Rao’s canvas satchel. Dredging funds finally return to the silted canal—at the cost of Hari Menon’s pension and an urgent inquiry over next year’s village sea wall.\n\nWhen the harbor clerk asks who called Dev Kulkarni off the outer bar, you sign your name beneath the log. The ferry crew applauds quietly from the wet deck."
+      },
+      {
+        "id": "expose_silent",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "ending_choice",
+            "value": "expose"
+          },
+          {
+            "type": "flagEquals",
+            "flag": "warned_ferry_skipper",
+            "value": false
+          }
+        ],
+        "title": "Ending B — Open the Full Record",
+        "text": "Both logbooks go ashore in Inspector Rao’s canvas satchel. Dredging funds finally return to the silted canal—at the cost of Hari Menon’s pension and an urgent inquiry over next year’s village sea wall.\n\nDev Kulkarni steps ashore soaked and furious that the loft stayed dark during the squall. Honesty arrived at dawn—just too late for the crossing."
+      },
+      {
+        "id": "divert_warned",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "ending_choice",
+            "value": "divert"
+          },
+          {
+            "type": "flagEquals",
+            "flag": "warned_ferry_skipper",
+            "value": true
+          }
+        ],
+        "title": "Ending C — Hold the Bypass Manually",
+        "text": "You turn the Master Weir Key and lock the bypass open through peak surge. Neither village nor canal boat takes the crest—and both books survive intact for morning light. Below your boots, cold seawater floods the lower gears for good, ending Weir No. 4 forever.\n\nBecause you warned Dev Kulkarni, his ferry already stands by to take you and the records off the shrinking island before the catwalk goes under."
+      },
+      {
+        "id": "divert_silent",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "ending_choice",
+            "value": "divert"
+          },
+          {
+            "type": "flagEquals",
+            "flag": "warned_ferry_skipper",
+            "value": false
+          }
+        ],
+        "title": "Ending C — Hold the Bypass Manually",
+        "text": "You turn the Master Weir Key and lock the bypass open through peak surge. Neither village nor canal boat takes the crest—and both books survive intact for morning light. Below your boots, cold seawater floods the lower gears for good, ending Weir No. 4 forever.\n\nWith the radio left silent, you wait waist-deep on the outer stairs until Rao’s launch spots your lantern at first light. Both settlements stand dry—and the machinery beneath them is gone."
+      }
+    ]
+  }
+}

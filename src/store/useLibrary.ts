@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import builtIn from 'virtual:rooms';
 import { AssetStore } from '../engine/assets';
 import { listRooms, readFiles, removeRoom, writeRoom, type SavedRoom } from '../engine/db';
-import { clearProgress } from '../engine/progress';
+import { clearProgress, openProgress } from '../engine/progress';
 import { loadBundledLevel } from '../engine/library';
 import { mapAssets } from '../engine/refs';
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
@@ -125,7 +125,7 @@ useGameStore.subscribe((s, p) => {
     // First edit of a built-in or blank room: from here on it is the player's own.
     const roomId = newId();
     // Their place in the original stays with the original.
-    useGameStore.setState({ roomId, progressKey: s.progressKey && roomId });
+    useGameStore.setState({ roomId, progress: s.progress && openProgress(roomId, s.level), saveConflict: false });
     useLibrary.setState({ selected: roomId });
     void navigator.storage?.persist?.();
   }
