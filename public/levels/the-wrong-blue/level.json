@@ -141,15 +141,16 @@
       "id": "card",
       "type": "place",
       "title": "The turning card",
-      "prompt": "Somebody knocked the strips off the card. Put them back in order.",
+      "prompt": "Somebody knocked the strips off. Put them back in order, from no time in the air to the longest.",
       "image": "assets/images/card.svg",
       "bigPictures": true,
       "showScore": true,
+      "wrongText": "Look at the flecks: how big are they, and do they touch?",
       "notes": [
         "The blue comes up in flecks.",
         "The flecks grow until they touch.",
         "In twenty minutes it is done.",
-        "Each strip was stopped in sour water after a different number of minutes."
+        "Sour water stopped each strip after a different number of minutes. More time in the air, more blue."
       ],
       "pieces": [
         {
@@ -454,24 +455,24 @@
       "id": "water",
       "type": "sluice",
       "title": "Filling the trough",
-      "prompt": "Bring the water to the long mark, seven steps up.",
+      "prompt": "The water stands at the first mark. Bring it to the long mark, the seventh. A wheel moves the same number of steps every time, and you can turn it more than once.",
       "start": 1,
       "max": 10,
       "goal": 7,
       "gates": [
         {
           "id": "well",
-          "label": "The well wheel",
+          "label": "Well wheel",
           "change": 5
         },
         {
           "id": "rain",
-          "label": "The rain wheel",
+          "label": "Rain wheel",
           "change": 3
         },
         {
           "id": "drain",
-          "label": "The drain wheel",
+          "label": "Drain wheel",
           "change": -4
         }
       ],
@@ -541,10 +542,10 @@
       "id": "slate",
       "type": "place",
       "title": "Ten past eight",
-      "prompt": "Where was everybody when the cloth came down?",
+      "prompt": "Where was everybody when the cloth came down? Trust what one person saw of another before what people say about themselves.",
       "image": "assets/images/plan.svg",
       "showScore": false,
-      "wrongText": "Somebody is in a place where another person would have seen them, or would have missed them.",
+      "wrongText": "Somebody is in a place where another person would have seen them, or would have missed them. Start with the two who saw each other.",
       "notes": [
         "Rukhi-ben: \"I see the gate and nothing else. Nobody came near it until you did.\"",
         "Devji: \"I hung it on the line. I went out.\"",
@@ -3876,7 +3877,7 @@
       "id": "h-card",
       "requiredFlagNotSet": "card_done",
       "when": [],
-      "nudgeText": "The flecks grow until they touch. Start with the strip that has none.",
+      "nudgeText": "The flecks grow until they touch. Start with the strip that has none, and end with the one that is blue all over.",
       "explicitSolutionText": "In the vat shed, click the card on the wall. From the vat: B. 2 minutes: D. 5 minutes: E. 10 minutes: A. 20 minutes: C. Then click Check."
     },
     {
@@ -3904,7 +3905,7 @@
       "id": "h-slate",
       "requiredFlagNotSet": "alibi_done",
       "when": [],
-      "nudgeText": "You know the minute, and you have heard everybody. There is a plan of the yard by the store.",
+      "nudgeText": "There is a plan of the yard by the store. Two people can each say where the other one was. Put them on it first.",
       "explicitSolutionText": "In the drying court, click the slate. Devji is on the back step, Meera at the print table, Rukhi-ben at the window by the gate, and Kanu at the drying line. Then click Check."
     },
     {
@@ -3925,8 +3926,8 @@
       "id": "h-water",
       "requiredFlagNotSet": "trough_full",
       "when": [],
-      "nudgeText": "The book has a test for indigo. It needs deep water.",
-      "explicitSolutionText": "In the drying court, click the stone trough, then the three wheels. Turn the well wheel, then the drain wheel, then the well wheel again. The water goes from 1 to 6, to 2, to 7."
+      "nudgeText": "The book has a test for indigo, and it needs deep water. Each wheel always moves the water by the same steps. One of them gets there in two turns.",
+      "explicitSolutionText": "In the drying court, click the stone trough, then the three wheels. Turn the rain wheel twice. The water goes from 1 to 4, to 7."
     },
     {
       "id": "h-sink",
