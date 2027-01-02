@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="boothWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17171f"/>
+      <stop offset="100%" stop-color="#252430"/>
+    </linearGradient>
+    <linearGradient id="windowBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fff4d6" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#boothWall)"/>
+  <rect x="0" y="520" width="1200" height="180" fill="#121217"/>
+  <line x1="0" y1="520" x2="1200" y2="520" stroke="#363547" stroke-width="4"/>
+  <rect x="420" y="180" width="360" height="180" rx="6" fill="#0d0a12" stroke="#525066" stroke-width="10"/>
+  <rect x="435" y="195" width="330" height="150" fill="#1a1224"/>
+  <polygon points="435,230 765,195 765,345 435,310" fill="url(#windowBeam)"/>
+  <rect x="250" y="340" width="140" height="180" fill="#2d2c38" stroke="#1b1a24" stroke-width="4"/>
+  <rect x="220" y="320" width="200" height="25" rx="4" fill="#3f3e4f"/>
+  <rect x="255" y="210" width="150" height="110" rx="8" fill="#1e1e26" stroke="#c59b27" stroke-width="3"/>
+  <rect x="405" y="245" width="55" height="36" rx="4" fill="#464654" stroke="#8a899e" stroke-width="2"/>
+  <ellipse cx="460" cy="263" rx="6" ry="18" fill="#a8d8ff" opacity="0.7"/>
+  <circle cx="275" cy="155" r="55" fill="#18181f" stroke="#75748a" stroke-width="6"/>
+  <circle cx="275" cy="155" r="14" fill="#c59b27"/>
+  <circle cx="375" cy="175" r="45" fill="#18181f" stroke="#75748a" stroke-width="5"/>
+  <circle cx="375" cy="175" r="12" fill="#c59b27"/>
+  <rect x="850" y="260" width="260" height="12" fill="#4a4859"/>
+  <rect x="850" y="380" width="260" height="12" fill="#4a4859"/>
+  <rect x="860" y="200" width="10" height="320" fill="#343342"/>
+  <rect x="1090" y="200" width="10" height="320" fill="#343342"/>
+  <rect x="890" y="210" width="75" height="50" rx="4" fill="#635f73" stroke="#9d99b3" stroke-width="2"/>
+  <rect x="985" y="220" width="80" height="40" rx="4" fill="#524d61" stroke="#8f8aa3" stroke-width="2"/>
+  <rect x="820" y="420" width="290" height="100" fill="#2b2121" stroke="#181212" stroke-width="4"/>
+  <rect x="860" y="405" width="70" height="20" rx="2" fill="#e8e2d5"/>
+  <circle cx="1010" cy="410" r="14" fill="#c59b27" opacity="0.8"/>
+  <line x1="600" y1="0" x2="600" y2="90" stroke="#121217" stroke-width="4"/>
+  <polygon points="575,90 625,90 610,70 590,70" fill="#363547"/>
+  <circle cx="600" cy="96" r="12" fill="#ffe8ad"/>
+  <circle cx="600" cy="96" r="45" fill="#ffe8ad" opacity="0.12"/>
+</svg>

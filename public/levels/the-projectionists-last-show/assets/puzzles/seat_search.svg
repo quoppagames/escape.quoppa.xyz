@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#140d17"/>
+  <!-- Row A (Back) -->
+  <g fill="#380c17" stroke="#21060d" stroke-width="3">
+    <rect x="70" y="70" width="120" height="100" rx="14"/>
+    <rect x="210" y="70" width="120" height="100" rx="14"/>
+    <rect x="350" y="70" width="120" height="100" rx="14"/>
+    <rect x="490" y="70" width="120" height="100" rx="14"/>
+    <rect x="630" y="70" width="120" height="100" rx="14"/>
+  </g>
+  <!-- Row B (Highlighted middle seat) -->
+  <g fill="#6b1526" stroke="#24050b" stroke-width="3">
+    <rect x="70" y="200" width="120" height="110" rx="14"/>
+    <rect x="210" y="200" width="120" height="110" rx="14"/>
+    <rect x="350" y="200" width="120" height="110" rx="14" stroke="#d4af37" stroke-width="5"/>
+    <rect x="490" y="200" width="120" height="110" rx="14"/>
+    <rect x="630" y="200" width="120" height="110" rx="14"/>
+  </g>
+  <!-- Row C (Front) -->
+  <g fill="#4f101d" stroke="#21060d" stroke-width="3">
+    <rect x="70" y="340" width="120" height="110" rx="14"/>
+    <rect x="210" y="340" width="120" height="110" rx="14"/>
+    <rect x="350" y="340" width="120" height="110" rx="14"/>
+    <rect x="490" y="340" width="120" height="110" rx="14"/>
+    <rect x="630" y="340" width="120" height="110" rx="14"/>
+  </g>
+  <!-- Seat Labels -->
+  <g font-family="Georgia, serif" font-size="18" fill="#e8d49e" text-anchor="middle" font-weight="bold">
+    <text x="130" y="262">B1</text>
+    <text x="270" y="262">B2</text>
+    <text x="410" y="262" fill="#f7cf79">B3</text>
+    <text x="550" y="262">B4</text>
+    <text x="690" y="262">B5</text>
+  </g>
+</svg>

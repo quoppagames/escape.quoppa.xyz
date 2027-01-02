@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14131c"/>
+      <stop offset="100%" stop-color="#221f2e"/>
+    </linearGradient>
+    <linearGradient id="projBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#fff0c4" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fff0c4" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bgDark)"/>
+  <rect x="0" y="560" width="1200" height="140" fill="#100f14"/>
+  <!-- Beam -->
+  <polygon points="730,305 1200,150 1200,470 730,355" fill="url(#projBeam)"/>
+  <!-- Heavy Stand -->
+  <polygon points="410,430 630,430 690,560 350,560" fill="#2a2936" stroke="#18171f" stroke-width="4"/>
+  <rect x="330" y="560" width="380" height="24" rx="4" fill="#1e1d26"/>
+  <!-- Base Table -->
+  <rect x="370" y="405" width="310" height="30" rx="4" fill="#3a384a" stroke="#c59b27" stroke-width="2"/>
+  <!-- Main Projector Body -->
+  <rect x="390" y="255" width="245" height="150" rx="10" fill="#1c1b24" stroke="#c59b27" stroke-width="4"/>
+  <rect x="420" y="285" width="110" height="90" rx="6" fill="#2a2936" stroke="#525066" stroke-width="2"/>
+  <circle cx="475" cy="330" r="24" fill="#14131c" stroke="#c59b27" stroke-width="3"/>
+  <circle cx="475" cy="330" r="7" fill="#c59b27"/>
+  <!-- Lens Assembly -->
+  <rect x="635" y="295" width="75" height="70" rx="4" fill="#3d3c4d" stroke="#787691" stroke-width="3"/>
+  <rect x="710" y="305" width="22" height="50" rx="2" fill="#525066"/>
+  <ellipse cx="732" cy="330" rx="7" ry="23" fill="#b8e1ff" opacity="0.85"/>
+  <!-- Dual Film Reels -->
+  <circle cx="445" cy="175" r="78" fill="#14131c" stroke="#787691" stroke-width="8"/>
+  <circle cx="445" cy="175" r="56" fill="none" stroke="#363547" stroke-width="14"/>
+  <circle cx="445" cy="175" r="18" fill="#c59b27"/>
+  <circle cx="600" cy="195" r="62" fill="#14131c" stroke="#787691" stroke-width="7"/>
+  <circle cx="600" cy="195" r="44" fill="none" stroke="#363547" stroke-width="11"/>
+  <circle cx="600" cy="195" r="14" fill="#c59b27"/>
+  <!-- Film Strip Connecting Reels -->
+  <path d="M510,210 Q525,245 565,245" fill="none" stroke="#0d0c12" stroke-width="8"/>
+  <!-- Small Indicator Lights / Knobs -->
+  <circle cx="570" cy="295" r="8" fill="#d94a38"/>
+  <circle cx="595" cy="295" r="8" fill="#58b86a"/>
+  <rect x="560" y="335" width="45" height="14" rx="3" fill="#c59b27"/>
+</svg>
