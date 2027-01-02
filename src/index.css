@@ -55,10 +55,11 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 @utility field { @apply w-full rounded-md border border-line bg-obsidian px-2.5 py-1.5 text-[13px] text-ivory; &::placeholder { color: rgb(163 169 182 / .5); } &:focus { border-color: var(--color-brass); outline: none; } }
 
 @media (pointer: fine) { .stage-cursor, .stage-cursor * { cursor: none; } }
-/* A thing you can use lights up a little, as if a torch passed over it: no box and no outline. */
-.hotspot { pointer-events: all; fill: transparent; stroke: transparent; outline: none; transition: fill .45s; }
-.hotspot-glow:has(.is-hover) { filter: blur(16px); }
-.hotspot.is-hover { fill: rgb(255 224 168 / var(--glow, .17)); }
+/* A thing you can use lights up a little, as if a torch passed over it: a soft halo, never a hard outline. */
+.hotspot { pointer-events: fill; fill: transparent; stroke: transparent; outline: none; transition: fill .45s, stroke .45s; }
+.hotspot-glow:has(.is-hover) { filter: blur(7px); }
+/* The light inside shows on a dark thing, and the amber round it on a pale one. Only the shape itself can be clicked, not its halo. */
+.hotspot.is-hover { fill: rgb(255 224 168 / var(--glow, .17)); stroke: rgb(255 176 56 / .55); stroke-width: 12; }
 /* Somebody finding their way with the keyboard still needs a clear outline. */
 [data-input=keys] .hotspot-glow:has(.hotspot:focus-visible) { filter: none; }
 [data-input=keys] .hotspot:focus-visible { fill: rgb(255 238 205 / .10); stroke: var(--color-brass-lit); stroke-width: 2; stroke-dasharray: 7 6; }
