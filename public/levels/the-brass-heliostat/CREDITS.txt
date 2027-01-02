@@ -23,6 +23,9 @@ Images (original procedural SVGs and cover WebP via sharp, zero scripts):
   assets/images/clutter/tool-tray.svg
   assets/images/rub/plaque-dusty.svg
   assets/images/rub/plaque-clean.svg
+  assets/images/turn/condenser-lens.svg
   assets/images/items/drive-pin.svg
+  assets/images/items/oil-can.svg
+  assets/images/items/oiled-pin.svg
   assets/images/items/lens-cloth.svg
   assets/images/items/hatch-key.svg

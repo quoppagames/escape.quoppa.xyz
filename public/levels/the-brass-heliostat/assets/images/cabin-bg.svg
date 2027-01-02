@@ -1,17 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
     <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f7d58b" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="#f7d58b" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f3c871"/>
+      <stop offset="0%" stop-color="#f6d486"/>
       <stop offset="50%" stop-color="#c98a2c"/>
-      <stop offset="100%" stop-color="#7a4e12"/>
+      <stop offset="100%" stop-color="#6e440d"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b3d26"/>
+      <stop offset="100%" stop-color="#332012"/>
     </linearGradient>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2c3e5e"/>
-      <stop offset="55%" stop-color="#d98a4e"/>
+      <stop offset="0%" stop-color="#22324d"/>
+      <stop offset="52%" stop-color="#d98a4e"/>
       <stop offset="100%" stop-color="#f3c871"/>
     </linearGradient>
   </defs>
@@ -19,16 +23,19 @@
   
     <rect x="0" y="0" width="1920" height="780" fill="#2c2118"/>
     <rect x="0" y="780" width="1920" height="300" fill="#1d140e"/>
-    <!-- Sandstone wall panels -->
+    <rect x="0" y="0" width="1920" height="58" fill="#1d140e"/>
     <rect x="60" y="60" width="1800" height="680" fill="#3a2b1e" stroke="#57402c" stroke-width="8"/>
-    <!-- Window slit letting desert light in -->
-    <rect x="1420" y="130" width="180" height="320" fill="#d98a4e" stroke="#241911" stroke-width="12"/>
-    <polygon points="1420,130 1600,130 1120,780 860,780" fill="url(#sun)"/>
-    <!-- Exit Hatch on left (x: 8..22, y: 24..74) -->
-    <rect x="155" y="260" width="270" height="520" rx="12" fill="#261c14" stroke="#7a4e12" stroke-width="12"/>
+    <line x1="60" y1="220" x2="1860" y2="220" stroke="#2d2016" stroke-width="4"/>
+    <line x1="60" y1="420" x2="1860" y2="420" stroke="#2d2016" stroke-width="4"/>
+    <line x1="60" y1="600" x2="1860" y2="600" stroke="#2d2016" stroke-width="4"/>
+    <rect x="1180" y="230" width="240" height="16" fill="url(#brass)"/>
+    <rect x="1220" y="230" width="180" height="130" rx="10" fill="#261c14" stroke="url(#brass)" stroke-width="6"/>
+    <rect x="1480" y="130" width="170" height="320" fill="#d98a4e" stroke="#241911" stroke-width="12"/>
+    <polygon points="1480,130 1650,130 1120,780 860,780" fill="url(#sun)"/>
+    <rect x="155" y="260" width="270" height="520" rx="12" fill="#261c14" stroke="url(#brass)" stroke-width="12"/>
     <circle cx="385" cy="520" r="22" fill="url(#brass)"/>
     <rect x="200" y="310" width="180" height="150" fill="#1b140e" stroke="#57402c" stroke-width="6"/>
-    <!-- Far wall projection target -->
-    <rect x="1220" y="240" width="160" height="110" rx="8" fill="#241a12" stroke="#57402c" stroke-width="5"/>
+    <line x1="200" y1="385" x2="380" y2="385" stroke="#57402c" stroke-width="4"/>
+    <rect x="500" y="170" width="200" height="120" rx="8" fill="#211811" stroke="#6b4e35" stroke-width="6"/>
   
 </svg>

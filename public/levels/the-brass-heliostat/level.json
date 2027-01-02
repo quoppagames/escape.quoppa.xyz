@@ -3,18 +3,20 @@
   "id": "the-brass-heliostat",
   "title": "The Brass Heliostat",
   "subtitle": "A silent relay station waits for one last sunbeam.",
-  "description": "The desert relay cabin has gone dark and the exit hatch is bolted. Repair the three parts of the seized Brass Heliostat, align the terrace mirrors, and start the relay to reveal the escape code.",
+  "description": "The desert relay cabin has gone dark and the exit hatch is bolted. Restore the three parts of the seized Brass Heliostat, tune the terrace relay, and read the wall to escape.",
   "author": "Khushhal Kumar Bansal",
   "difficulty": "medium",
   "estimatedMinutes": 20,
   "cover": "assets/images/cover.webp",
   "startView": "cabin",
-  "intro": "The wind drops outside the sandstone cabin, and the heavy hatch clicks shut.\n\nIn the center of the room stands the Brass Heliostat—its counterweight drum slack, its terrace mirrors dark, and its shutter cam uncalibrated. Get it running again to read the relay wall.",
+  "intro": "The wind drops outside the sandstone cabin, and the heavy hatch clicks shut.\n\nIn the center of the room stands the Brass Heliostat—its counterweight drum dry, its terrace optics unaligned, and its shutter cam uncalibrated. Bring the machine back to life to uncover the relay code.",
   "flags": {
     "logbook_read": false,
     "tray_searched": false,
     "plaque_cleaned": false,
+    "tuner_cleared": false,
     "drum_repaired": false,
+    "lens_aligned": false,
     "mirrors_aligned": false,
     "cam_set": false,
     "machine_running": false,
@@ -24,16 +26,30 @@
   "items": [
     {
       "id": "drive-pin",
-      "name": "Brass drive pin",
-      "description": "A machined brass pin for seating a counterweight drum.",
-      "lore": "Filed smooth with oil grooves along the shaft. Made to lock the heliostat wind-drum in place.",
+      "name": "Dry drive pin",
+      "description": "A machined brass pin stiff with desert grit.",
+      "lore": "Needs a drop of oil before it will seat smoothly in the counterweight drum.",
       "icon": "assets/images/items/drive-pin.svg"
+    },
+    {
+      "id": "oil-can",
+      "name": "Brass oil can",
+      "description": "A small oiler still half-full of mineral oil.",
+      "lore": "Used on pins and escapements across the relay station.",
+      "icon": "assets/images/items/oil-can.svg"
+    },
+    {
+      "id": "oiled-pin",
+      "name": "Oiled drive pin",
+      "description": "Lubricated and ready to lock into the counterweight drum.",
+      "lore": "Slides cleanly into the heliostat hub.",
+      "icon": "assets/images/items/oiled-pin.svg"
     },
     {
       "id": "lens-cloth",
       "name": "Soft lens cloth",
       "description": "A clean chamois cloth for wiping desert dust from brass and glass.",
-      "lore": "Kept folded in the tool tray to polish mirrors and engraved plates.",
+      "lore": "Kept folded in the tool tray to polish engraved plates.",
       "icon": "assets/images/items/lens-cloth.svg"
     },
     {
@@ -44,7 +60,22 @@
       "icon": "assets/images/items/hatch-key.svg"
     }
   ],
-  "combinations": [],
+  "combinations": [
+    {
+      "id": "oil-the-pin",
+      "ingredients": [
+        "drive-pin",
+        "oil-can"
+      ],
+      "result": "oiled-pin",
+      "actions": [
+        {
+          "type": "showDialogue",
+          "text": "You work a drop of oil onto the drive pin until it gleams."
+        }
+      ]
+    }
+  ],
   "journal": {
     "clues": [
       {
@@ -55,12 +86,17 @@
       {
         "id": "clue-base",
         "title": "Calibration Plaque",
-        "text": "The cleaned plaque reads: BASE ANGLE 24 (add drum tooth count)."
+        "text": "The cleaned plaque reads: BASE ANGLE 24."
+      },
+      {
+        "id": "clue-tuner",
+        "title": "Telegraph Dispatch",
+        "text": "The terrace mirror shutter only unbolts once the counterweight drum is raised."
       },
       {
         "id": "clue-beam",
         "title": "Heliostat Beam",
-        "text": "The heliostat beam projects 4819 onto the far cabin wall."
+        "text": "The heliostat beam projects four digits onto the upper left cabin wall."
       }
     ]
   },
@@ -74,12 +110,12 @@
       "ink": "brown",
       "pages": [
         {
-          "heading": "Relay Maintenance — Part I & II",
-          "body": "Before starting the Brass Heliostat:\n1. Seat the brass drive pin in the counterweight drum and count its teeth.\n2. Polish the calibration plaque on the desk to read the base angle.\n3. Align the split-mirror array on the terrace so noon light hits the photo-vane."
+          "heading": "Field Notes — Counterweight & Optics",
+          "body": "Desert dust seizes dry brass. Never force an unoiled pin into the counterweight hub.\n\nOut on the parapet, the condenser lens must be squared before the split-mirror array can carry noon light to the photo-vane."
         },
         {
-          "heading": "Relay Maintenance — Part III",
-          "body": "Set the three rings of the shutter cam in the alcove:\n- First two rings: the two-digit base angle from the desk plaque.\n- Third ring: the tooth count from the counterweight drum.\nOnce all three parts are ready, pull the heliostat lever to flash the relay wall."
+          "heading": "Field Notes — Shutter Cam",
+          "body": "The three cam rings take the station base angle first, followed by the tooth count of the counterweight drum.\n\nIf the calibration plate is illegible, clear the grime first—guessing jams the pawls."
         }
       ],
       "onSolve": [
@@ -95,11 +131,11 @@
       "type": "clutter",
       "title": "Telegrapher Tool Tray",
       "image": "assets/images/clutter/tool-tray.svg",
-      "prompt": "Find the brass drive pin and the soft lens cloth.",
+      "prompt": "Find the dry drive pin, the brass oil can, and the soft lens cloth.",
       "targets": [
         {
           "id": "t-pin",
-          "label": "Brass drive pin",
+          "label": "Dry drive pin",
           "polygon": [
             {
               "x": 27,
@@ -116,6 +152,28 @@
             {
               "x": 27,
               "y": 69
+            }
+          ]
+        },
+        {
+          "id": "t-oil",
+          "label": "Brass oil can",
+          "polygon": [
+            {
+              "x": 44,
+              "y": 24
+            },
+            {
+              "x": 58,
+              "y": 24
+            },
+            {
+              "x": 58,
+              "y": 46
+            },
+            {
+              "x": 44,
+              "y": 46
             }
           ]
         },
@@ -154,11 +212,55 @@
         },
         {
           "type": "giveItem",
+          "itemId": "oil-can"
+        },
+        {
+          "type": "giveItem",
           "itemId": "lens-cloth"
         },
         {
           "type": "showDialogue",
-          "text": "You pocket the brass drive pin and the soft lens cloth."
+          "text": "You collect the dry drive pin, oil can, and lens cloth."
+        }
+      ]
+    },
+    {
+      "id": "telegraph_tuner",
+      "type": "tune",
+      "title": "Telegraph Sounder Tuner",
+      "prompt": "Match the carrier wave to decode the last station dispatch.",
+      "knobs": [
+        {
+          "id": "freq",
+          "label": "Frequency",
+          "start": 20,
+          "answer": 68
+        },
+        {
+          "id": "gain",
+          "label": "Gain",
+          "start": 82,
+          "answer": 40
+        }
+      ],
+      "lines": [
+        "RELAY 04 DISPATCH:",
+        "TERRACE SHUTTER INTERLOCKED WITH DRUM.",
+        "LENS MUST BE ALIGNED BEFORE MIRRORS."
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tuner_cleared",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-tuner"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The dispatch clears through the static—terrace optics can be tuned once the drum is raised."
         }
       ]
     },
@@ -189,6 +291,32 @@
         {
           "type": "addClue",
           "clueId": "clue-base"
+        }
+      ]
+    },
+    {
+      "id": "condenser_lens",
+      "type": "turn",
+      "title": "Condenser Lens Housing",
+      "prompt": "Rotate the glass segments until the brass crosshairs meet.",
+      "image": "assets/images/turn/condenser-lens.svg",
+      "cut": "squares",
+      "cols": 3,
+      "rows": 3,
+      "crop": {
+        "x": 25,
+        "y": 10,
+        "w": 40
+      },
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lens_aligned",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The condenser lens clicks into focus, ready for the split-mirror array."
         }
       ]
     },
@@ -257,7 +385,7 @@
       "id": "shutter_cam",
       "type": "dial",
       "title": "Shutter-Code Cam",
-      "prompt": "Set the base angle (2 digits) followed by the drum tooth count.",
+      "prompt": "Set the base angle followed by the drum tooth count.",
       "rings": [
         [
           "1",
@@ -305,7 +433,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "4819",
-      "prompt": "Enter the 4-digit code flashed by the heliostat beam.",
+      "prompt": "Enter the 4-digit code projected onto the cabin wall.",
       "onSolve": [
         {
           "type": "setFlag",
@@ -417,7 +545,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The Brass Heliostat is humming! Its golden beam projects 4819 onto the far wall."
+                  "text": "The Brass Heliostat is humming! Follow the golden beam to the slate on the upper left wall."
                 }
               ]
             },
@@ -452,7 +580,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "You pull the main lever! The heliostat spins to life and flashes 4819 onto the cabin wall."
+                  "text": "You pull the main lever! The heliostat spins to life and projects four bright digits onto the upper left wall."
                 }
               ]
             },
@@ -466,13 +594,13 @@
                 },
                 {
                   "type": "hasItem",
-                  "itemId": "drive-pin"
+                  "itemId": "oiled-pin"
                 }
               ],
               "then": [
                 {
                   "type": "consumeItem",
-                  "itemId": "drive-pin"
+                  "itemId": "oiled-pin"
                 },
                 {
                   "type": "setFlag",
@@ -485,7 +613,27 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "You seat the brass drive pin into the counterweight drum. The drum lifts—you count 7 brass teeth along its rim."
+                  "text": "You seat the oiled drive pin into the counterweight drum. The drum lifts—you count 7 brass teeth along its rim."
+                }
+              ]
+            },
+            {
+              "id": "dry-pin-refused",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": false
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "drive-pin"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The dry pin binds in the hub. Combine it with oil before seating it."
                 }
               ]
             },
@@ -501,7 +649,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The counterweight drum has dropped. It needs a brass drive pin from the telegrapher desk."
+                  "text": "The counterweight drum has dropped. Check the telegrapher desk for a pin and oil."
                 }
               ]
             },
@@ -511,7 +659,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The drum is raised, but the mirror array on the terrace and the shutter cam in the alcove still need attention."
+                  "text": "The drum is raised, but the terrace optics and the shutter cam in the alcove still need attention."
                 }
               ]
             }
@@ -632,25 +780,76 @@
       ],
       "hotspots": [
         {
+          "id": "desk-tuner",
+          "label": "Telegraph Sounder",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 19
+            },
+            {
+              "x": 34,
+              "y": 19
+            },
+            {
+              "x": 34,
+              "y": 42
+            },
+            {
+              "x": 12,
+              "y": 42
+            }
+          ],
+          "rules": [
+            {
+              "id": "tuner-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tuner_cleared",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The dispatch is clear: align the terrace condenser lens before setting the split-mirror array."
+                }
+              ]
+            },
+            {
+              "id": "open-tuner",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "telegraph_tuner"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "desk-logbook",
           "label": "Station Logbook",
           "cursor": "inspect",
           "polygon": [
             {
               "x": 14,
-              "y": 48
+              "y": 50
             },
             {
               "x": 37,
-              "y": 48
+              "y": 50
             },
             {
               "x": 37,
-              "y": 78
+              "y": 80
             },
             {
               "x": 14,
-              "y": 78
+              "y": 80
             }
           ],
           "rules": [
@@ -673,19 +872,19 @@
           "polygon": [
             {
               "x": 42,
-              "y": 42
+              "y": 44
             },
             {
               "x": 63,
-              "y": 42
+              "y": 44
             },
             {
               "x": 63,
-              "y": 65
+              "y": 67
             },
             {
               "x": 42,
-              "y": 65
+              "y": 67
             }
           ],
           "rules": [
@@ -701,7 +900,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The cleaned plaque reads: BASE ANGLE: 24 (add drum tooth count for final cam)."
+                  "text": "The cleaned plaque reads: BASE ANGLE: 24."
                 }
               ]
             },
@@ -815,12 +1014,63 @@
       ],
       "hotspots": [
         {
+          "id": "terrace-lens",
+          "label": "Condenser Lens",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 37
+            },
+            {
+              "x": 28,
+              "y": 37
+            },
+            {
+              "x": 28,
+              "y": 70
+            },
+            {
+              "x": 10,
+              "y": 70
+            }
+          ],
+          "rules": [
+            {
+              "id": "lens-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lens_aligned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The condenser lens is squared and focused onto the mirror mount."
+                }
+              ]
+            },
+            {
+              "id": "open-lens",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "condenser_lens"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "terrace-mirrors",
           "label": "Split-Mirror Array",
           "cursor": "gear",
           "polygon": [
             {
-              "x": 33,
+              "x": 34,
               "y": 31
             },
             {
@@ -832,7 +1082,7 @@
               "y": 72
             },
             {
-              "x": 33,
+              "x": 34,
               "y": 72
             }
           ],
@@ -866,6 +1116,22 @@
                 {
                   "type": "showDialogue",
                   "text": "The mirror carriage is uncoupled. Repair the counterweight drum inside the cabin first."
+                }
+              ]
+            },
+            {
+              "id": "need-lens-first",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lens_aligned",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "No focused beam reaches the mirrors. Align the condenser lens on the left first."
                 }
               ]
             },
@@ -949,6 +1215,38 @@
                 {
                   "type": "showDialogue",
                   "text": "The shutter cam is locked at 2-4-7."
+                }
+              ]
+            },
+            {
+              "id": "need-plaque-first",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "plaque_cleaned",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three brass rings await a base angle. Clean the tarnished plaque on the desk first."
+                }
+              ]
+            },
+            {
+              "id": "need-drum-for-cam",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drum_repaired",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You have the base angle, but the third ring needs the counterweight drum tooth count."
                 }
               ]
             },
@@ -1041,8 +1339,8 @@
       "viewIds": [
         "desk"
       ],
-      "nudgeText": "Look inside the Telegrapher Desk for spare tools.",
-      "explicitSolutionText": "Go left to the Telegrapher Desk and search the Tool Tray for the drive pin and lens cloth."
+      "nudgeText": "Look inside the Telegrapher Desk for spare tools and oil.",
+      "explicitSolutionText": "Go left to the Telegrapher Desk and search the Tool Tray for the dry drive pin, oil can, and lens cloth."
     },
     {
       "id": "h-drum",
@@ -1050,8 +1348,8 @@
       "viewIds": [
         "cabin"
       ],
-      "nudgeText": "The heliostat counterweight drum in the cabin is missing its pin.",
-      "explicitSolutionText": "Use the Brass drive pin on the Brass Heliostat in the Relay Cabin (note the 7 teeth)."
+      "nudgeText": "The heliostat counterweight drum needs an oiled pin.",
+      "explicitSolutionText": "Combine the Dry drive pin and Brass oil can in your inventory, then use the Oiled drive pin on the Brass Heliostat in the Relay Cabin."
     },
     {
       "id": "h-plaque",
@@ -1063,12 +1361,21 @@
       "explicitSolutionText": "Open the Tarnished Brass Plaque on the desk and rub off the dust to read BASE ANGLE: 24."
     },
     {
+      "id": "h-lens",
+      "requiredFlagNotSet": "lens_aligned",
+      "viewIds": [
+        "terrace"
+      ],
+      "nudgeText": "Check the condenser lens on the left side of the Mirror Terrace.",
+      "explicitSolutionText": "Open the Condenser Lens on the Mirror Terrace and rotate the segments until the brass crosshairs meet."
+    },
+    {
       "id": "h-mirrors",
       "requiredFlagNotSet": "mirrors_aligned",
       "viewIds": [
         "terrace"
       ],
-      "nudgeText": "Step out to the Mirror Terrace to aim the sunbeam.",
+      "nudgeText": "Aim the sunbeam across the Mirror Terrace.",
       "explicitSolutionText": "Open the Split-Mirror Array on the Mirror Terrace and turn the first two mirrors so the beam reaches the Photo-vane."
     },
     {
@@ -1087,7 +1394,7 @@
         "cabin"
       ],
       "nudgeText": "All three parts are repaired—start the machine in the Relay Cabin.",
-      "explicitSolutionText": "Click the Brass Heliostat in the Relay Cabin to start it and read 4819 on the wall."
+      "explicitSolutionText": "Click the Brass Heliostat in the Relay Cabin to start it, then read the four digits projected onto the upper left wall."
     },
     {
       "id": "h-lockbox",
@@ -1095,7 +1402,7 @@
       "viewIds": [
         "alcove"
       ],
-      "nudgeText": "Use the 4-digit code flashed by the heliostat on the wall lockbox.",
+      "nudgeText": "Use the 4-digit code projected onto the cabin wall on the wall lockbox.",
       "explicitSolutionText": "Open the Wall Lockbox in the Shutter Alcove and enter 4819 to get the Hatch key."
     },
     {
@@ -1109,7 +1416,7 @@
     }
   ],
   "victory": {
-    "heading": "The Relay Shines Again",
-    "message": "With the Brass Heliostat humming and the hatch unbolted, you step out onto the sunlit ridge."
+    "title": "The Relay Shines Again",
+    "text": "With the Brass Heliostat humming and the hatch unbolted, you step out onto the sunlit ridge as the desert relay beam carries across the valley."
   }
 }
