@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#24343c"/><stop offset=".58" stop-color="#3c4b4d"/><stop offset="1" stop-color="#1e2b30"/></linearGradient>
+    <linearGradient id="board" x2="0" y2="1"><stop stop-color="#564735"/><stop offset=".5" stop-color="#343327"/><stop offset="1" stop-color="#202623"/></linearGradient>
+    <linearGradient id="brass" x2="1"><stop stop-color="#8b682e"/><stop offset=".5" stop-color="#ffe2a0"/><stop offset="1" stop-color="#926c32"/></linearGradient>
+    <radialGradient id="lamp"><stop stop-color="#f8d990" stop-opacity=".38"/><stop offset=".52" stop-color="#f8d990" stop-opacity=".1"/><stop offset="1" stop-color="#f8d990" stop-opacity="0"/></radialGradient>
+    <filter id="shine"><feGaussianBlur stdDeviation="7"/></filter>
+    <pattern id="stone" width="178" height="96" patternUnits="userSpaceOnUse"><path d="M0 2h178M0 48h178M87 2v46M37 48v48M152 48v48" fill="none" stroke="#e0d1ad" stroke-opacity=".2" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <path d="M0 0h1600v900H0z" fill="url(#stone)"/>
+  <ellipse cx="801" cy="466" rx="700" ry="530" fill="url(#lamp)"/>
+  <path d="M260 115h1080v668H260z" fill="#182126" stroke="#c29a55" stroke-width="14"/>
+  <path d="M284 139h1032v620H284z" fill="url(#board)" stroke="#8a6734" stroke-width="8"/>
+  <path d="M329 184h942v530H329z" fill="#282d27" stroke="#c39b53" stroke-width="5"/>
+  <path d="M354 209h892v480" fill="none" stroke="#d9b869" stroke-opacity=".48" stroke-width="3"/>
+  <circle cx="354" cy="209" r="10" fill="url(#brass)"/><circle cx="1246" cy="209" r="10" fill="url(#brass)"/>
+  <circle cx="354" cy="689" r="10" fill="url(#brass)"/><circle cx="1246" cy="689" r="10" fill="url(#brass)"/>
+  <path d="M475 525q105-88 210 0t210 0 210 0" fill="none" stroke="#a4b6a8" stroke-opacity=".44" stroke-width="5"/>
+  <path d="M561 411l12-22 12 22m-24 0 12-22 12 22m-24 0 12-22 12 22" transform="translate(-197 66)" fill="none" stroke="#ffe8aa" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M886 327l-17 28m17-28 17 28m-34 0h34" transform="translate(-86 -7)" fill="none" stroke="#ffe8aa" stroke-width="9" stroke-linecap="round"/>
+  <path d="M755 561q28-30 56 0-28 30-56 0zm0 0h56" transform="translate(441 -84)" fill="none" stroke="#ffe8aa" stroke-width="8"/>
+  <g fill="#fff1c8" stroke="#e2bb68" stroke-width="3" transform="translate(-194 -55)">
+    <circle cx="528" cy="475" r="11"/><circle cx="612" cy="478" r="11"/>
+  </g>
+  <g fill="#fff1c8" stroke="#e2bb68" stroke-width="3" transform="translate(-79 -29)">
+    <circle cx="850" cy="246" r="11"/><circle cx="922" cy="246" r="11"/><circle cx="886" cy="220" r="11"/><circle cx="858" cy="284" r="11"/>
+  </g>
+  <g fill="#fff1c8" stroke="#e2bb68" stroke-width="3" transform="translate(442 -89)">
+    <circle cx="782" cy="509" r="11"/>
+  </g>
+  <g fill="#fff0b5" opacity=".45" filter="url(#shine)" transform="translate(-194 -55)">
+    <circle cx="528" cy="475" r="22"/><circle cx="612" cy="478" r="22"/>
+  </g>
+  <g fill="#fff0b5" opacity=".45" filter="url(#shine)" transform="translate(-79 -29)">
+    <circle cx="850" cy="246" r="22"/><circle cx="922" cy="246" r="22"/><circle cx="886" cy="220" r="22"/><circle cx="858" cy="284" r="22"/>
+  </g>
+  <g fill="#fff0b5" opacity=".45" filter="url(#shine)" transform="translate(442 -89)">
+    <circle cx="782" cy="509" r="22"/>
+  </g>
+  <text x="800" y="160" fill="#ffe2a0" text-anchor="middle" font-family="Georgia,serif" font-size="29" letter-spacing="7">THE FIXED BEARINGS</text>
+  <text x="376" y="555" fill="#fff0c1" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="5">WEST</text>
+  <text x="800" y="370" fill="#fff0c1" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="5">NORTH</text>
+  <text x="1224" y="555" fill="#fff0c1" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="5">EAST</text>
+  <path d="M480 557h192m-193 18h192m-192 18h192m129-56h156m-156 18h156m-156 18h156m125-56h190m-190 18h190m-190 18h190" stroke="#d8c695" stroke-opacity=".26" stroke-width="3"/>
+  <text x="800" y="837" fill="#ffe1a0" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="5">WEST · NORTH · EAST</text>
+</svg>
