@@ -76,6 +76,7 @@ export function openProgress(key: string, level: LevelDefinition) {
   let elapsed = from?.elapsed ?? 0;
   let stale = false;
   return {
+    key,
     from: from && hasStarted(from.play, level) ? from : null,
     commit(next: Progress | null) {
       if (stale) return false;
@@ -102,4 +103,16 @@ export function openProgress(key: string, level: LevelDefinition) {
 
 export function clearProgress(key: string): void {
   try { localStorage.removeItem(name(key)); } catch { /* see above */ }
+}
+
+/* The endings somebody has found in a room. They are kept apart from the saved place, so playing again does not forget them. */
+const endingsName = (key: string) => `quoppa-endings:${key}`;
+export function readEndings(key: string): string[] {
+  try { return list(JSON.parse(localStorage.getItem(endingsName(key)) ?? '[]')); } catch { return []; }
+}
+export function addEnding(key: string, id: string): void {
+  try { localStorage.setItem(endingsName(key), JSON.stringify([...new Set([...readEndings(key), id])])); } catch { /* see above */ }
+}
+export function clearEndings(key: string): void {
+  try { localStorage.removeItem(endingsName(key)); } catch { /* see above */ }
 }

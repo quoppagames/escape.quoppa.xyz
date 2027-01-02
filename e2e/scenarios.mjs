@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { act, URL_, clickShape, hot, onPhone, settle, solvePannimoonj, solveStudy } from './lib.mjs';
+import JSZip from 'jszip';
+import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy, onPhone } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -98,6 +99,79 @@ export async function newRoom({ page, shot, expect }) {
   await page.getByTestId('victory').waitFor(); await shot('won', 1600);
   await page.getByText('All rooms').click();
   await page.locator('[data-cart^="room-"][aria-pressed="true"]').waitFor(); await shot('shelved', 900);
+}
+
+/* Typing in the editor. These press real keys, because fill() puts the whole value in at once and misses what happens in between. */
+const startRoom = async (page) => { await home(page); await page.getByText('Create New Room').click(); await page.getByTestId('polygon-canvas').waitFor(); };
+const addPuzzle = async (page, name) => { await page.getByRole('tab', { name: 'Puzzles' }).click(); await page.getByRole('button', { name, exact: true }).click(); };
+const openPuzzle = (page, title) => page.getByRole('complementary').first().getByRole('button', { name: title }).click();
+const typeOver = async (field, text) => { await field.press('ControlOrMeta+a'); await field.pressSequentially(text); };
+const toEnd = async (field) => { await field.press('ControlOrMeta+a'); await field.press('ArrowRight'); };
+const leave = (page) => page.getByTestId('editor-help').click();
+const noProblems = async (page) => (await page.getByTestId('issues').textContent()).includes('No problems');
+
+/** Two dials with the same number of symbols keep their own. */
+export async function typeDials({ page, shot, expect }) {
+  await startRoom(page);
+  for (const title of ['Dial A', 'Dial B']) { await addPuzzle(page, 'Dial'); await typeOver(page.getByLabel('Title'), title); }
+  const ring = page.getByLabel('Ring 1 symbols'), opensOn = page.getByLabel('Opens on').first(), own = await ring.inputValue();
+  await openPuzzle(page, 'Dial A'); await typeOver(ring, 'N, E, S, W, X, Y'); await leave(page);
+  expect((await opensOn.inputValue()) === 'N', 'the new symbols are saved');
+  await openPuzzle(page, 'Dial B'); expect((await ring.inputValue()) === own, `Dial B shows its own symbols (${await ring.inputValue()})`);
+  await ring.click(); await leave(page); await shot('dial-b', 200);
+  expect((await ring.inputValue()) === own && (await opensOn.inputValue()) === 'sun', 'clicking in and out of Dial B changes nothing');
+  await openPuzzle(page, 'Dial A'); expect((await ring.inputValue()) === 'N, E, S, W, X, Y', 'Dial A kept its new symbols');
+  await typeOver(ring, 'N'); await leave(page); expect((await ring.inputValue()) === 'N, E, S, W, X, Y', 'a ring with one symbol goes back to what it was');
+  await typeOver(ring, 'a,b ,,c'); await leave(page); expect((await ring.inputValue()) === 'a, b, c', 'the symbols are tidied on leaving');
+}
+
+/** Undo and redo reach the boxes that are saved when you leave them. */
+export async function typeUndo({ page, expect }) {
+  await startRoom(page);
+  for (const [puzzle, label, text] of [['Dial', 'Ring 1 symbols', 'N, E, S, W, X, Y'], ['Placing', 'Things to go on', 'The cook sits by the fire.']]) {
+    await addPuzzle(page, puzzle); const field = page.getByLabel(label), before = await field.inputValue();
+    await typeOver(field, text); await page.getByLabel('Undo').click(); expect((await field.inputValue()) === before, `undo reaches "${label}" (${await field.inputValue()})`);
+    await field.click(); await leave(page); expect((await field.inputValue()) === before && (await page.getByLabel('Redo').isEnabled()), `clicking in and out of "${label}" does not bring the change back`);
+    await page.getByLabel('Redo').click(); expect((await field.inputValue()) === text, `redo reaches "${label}"`);
+  }
+}
+
+/** A number is kept as it is typed, and only corrected on leaving the box. */
+export async function typeNumbers({ page, shot, expect }) {
+  await startRoom(page);
+  const type = async (label, text, want = text) => { const f = page.getByLabel(label).first(); await typeOver(f, text); expect((await f.inputValue()) === text, `${label} keeps ${text} while typing (${await f.inputValue()})`); await leave(page); expect((await f.inputValue()) === want, `${label} is ${want} after typing ${text} (${await f.inputValue()})`); };
+  await page.getByRole('tab', { name: 'Room' }).click(); const minutes = page.getByLabel('Minutes');
+  await toEnd(minutes); await minutes.press('Backspace'); await minutes.press('Backspace'); expect((await minutes.inputValue()) === '', 'the last digit can be deleted');
+  await leave(page); expect((await minutes.inputValue()) !== '', 'an empty box shows the saved number again');
+  await typeOver(minutes, '45'); expect((await minutes.inputValue()) === '45', 'Minutes keeps 45');
+  await minutes.press('Backspace'); await minutes.press('Backspace'); await minutes.pressSequentially('30'); await leave(page); expect((await minutes.inputValue()) === '30', 'a number can be deleted and typed again');
+  await type('Minutes', '999', '240');
+  await addPuzzle(page, 'Musical stones'); await type('Pitch (Hz)', '440'); await shot('pitch', 200); await type('Pitch (Hz)', '30', '60'); await type('Pitch (Hz)', '261.63');
+  await addPuzzle(page, 'Water gates'); await type('Steps in the tank', '12'); await type('Steps in, or out if below 0', '-5');
+  const gate = page.getByLabel('Steps in, or out if below 0').first(); await typeOver(gate, '-'); await leave(page); expect((await gate.inputValue()) === '-5', 'a minus sign on its own changes nothing');
+  await addPuzzle(page, 'Mirrors'); await type('Squares across', '10');
+  expect(await noProblems(page), 'the room is valid');
+}
+
+/** A flag can be set to a number with a decimal point, or to a word. */
+export async function typeFlag({ page, expect }) {
+  await startRoom(page); await page.locator('[data-shape="door"]').click();
+  const rule = page.locator('[data-rule="rule-1"]'); await rule.getByLabel('Action', { exact: true }).first().selectOption('setFlag'); await rule.getByLabel('Flag value').selectOption('other');
+  const value = rule.getByLabel('Value', { exact: true });
+  for (const text of ['2.5', '-0.5', 'half past']) { await typeOver(value, text); expect((await value.inputValue()) === text, `the value keeps ${text} while typing (${await value.inputValue()})`); await leave(page); expect((await value.inputValue()) === text, `the value is ${text}`); }
+  expect(await noProblems(page), 'the room is valid');
+}
+
+/** New lines in a recording can be added and removed, and empty ones are dropped on leaving. */
+export async function typeLines({ page, expect }) {
+  await startRoom(page); await addPuzzle(page, 'Tuning in');
+  const lines = page.getByLabel('What can be heard'), before = await lines.inputValue(), is = async (want, msg) => expect((await lines.inputValue()) === want, `${msg} (${JSON.stringify(await lines.inputValue())})`);
+  await toEnd(lines); await lines.press('Enter'); await is(`${before}\n`, 'Enter starts an empty line'); await lines.press('Backspace'); await is(before, 'Backspace removes it again');
+  await typeOver(lines, 'One'); await lines.press('Enter'); await lines.press('Enter'); await lines.pressSequentially('Two'); await is('One\n\nTwo', 'an empty line stays while typing');
+  await leave(page); await is('One\nTwo', 'the empty line is dropped on leaving');
+  await lines.fill('A\n\nB\n\nC\n\nD\n\nE\n\nF'); await leave(page); await is('A\nB\nC\nD\nE\nF', 'pasted lines are all kept, whatever is between them');
+  await typeOver(lines, '1'); for (let n = 2; n <= 9; n++) { await lines.press('Enter'); await lines.pressSequentially(String(n)); } await leave(page);
+  expect((await lines.inputValue()).split('\n').length === 8, 'there are never more than eight lines'); expect(await noProblems(page), 'the room is valid');
 }
 
 /** Edits survive a reload without exporting, the built-in room stays as it was, and saved rooms can be deleted. */
@@ -399,6 +473,49 @@ export async function toBeContinued({ page, shot, expect }) {
     await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
     await page.reload(); await page.getByRole('button', { name: title, exact: true }).click(); await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
   }
+}
+/** A room with two ways out: the first one somebody finds says that there is another. */
+async function twoEndings({ page, shot, expect }) {
+  const box = (x) => [{ x, y: 40 }, { x: x + 14, y: 40 }, { x: x + 14, y: 64 }, { x, y: 64 }], lit = { flag: 'lit', value: true };
+  const room = {
+    schemaVersion: 1, id: 'lamp', title: 'The Lamp Room', startView: 'hall', flags: { lit: false },
+    victory: { title: 'Out in the dark', text: 'You feel your way along the wall.', endings: [{ id: 'light', when: [{ type: 'flagEquals', ...lit }], title: 'Out with a light', text: 'You see every step.' }] },
+    views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [
+      { id: 'lamp', label: 'Lamp', polygon: box(30), rules: [{ id: 'r', then: [{ type: 'setFlag', ...lit }] }] }, { id: 'way-out', label: 'Way out', polygon: box(56), rules: [{ id: 'r', then: [{ type: 'winGame' }] }] }] }],
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: room.title, exact: true }).waitFor();
+  const play = page.getByRole('button', { name: 'Play', exact: true }), card = page.getByTestId('endings');
+  await play.click(); await hot(page, 'way-out'); await card.waitFor(); await shot('first', 900);
+  expect((await card.textContent()).includes('You have found 1 of 2 endings') && (await card.textContent()).includes('Not found yet'), 'the card says that there is another ending');
+  expect(!(await page.content()).includes('Out with a light'), 'the headline of the other one stays a secret');
+  await page.getByRole('button', { name: 'Play again' }).click(); await hot(page, 'lamp'); await hot(page, 'way-out');
+  await page.getByRole('heading', { name: 'Out with a light' }).waitFor(); await shot('both', 900);
+  expect((await card.textContent()).includes('You have found all 2 endings') && (await card.textContent()).includes('Out in the dark'), 'the first one is remembered');
+  await page.reload(); await page.getByRole('button', { name: room.title, exact: true }).click(); await play.click(); await hot(page, 'way-out'); await card.waitFor();
+  expect((await card.textContent()).includes('You have found all 2 endings'), 'both are still there after a reload');
+}
+export const endingsOnPhone = twoEndings;
+/** The same, and then the endings in the editor: add one, see why it is never shown, put it right, look at it, and move it. */
+export async function endings(t) {
+  const { page, shot, expect } = t;
+  await twoEndings(t);
+  await page.getByRole('button', { name: 'All rooms', exact: true }).click(); await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('tab', { name: 'Room' }).click();
+  const main = page.locator('[data-ending="*"]'), light = page.locator('[data-ending="light"]'), added = page.locator('[data-ending="ending"]');
+  await main.scrollIntoViewIfNeeded(); await page.getByRole('button', { name: 'Ending', exact: true }).click(); await added.waitFor();
+  await added.getByText('an ending above it always fits first').waitFor(); await added.scrollIntoViewIfNeeded(); await shot('hidden', 300);
+  await added.getByLabel('Flag name').fill('never_set'); await added.getByText('nothing in the room makes this true').waitFor();
+  await added.getByLabel('Flag name').fill('lit'); await added.getByLabel('Flag value').selectOption('false');
+  await main.getByText('one of the endings below always fits').waitFor(); expect(!(await page.getByText(/Never shown/).count() - 1), 'only the main one is never shown now');
+  await added.getByLabel('Headline').fill('Out, and lost'); await added.getByRole('button', { name: 'See it on the scorecard' }).click();
+  await page.getByTestId('victory').getByText('Out, and lost').waitFor(); await shot('preview', 900);
+  expect((await page.getByTestId('endings').textContent()).includes('1 of 2'), 'the preview shows what a player would see first');
+  await page.getByRole('button', { name: 'Back to the editor' }).click(); await page.getByTestId('victory').waitFor({ state: 'detached' });
+  await added.getByRole('button', { name: 'Move ending up' }).click(); await added.getByText('First, check').waitFor(); await light.getByText('Otherwise, check').waitFor();
+  await added.getByRole('button', { name: 'Remove ending' }).click(); await added.waitFor({ state: 'detached' });
+  expect((await page.getByTestId('issues').textContent()).includes('No problems'), 'the room is still valid');
 }
 /** Wheels that move water, mirrors that turn light, a map that keeps a secret, and an ending that depends on a choice. */
 export async function waterAndLight({ page, shot, expect }) {
@@ -718,6 +835,37 @@ export async function sharedSave({ page, shot }) {
   await shot('resumed', 800);
 }
 
+/** A win counts as soon as the door opens, even if the player leaves before the scorecard. */
+export async function leaveOnWin({ page, shot, expect }) {
+  const key = 'quoppa-progress:/levels/clockmakers-study', play = page.getByRole('button', { name: 'Play', exact: true });
+  const card = page.getByTestId('victory');
+  const atTheDoor = async () => {
+    await page.goto(new URL('/room/clockmakers-study/', URL_).href); await play.waitFor();
+    // One step from the end: the front door key is in hand.
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ v: 1, elapsed: 61_000, play: { viewId: 'study', inventory: ['master-key'], equipped: 'master-key' } })), key);
+    await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await page.getByTestId('timer').waitFor();
+  };
+  const leavings = { reload: () => page.reload(), back: () => page.getByLabel('Back to all rooms').click() };
+  for (const [name, leave] of Object.entries(leavings)) {
+    await atTheDoor(); await hot(page, 'door');
+    await page.waitForFunction((k) => !localStorage.getItem(k), key, { timeout: 1500 });
+    expect(!(await card.count()), `${name}: left before the scorecard`);
+    await leave(); await play.waitFor(); await shot(name, 900);
+    expect(!(await page.getByRole('button', { name: 'Continue', exact: true }).count()), `${name}: a finished room is not offered again`);
+  }
+  // A phone has no Edit tab.
+  if (!onPhone(page)) {
+    await atTheDoor(); await hot(page, 'door');
+    await page.getByRole('tab', { name: 'Edit' }).click(); await page.waitForTimeout(2500);
+    expect(!(await card.count()), 'edit: the scorecard does not cover the editor');
+    await page.getByRole('tab', { name: 'Play' }).click();
+    await card.waitFor(); await shot('edit-and-back', 1500);
+  }
+  await atTheDoor(); await hot(page, 'door');
+  await card.waitFor(); await shot('stayed', 1500);
+}
+
 export async function sceneRecovery({ page, shot, expect }) {
   let broken = true, requests = 0;
   await page.route('**/dining-mid.webp*', (route) => {
@@ -835,4 +983,61 @@ export async function scares({ page, shot, expect }) {
   expect(Number(await page.getByTestId('scare').evaluate((e) => getComputedStyle(e).opacity)) < 0.9, 'with scares off it darkens gently, not at once');
   await page.getByTestId('scare').waitFor({ state: 'detached' });
   await act(page, 'relight');
+}
+
+/** Reimporting a revised ZIP with identical level.json but different art keeps both rooms across reload, while an identical reimport deduplicates. */
+export async function reimportArt({ page, expect }) {
+  const makeZip = async (color) => {
+    const zip = new JSZip();
+    zip.file('level.json', JSON.stringify({
+      schemaVersion: 1, id: 'reimport-art-e2e', title: 'Reimport Art E2E', startView: 'main',
+      views: [{ id: 'main', name: 'Main', layers: [{ id: 'bg', name: 'BG', depth: 'background', src: 'assets/images/scene.svg' }] }],
+    }));
+    zip.file('assets/images/scene.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="${color}"/></svg>`);
+    return zip.generateAsync({ type: 'nodebuffer' });
+  };
+  const v1 = await makeZip('#ff0000'), v2 = await makeZip('#00ff00');
+  const readStored = () => page.evaluate(async () => {
+    const db = await new Promise((ok, no) => { const r = indexedDB.open('quoppa-escape-studio', 1); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    try {
+      const tx = db.transaction(['rooms', 'files'], 'readonly');
+      const keys = await new Promise((ok, no) => { const r = tx.objectStore('rooms').getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      const fkeys = await new Promise((ok, no) => { const r = tx.objectStore('files').getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      const fvals = await new Promise((ok, no) => { const r = tx.objectStore('files').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      const texts = await Promise.all(fvals.map((b) => b.text()));
+      return { keys, files: fkeys.map((k, i) => [k[0], k[1], texts[i]]) };
+    } finally {
+      db.close();
+    }
+  });
+  const waitForRoomCount = (count) => page.waitForFunction(async (expected) => {
+    const db = await new Promise((ok, no) => { const r = indexedDB.open('quoppa-escape-studio', 1); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    try {
+      const tx = db.transaction('rooms', 'readonly');
+      const keys = await new Promise((ok, no) => { const r = tx.objectStore('rooms').getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      return keys.length === expected;
+    } finally {
+      db.close();
+    }
+  }, count);
+  const send = async (buf, name, expectedCount) => {
+    await page.getByTestId('zip-input').setInputFiles({ name, mimeType: 'application/zip', buffer: buf });
+    await page.locator('[data-cart^="room-"][aria-pressed="true"]').waitFor();
+    await waitForRoomCount(expectedCount);
+  };
+
+  await home(page);
+  await send(v1, 'room-v1.zip', 1);
+  // Wait for the duplicate import to finish (it selects the existing room without adding a second record).
+  await page.getByTestId('zip-input').setInputFiles({ name: 'room-v1-again.zip', mimeType: 'application/zip', buffer: v1 });
+  await page.waitForFunction(() => !document.querySelector('[data-testid="zip-input"]')?.hasAttribute('disabled'));
+  await waitForRoomCount(1);
+  expect((await readStored()).keys.length === 1, 'identical ZIP reimport does not duplicate');
+  await send(v2, 'room-v2.zip', 2);
+  await page.reload();
+  await page.locator('button:text-is("Play"):not(:disabled)').waitFor();
+  const after = await readStored();
+  expect(after.keys.length === 2, 'revised ZIP with same-length SVG creates a second room that survives reload');
+  const scenes = after.files.filter(([, p]) => p === 'assets/images/scene.svg').map(([, , text]) => text);
+  expect(scenes.some((t) => t.includes('#ff0000')) && scenes.some((t) => t.includes('#00ff00')), 'both stored rooms keep their distinct artwork bytes');
 }

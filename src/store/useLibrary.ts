@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import builtIn from 'virtual:rooms';
 import { AssetStore } from '../engine/assets';
 import { listRooms, readFiles, removeRoom, writeRoom, type SavedRoom } from '../engine/db';
-import { clearProgress, openProgress } from '../engine/progress';
+import { clearEndings, clearProgress, openProgress } from '../engine/progress';
 import { loadBundledLevel } from '../engine/library';
 import { mapAssets } from '../engine/refs';
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
@@ -55,13 +55,40 @@ let saved: SavedRoom[] = [], covers: string[] = [];
 let queue: Promise<unknown> = Promise.resolve();
 const newId = () => `room-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
-/** Captures the room as it is now, so later edits or a disposed asset store cannot affect the write. */
-function save(id: string, level: LevelDefinition, assets: AssetStore): Promise<void> {
+/** Collects the exact assets referenced by the room, with normalized relative paths. */
+function usedFiles(level: LevelDefinition, assets: AssetStore): Map<string, Blob> {
   const used = new Map<string, Blob>();
   mapAssets(level, (src) => { const p = src.replace(/^\.\//, ''), f = assets.files.get(p); if (f) used.set(p, f); return src; });
+  return used;
+}
+
+async function sameBytes(a: Blob, b: Blob): Promise<boolean> {
+  if (a.size !== b.size) return false;
+  const x = new Uint8Array(await a.arrayBuffer()), y = new Uint8Array(await b.arrayBuffer());
+  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+  return true;
+}
+
+async function sameFiles(a: Map<string, Blob>, b: Map<string, Blob>): Promise<boolean> {
+  if (a.size !== b.size) return false;
+  for (const [path, blob] of a) {
+    const other = b.get(path);
+    if (!other || !(await sameBytes(blob, other))) return false;
+  }
+  return true;
+}
+
+/** Writes the captured room snapshot directly to storage without touching the queue. */
+function write(id: string, level: LevelDefinition, assets: AssetStore, used: Map<string, Blob>): Promise<void> {
   const src = level.cover ?? (level.views.find((v) => v.id === level.startView) ?? level.views[0]).layers[0]?.src ?? '';
   const room: SavedRoom = { id, level, base: assets.base, cover: used.get(src.replace(/^\.\//, '')) ?? assets.resolve(src), updatedAt: Date.now() };
-  const job = queue.catch(() => {}).then(() => writeRoom(room, used));
+  return writeRoom(room, used);
+}
+
+/** Captures the room as it is now, so later edits or a disposed asset store cannot affect the write. */
+function save(id: string, level: LevelDefinition, assets: AssetStore): Promise<void> {
+  const used = usedFiles(level, assets);
+  const job = queue.catch(() => {}).then(() => write(id, level, assets, used));
   queue = job;
   return job;
 }
@@ -82,15 +109,23 @@ export const useLibrary = create<Library>((set, get) => ({
     const known = [...BUILT_IN, ...mine].some((c) => c.key === get().selected);
     set({ mine, ...(known ? {} : { selected: BUILT_IN[0]?.key ?? mine[0]?.key ?? '' }) });
   },
-  add: async (level, assets) => {
-    // Opening the same file twice should not fill the shelf with duplicates.
-    const json = JSON.stringify(level), twin = (await listRooms()).find((r) => r.base === assets.base && JSON.stringify(r.level) === json);
-    const id = twin?.id ?? newId();
-    if (!twin) await save(id, level, assets);
+  add: (level, assets) => {
+    // Capture the snapshot synchronously, then run duplicate detection and save atomically on the queue.
+    const json = JSON.stringify(level), used = usedFiles(level, assets);
+    const job = queue.catch(() => {}).then(async () => {
+      const candidates = (await listRooms()).filter((r) => r.base === assets.base && JSON.stringify(r.level) === json);
+      for (const r of candidates) {
+        if (await sameFiles(used, await readFiles(r.id))) return r.id;
+      }
+      const id = newId();
+      await write(id, level, assets, used);
+      return id;
+    });
+    queue = job;
     void navigator.storage?.persist?.();
-    return id;
+    return job;
   },
-  remove: async (key) => { await removeRoom(key); clearProgress(key); await get().refresh(); },
+  remove: async (key) => { await removeRoom(key); clearProgress(key); clearEndings(key); await get().refresh(); },
 }));
 
 export async function loadCartridge(key: string): Promise<Loaded> {
