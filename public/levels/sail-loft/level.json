@@ -1,0 +1,1382 @@
+{
+  "schemaVersion": 1,
+  "id": "sail-loft",
+  "title": "The Sail Loft",
+  "subtitle": "The storm sails were due at dusk, and the sailmaker has gone",
+  "description": "A rope walk and sail loft on a small harbour, on the night the storm canvas has to go out. The sailmaker marked every sail with knots along the edge of the bolt, and his marks are all that is left to read.",
+  "author": "Sohail Mulla",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/loft.svg",
+  "startView": "loft",
+  "intro": "The storm sails were due at the harbour at dusk and the sailmaker is not here. He marks every finished sail with knots along the edge of the bolt, and the bolts still hanging in the rack have their names chalked beside them. The harbour will not wait, and neither will the weather.",
+  "contentNote": "No flashing images, no sudden sounds. One loft at night, and a lot of rope.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "palm_taken": false,
+    "sails_sorted": false,
+    "bolt_found": false,
+    "jib_read": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "palm",
+      "name": "Sailmaker's palm",
+      "description": "A leather hand pad with a dimpled iron plate, worn smooth in the middle.",
+      "icon": "assets/images/palm.svg",
+      "lore": "It is what he pushed the needle with, all his working life. The whipping on a finished bolt comes apart under it."
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "tray",
+      "type": "clutter",
+      "title": "The tool tray",
+      "prompt": "Clear the tray. One thing in here unpicks a whipping.",
+      "image": "assets/images/tray.svg",
+      "targets": [
+        {
+          "id": "rag",
+          "label": "Rag",
+          "polygon": [
+            {
+              "x": 13,
+              "y": 58
+            },
+            {
+              "x": 26,
+              "y": 58
+            },
+            {
+              "x": 26,
+              "y": 72
+            },
+            {
+              "x": 13,
+              "y": 72
+            }
+          ]
+        },
+        {
+          "id": "twine",
+          "label": "Ball of twine",
+          "polygon": [
+            {
+              "x": 55,
+              "y": 33
+            },
+            {
+              "x": 65,
+              "y": 33
+            },
+            {
+              "x": 65,
+              "y": 47
+            },
+            {
+              "x": 55,
+              "y": 47
+            }
+          ]
+        },
+        {
+          "id": "fid",
+          "label": "Wooden fid",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 64
+            },
+            {
+              "x": 80,
+              "y": 62
+            },
+            {
+              "x": 80,
+              "y": 70
+            },
+            {
+              "x": 68,
+              "y": 72
+            }
+          ]
+        },
+        {
+          "id": "palm",
+          "label": "Sailmaker's palm",
+          "polygon": [
+            {
+              "x": 15,
+              "y": 36
+            },
+            {
+              "x": 26,
+              "y": 34
+            },
+            {
+              "x": 27,
+              "y": 52
+            },
+            {
+              "x": 16,
+              "y": 54
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "palm"
+        },
+        {
+          "type": "setFlag",
+          "flag": "palm_taken",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "palm"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The leather pad is worn through in the middle, where he pushed the needle for forty years. The whipping on a finished bolt comes apart under it."
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "type": "note",
+      "title": "The chalked names in the rack",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "The three bolts in the rack",
+          "body": "MARY ANN, and her chalk says: a working sail, two reefs.\nOn the bolt: one hitch at the head, a fist in the middle, two at the foot.\n\nKITTIWAKE, and her chalk says: a storm sail, three reefs.\nOn the bolt: two hitches at the head, an eye in the middle, three at the foot.\n\nGRACE, and her chalk says: a spare, one reef.\nOn the bolt: three hitches at the head, a whip in the middle, one at the foot."
+        },
+        {
+          "heading": "The marks themselves",
+          "body": "The eye is the loop, like this: \u25cb\nThe fist is the fat knot, like this: \u25cf\nThe whip is the spiral of turns, like this: \u2248\n\nHe never wrote the system down anywhere. He said a bolt that needs a list beside it is a bolt nobody can read."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "system"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Three bolts, three chalked names, and the marks on each one. Whatever his rules are, they are in the difference between them."
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "note",
+      "title": "The sailmaker's ledger",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "This week",
+          "body": "The glass is falling and the harbour wants the storm canvas out by dusk. The Grace is the only boat out in weather like this, and the Grace is the only boat the committee will not pay a new sail for.\n\nSo I have cut it anyway. If the committee will not have a storm sail for the lifeboat, the lifeboat will have one that nobody has been told about, and it will carry the mark of a boat that does not need it."
+        },
+        {
+          "heading": "The loft door",
+          "body": "The door takes the mark of the sail that leaves tonight, and it opens to it. Tie it as I would and the door will answer; tie it wrong and you will stand in here listening to the weather.\n\nRead a bolt from the head down. Nothing on a bolt is there for decoration."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "ledger"
+        },
+        {
+          "type": "showDialogue",
+          "text": "He cut a storm sail for the lifeboat that the committee would not pay for, and gave it another boat's mark to hide it. The door answers to the mark of the sail that leaves tonight."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "type": "place",
+      "title": "The finished sails",
+      "prompt": "Three sails came off the bench tonight. Read each bolt and hang it on its own boat's rack.",
+      "image": "assets/images/rack.svg",
+      "showScore": true,
+      "wrongText": "The rack says no. Read each bolt from the head down.",
+      "notes": [
+        "The hitches at the head say whose the sail is.",
+        "The knot in the middle says what the sail is for.",
+        "The knots at the foot say how many reefs it has."
+      ],
+      "pieces": [
+        {
+          "id": "bolt-a",
+          "label": "One hitch, an eye, three at the foot"
+        },
+        {
+          "id": "bolt-b",
+          "label": "Two hitches, a fist, two at the foot"
+        },
+        {
+          "id": "bolt-c",
+          "label": "Three hitches, a fist, three at the foot"
+        }
+      ],
+      "places": [
+        {
+          "id": "mary",
+          "label": "MARY ANN, the smack",
+          "x": 22,
+          "y": 46,
+          "answer": "bolt-a"
+        },
+        {
+          "id": "kitti",
+          "label": "KITTIWAKE, the drifter",
+          "x": 45,
+          "y": 46,
+          "answer": "bolt-b"
+        },
+        {
+          "id": "grace",
+          "label": "GRACE, the lifeboat",
+          "x": 68,
+          "y": 46,
+          "answer": "bolt-c"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "sails_sorted",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "sorted"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Three sails on three racks, each one where its own marks put it. The locker behind the rack is not barred any more."
+        }
+      ]
+    },
+    {
+      "id": "locker",
+      "type": "clutter",
+      "title": "The sail locker",
+      "prompt": "Clear the locker. One bolt in here is chalked, and the chalk is the only thing that says what it is.",
+      "image": "assets/images/locker-inside.svg",
+      "targets": [
+        {
+          "id": "b1",
+          "label": "A bolt of canvas",
+          "polygon": [
+            {
+              "x": 15.6,
+              "y": 24
+            },
+            {
+              "x": 42.7,
+              "y": 24
+            },
+            {
+              "x": 42.7,
+              "y": 35
+            },
+            {
+              "x": 15.6,
+              "y": 35
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "label": "Another bolt",
+          "polygon": [
+            {
+              "x": 15.6,
+              "y": 48
+            },
+            {
+              "x": 42.7,
+              "y": 48
+            },
+            {
+              "x": 42.7,
+              "y": 59
+            },
+            {
+              "x": 15.6,
+              "y": 59
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "label": "A bolt with no tag",
+          "polygon": [
+            {
+              "x": 61.5,
+              "y": 27.8
+            },
+            {
+              "x": 88.5,
+              "y": 27.8
+            },
+            {
+              "x": 88.5,
+              "y": 38.9
+            },
+            {
+              "x": 61.5,
+              "y": 38.9
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "label": "A bolt with no tag",
+          "polygon": [
+            {
+              "x": 61.5,
+              "y": 57.4
+            },
+            {
+              "x": 88.5,
+              "y": 57.4
+            },
+            {
+              "x": 88.5,
+              "y": 68.5
+            },
+            {
+              "x": 61.5,
+              "y": 68.5
+            }
+          ]
+        },
+        {
+          "id": "tagged",
+          "label": "A bolt chalked KITTIWAKE",
+          "polygon": [
+            {
+              "x": 33.3,
+              "y": 40.7
+            },
+            {
+              "x": 62.5,
+              "y": 40.7
+            },
+            {
+              "x": 62.5,
+              "y": 52.8
+            },
+            {
+              "x": 33.3,
+              "y": 52.8
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "bolt_found",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "tagged-bolt"
+        },
+        {
+          "type": "showDialogue",
+          "text": "One bolt in the locker is chalked, and only one: KITTIWAKE. Take it to the bench where the light is better."
+        }
+      ]
+    },
+    {
+      "id": "oddbolt",
+      "type": "tell",
+      "title": "The bolt that breaks the rules",
+      "prompt": "The whipping comes apart under the palm. Read the knots, not the chalk.",
+      "steps": [
+        {
+          "id": "knots",
+          "label": "What the knots say",
+          "text": "The chalk on this bolt says KITTIWAKE, a spare, one reef. What do the knots on it actually say?",
+          "choices": [
+            {
+              "text": "Three hitches, an eye, three at the foot",
+              "right": true,
+              "reply": "Yes. The chalk and the knots disagree with each other."
+            },
+            {
+              "text": "Two hitches, a whip, one at the foot",
+              "right": false,
+              "reply": "No. That is what the chalk claims, not what is tied on the bolt."
+            },
+            {
+              "text": "One hitch, a fist, two at the foot",
+              "right": false,
+              "reply": "No. Count the hitches at the head again."
+            }
+          ]
+        },
+        {
+          "id": "whose",
+          "label": "Whose sail it is",
+          "text": "Three hitches at the head, and an eye in the middle. Whose sail is this, and what is it?",
+          "choices": [
+            {
+              "text": "The Grace's storm sail",
+              "right": true,
+              "reply": "Yes. The lifeboat's sail, and the one the harbour needs tonight."
+            },
+            {
+              "text": "The Kittiwake's spare",
+              "right": false,
+              "reply": "No. The Kittiwake is two hitches, and a spare is a whip."
+            },
+            {
+              "text": "The Mary Ann's working sail",
+              "right": false,
+              "reply": "No. The Mary Ann is one hitch, and a working sail is a fist."
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "label": "Why hide it",
+          "text": "Why chalk another boat's name on the lifeboat's storm sail?",
+          "choices": [
+            {
+              "text": "The committee would not pay for a lifeboat sail, so he made one quietly",
+              "right": true,
+              "reply": "Yes. The ledger says it in his own hand: the committee will not have a storm sail for the lifeboat, so the lifeboat will have one nobody was told about."
+            },
+            {
+              "text": "He made a mistake with the chalk",
+              "right": false,
+              "reply": "No. He never made that mistake in forty years, and he wrote down why he did it."
+            },
+            {
+              "text": "He sold it to another harbour",
+              "right": false,
+              "reply": "No. It is still here, and it is still hers."
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "jib_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "jib"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Three hitches, an eye, three at the foot: the Grace's storm sail, hidden under the Kittiwake's name. That is the sail that leaves tonight."
+        }
+      ]
+    },
+    {
+      "id": "doorknot",
+      "type": "dial",
+      "title": "The loft door",
+      "prompt": "The door takes the mark of the sail that leaves tonight. Tie it as he would have.",
+      "rings": [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "\u25cb",
+          "\u25cf",
+          "\u2248"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "solution": [
+        "3",
+        "\u25cb",
+        "3"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The knot drops into the plate and the door lifts on its own weight. Outside, the harbour is already grey with weather."
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "loft",
+      "name": "The sail loft",
+      "kind": "room",
+      "nav": {},
+      "layers": [
+        {
+          "id": "room",
+          "name": "The loft",
+          "depth": "background",
+          "src": "assets/images/loft.svg",
+          "parallax": 6
+        },
+        {
+          "id": "near",
+          "name": "Foreground",
+          "depth": "foreground",
+          "src": "assets/images/loft-near.svg",
+          "parallax": 26
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-rack",
+          "label": "The sail rack",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 33
+            },
+            {
+              "x": 63.5,
+              "y": 33
+            },
+            {
+              "x": 63.5,
+              "y": 65
+            },
+            {
+              "x": 36,
+              "y": 65
+            }
+          ],
+          "rules": [
+            {
+              "id": "rack-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "rack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bench",
+          "label": "The sailmaker's bench",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 62,
+              "y": 55.5
+            },
+            {
+              "x": 90,
+              "y": 55.5
+            },
+            {
+              "x": 90,
+              "y": 78
+            },
+            {
+              "x": 62,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "bench-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "bench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-locker",
+          "label": "The sail locker",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 26,
+              "y": 38
+            },
+            {
+              "x": 35.4,
+              "y": 38
+            },
+            {
+              "x": 35.4,
+              "y": 81.5
+            },
+            {
+              "x": 26,
+              "y": 81.5
+            }
+          ],
+          "rules": [
+            {
+              "id": "locker-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "locker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-door",
+          "label": "The loft door",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 6.2,
+              "y": 33
+            },
+            {
+              "x": 23.4,
+              "y": 33
+            },
+            {
+              "x": 23.4,
+              "y": 82.4
+            },
+            {
+              "x": 6.2,
+              "y": 82.4
+            }
+          ],
+          "rules": [
+            {
+              "id": "door-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "door"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-window",
+          "label": "The harbour window",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 11
+            },
+            {
+              "x": 95,
+              "y": 11
+            },
+            {
+              "x": 95,
+              "y": 44
+            },
+            {
+              "x": 68,
+              "y": 44
+            }
+          ],
+          "rules": [
+            {
+              "type": "showDialogue",
+              "id": "window-look",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The harbour is grey to the far buoy and the wind is up. The Grace is out there already, and her storm canvas is in this loft."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rack",
+      "name": "The sail rack",
+      "kind": "closeup",
+      "parentId": "loft",
+      "layers": [
+        {
+          "id": "rack",
+          "name": "Rack",
+          "depth": "background",
+          "src": "assets/images/rack.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-board",
+          "label": "The chalked names",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 18
+            },
+            {
+              "x": 88,
+              "y": 18
+            },
+            {
+              "x": 88,
+              "y": 55
+            },
+            {
+              "x": 12,
+              "y": 55
+            }
+          ],
+          "rules": [
+            {
+              "id": "board-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "board"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bolt-mary",
+          "label": "The bolt chalked MARY ANN",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 18,
+              "y": 18
+            },
+            {
+              "x": 26,
+              "y": 18
+            },
+            {
+              "x": 26,
+              "y": 53
+            },
+            {
+              "x": 18,
+              "y": 53
+            }
+          ],
+          "rules": [
+            {
+              "id": "mary-look",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One hitch at the head, a fist in the middle, two at the foot. Chalked: a working sail, two reefs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bolt-kitti",
+          "label": "The bolt chalked KITTIWAKE",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 41,
+              "y": 18
+            },
+            {
+              "x": 49,
+              "y": 18
+            },
+            {
+              "x": 49,
+              "y": 56
+            },
+            {
+              "x": 41,
+              "y": 56
+            }
+          ],
+          "rules": [
+            {
+              "id": "kitti-look",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two hitches at the head, an eye in the middle, three at the foot. Chalked: a storm sail, three reefs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bolt-grace",
+          "label": "The bolt chalked GRACE",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 64,
+              "y": 18
+            },
+            {
+              "x": 72,
+              "y": 18
+            },
+            {
+              "x": 72,
+              "y": 52
+            },
+            {
+              "x": 64,
+              "y": 52
+            }
+          ],
+          "rules": [
+            {
+              "id": "grace-look",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three hitches at the head, a whip in the middle, one at the foot. Chalked: a spare, one reef."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "The sailmaker's bench",
+      "kind": "closeup",
+      "parentId": "loft",
+      "layers": [
+        {
+          "id": "bench",
+          "name": "Bench",
+          "depth": "background",
+          "src": "assets/images/bench.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-sails",
+          "label": "Three sails, finished tonight",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 20
+            },
+            {
+              "x": 64,
+              "y": 20
+            },
+            {
+              "x": 64,
+              "y": 42
+            },
+            {
+              "x": 36,
+              "y": 42
+            }
+          ],
+          "rules": [
+            {
+              "id": "sails-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sails_sorted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The bench is clear. The three sails are on their racks."
+                }
+              ]
+            },
+            {
+              "id": "sails-sort",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "sort"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tray",
+          "label": "The tool tray",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 43
+            },
+            {
+              "x": 64,
+              "y": 43
+            },
+            {
+              "x": 64,
+              "y": 57
+            },
+            {
+              "x": 36,
+              "y": 57
+            }
+          ],
+          "rules": [
+            {
+              "id": "tray-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "palm_taken",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The tray is empty but for a rag and a ball of twine."
+                }
+              ]
+            },
+            {
+              "id": "tray-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tray"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-ledger",
+          "label": "The ledger, open",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 46
+            },
+            {
+              "x": 88,
+              "y": 46
+            },
+            {
+              "x": 88,
+              "y": 66
+            },
+            {
+              "x": 70,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "ledger-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ledger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bolt",
+          "label": "The bolt from the locker",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 20
+            },
+            {
+              "x": 32,
+              "y": 20
+            },
+            {
+              "x": 32,
+              "y": 44
+            },
+            {
+              "x": 8,
+              "y": 44
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "bolt_found",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "bolt-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "jib_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The bolt lies open on the bench: three hitches, an eye, three at the foot."
+                }
+              ]
+            },
+            {
+              "id": "bolt-palm",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "palm"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "oddbolt"
+                }
+              ]
+            },
+            {
+              "id": "bolt-need-palm",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The whipping is tight as a drum. You need the sailmaker's palm to get it apart."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locker",
+      "name": "The sail locker",
+      "kind": "closeup",
+      "parentId": "loft",
+      "layers": [
+        {
+          "id": "locker",
+          "name": "Locker",
+          "depth": "background",
+          "src": "assets/images/locker.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-lockerdoor",
+          "label": "The locker's own knot",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 33
+            },
+            {
+              "x": 60,
+              "y": 33
+            },
+            {
+              "x": 60,
+              "y": 67
+            },
+            {
+              "x": 40,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "locker-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bolt_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The locker stands open, and the chalked bolt has gone to the bench."
+                }
+              ]
+            },
+            {
+              "id": "locker-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sails_sorted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "locker"
+                }
+              ]
+            },
+            {
+              "id": "locker-barred",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The locker is barred until the finished sails are on their racks. He was particular about that."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "name": "The loft door",
+      "kind": "closeup",
+      "parentId": "loft",
+      "layers": [
+        {
+          "id": "door",
+          "name": "Door",
+          "depth": "background",
+          "src": "assets/images/door.svg",
+          "parallax": 3
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-lockknot",
+          "label": "The lock-knot plate",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 41,
+              "y": 37
+            },
+            {
+              "x": 59,
+              "y": 37
+            },
+            {
+              "x": 59,
+              "y": 68
+            },
+            {
+              "x": 41,
+              "y": 68
+            }
+          ],
+          "rules": [
+            {
+              "id": "knot-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door stands open to the lane, and the weather is in it."
+                }
+              ]
+            },
+            {
+              "id": "knot-ready",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "jib_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "doorknot"
+                }
+              ]
+            },
+            {
+              "id": "knot-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The plate has three marks to set: hitches, knot, reefs. It wants the mark of the sail that leaves tonight, and you do not know that yet."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-palm",
+      "requiredFlagNotSet": "palm_taken",
+      "nudgeText": "The bench has a tool tray. Tools live in trays.",
+      "explicitSolutionText": "Go to the bench, open the tool tray and clear it. The leather palm with the iron plate is the thing you want."
+    },
+    {
+      "id": "hint-system",
+      "requiredFlagNotSet": "sails_sorted",
+      "nudgeText": "Three bolts hang in the rack with their names chalked beside them. Compare each bolt's knots with its name.",
+      "explicitSolutionText": "Read a bolt from the head down: the hitches at the head say whose sail it is, the knot in the middle says what it is for, the knots at the foot say how many reefs. Then hang each finished sail on its own boat's rack."
+    },
+    {
+      "id": "hint-sort",
+      "requiredFlagNotSet": "sails_sorted",
+      "viewIds": [
+        "rack"
+      ],
+      "nudgeText": "One hitch is the smack, two the drifter, three the lifeboat. An eye is a storm sail, a fist a working sail, a whip a spare.",
+      "explicitSolutionText": "One hitch and an eye goes to the MARY ANN, two hitches and a fist to the KITTIWAKE, three hitches and a fist to the GRACE."
+    },
+    {
+      "id": "hint-locker",
+      "requiredFlagNotSet": "bolt_found",
+      "nudgeText": "The locker behind the rack is barred until the sails are on their racks.",
+      "explicitSolutionText": "Sort the three finished sails first, then open the locker and clear it. The bolt with chalk on it is in the middle of the locker."
+    },
+    {
+      "id": "hint-jib",
+      "requiredFlagNotSet": "jib_read",
+      "nudgeText": "The chalked bolt goes to the bench, and its whipping needs the palm.",
+      "explicitSolutionText": "Take the palm to the bench, click the chalked bolt, and read the knots: three hitches, an eye, three at the foot. That is the Grace's storm sail, chalked as the Kittiwake's spare because the committee would not pay for it."
+    },
+    {
+      "id": "hint-door",
+      "requiredFlagNotSet": "door_open",
+      "nudgeText": "The door takes the mark of the sail that leaves tonight. You have just read it.",
+      "explicitSolutionText": "On the door plate set three hitches, the eye, and three at the foot: the Grace's storm sail, the one in your hands."
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "person-sailmaker",
+        "name": "The sailmaker",
+        "note": "Gone before the storm canvas was due. He marked every sail with knots, and never wrote the system down."
+      },
+      {
+        "id": "person-committee",
+        "name": "The harbour committee",
+        "note": "Would not pay for a new storm sail for the lifeboat."
+      }
+    ],
+    "clues": [
+      {
+        "id": "palm",
+        "title": "The palm",
+        "text": "A leather hand pad worn through in the middle. It unpicks the whipping on a finished bolt."
+      },
+      {
+        "id": "system",
+        "title": "How a bolt is read",
+        "text": "Hitches at the head, the knot in the middle, knots at the foot. The eye is the loop, the fist the fat knot, the whip the spiral."
+      },
+      {
+        "id": "ledger",
+        "title": "The ledger",
+        "text": "He cut a storm sail for the Grace that the committee would not pay for, and gave it another boat's mark to hide it. The loft door takes the mark of the sail that leaves tonight."
+      },
+      {
+        "id": "sorted",
+        "title": "The finished sails",
+        "text": "Three sails on three racks, each where its own marks put it."
+      },
+      {
+        "id": "tagged-bolt",
+        "title": "The chalked bolt",
+        "text": "One bolt in the locker is chalked KITTIWAKE, and only one."
+      },
+      {
+        "id": "jib",
+        "title": "The Grace's storm sail",
+        "text": "Three hitches, an eye, three at the foot: the lifeboat's storm sail, hidden under the Kittiwake's name."
+      }
+    ]
+  },
+  "victory": {
+    "title": "Out on the harbour road",
+    "text": "The loft door lifts on its own weight and the weather comes in with you. The Grace's storm sail is over your shoulder, and the harbour is grey to the far buoy. Somewhere out there a lifeboat is waiting for canvas that nobody was supposed to cut.",
+    "toBeContinued": false,
+    "endings": []
+  }
+}
