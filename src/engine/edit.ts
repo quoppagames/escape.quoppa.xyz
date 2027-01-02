@@ -7,8 +7,13 @@ export function uniqueId(base: string, taken: Iterable<string>): string {
   for (let n = 2; ; n++) if (!used.has(`${slug}-${n}`)) return `${slug}-${n}`;
 }
 
+export interface Pruned {
+  hotspots: string[];
+  rooms: string[];
+}
+
 /** After something is deleted, drop whatever still points at it so the room stays valid. */
-export function pruneReferences(level: LevelDefinition): LevelDefinition {
+export function pruneReferences(level: LevelDefinition, dropped?: Pruned): LevelDefinition {
   const views = new Set(level.views.map((v) => v.id)), items = new Set(level.items.map((i) => i.id)), puzzles = new Set(level.puzzles.map((p) => p.id));
   const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id));
   const doors = new Set(level.map?.doors.map((d) => d.id));
@@ -20,26 +25,40 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
   if (!views.has(level.startView)) level.startView = level.views[0].id;
   level.journal.clues.forEach((c) => { if (c.personId && !people.has(c.personId)) { delete c.personId; c.said = false; } });
   for (const a of [level.audio.music, ...level.audio.ambience]) if (a?.notIn) a.notIn = a.notIn.filter((v) => views.has(v));
-  level.map?.rooms.forEach((r) => { r.viewIds = r.viewIds.filter((v) => views.has(v)); r.when = r.when.filter(alive); });
+  if (level.map) {
+    level.map.rooms = level.map.rooms.filter((r) => {
+      r.viewIds = r.viewIds.filter((v) => views.has(v));
+      if (r.when.every(alive)) return true;
+      dropped?.rooms.push(r.name || r.id);
+      return false;
+    });
+  }
   level.combinations = level.combinations.filter((c) => [...c.ingredients, c.result].every((i) => items.has(i)));
   level.combinations.forEach((c) => (c.actions = c.actions.filter(alive)));
   level.puzzles.forEach((p) => (p.onSolve = p.onSolve.filter(alive)));
-  level.hints.forEach((h) => { h.when = h.when.filter(alive); h.viewIds = h.viewIds.filter((v) => views.has(v)); });
+  level.hints = level.hints.filter((h) => {
+    h.viewIds = h.viewIds.filter((v) => views.has(v));
+    return h.when.every(alive);
+  });
   level.tasks.forEach((t) => (t.viewIds = t.viewIds.filter((v) => views.has(v))));
   level.journal.story = level.journal.story.filter((x) => x.when.every(alive));
   level.tasks = level.tasks.filter((t) => t.viewIds.length && [...t.when, ...t.done].every(alive));
   level.journal.people.forEach((p) => (p.later = p.later.filter((x) => x.when.every(alive))));
   level.victory.endings = level.victory.endings.filter((e) => e.when.every(alive));
-  level.victory.report?.pages.forEach((p) => (p.when = p.when.filter(alive)));
+  if (level.victory.report) level.victory.report.pages = level.victory.report.pages.filter((p) => p.when.every(alive));
   level.views.forEach((v) => {
     if (v.parentId && !views.has(v.parentId)) delete v.parentId;
     for (const d of ['left', 'right', 'back'] as const) { const t = v.nav[d]; if (t && !views.has(t)) delete v.nav[d]; }
     v.layers.forEach((l) => (l.states = l.states.filter((s) => s.when.every(alive))));
     v.onEnter = rules(v.onEnter);
-    v.hotspots.forEach((h) => {
+    v.hotspots = v.hotspots.filter((h) => {
+      if (!h.visibleWhen.every(alive)) {
+        dropped?.hotspots.push(v.name ? `${h.label || h.id} (${v.name})` : h.label || h.id);
+        return false;
+      }
       if (h.layerId && !v.layers.some((l) => l.id === h.layerId)) delete h.layerId;
-      h.visibleWhen = h.visibleWhen.filter(alive);
       h.rules = rules(h.rules);
+      return true;
     });
   });
   return level;
