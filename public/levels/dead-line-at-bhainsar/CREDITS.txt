@@ -1,0 +1,13 @@
+The Dead Line at Bhainsar, by Abhinav Shukla
+
+My own work, released under CC0:
+  every file under assets/images/ - all scenes, close-ups and the cover
+  were drawn as original vector art for this room. No third-party images,
+  photographs, characters or logos are used, and no stock or licensed art.
+
+AI assistance, named as the rules require:
+  The scene artwork was written as SVG by an AI assistant (OpenHands agent)
+  working under my direction, then reviewed and adjusted by me. The story,
+  characters and puzzles are my own. The output is released here under CC0.
+
+No audio is used in this room.

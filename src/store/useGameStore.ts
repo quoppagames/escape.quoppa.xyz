@@ -26,6 +26,11 @@ interface GameStore {
   hintOpen: boolean;
   /** The checklist is unfolded. */
   tasksOpen: boolean;
+  /** Captions go to the top when the player looked at something low down, so they never cover it. */
+  captionHigh: boolean;
+  /** The room has been won. Set at once, so leaving before the scorecard appears cannot undo it. */
+  finished: boolean;
+  /** The scorecard is showing. Follows `finished` after a short pause. */
   won: boolean;
   introOpen: boolean;
   // Transient UI
@@ -86,7 +91,8 @@ interface GameStore {
 
 const readCalm = () => { try { const v = localStorage.getItem('quoppa-calm'); return v ? v === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 const session = {
-  elapsed: 0, scare: null, dread: null, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
+  captionHigh: false,
+  elapsed: 0, scare: null, dread: null, hintsUsed: {}, hintOpen: false, finished: false, won: false, activePuzzle: null, inspecting: null,
   dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
 const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null, visited: [] };
@@ -107,16 +113,25 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { play } = get();
     const viewId = level.views.some((v) => v.id === play.viewId) ? play.viewId : level.startView;
     const known = new Set(level.items.map((i) => i.id));
-    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)), journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
+    const inventory = play.inventory.filter((i) => known.has(i));
+    const equipped = play.equipped && known.has(play.equipped) ? play.equipped : null;
+    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory, equipped, journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
   },
-  setMode: (mode) => set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
+  setMode: (mode) => {
+    const { mode: from, finished, won } = get();
+    if (mode !== 'play') clearTimeout(winTimer);
+    // Opening Edit right after a win cancels the waiting scorecard, so show it on the way back.
+    set({ mode, won: won || (from === 'edit' && mode === 'play' && finished), activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false });
+  },
   exitToHub: () => {
     get().saveProgress();
     clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });
   },
   saveProgress: () => {
-    const { mode, level, progress, play, elapsed, hintsUsed, unread, won, saveConflict } = get();
-    if (mode !== 'play' || !level || !progress || won || saveConflict || !hasStarted(play, level)) return;
+    const { mode, level, progress, play, elapsed, hintsUsed, unread, finished, saveConflict } = get();
+    if (mode !== 'play' || !level || !progress || saveConflict || !hasStarted(play, level)) return;
+    // Nothing is left to go back to, unless the story goes on in a later chapter.
+    if (finished && !level.victory.toBeContinued) return;
     if (!progress.commit({ play, elapsed, hintsUsed, unread })) set({ saveConflict: true });
   },
   reset: () => {
@@ -128,7 +143,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   beginPlay: () => set({ introOpen: false }),
 
   run: (actions, origin) => {
-    const { play, level, assets } = get();
+    const { play, level, assets, finished } = get();
     if (!level) return;
     const { state, effects } = applyActions(actions, play, level);
     effects.sounds.forEach((s) => void audio.play(assets.resolve(s.src), s.volume));
@@ -141,6 +156,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const target = level.views.find((v) => v.id === state.viewId);
     set((g) => ({
       play: state,
+      finished: finished || effects.won,
       dialogue: effects.dialogue.length ? effects.dialogue : moved ? [] : g.dialogue,
       toasts: [...g.toasts, ...effects.gained.map((of) => ({ id: ++toastId, kind: 'item' as const, of })), ...told.map((c) => ({ id: ++toastId, kind: 'clue' as const, of: c.id })), ...effects.doors.map((of) => ({ id: ++toastId, kind: 'door' as const, of }))],
       unread: [...g.unread, ...effects.clues.map((c) => c.id)],
@@ -151,7 +167,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       hintOpen: !effects.openPuzzle && g.hintOpen,
       zoom: moved ? { ...(origin ?? { x: 50, y: 50 }), dir: target?.kind === 'closeup' ? 'in' : 'turn' } : g.zoom,
     }));
-    if (effects.won) {
+    if (effects.won && !finished) {
       // Let the final state change (an opening door, say) land before the scorecard covers it.
       winTimer = window.setTimeout(() => set({ won: true, activePuzzle: null, journalOpen: false, mapOpen: false, dialogue: [], hintOpen: false }), 1900);
     }
@@ -162,12 +178,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!h) return;
     const rule = matchRule(h.rules, play);
     if (!rule) return set({ dialogue: [{ text: 'Nothing happens.' }] });
-    set({ dialogue: [] });
+    set({ dialogue: [], captionHigh: origin.y > 52 });
     run(rule.then, origin);
   },
   navigate: (viewId, dir) => {
     audio.ui('drawer');
-    set({ dialogue: [], mapOpen: false });
+    set({ dialogue: [], mapOpen: false, captionHigh: false });
     get().run([{ type: 'navigateToView', viewId }]);
     set({ zoom: { x: 50, y: 50, dir } });
   },
@@ -223,7 +239,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   // Solving a puzzle is play, so it counts. Reading the journal, the map or a hint does not.
   tick: (ms) => {
     const g = get();
-    if (g.mode === 'play' && !g.won && !g.introOpen && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen) set({ elapsed: g.elapsed + ms });
+    if (g.mode === 'play' && !g.finished && !g.introOpen && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen) set({ elapsed: g.elapsed + ms });
   },
   toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
   toggleCalm: () => set((g) => { try { localStorage.setItem('quoppa-calm', g.calm ? '0' : '1'); } catch { /* only forgets */ } return { calm: !g.calm }; }),

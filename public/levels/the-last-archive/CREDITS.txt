@@ -1,0 +1,74 @@
+The Last Archive, by Raunak Saha
+
+Made with an AI tool: Claude Code, by Anthropic. It helped build the game the story, wrote the script that draws every picture as vector shapes and saves it as WebP, and
+synthesised the two sounds with FFmpeg. No image or audio generation model was used, and no
+third-party pictures, photographs or recordings.
+
+The lettering in the pictures is set in Cinzel and EB Garamond, the typefaces the studio itself
+ships, both under the SIL Open Font License. The fish, anchor and key door knockers in the
+photograph use the shapes of the studio's own engraved symbols (MIT licence).
+
+Vessary, the river Sallow and everybody in the story are invented.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+  assets/audio/buzzer.mp3
+  assets/audio/drawer.mp3
+  assets/images/blotter.webp
+  assets/images/bram-reading.webp
+  assets/images/bram-stacks.webp
+  assets/images/ch-dawn.webp
+  assets/images/ch-map.webp
+  assets/images/ch-stacks.webp
+  assets/images/cover.webp
+  assets/images/desk-top.webp
+  assets/images/drawer.webp
+  assets/images/end-publish.webp
+  assets/images/end-redact.webp
+  assets/images/end-seal.webp
+  assets/images/fuse-empty.webp
+  assets/images/fuse-in.webp
+  assets/images/households.webp
+  assets/images/intercom-off.webp
+  assets/images/intercom-on.webp
+  assets/images/items/bulb.webp
+  assets/images/items/card.webp
+  assets/images/items/dossier.webp
+  assets/images/items/fuse.webp
+  assets/images/items/loupe.webp
+  assets/images/items/printout.webp
+  assets/images/items/reel.webp
+  assets/images/items/seal.webp
+  assets/images/items/sealkit.webp
+  assets/images/items/tracing.webp
+  assets/images/items/wax.webp
+  assets/images/map-bg.webp
+  assets/images/map-fg.webp
+  assets/images/map-things-both.webp
+  assets/images/map-things-lit.webp
+  assets/images/map-things.webp
+  assets/images/page.webp
+  assets/images/people/ada.webp
+  assets/images/people/bram.webp
+  assets/images/people/jonah.webp
+  assets/images/people/lena.webp
+  assets/images/people/miriam.webp
+  assets/images/people/penn.webp
+  assets/images/people/vale.webp
+  assets/images/photo.webp
+  assets/images/reading-bg.webp
+  assets/images/reading-dim.webp
+  assets/images/reading-fg.webp
+  assets/images/reading-things-open.webp
+  assets/images/reading-things.webp
+  assets/images/sheet-1958.webp
+  assets/images/sheet-1968.webp
+  assets/images/stacks-bg.webp
+  assets/images/stacks-fg.webp
+  assets/images/stacks-film.webp
+  assets/images/stacks-tape.webp
+  assets/images/stacks-things.webp
+  assets/images/stacks-tin.webp
+  assets/images/table-bg.webp
+  assets/images/table-things.webp
