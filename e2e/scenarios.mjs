@@ -648,6 +648,29 @@ export async function sharedSave({ page, shot }) {
   await shot('resumed', 800);
 }
 
+/** A win counts as soon as the door opens, even if the player leaves before the scorecard. */
+export async function leaveOnWin({ page, shot, expect }) {
+  const key = 'quoppa-progress:/levels/clockmakers-study', play = page.getByRole('button', { name: 'Play', exact: true });
+  const card = page.getByTestId('victory');
+  const atTheDoor = async () => {
+    await page.goto(new URL('/room/clockmakers-study/', URL_).href); await play.waitFor();
+    // One step from the end: the front door key is in hand.
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ v: 1, elapsed: 61_000, play: { viewId: 'study', inventory: ['master-key'], equipped: 'master-key' } })), key);
+    await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await page.getByTestId('timer').waitFor();
+  };
+  const leavings = { reload: () => page.reload(), back: () => page.getByLabel('Back to all rooms').click() };
+  for (const [name, leave] of Object.entries(leavings)) {
+    await atTheDoor(); await hot(page, 'door');
+    await page.waitForFunction((k) => !localStorage.getItem(k), key, { timeout: 1500 });
+    expect(!(await card.count()), `${name}: left before the scorecard`);
+    await leave(); await play.waitFor(); await shot(name, 900);
+    expect(!(await page.getByRole('button', { name: 'Continue', exact: true }).count()), `${name}: a finished room is not offered again`);
+  }
+  await atTheDoor(); await hot(page, 'door');
+  await card.waitFor(); await shot('stayed', 1500);
+}
+
 export async function sceneRecovery({ page, shot, expect }) {
   let broken = true, requests = 0;
   await page.route('**/dining-mid.webp*', (route) => {
