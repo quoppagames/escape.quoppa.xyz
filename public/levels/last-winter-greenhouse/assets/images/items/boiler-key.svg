@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="goldBow" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffe799"/>
+      <stop offset="55%" stop-color="#d49735"/>
+      <stop offset="100%" stop-color="#734812"/>
+    </radialGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0b67d"/>
+      <stop offset="50%" stop-color="#c37341"/>
+      <stop offset="100%" stop-color="#653115"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-32 64 64)">
+    <g transform="translate(64,34)">
+      <g fill="url(#goldBow)" stroke="#3e2408" stroke-width="1.8">
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(40)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(80)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(160)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(200)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(280)"/>
+        <ellipse cx="0" cy="-18" rx="4.5" ry="11" transform="rotate(320)"/>
+      </g>
+      <circle cx="0" cy="0" r="10" fill="url(#goldBow)" stroke="#3e2408" stroke-width="2"/>
+      <circle cx="0" cy="0" r="4.5" fill="#231608"/>
+    </g>
+    <rect x="57.5" y="54" width="13" height="62" rx="3" fill="url(#shaft)" stroke="#3e2408" stroke-width="2.2"/>
+    <rect x="54" y="53" width="20" height="7" rx="2" fill="url(#goldBow)" stroke="#3e2408" stroke-width="1.8"/>
+    <path d="M70.5 91 h17 v8 h-7 v5 h7 v9 h-17 z" fill="url(#shaft)" stroke="#3e2408" stroke-width="2.2"/>
+  </g>
+</svg>

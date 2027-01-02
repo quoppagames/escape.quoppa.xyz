@@ -20,20 +20,35 @@ export function Clutter({ puzzle, assets, found, onFind, onSolve }: { puzzle: Cl
   // Upright, the picture is wider than the screen: start in the middle of it.
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => { const el = frame.current!; el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; }, []);
+  const find = (id: string, target?: SVGPolygonElement) => {
+    if (target && document.activeElement === target) {
+      const next = (target.nextElementSibling ?? target.previousElementSibling) as SVGPolygonElement | null;
+      (next ?? target.closest<HTMLElement>('[role="dialog"]'))?.focus();
+    }
+    audio.ui('pickup');
+    onFind(id);
+  };
   return (
     <div className="glass w-[min(1180px,calc(100vw-48px),calc((100vh-190px)*16/9))] overflow-hidden rounded-xl phone:w-[calc(100vw-16px)] wide:flex wide:w-fit">
       <div ref={frame} className="tall:overflow-x-auto wide:w-[min(calc(100vw-196px),calc((100dvh-16px)*16/9))] wide:shrink-0">
       <div className="relative aspect-video cursor-crosshair overflow-hidden tall:h-[50dvh]"
         onClick={(e) => {
           const near = isTouch() && nearest(e.currentTarget.querySelectorAll('[data-target]'), e.clientX, e.clientY, 14);
-          if (near) { audio.ui('pickup'); return onFind(near.getAttribute('data-target')!); }
+          if (near) return find(near.getAttribute('data-target')!);
           const r = e.currentTarget.getBoundingClientRect(); audio.ui('click'); setMiss({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, k: Date.now() });
         }}>
         <img src={assets.picture(puzzle.image)} alt={puzzle.title} draggable={false} className="absolute inset-0 size-full object-cover" />
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
           {puzzle.targets.filter((t) => !found.includes(t.id)).map((t) => (
-            <polygon key={t.id} data-target={t.id} points={t.polygon.map((p) => `${p.x},${p.y}`).join(' ')} fill="transparent"
-              onClick={(e) => { e.stopPropagation(); audio.ui('pickup'); onFind(t.id); }} />
+            <polygon key={t.id} data-target={t.id} role="button" tabIndex={0} aria-label={t.label}
+              points={t.polygon.map((p) => `${p.x},${p.y}`).join(' ')} className="hotspot" vectorEffect="non-scaling-stroke"
+              onClick={(e) => { e.stopPropagation(); find(t.id, e.currentTarget); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  find(t.id, e.currentTarget);
+                }
+              }} />
           ))}
         </svg>
         {puzzle.targets.filter((t) => found.includes(t.id)).map((t) => {
