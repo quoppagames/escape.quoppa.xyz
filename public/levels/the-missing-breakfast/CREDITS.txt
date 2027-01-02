@@ -20,6 +20,7 @@ Images (3D renders):
   assets/images/spiceshelf-mid.webp
   assets/images/spiceshelf-fg.webp
   assets/images/cover.webp
+  assets/images/ending.webp
   assets/images/cupboard-open.webp
   assets/images/dosa-stack.webp
   assets/images/served-leaf.webp

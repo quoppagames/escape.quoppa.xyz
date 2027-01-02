@@ -21,7 +21,11 @@
   "gotCoconut": false,
   "grated": false,
   "chutney": false,
-  "served": false
+  "served": false,
+  "noteAmma": false,
+  "noteAjji": false,
+  "noteKavya": false,
+  "noteAppa": false
  },
  "items": [
   {
@@ -291,6 +295,94 @@
     }
    ],
    "wrongSound": "assets/audio/thud-wrong.wav"
+  },
+  {
+   "id": "note_amma",
+   "title": "Calendar note (Amma)",
+   "type": "note",
+   "pages": [
+    {
+     "heading": "Amma — 6:45 a.m.",
+     "body": "I locked the batter in the warm cupboard last night. If it isn't there, ask Appa—he was fussing about the morning sun hitting the cabinet before I left."
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "noteAmma",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "family-amma"
+    }
+   ]
+  },
+  {
+   "id": "note_ajji",
+   "title": "Shelf note (Ajji)",
+   "type": "note",
+   "pages": [
+    {
+     "heading": "Ajji — 6:20 a.m.",
+     "body": "5:30 a.m. — Checked the soaking dabbas and left my oggarane slip. At 6:15, as I stepped out to the veranda, I heard the brass padlock click shut behind me."
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "noteAjji",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "family-ajji"
+    }
+   ]
+  },
+  {
+   "id": "note_kavya",
+   "title": "Note under tumbler (Kavya)",
+   "type": "note",
+   "pages": [
+    {
+     "heading": "Kavya — 6:22 a.m.",
+     "body": "Caught Appa tiptoeing past the stove holding a covered steel vessel. He whispered 'don't tell Amma, I'm keeping it cool' and went off looking for somewhere cooler!"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "noteKavya",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "family-kavya"
+    }
+   ]
+  },
+  {
+   "id": "note_appa",
+   "title": "Filter note (Appa)",
+   "type": "note",
+   "pages": [
+    {
+     "heading": "Appa — 6:25 a.m.",
+     "body": "That cupboard was getting far too warm. I've put it somewhere cooler. Don't tell your Amma I interfered!"
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "noteAppa",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "family-appa"
+    }
+   ]
   }
  ],
  "views": [
@@ -961,6 +1053,80 @@
       }
      ],
      "layerId": "kitchen-mid"
+    },
+    {
+     "id": "cal-note",
+     "label": "Calendar note",
+     "layerId": "kitchen-mid",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 12,
+       "y": 25
+      },
+      {
+       "x": 20,
+       "y": 25
+      },
+      {
+       "x": 20,
+       "y": 39
+      },
+      {
+       "x": 12,
+       "y": 39
+      }
+     ],
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "cn-1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "note_amma"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tumbler-note",
+     "label": "Note under coffee tumbler",
+     "layerId": "kitchen-mid",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 22,
+       "y": 65
+      },
+      {
+       "x": 31,
+       "y": 65
+      },
+      {
+       "x": 31,
+       "y": 73
+      },
+      {
+       "x": 22,
+       "y": 73
+      }
+     ],
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "tn-1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "note_kavya"
+        }
+       ]
+      }
+     ]
     }
    ],
    "lighting": {
@@ -1264,7 +1430,7 @@
      "polygon": [
       {
        "x": 44.18,
-       "y": 87
+       "y": 86.5
       },
       {
        "x": 45.16,
@@ -1284,23 +1450,23 @@
       },
       {
        "x": 59.59,
-       "y": 88.37
+       "y": 86.5
       },
       {
        "x": 56.96,
-       "y": 98.37
+       "y": 86.5
       },
       {
        "x": 54.2,
-       "y": 100
+       "y": 86.5
       },
       {
        "x": 48.93,
-       "y": 100
+       "y": 86.5
       },
       {
        "x": 46.71,
-       "y": 97.49
+       "y": 86.5
       }
      ],
      "rules": [
@@ -1332,6 +1498,43 @@
       }
      ],
      "layerId": "storage-mid"
+    },
+    {
+     "id": "pantry-note",
+     "label": "Ajji's shelf note",
+     "layerId": "storage-mid",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 45,
+       "y": 40
+      },
+      {
+       "x": 57,
+       "y": 40
+      },
+      {
+       "x": 57,
+       "y": 50
+      },
+      {
+       "x": 45,
+       "y": 50
+      }
+     ],
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "pn-1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "note_ajji"
+        }
+       ]
+      }
+     ]
     }
    ],
    "lighting": {
@@ -1786,6 +1989,43 @@
       }
      ],
      "layerId": "washing-mid"
+    },
+    {
+     "id": "filter-note",
+     "label": "Appa's filter note",
+     "layerId": "washing-mid",
+     "cursor": "inspect",
+     "polygon": [
+      {
+       "x": 6,
+       "y": 46
+      },
+      {
+       "x": 12.5,
+       "y": 46
+      },
+      {
+       "x": 12.5,
+       "y": 61
+      },
+      {
+       "x": 6,
+       "y": 61
+      }
+     ],
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "fn-1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "note_appa"
+        }
+       ]
+      }
+     ]
     }
    ],
    "lighting": {
@@ -2302,12 +2542,155 @@
     "id": "ratio",
     "title": "Soaking measures",
     "text": "Two big measures idli rice, one measure urad dal, one small spoon fenugreek."
+   },
+   {
+    "id": "family-amma",
+    "title": "Amma's calendar note (6:45 a.m.)",
+    "text": "I locked the batter in the warm cupboard last night. If it isn't there, ask Appa—he was fussing about the morning sun hitting the cabinet before I left."
+   },
+   {
+    "id": "family-ajji",
+    "title": "Ajji's shelf note (6:20 a.m.)",
+    "text": "5:30 a.m. — Checked the soaking dabbas and left my oggarane slip. At 6:15, as I stepped out to the veranda, I heard the brass padlock click shut behind me."
+   },
+   {
+    "id": "family-kavya",
+    "title": "Kavya's tumbler note (6:22 a.m.)",
+    "text": "Caught Appa tiptoeing past the stove holding a covered steel vessel. He whispered 'don't tell Amma, I'm keeping it cool' and went off looking for somewhere cooler!"
+   },
+   {
+    "id": "family-appa",
+    "title": "Appa's filter note (6:25 a.m.)",
+    "text": "That cupboard was getting far too warm. I've put it somewhere cooler. Don't tell your Amma I interfered!"
    }
   ]
  },
  "victory": {
   "title": "Mystery solved, breakfast served",
-  "text": "The doorbell rings. Crispy dosas on the leaf, fresh coconut chutney beside them, filter coffee in the tumbler. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper water pot so it wouldn't over-ferment."
+  "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 0–2/4",
+  "toBeContinued": false,
+  "endings": [
+   {
+    "id": "notes-4",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "noteAmma",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAjji",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteKavya",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAppa",
+      "value": true
+     }
+    ],
+    "title": "Mystery solved, breakfast served",
+    "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 4/4",
+    "image": "assets/images/ending.webp"
+   },
+   {
+    "id": "notes-3a",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "noteAmma",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAjji",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteKavya",
+      "value": true
+     }
+    ],
+    "title": "Mystery solved, breakfast served",
+    "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 3/4",
+    "image": "assets/images/ending.webp"
+   },
+   {
+    "id": "notes-3b",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "noteAmma",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAjji",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAppa",
+      "value": true
+     }
+    ],
+    "title": "Mystery solved, breakfast served",
+    "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 3/4",
+    "image": "assets/images/ending.webp"
+   },
+   {
+    "id": "notes-3c",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "noteAmma",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteKavya",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAppa",
+      "value": true
+     }
+    ],
+    "title": "Mystery solved, breakfast served",
+    "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 3/4",
+    "image": "assets/images/ending.webp"
+   },
+   {
+    "id": "notes-3d",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "noteAjji",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteKavya",
+      "value": true
+     },
+     {
+      "type": "flagEquals",
+      "flag": "noteAppa",
+      "value": true
+     }
+    ],
+    "title": "Mystery solved, breakfast served",
+    "text": "The doorbell rings. A golden dosa, fresh coconut chutney, and steaming filter coffee sit ready on the leaf. Appa walks in with the Sunday paper, spots the open cupboard, and sheepishly admits he hid the batter behind the copper pot so it wouldn't over-ferment.\n\nFamily notes found: 3/4",
+    "image": "assets/images/ending.webp"
+   }
+  ]
  },
  "audio": {
   "ambience": [
