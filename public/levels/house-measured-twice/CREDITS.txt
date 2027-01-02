@@ -1,0 +1,9 @@
+The House Measured Twice, a room by Omganesh014
+
+Story, puzzle graph, and custom SVG artwork created for SWoC 2027 (quoppagames/escape.quoppa.xyz#9)
+with assistance from Antigravity (Google DeepMind).
+
+All SVG scenes, layer overlays, and item icons in assets/ are original vector drawings
+released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+No external images, audio, or copyrighted assets are used.
+Every person and place in the story is invented.

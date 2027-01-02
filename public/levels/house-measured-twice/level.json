@@ -1,0 +1,4659 @@
+{
+  "schemaVersion": 1,
+  "id": "house-measured-twice",
+  "title": "The House Measured Twice",
+  "subtitle": "Nine rooms on the blueprint. Eight inside the walls.",
+  "description": "Measure an empty 1938 lime-and-teak courtyard bungalow the night before demolition. Every room hides its own paced measurement and clues; every time you step out and return, something quietly shifts back toward the ninth room sealed behind the plaster.",
+  "author": "Omganesh014",
+  "difficulty": "hard",
+  "estimatedMinutes": 45,
+  "cover": "assets/images/cover.svg",
+  "startView": "veranda",
+  "intro": "You are a junior draftsman sent with a linen blueprint and a pencil journal to measure Bungalow No. 9 before the demolition crew arrives at dawn. The 1938 deed lists nine rooms across 14.8 metres. The house has eight \u2014 and it refuses to let you finish your pass without noticing what is missing.",
+  "contentNote": "Quiet, eerie atmosphere about a house that shifts between visits. No gore, flashing lights, violence, or mental-illness tropes. Plays identically with scares turned off.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "seen_assignment": false,
+    "lintel_rubbed": false,
+    "seen_fuse_slip": false,
+    "shift_fan": false,
+    "mirrors_done": false,
+    "fuse_unlocked": false,
+    "seen_postcard": false,
+    "shift_plate": false,
+    "dining_timeline_done": false,
+    "tones_done": false,
+    "seen_rain_ledger": false,
+    "shift_rope": false,
+    "sluice_done": false,
+    "cistern_rubbed": false,
+    "seen_timber_invoice": false,
+    "shift_tins": false,
+    "tins_unlocked": false,
+    "jar_taken": false,
+    "seen_study_notes": false,
+    "shift_blueprint": false,
+    "heard_recording": false,
+    "annex_found": false,
+    "shift_portrait": false,
+    "portrait_restored": false,
+    "seal_aligned": false,
+    "seen_diary": false,
+    "trunk_searched": false,
+    "wardrobe_open": false,
+    "deduction_done": false,
+    "transit_open": false,
+    "seen_annex_note": false,
+    "choice_made": false,
+    "reported_archive": false,
+    "ledger_complete": false
+  },
+  "items": [
+    {
+      "id": "fuse_slip",
+      "name": "Wiring Card (1941)",
+      "description": "Electrician's card pinned beside the Drawing Room fuse board.",
+      "lore": "Circuit 3 (south range inner wall) is rated at 15 A and stays live behind the limewash.",
+      "icon": "assets/icons/fuse-slip.svg"
+    },
+    {
+      "id": "brass_ruler",
+      "name": "Brass Drafting Ruler",
+      "description": "Found inside the Drawing Room mirror-shutter desk drawer.",
+      "lore": "Graduated in tenths of a metre. Pairs with a surveyor's plumb bob to check leaning beams.",
+      "icon": "assets/icons/brass-ruler.svg"
+    },
+    {
+      "id": "circuit_key",
+      "name": "Brass Study Key",
+      "description": "Heavy key hung inside the Drawing Room fuse cabinet.",
+      "lore": "Stamped 'STUDY \u2014 1938'. Cold to the touch.",
+      "icon": "assets/icons/circuit-key.svg"
+    },
+    {
+      "id": "brass_collar",
+      "name": "Brass Transit Collar",
+      "description": "Ring collar hidden inside the Dining Hall sideboard recess.",
+      "lore": "Wait \u2014 it's half of a removable hatch handle. Needs its straight shank.",
+      "icon": "assets/icons/brass-collar.svg"
+    },
+    {
+      "id": "handle_shank",
+      "name": "Brass Handle Shank",
+      "description": "Found inside the Pantry's upper PARTS canister.",
+      "lore": "Machined brass cross-bar stamped to match the Dining Hall transit collar.",
+      "icon": "assets/icons/handle-shank.svg"
+    },
+    {
+      "id": "annex_handle",
+      "name": "Brass Transit Handle",
+      "description": "Assembled from the Pantry shank and Dining Hall collar.",
+      "lore": "Fits solidly into the three-ring transit hatch beside the Dining Hall archway.",
+      "icon": "assets/icons/annex-handle.svg"
+    },
+    {
+      "id": "deed_1938",
+      "name": "1938 Bungalow Deed",
+      "description": "Wax-sealed deed rolled inside the Pantry brass map tube.",
+      "lore": "Declares nine finished rooms spanning 14.8 m along the south range, completed 1938.",
+      "icon": "assets/icons/deed-1938.svg"
+    },
+    {
+      "id": "plumb_bob",
+      "name": "Brass Plumb Bob",
+      "description": "Recovered from the Master Bedroom packed trunk.",
+      "lore": "Weighted brass plummet on linen twine. Pairs with a drafting ruler.",
+      "icon": "assets/icons/plumb-bob.svg"
+    },
+    {
+      "id": "surveyor_plumb",
+      "name": "Calibrated Plumb Rule",
+      "description": "Brass plumb bob paired with the Drawing Room drafting ruler.",
+      "lore": "Confirms your paced Study wall lines are square before subtracting the missing strip.",
+      "icon": "assets/icons/surveyor-plumb.svg"
+    },
+    {
+      "id": "wardrobe_key",
+      "name": "Iron Wardrobe Key",
+      "description": "From the iron key ring buried in the Master Bedroom trunk.",
+      "lore": "Unlocks the Master Bedroom teak wardrobe containing the demolition foreman's early telegram.",
+      "icon": "assets/icons/wardrobe-key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "comb-plumb",
+      "ingredients": [
+        "brass_ruler",
+        "plumb_bob"
+      ],
+      "result": "surveyor_plumb",
+      "text": "You lash the brass plumb bob to the drafting ruler \u2014 a true calibrated plumb rule ready for the Study drafting board.",
+      "actions": []
+    },
+    {
+      "id": "comb-handle",
+      "ingredients": [
+        "brass_collar",
+        "handle_shank"
+      ],
+      "result": "annex_handle",
+      "text": "The brass shank locks cleanly through the transit collar. You now hold the complete Brass Transit Handle for the Dining Hall hatch.",
+      "actions": []
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-measure",
+      "title": "The First Pass",
+      "above": "Chapter 1 \u00b7 10:15 PM",
+      "text": "Walk the ground-floor rooms, log each paced span in your journal, and note every object that moves behind your back."
+    },
+    {
+      "id": "ch-revisions",
+      "title": "What Moved Behind You",
+      "above": "Chapter 2 \u00b7 11:40 PM",
+      "text": "Cross-check Visit 1 against Visit 2 across both floors. Someone slipped through the house tonight to make sure you found the missing wall."
+    },
+    {
+      "id": "ch-annex",
+      "title": "The Ninth Room",
+      "above": "Chapter 3 \u00b7 1:10 AM",
+      "text": "The missing 3.2 metres are proven beyond doubt. Unbolt the south archway hatch, hear what Meenakshi left behind, and decide what dawn brings."
+    }
+  ],
+  "journal": {
+    "look": "casefile",
+    "people": [
+      {
+        "id": "govind",
+        "name": "Govind Rao",
+        "role": "Original Owner & Builder (1938)",
+        "about": "Filed the 1938 deed listing nine rooms across 14.8 m. Sold Bungalow No. 9 as 'eight rooms' in 1952.",
+        "known": true,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "portrait_restored",
+                "value": true
+              }
+            ],
+            "about": "Govind sealed off the south annex in 1941 \u2014 three years after the deed \u2014 to protect his sister's acoustic archive from municipal assessors."
+          }
+        ]
+      },
+      {
+        "id": "meenakshi",
+        "name": "Meenakshi Rao",
+        "role": "Govind's Sister & Archivist",
+        "about": "Signed the faded 1952 Mysore postcard left on the Dining Hall table.",
+        "known": false,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "heard_recording",
+                "value": true
+              }
+            ],
+            "about": "Recorded monsoon rain echoes and family voices on wax cylinders inside the sealed south annex from 1941 to 1952."
+          }
+        ]
+      },
+      {
+        "id": "suresh",
+        "name": "Suresh Naik",
+        "role": "Former Apprentice Draftsman (1949\u20131952)",
+        "about": "Signed the 1952 revision sketch. Left faint chalk initials 'S.N.' on the cistern wall.",
+        "known": false,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "deduction_done",
+                "value": true
+              }
+            ],
+            "about": "Entered tonight via the cistern service flue before dawn demolition to steer your measurements toward the hidden room."
+          }
+        ]
+      },
+      {
+        "id": "kulkarni",
+        "name": "Raghavendra Kulkarni",
+        "role": "Municipal Demolition Foreman",
+        "about": "Assigned tonight's survey. His crew arrives at 6:00 AM unless you wire a formal pause.",
+        "known": true,
+        "later": []
+      }
+    ],
+    "story": [
+      {
+        "id": "s1",
+        "when": [],
+        "text": "Record the paced width of all 8 visible rooms, recover the 1938 deed, and compare your measurements against the total span."
+      },
+      {
+        "id": "s2",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "shift_fan",
+            "value": true
+          }
+        ],
+        "text": "When I stepped back into the Drawing Room, the regulator had snapped to 3. The 1941 wiring card puts Circuit 3 at 15 A inside the south wall."
+      },
+      {
+        "id": "s3",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "annex_found",
+            "value": true
+          }
+        ],
+        "text": "All 8 paced rooms sum to 11.6 m. Subtracted from the 1938 deed span (14.8 m), exactly 3.2 m sit hidden behind the Dining Hall archway."
+      },
+      {
+        "id": "s4",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "transit_open",
+            "value": true
+          }
+        ],
+        "text": "The brass transit hatch retracted. Inside sits Meenakshi's cylinder archive \u2014 and the narrow cistern flue bolted from inside."
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue_dim_veranda",
+        "title": "Width \u2014 Veranda (2.1 m)",
+        "text": "Paced north-to-south span recorded on the surveyor's assignment sheet: 2.1 m."
+      },
+      {
+        "id": "clue_veranda_lintel",
+        "title": "Limewashed Lintel Mark",
+        "text": "Beneath whitewash above the veranda door: 'BAY IV \u00b7 METER 419 (use last two digits)'."
+      },
+      {
+        "id": "clue_dim_drawing",
+        "title": "Width \u2014 Drawing Room (1.4 m)",
+        "text": "Measured beneath the mirror shutter desk drawer: 1.4 m."
+      },
+      {
+        "id": "clue_fan_shift",
+        "title": "Drawing Room Shift (Regulator = 3)",
+        "text": "Regulator snapped to 3 on Visit 2. Wiring card: Circuit 3 = 15 A, live inside the south wall."
+      },
+      {
+        "id": "clue_dim_dining",
+        "title": "Width \u2014 Dining Hall (1.8 m)",
+        "text": "Pencilled on the back of Meenakshi's farewell postcard: 1.8 m."
+      },
+      {
+        "id": "clue_postcard",
+        "title": "Farewell Postcard (1952)",
+        "text": "Postmarked Mysore, 1952. Meenakshi asks whoever locks up to leave one clean plate facing south.",
+        "personId": "meenakshi"
+      },
+      {
+        "id": "clue_dim_courtyard",
+        "title": "Width \u2014 Courtyard Well (1.5 m)",
+        "text": "Margin note in the monsoon rain ledger: well-to-veranda wall = 1.5 m."
+      },
+      {
+        "id": "clue_cistern_bearing",
+        "title": "Cistern Wall Etching",
+        "text": "Under limewash at 4 fathoms: 'NW \u00b7 E \u00b7 S', wall depth 1.6 m, initials 'S.N.'.",
+        "personId": "suresh"
+      },
+      {
+        "id": "clue_dim_pantry",
+        "title": "Width \u2014 Pantry (1.0 m)",
+        "text": "Noted on the 1941 teak & spice invoice: Pantry span = 1.0 m."
+      },
+      {
+        "id": "clue_invoice_1941",
+        "title": "1941 Timber Invoice",
+        "text": "Cash invoice dated June 1941 for south-range partition timber. Notes the map tube opens heaviest-to-lightest spice tin.",
+        "personId": "govind"
+      },
+      {
+        "id": "clue_deed_span",
+        "title": "1938 Deed Total Span (14.8 m)",
+        "text": "Wax-sealed deed lists 9 finished rooms spanning 14.8 m along the south range.",
+        "personId": "govind"
+      },
+      {
+        "id": "clue_dim_study",
+        "title": "Width \u2014 Study (1.4 m)",
+        "text": "Recorded in Suresh's pocket notebook: Study span = 1.4 m.",
+        "personId": "suresh"
+      },
+      {
+        "id": "clue_acoustic_rods",
+        "title": "Dining Hall Tuning Sequence",
+        "text": "From Suresh's notebook: strike the four brass rods in order G \u2192 D \u2192 E \u2192 C.",
+        "personId": "meenakshi"
+      },
+      {
+        "id": "clue_dim_landing",
+        "title": "Width \u2014 Stair Landing (1.1 m)",
+        "text": "Chalked beneath the restored builder's plate behind Govind's portrait: 1.1 m.",
+        "personId": "govind"
+      },
+      {
+        "id": "clue_portrait_1941",
+        "title": "Hidden Masonry Plate (1941)",
+        "text": "Behind Govind Rao's turned portrait: '1941 ANNEX SEAL \u00b7 DIGIT: 1'.",
+        "personId": "govind"
+      },
+      {
+        "id": "clue_seal_nw",
+        "title": "Architect's Compass Seal",
+        "text": "The landing medallion confirms the true compass heading NW and Suresh's 1952 mark 'S.N.'.",
+        "personId": "suresh"
+      },
+      {
+        "id": "clue_dim_bedroom",
+        "title": "Width \u2014 Master Bedroom (1.3 m)",
+        "text": "Inside Meenakshi's diary: Master Bedroom span = 1.3 m.",
+        "personId": "meenakshi"
+      },
+      {
+        "id": "clue_trunk_notes",
+        "title": "Trunk Telegram & Receipt",
+        "text": "1941 lime-brick cash receipt + torn telegram warning Suresh not to let demolition erase the annex.",
+        "personId": "suresh"
+      },
+      {
+        "id": "clue_blueprint_math",
+        "title": "Missing 3.2 m Proven",
+        "text": "14.8 m deed \u2212 (2.1+1.4+1.8+1.5+1.0+1.4+1.1+1.3 = 11.6 m) = 3.2 m (320 cm) sealed behind the Dining Hall archway.",
+        "personId": "suresh"
+      },
+      {
+        "id": "clue_recording_1941",
+        "title": "1941 Cylinder Recording",
+        "text": "Meenakshi's clear voice: 'If the house comes down, tell them the ninth room held the monsoon songs of this town.'",
+        "personId": "meenakshi"
+      }
+    ]
+  },
+  "map": {
+    "title": "Bungalow No. 9 Plan",
+    "paper": "aged",
+    "travel": true,
+    "rooms": [
+      {
+        "id": "m-veranda",
+        "name": "Veranda",
+        "polygon": [
+          {
+            "x": 10,
+            "y": 68
+          },
+          {
+            "x": 38,
+            "y": 68
+          },
+          {
+            "x": 38,
+            "y": 90
+          },
+          {
+            "x": 10,
+            "y": 90
+          }
+        ],
+        "viewIds": [
+          "veranda"
+        ]
+      },
+      {
+        "id": "m-drawing",
+        "name": "Drawing Room",
+        "polygon": [
+          {
+            "x": 10,
+            "y": 40
+          },
+          {
+            "x": 38,
+            "y": 40
+          },
+          {
+            "x": 38,
+            "y": 68
+          },
+          {
+            "x": 10,
+            "y": 68
+          }
+        ],
+        "viewIds": [
+          "drawing-room"
+        ]
+      },
+      {
+        "id": "m-dining",
+        "name": "Dining Hall",
+        "polygon": [
+          {
+            "x": 38,
+            "y": 40
+          },
+          {
+            "x": 66,
+            "y": 40
+          },
+          {
+            "x": 66,
+            "y": 68
+          },
+          {
+            "x": 38,
+            "y": 68
+          }
+        ],
+        "viewIds": [
+          "dining-hall"
+        ]
+      },
+      {
+        "id": "m-courtyard",
+        "name": "Courtyard Well",
+        "polygon": [
+          {
+            "x": 38,
+            "y": 68
+          },
+          {
+            "x": 66,
+            "y": 68
+          },
+          {
+            "x": 66,
+            "y": 90
+          },
+          {
+            "x": 38,
+            "y": 90
+          }
+        ],
+        "viewIds": [
+          "courtyard-well"
+        ]
+      },
+      {
+        "id": "m-pantry",
+        "name": "Pantry",
+        "polygon": [
+          {
+            "x": 66,
+            "y": 40
+          },
+          {
+            "x": 90,
+            "y": 40
+          },
+          {
+            "x": 90,
+            "y": 68
+          },
+          {
+            "x": 66,
+            "y": 68
+          }
+        ],
+        "viewIds": [
+          "pantry"
+        ]
+      },
+      {
+        "id": "m-study",
+        "name": "Study",
+        "polygon": [
+          {
+            "x": 10,
+            "y": 12
+          },
+          {
+            "x": 38,
+            "y": 12
+          },
+          {
+            "x": 38,
+            "y": 40
+          },
+          {
+            "x": 10,
+            "y": 40
+          }
+        ],
+        "viewIds": [
+          "study"
+        ]
+      },
+      {
+        "id": "m-landing",
+        "name": "Stair Landing",
+        "polygon": [
+          {
+            "x": 38,
+            "y": 12
+          },
+          {
+            "x": 66,
+            "y": 12
+          },
+          {
+            "x": 66,
+            "y": 40
+          },
+          {
+            "x": 38,
+            "y": 40
+          }
+        ],
+        "viewIds": [
+          "stair-landing"
+        ]
+      },
+      {
+        "id": "m-bedroom",
+        "name": "Master Bedroom",
+        "polygon": [
+          {
+            "x": 66,
+            "y": 12
+          },
+          {
+            "x": 90,
+            "y": 12
+          },
+          {
+            "x": 90,
+            "y": 40
+          },
+          {
+            "x": 66,
+            "y": 40
+          }
+        ],
+        "viewIds": [
+          "master-bedroom"
+        ]
+      },
+      {
+        "id": "m-annex",
+        "name": "The Sealed Annex",
+        "secret": true,
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "annex_found",
+            "value": true
+          }
+        ],
+        "polygon": [
+          {
+            "x": 44,
+            "y": 31
+          },
+          {
+            "x": 60,
+            "y": 31
+          },
+          {
+            "x": 60,
+            "y": 47
+          },
+          {
+            "x": 44,
+            "y": 47
+          }
+        ],
+        "viewIds": [
+          "sealed-annex"
+        ]
+      }
+    ],
+    "doors": []
+  },
+  "puzzles": [
+    {
+      "id": "p-veranda-note",
+      "type": "note",
+      "title": "Surveyor's Assignment Sheet",
+      "style": "typewriter",
+      "paper": "aged",
+      "ink": "black",
+      "pages": [
+        {
+          "heading": "Bungalow No. 9 \u2014 Pre-Demolition Notice",
+          "body": "TO: Junior Draftsman (Night Shift)\nFROM: R. Kulkarni, Municipal Works\n\nDemolition crews arrive at 06:00 AM sharp. The 1952 sale folio lists EIGHT rooms, yet the 1938 land registry still holds a reference to NINE.\n\nMeasure every room north-to-south, recover the original 1938 deed, and log any discrepancy before dawn."
+        },
+        {
+          "heading": "Veranda Opening Measurement",
+          "body": "VERANDA PACED SPAN: 2.1 m\n\nTip: Inspect every document twice. If anything inside a room appears moved when you return from another room, note the delta \u2014 whoever is helping you never speaks directly."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_assignment",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_veranda"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Logged Veranda span: 2.1 m. Now let's scrub that limewashed beam above the front door."
+        }
+      ]
+    },
+    {
+      "id": "p-frame-rub",
+      "type": "rub",
+      "title": "Limewashed Door Lintel",
+      "prompt": "Rub both ends of the limewashed beam above the veranda door.",
+      "image": "assets/images/lintel-whitewash.svg",
+      "under": "assets/images/lintel-revealed.svg",
+      "brush": 10,
+      "spots": [
+        {
+          "id": "s1",
+          "x": 33,
+          "y": 50,
+          "rx": 14,
+          "ry": 12,
+          "text": "Carved beam left: BAY IV."
+        },
+        {
+          "id": "s2",
+          "x": 67,
+          "y": 50,
+          "rx": 14,
+          "ry": 12,
+          "text": "Carved beam right: METER 419 \u2014 'Use last two digits'."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lintel_rubbed",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_veranda_lintel"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Meter 419, last two digits: 19. I'll need the live circuit amperage from inside to complete the cabinet PIN."
+        }
+      ]
+    },
+    {
+      "id": "p-fuse-slip-note",
+      "type": "note",
+      "title": "Electrician's Wiring Card (1941)",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Breaker Ratings \u2014 South Range",
+          "body": "Circuit 1 \u2014 Veranda lantern & porch (12 A)\nCircuit 2 \u2014 Dining table & pantry shelf (8 A)\nCircuit 3 \u2014 STANDBY: South range inner wall (15 A \u2014 DO NOT CUT)\nCircuit 4 \u2014 Upper stair landing (6 A)"
+        },
+        {
+          "heading": "Cabinet Lock Rule",
+          "body": "To unlock the fuse cabinet: enter the AMPERAGE of the live standby circuit (two digits), followed by the LAST TWO DIGITS of the veranda door's meter plate."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_fuse_slip",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "fuse_slip"
+        },
+        {
+          "type": "showDialogue",
+          "text": "I took the wiring card. Step out briefly and come back to see which circuit the regulator points at."
+        }
+      ]
+    },
+    {
+      "id": "p-drawing-mirrors",
+      "type": "mirrors",
+      "light": "lamp",
+      "title": "East Mirror Shutter Alignment",
+      "prompt": "Rotate the brass mirrors to bounce the inspection lamp around the teak pillars onto the drawer lock.",
+      "cols": 6,
+      "rows": 5,
+      "source": {
+        "col": 0,
+        "row": 1,
+        "dir": "right"
+      },
+      "target": {
+        "col": 5,
+        "row": 4,
+        "label": "Lock"
+      },
+      "walls": [
+        {
+          "col": 3,
+          "row": 1
+        },
+        {
+          "col": 4,
+          "row": 1
+        },
+        {
+          "col": 1,
+          "row": 3
+        },
+        {
+          "col": 3,
+          "row": 4
+        }
+      ],
+      "mirrors": [
+        {
+          "id": "m1",
+          "col": 2,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "m2",
+          "col": 2,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 4,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m4",
+          "col": 4,
+          "row": 4,
+          "turned": false
+        },
+        {
+          "id": "m5",
+          "col": 2,
+          "row": 4,
+          "turned": true
+        },
+        {
+          "id": "m6",
+          "col": 4,
+          "row": 2,
+          "turned": true
+        }
+      ],
+      "litText": "The brass drawer lock warms and clicks free!",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "mirrors_done",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass_ruler"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_drawing"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Inside lies a Brass Drafting Ruler \u2014 and a chalked margin note: 'Drawing Room span: 1.4 m.'"
+        }
+      ]
+    },
+    {
+      "id": "p-fuse-box",
+      "type": "keypad",
+      "title": "Drawing Room Fuse Cabinet",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "1519",
+      "prompt": "Enter the live circuit amperage (2 digits) followed by the last 2 digits of the veranda meter tag.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "fuse_unlocked",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "circuit_key"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-revisions"
+        },
+        {
+          "type": "showDialogue",
+          "text": "1519 clicks open! Inside hangs the Brass Study Key \u2014 cold as iron."
+        }
+      ]
+    },
+    {
+      "id": "p-postcard-note",
+      "type": "note",
+      "title": "Meenakshi's Farewell Postcard",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "Postmarked Mysore \u00b7 1952",
+          "body": "Suresh,\n\nI could not bring myself to pack the cylinders. Leave one clean plate facing the south archway when you lock the doors \u2014 so whoever measures this house next knows there is still a table set for the room behind the plaster.\n\n\u2014 Meenakshi Rao"
+        },
+        {
+          "heading": "Pencil Margin (Reverse Side)",
+          "body": "DINING HALL PACED SPAN: 1.8 m\n\n(Beneath her handwriting, four brass rods are sketched with arrows pointing high-to-low.)"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_postcard",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_postcard"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_dining"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Logged Dining Hall span: 1.8 m. Step out and back in to see whether the table changes."
+        }
+      ]
+    },
+    {
+      "id": "p-dining-timeline",
+      "type": "place",
+      "title": "The House Chronology",
+      "prompt": "Order the four real events from earliest (left) to latest (right). Two extra cards do not belong.",
+      "paper": "aged",
+      "notes": [
+        "Check the deed, timber invoice, Mysore postmark, and tonight's assignment.",
+        "Circuit 3 is still live \u2014 the electric meter has NOT been removed.",
+        "Demolition crews have not arrived yet."
+      ],
+      "pieces": [
+        {
+          "id": "pc-beam",
+          "label": "Original roof beam"
+        },
+        {
+          "id": "pc-wall",
+          "label": "South plaster partition"
+        },
+        {
+          "id": "pc-card",
+          "label": "Mysore farewell postcard"
+        },
+        {
+          "id": "pc-survey",
+          "label": "Pre-demolition survey"
+        },
+        {
+          "id": "pc-dist1",
+          "label": "Meter removed"
+        },
+        {
+          "id": "pc-dist2",
+          "label": "Crew demolition"
+        }
+      ],
+      "places": [
+        {
+          "id": "pl-1",
+          "label": "1st",
+          "x": 18,
+          "y": 50,
+          "answer": "pc-beam"
+        },
+        {
+          "id": "pl-2",
+          "label": "2nd",
+          "x": 40,
+          "y": 50,
+          "answer": "pc-wall"
+        },
+        {
+          "id": "pl-3",
+          "label": "3rd",
+          "x": 62,
+          "y": 50,
+          "answer": "pc-card"
+        },
+        {
+          "id": "pl-4",
+          "label": "4th",
+          "x": 84,
+          "y": 50,
+          "answer": "pc-survey"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "dining_timeline_done",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass_collar"
+        },
+        {
+          "type": "showDialogue",
+          "text": "A sideboard drawer clicks open! Inside sits a heavy Brass Transit Collar \u2014 it's missing its cross-bar shank."
+        }
+      ]
+    },
+    {
+      "id": "p-dining-tones",
+      "type": "tones",
+      "title": "Suspended Brass Tuning Rods",
+      "prompt": "Strike the four rods in the sequence recorded in Suresh's Study notebook.",
+      "pillars": [
+        {
+          "id": "rod-c",
+          "label": "C",
+          "hz": 261,
+          "size": 0.9
+        },
+        {
+          "id": "rod-d",
+          "label": "D",
+          "hz": 293,
+          "size": 0.72
+        },
+        {
+          "id": "rod-e",
+          "label": "E",
+          "hz": 329,
+          "size": 0.56
+        },
+        {
+          "id": "rod-g",
+          "label": "G",
+          "hz": 392,
+          "size": 0.38
+        }
+      ],
+      "solution": [
+        "rod-g",
+        "rod-d",
+        "rod-e",
+        "rod-c"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tones_done",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The brass escutcheon beside the archway unlatches, exposing the recessed transit hatch spindle!"
+        }
+      ]
+    },
+    {
+      "id": "p-rain-ledger",
+      "type": "note",
+      "title": "Monsoon Rain & Cistern Ledger",
+      "style": "parchment",
+      "paper": "spiral",
+      "ink": "black",
+      "pages": [
+        {
+          "heading": "Inspection Seam",
+          "body": "Standing cistern water currently sits at 8 fathoms (max 12).\n\nLower the tank to EXACTLY 4 fathoms using the three brass sluice gates (Spring +5, Main -7, Cup -3) to expose the dry limewash seam."
+        },
+        {
+          "heading": "Courtyard Dimension Note",
+          "body": "WELL-TO-VERANDA WALL: 1.5 m\n\nCircled twice in pencil: '4 knots = plaster mark facing the well.'"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_rain_ledger",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_courtyard"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Logged Courtyard span: 1.5 m. Step back inside and return to watch the rope knots."
+        }
+      ]
+    },
+    {
+      "id": "p-well-sluice",
+      "type": "sluice",
+      "title": "Cistern Ballast Regulator",
+      "prompt": "Bring the water level from 8 fathoms down to 4 fathoms without overflowing or running dry.",
+      "start": 8,
+      "max": 12,
+      "goal": 4,
+      "gates": [
+        {
+          "id": "g-spring",
+          "label": "Spring (+5)",
+          "change": 5
+        },
+        {
+          "id": "g-sluice",
+          "label": "Main (-7)",
+          "change": -7
+        },
+        {
+          "id": "g-cup",
+          "label": "Cup (-3)",
+          "change": -3
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "sluice_done",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Water drops cleanly away from the cistern plaster. The four-fathom seam stands dry!"
+        }
+      ]
+    },
+    {
+      "id": "p-well-rub",
+      "type": "rub",
+      "title": "Four-Fathom Cistern Wall",
+      "prompt": "Scrub both the upper bearing line and the lower mason's initials.",
+      "image": "assets/images/cistern-plaster.svg",
+      "under": "assets/images/cistern-revealed.svg",
+      "brush": 10,
+      "spots": [
+        {
+          "id": "c1",
+          "x": 50,
+          "y": 39,
+          "rx": 20,
+          "ry": 10,
+          "text": "Etched bearings: NW \u00b7 E \u00b7 S (Wall depth 1.6 m)."
+        },
+        {
+          "id": "c2",
+          "x": 50,
+          "y": 60,
+          "rx": 14,
+          "ry": 9,
+          "text": "Freshly chalked initials: S. N."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cistern_rubbed",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_cistern_bearing"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Bearings NW \u00b7 E \u00b7 S, depth 1.6 m \u2014 signed S.N.! Suresh was here tonight."
+        }
+      ]
+    },
+    {
+      "id": "p-invoice-note",
+      "type": "note",
+      "title": "1941 Teak & Spice Store Invoice",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Paid in Cash \u00b7 June 1941",
+          "body": "Four crates of seasoned teak framing delivered to the south range wall (Bungalow No. 9). Received from Govind Rao.\n\nPANTRY PACED SPAN: 1.0 m"
+        },
+        {
+          "heading": "Map Tube Dial Rule",
+          "body": "The brass map tube is set using the initials of the four shelf spice tins \u2014 ordered strictly HEAVIEST TO LIGHTEST."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_timber_invoice",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_invoice_1941"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_pantry"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Logged Pantry span: 1.0 m, and the tube wants heaviest-to-lightest tin! Leave and come back to check the tins."
+        }
+      ]
+    },
+    {
+      "id": "p-pantry-tins",
+      "type": "dial",
+      "title": "Surveyor's Brass Map Tube",
+      "prompt": "Order the four spice initials heaviest to lightest based on the weights stamped on the shelf tins.",
+      "rings": [
+        [
+          "C",
+          "L",
+          "M",
+          "S"
+        ],
+        [
+          "C",
+          "L",
+          "M",
+          "S"
+        ],
+        [
+          "C",
+          "L",
+          "M",
+          "S"
+        ],
+        [
+          "C",
+          "L",
+          "M",
+          "S"
+        ]
+      ],
+      "solution": [
+        "M",
+        "L",
+        "S",
+        "C"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tins_unlocked",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "deed_1938"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_deed_span"
+        },
+        {
+          "type": "showDialogue",
+          "text": "M \u00b7 L \u00b7 S \u00b7 C! Inside sits the wax-sealed 1938 Bungalow Deed: NINE rooms spanning 14.8 m."
+        }
+      ]
+    },
+    {
+      "id": "p-study-notebook",
+      "type": "note",
+      "title": "Suresh's Pocket Survey Notebook",
+      "style": "typewriter",
+      "paper": "spiral",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "Why I Slipped Back In",
+          "body": "The courts wouldn't pause demolition for an unsigned copy. I came through the cistern flue before you arrived to guide your measurements \u2014 because a signed city survey cannot be ignored."
+        },
+        {
+          "heading": "Study Span & Dining Rods",
+          "body": "STUDY PACED SPAN: 1.4 m\n\nDining Hall brass rods (highest to resting): G \u2192 D \u2192 E \u2192 C.\n\nPair the Drawing Room ruler with the Bedroom plumb bob before subtracting at the drafting board."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_study_notes",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_study"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_acoustic_rods"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Logged Study span: 1.4 m and the brass rod sequence G \u2192 D \u2192 E \u2192 C!"
+        }
+      ]
+    },
+    {
+      "id": "p-study-tune",
+      "type": "tune",
+      "title": "1941 Wax Cylinder Oscillograph",
+      "prompt": "Slide the three brass knobs until the resonance waves align and Meenakshi's voice clears.",
+      "knobs": [
+        {
+          "id": "k-freq",
+          "label": "Pitch",
+          "start": 20,
+          "answer": 70
+        },
+        {
+          "id": "k-amp",
+          "label": "Depth",
+          "start": 85,
+          "answer": 35
+        },
+        {
+          "id": "k-phase",
+          "label": "Drift",
+          "start": 10,
+          "answer": 60
+        }
+      ],
+      "lines": [
+        "August 14, 1941 \u2014 inside the south annex.",
+        "Govind sealed this wall so no assessor would pack away the rain recordings.",
+        "If the house comes down, tell them the ninth room held the monsoon songs of this town."
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "heard_recording",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_recording_1941"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Meenakshi's voice fades back into hiss. That recording proves the annex held a living cultural archive."
+        }
+      ]
+    },
+    {
+      "id": "p-blueprint-math",
+      "type": "keypad",
+      "title": "The Blueprint Subtraction",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "320",
+      "prompt": "Add all 8 room widths from your journal clues, subtract from the 1938 deed span (14.8 m), and enter the missing width in cm.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "annex_found",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_blueprint_math"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-annex"
+        },
+        {
+          "type": "showDialogue",
+          "text": "14.8 m minus 11.6 m = 3.2 m (320 cm)! A secret question mark just appeared behind the Dining Hall archway on your map."
+        }
+      ]
+    },
+    {
+      "id": "p-landing-portrait",
+      "type": "turn",
+      "title": "Chalked Masonry Rubbing",
+      "prompt": "Rotate the 3\u00d73 squares until the hidden builder's plate reads cleanly.",
+      "image": "assets/images/builder-plate.svg",
+      "crop": {
+        "x": 25,
+        "y": 5,
+        "w": 50
+      },
+      "cut": "squares",
+      "cols": 3,
+      "rows": 3,
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "portrait_restored",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_portrait_1941"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_landing"
+        },
+        {
+          "type": "showDialogue",
+          "text": "1941 ANNEX SEAL \u00b7 DIGIT: 1 \u2014 and Landing span: 1.1 m!"
+        }
+      ]
+    },
+    {
+      "id": "p-landing-rings",
+      "type": "turn",
+      "title": "Brass Architect's Compass Seal",
+      "prompt": "Align the four concentric rings so the 1952 compass medallion reads upright.",
+      "image": "assets/images/architect-seal.svg",
+      "crop": {
+        "x": 25,
+        "y": 5,
+        "w": 50
+      },
+      "cut": "rings",
+      "rings": 4,
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seal_aligned",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_seal_nw"
+        },
+        {
+          "type": "showDialogue",
+          "text": "NORTH locks at top \u2014 S.N. \u00b7 1952 \u00b7 NW engraved inside the brass core."
+        }
+      ]
+    },
+    {
+      "id": "p-bedroom-diary",
+      "type": "note",
+      "title": "Meenakshi's Bedroom Diary",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "June 1941",
+          "body": "Govind brought lime-brick workers at night and walled off the end of the south range. Three point two metres \u2014 enough for my desk, six wax cylinders, and the rain flue."
+        },
+        {
+          "heading": "October 1952",
+          "body": "MASTER BEDROOM PACED SPAN: 1.3 m\n\nI hid the brass handle shank inside the packed trunk and the collar behind the Dining Hall sideboard so only a patient surveyor would pair them again."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_diary",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_dim_bedroom"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Logged Master Bedroom span: 1.3 m \u2014 all eight room measurements are nearly complete!"
+        }
+      ]
+    },
+    {
+      "id": "p-bedroom-clues",
+      "type": "clutter",
+      "title": "Packed Trunk in Master Bedroom",
+      "prompt": "Find the plumb bob, torn telegram, paid receipt, key ring, wax cylinder sleeve, and brass handle shank.",
+      "image": "assets/images/trunk-clutter.svg",
+      "targets": [
+        {
+          "id": "t-plumb",
+          "label": "Brass plumb bob",
+          "polygon": [
+            {
+              "x": 19,
+              "y": 24
+            },
+            {
+              "x": 24,
+              "y": 24
+            },
+            {
+              "x": 24,
+              "y": 36
+            },
+            {
+              "x": 19,
+              "y": 36
+            }
+          ]
+        },
+        {
+          "id": "t-telegram",
+          "label": "Torn telegram",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 22
+            },
+            {
+              "x": 78,
+              "y": 22
+            },
+            {
+              "x": 78,
+              "y": 34
+            },
+            {
+              "x": 67,
+              "y": 34
+            }
+          ]
+        },
+        {
+          "id": "t-receipt",
+          "label": "Receipt stub",
+          "polygon": [
+            {
+              "x": 24,
+              "y": 63
+            },
+            {
+              "x": 35,
+              "y": 63
+            },
+            {
+              "x": 35,
+              "y": 74
+            },
+            {
+              "x": 24,
+              "y": 74
+            }
+          ]
+        },
+        {
+          "id": "t-key",
+          "label": "Iron key ring",
+          "polygon": [
+            {
+              "x": 66,
+              "y": 61
+            },
+            {
+              "x": 72,
+              "y": 61
+            },
+            {
+              "x": 72,
+              "y": 76
+            },
+            {
+              "x": 66,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "id": "t-cyl",
+          "label": "Wax cylinder sleeve",
+          "polygon": [
+            {
+              "x": 44,
+              "y": 24
+            },
+            {
+              "x": 51,
+              "y": 24
+            },
+            {
+              "x": 51,
+              "y": 38
+            },
+            {
+              "x": 44,
+              "y": 38
+            }
+          ]
+        },
+        {
+          "id": "t-shank",
+          "label": "Brass handle shank",
+          "polygon": [
+            {
+              "x": 44,
+              "y": 64
+            },
+            {
+              "x": 55,
+              "y": 64
+            },
+            {
+              "x": 55,
+              "y": 72
+            },
+            {
+              "x": 44,
+              "y": 72
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "trunk_searched",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "plumb_bob"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "wardrobe_key"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "handle_shank"
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue_trunk_notes"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Recovered the Brass Plumb Bob, Iron Wardrobe Key, and Brass Handle Shank! Combine the shank with the Dining Hall collar and the plumb bob with the Drawing Room ruler."
+        }
+      ]
+    },
+    {
+      "id": "p-deduction-case",
+      "type": "tell",
+      "title": "Reconciling All Six Shifts",
+      "prompt": "Tie every shift across Bungalow No. 9 together before unbolting the Sealed Annex.",
+      "steps": [
+        {
+          "id": "st1",
+          "label": "Shift 1 \u00b7 Drawing Room",
+          "text": "Why did the fan regulator jump to 3 on your second visit?",
+          "choices": [
+            {
+              "text": "A voltage surge spun the dial randomly.",
+              "right": false,
+              "reply": "The dial has stiff brass detents."
+            },
+            {
+              "text": "Circuit 3 (15 A) runs live inside the sealed south wall.",
+              "right": true,
+              "reply": "Exact \u2014 the 1941 wiring card confirms it."
+            }
+          ]
+        },
+        {
+          "id": "st2",
+          "label": "Shift 2 \u00b7 Dining Hall",
+          "text": "Why did a fifth clean plate appear facing south?",
+          "choices": [
+            {
+              "text": "Meenakshi's postcard asked for one clean plate facing the archway.",
+              "right": true,
+              "reply": "Yes \u2014 pointing straight at the hidden room."
+            },
+            {
+              "text": "The bungalow originally housed five apprentices.",
+              "right": false,
+              "reply": "Only four chipped plates sat there initially."
+            }
+          ]
+        },
+        {
+          "id": "st3",
+          "label": "Shift 3 \u00b7 Courtyard Well",
+          "text": "Why was the well rope re-knotted to 4 fathoms?",
+          "choices": [
+            {
+              "text": "To match the dry plaster inspection seam etched by S.N.",
+              "right": true,
+              "reply": "Four fathoms aligned straight with NW \u00b7 E \u00b7 S."
+            },
+            {
+              "text": "To shorten the bucket drop during drought.",
+              "right": false,
+              "reply": "The cistern ledger marks 4 fathoms specifically for the seam."
+            }
+          ]
+        },
+        {
+          "id": "st4",
+          "label": "Shift 4 \u00b7 Pantry",
+          "text": "Why did the spice tins rearrange on the middle shelf?",
+          "choices": [
+            {
+              "text": "To display their stamped weights clearly for the map tube dial.",
+              "right": true,
+              "reply": "Heaviest to lightest (M \u00b7 L \u00b7 S \u00b7 C) unlocked the 1938 deed."
+            },
+            {
+              "text": "To make room for new jars.",
+              "right": false,
+              "reply": "No new jars were placed on the shelf."
+            }
+          ]
+        },
+        {
+          "id": "st5",
+          "label": "Shift 5 \u00b7 Study & Landing",
+          "text": "What reconciles the 1938 deed with the 1941 masonry plate?",
+          "choices": [
+            {
+              "text": "Govind partitioned 3.2 m in 1941 after the deed was already sealed.",
+              "right": true,
+              "reply": "14.8 m minus 11.6 m leaves exactly 3.2 m."
+            },
+            {
+              "text": "A printer misread the year on the deed.",
+              "right": false,
+              "reply": "Both the 1941 receipt and invoice agree."
+            }
+          ]
+        },
+        {
+          "id": "st6",
+          "label": "Shift 6 \u00b7 The Mover",
+          "text": "How did physical objects change while you walked between rooms?",
+          "choices": [
+            {
+              "text": "Suresh Naik used the cistern service flue to guide your survey.",
+              "right": true,
+              "reply": "Every shift was made by human hands before dawn."
+            },
+            {
+              "text": "Teak floors warped from the rain.",
+              "right": false,
+              "reply": "Floorboards don't turn portraits or sort spice tins."
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "deduction_done",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Every single shift is accounted for. Assemble the Transit Handle, sound the Dining Hall tuning rods, and open the archway hatch."
+        }
+      ]
+    },
+    {
+      "id": "p-annex-transit",
+      "type": "dial",
+      "title": "Brass Surveyor's Transit Hatch",
+      "prompt": "Set the rings to the cistern bearing, masonry plate digit, and live circuit number.",
+      "rings": [
+        [
+          "NW",
+          "NE",
+          "SW",
+          "SE"
+        ],
+        [
+          "1",
+          "3",
+          "4",
+          "8"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "solution": [
+        "NW",
+        "1",
+        "3"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "transit_open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Heavy brass bolts withdraw. Cool lime-scented air drifts out from behind the archway \u2014 the Sealed Annex is open."
+        }
+      ]
+    },
+    {
+      "id": "p-annex-note",
+      "type": "note",
+      "title": "Note Left on the Annex Desk",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "To Whoever Measured Twice",
+          "body": "If you are standing inside this room, you refused to trust the first number written on the deed.\n\nSix wax cylinders sit on the shelf. One decision waits on the desk beside the ledger: wire the council to pause demolition for 48 hours, or close the book quietly so the crew proceeds at sunrise."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seen_annex_note",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Choose WIRE (pause demolition & save the archive) or SEAL (close the ledger quietly) on the desk before signing the Final Ledger."
+        }
+      ]
+    },
+    {
+      "id": "p-annex-finale",
+      "type": "place",
+      "title": "Final Nine-Room Survey Ledger",
+      "prompt": "Record all six verified facts on the master ledger. Two extra cards are wrong.",
+      "paper": "aged",
+      "notes": [
+        "Enter every figure proved across your night's survey."
+      ],
+      "pieces": [
+        {
+          "id": "f-span",
+          "label": "14.8 m deed"
+        },
+        {
+          "id": "f-sum",
+          "label": "11.6 m paced"
+        },
+        {
+          "id": "f-annex",
+          "label": "3.2 m annex"
+        },
+        {
+          "id": "f-year",
+          "label": "Sealed 1941"
+        },
+        {
+          "id": "f-circ",
+          "label": "Circuit 3 (15 A)"
+        },
+        {
+          "id": "f-flue",
+          "label": "Cistern flue"
+        },
+        {
+          "id": "f-bad1",
+          "label": "Sealed 1952"
+        },
+        {
+          "id": "f-bad2",
+          "label": "Circuit 1 (12 A)"
+        }
+      ],
+      "places": [
+        {
+          "id": "fp-1",
+          "label": "Deed Span",
+          "x": 16,
+          "y": 32,
+          "answer": "f-span"
+        },
+        {
+          "id": "fp-2",
+          "label": "8-Room Sum",
+          "x": 50,
+          "y": 32,
+          "answer": "f-sum"
+        },
+        {
+          "id": "fp-3",
+          "label": "Missing",
+          "x": 84,
+          "y": 32,
+          "answer": "f-annex"
+        },
+        {
+          "id": "fp-4",
+          "label": "Wall Year",
+          "x": 16,
+          "y": 68,
+          "answer": "f-year"
+        },
+        {
+          "id": "fp-5",
+          "label": "Live Wire",
+          "x": 50,
+          "y": 68,
+          "answer": "f-circ"
+        },
+        {
+          "id": "fp-6",
+          "label": "Access",
+          "x": 84,
+          "y": 68,
+          "answer": "f-flue"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ledger_complete",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "veranda",
+      "name": "Veranda",
+      "kind": "room",
+      "nav": {
+        "right": "courtyard-well",
+        "left": "drawing-room"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/veranda.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "onEnter": [],
+      "hotspots": [
+        {
+          "id": "h-sheet",
+          "label": "Surveyor's clipboard",
+          "polygon": [
+            {
+              "x": 69,
+              "y": 43
+            },
+            {
+              "x": 82,
+              "y": 43
+            },
+            {
+              "x": 82,
+              "y": 54
+            },
+            {
+              "x": 69,
+              "y": 54
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-veranda-note"
+                }
+              ],
+              "id": "h-sheet-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-lintel",
+          "label": "Limewashed lintel",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 12
+            },
+            {
+              "x": 60,
+              "y": 12
+            },
+            {
+              "x": 60,
+              "y": 20
+            },
+            {
+              "x": 40,
+              "y": 20
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lintel_rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Scraped beam reads: BAY IV \u00b7 METER 419 (last two digits: 19)."
+                }
+              ],
+              "id": "h-lintel-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-frame-rub"
+                }
+              ],
+              "id": "h-lintel-r2"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-front-door",
+          "label": "Enter Drawing Room",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 22
+            },
+            {
+              "x": 58,
+              "y": 22
+            },
+            {
+              "x": 58,
+              "y": 67
+            },
+            {
+              "x": 42,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "drawing-room"
+                }
+              ],
+              "id": "h-front-door-r1"
+            }
+          ],
+          "cursor": "navigate"
+        }
+      ]
+    },
+    {
+      "id": "drawing-room",
+      "name": "Drawing Room",
+      "kind": "room",
+      "nav": {
+        "left": "veranda",
+        "right": "dining-hall"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/drawing-room.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        },
+        {
+          "id": "fan-reg",
+          "src": "assets/images/shift-fan-0.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_fan",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/shift-fan-3.svg"
+            }
+          ],
+          "name": "Fan Reg",
+          "depth": "midground",
+          "parallax": 0
+        }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "seen_fuse_slip",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "shift_fan",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shift_fan",
+              "value": true
+            },
+            {
+              "type": "addClue",
+              "clueId": "clue_fan_shift"
+            },
+            {
+              "type": "dread",
+              "seconds": 3
+            },
+            {
+              "type": "showDialogue",
+              "text": "The room goes dead silent for a second \u2014 and I notice the brass fan regulator has snapped to 3."
+            }
+          ],
+          "id": "drawing-room-enter-1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h-fuse-slip",
+          "label": "Pinned wiring card",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "seen_fuse_slip",
+              "value": false
+            }
+          ],
+          "polygon": [
+            {
+              "x": 53,
+              "y": 28
+            },
+            {
+              "x": 62,
+              "y": 28
+            },
+            {
+              "x": 62,
+              "y": 46
+            },
+            {
+              "x": 53,
+              "y": 46
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-fuse-slip-note"
+                }
+              ],
+              "id": "h-fuse-slip-r1"
+            }
+          ],
+          "cursor": "grab"
+        },
+        {
+          "id": "h-regulator",
+          "label": "Brass fan regulator",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 32
+            },
+            {
+              "x": 76,
+              "y": 32
+            },
+            {
+              "x": 76,
+              "y": 53
+            },
+            {
+              "x": 67,
+              "y": 53
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_fan",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The regulator points squarely at 3 \u2014 standby Circuit 3 (15 A on the wiring card)."
+                }
+              ],
+              "id": "h-regulator-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The regulator sits at OFF. Read the wiring card, step out briefly, and come back."
+                }
+              ],
+              "id": "h-regulator-r2"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-mirror-panel",
+          "label": "Mirror shutter & drawer",
+          "polygon": [
+            {
+              "x": 78,
+              "y": 28
+            },
+            {
+              "x": 88,
+              "y": 28
+            },
+            {
+              "x": 88,
+              "y": 67
+            },
+            {
+              "x": 78,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "mirrors_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The mirror lock stands open; Drawing Room span: 1.4 m."
+                }
+              ],
+              "id": "h-mirror-panel-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-drawing-mirrors"
+                }
+              ],
+              "id": "h-mirror-panel-r2"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-fuse-box",
+          "label": "Fuse cabinet keypad",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 26
+            },
+            {
+              "x": 52,
+              "y": 26
+            },
+            {
+              "x": 52,
+              "y": 51
+            },
+            {
+              "x": 40,
+              "y": 51
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuse_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The cabinet stands open; the Study key is in my satchel."
+                }
+              ],
+              "id": "h-fuse-box-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_fan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "lintel_rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-fuse-box"
+                }
+              ],
+              "id": "h-fuse-box-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Needs the live circuit amperage (revisit after reading the wiring card) and the veranda meter plate."
+                }
+              ],
+              "id": "h-fuse-box-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-to-study",
+          "label": "Unlock Study door",
+          "polygon": [
+            {
+              "x": 16,
+              "y": 22
+            },
+            {
+              "x": 32,
+              "y": 22
+            },
+            {
+              "x": 32,
+              "y": 58
+            },
+            {
+              "x": 16,
+              "y": 58
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "circuit_key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "study"
+                }
+              ],
+              "id": "h-to-study-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Locked. The Brass Study Key is inside the fuse cabinet."
+                }
+              ],
+              "id": "h-to-study-r2"
+            }
+          ],
+          "cursor": "navigate"
+        }
+      ]
+    },
+    {
+      "id": "dining-hall",
+      "name": "Dining Hall",
+      "kind": "room",
+      "nav": {
+        "left": "drawing-room",
+        "right": "pantry",
+        "back": "courtyard-well"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/dining-hall.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        },
+        {
+          "id": "fifth-plate",
+          "src": "assets/images/shift-plate-5.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_plate",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ],
+          "name": "Fifth Plate",
+          "depth": "midground",
+          "parallax": 0,
+          "visible": false
+        }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "seen_postcard",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "shift_plate",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shift_plate",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "There were four chipped plates here a minute ago. Now a fifth clean plate faces the boarded archway."
+            }
+          ],
+          "id": "dining-hall-enter-1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h-postcard",
+          "label": "Farewell postcard",
+          "polygon": [
+            {
+              "x": 72,
+              "y": 67
+            },
+            {
+              "x": 82,
+              "y": 67
+            },
+            {
+              "x": 82,
+              "y": 78
+            },
+            {
+              "x": 72,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-postcard-note"
+                }
+              ],
+              "id": "h-postcard-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-tuning-rods",
+          "label": "Brass tuning rods",
+          "polygon": [
+            {
+              "x": 26,
+              "y": 23
+            },
+            {
+              "x": 36,
+              "y": 23
+            },
+            {
+              "x": 36,
+              "y": 48
+            },
+            {
+              "x": 26,
+              "y": 48
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tones_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The brass escutcheon is open \u2014 the hatch spindle sits exposed."
+                }
+              ],
+              "id": "h-tuning-rods-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seen_study_notes",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-dining-tones"
+                }
+              ],
+              "id": "h-tuning-rods-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Four suspended brass tuning rods (C, D, E, G). Find the chord order in Suresh's Study notebook."
+                }
+              ],
+              "id": "h-tuning-rods-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-table-timeline",
+          "label": "Arrange house records",
+          "polygon": [
+            {
+              "x": 20,
+              "y": 64
+            },
+            {
+              "x": 66,
+              "y": 64
+            },
+            {
+              "x": 66,
+              "y": 82
+            },
+            {
+              "x": 20,
+              "y": 82
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "dining_timeline_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Chronology solved; Brass Transit Collar collected from the sideboard."
+                }
+              ],
+              "id": "h-table-timeline-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_plate",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "seen_timber_invoice",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-dining-timeline"
+                }
+              ],
+              "id": "h-table-timeline-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Read the postcard, check the Pantry invoice for the wall year, and revisit so the fifth plate appears."
+                }
+              ],
+              "id": "h-table-timeline-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-transit-hatch",
+          "label": "Brass transit hatch",
+          "polygon": [
+            {
+              "x": 64,
+              "y": 35
+            },
+            {
+              "x": 74,
+              "y": 35
+            },
+            {
+              "x": 74,
+              "y": 56
+            },
+            {
+              "x": 64,
+              "y": 56
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "transit_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "sealed-annex"
+                }
+              ],
+              "id": "h-transit-hatch-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tones_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "deduction_done",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "annex_handle"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-annex-transit"
+                }
+              ],
+              "id": "h-transit-hatch-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Needs the tuning rods unlatched, all six shifts reconciled, and the assembled Brass Transit Handle."
+                }
+              ],
+              "id": "h-transit-hatch-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-archway",
+          "label": "Enter Sealed Annex",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "transit_open",
+              "value": true
+            }
+          ],
+          "polygon": [
+            {
+              "x": 40,
+              "y": 24
+            },
+            {
+              "x": 60,
+              "y": 24
+            },
+            {
+              "x": 60,
+              "y": 65
+            },
+            {
+              "x": 40,
+              "y": 65
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "sealed-annex"
+                }
+              ],
+              "id": "h-archway-r1"
+            }
+          ],
+          "cursor": "navigate"
+        }
+      ]
+    },
+    {
+      "id": "courtyard-well",
+      "name": "Courtyard Well",
+      "kind": "room",
+      "nav": {
+        "left": "veranda",
+        "right": "pantry",
+        "back": "dining-hall"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/courtyard-well.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        },
+        {
+          "id": "well-rope",
+          "src": "assets/images/shift-rope-6.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_rope",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/shift-rope-4.svg"
+            }
+          ],
+          "name": "Well Rope",
+          "depth": "midground",
+          "parallax": 0
+        }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "seen_rain_ledger",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "shift_rope",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shift_rope",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The bucket rope was re-knotted to 4 fathoms \u2014 pointing right at the plastered cistern wall."
+            }
+          ],
+          "id": "courtyard-well-enter-1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h-rain-ledger",
+          "label": "Rain ledger on ledge",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 54
+            },
+            {
+              "x": 83,
+              "y": 54
+            },
+            {
+              "x": 83,
+              "y": 66
+            },
+            {
+              "x": 70,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-rain-ledger"
+                }
+              ],
+              "id": "h-rain-ledger-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-sluice-panel",
+          "label": "Cistern sluice gates",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 30
+            },
+            {
+              "x": 83,
+              "y": 30
+            },
+            {
+              "x": 83,
+              "y": 52
+            },
+            {
+              "x": 70,
+              "y": 52
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sluice_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Tank holds steady at 4 fathoms; the cistern seam is dry."
+                }
+              ],
+              "id": "h-sluice-panel-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seen_rain_ledger",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-well-sluice"
+                }
+              ],
+              "id": "h-sluice-panel-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three brass sluice wheels. Check the rain ledger on the stone ledge for the target depth."
+                }
+              ],
+              "id": "h-sluice-panel-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-cistern-wall",
+          "label": "Plastered cistern wall",
+          "polygon": [
+            {
+              "x": 15,
+              "y": 38
+            },
+            {
+              "x": 30,
+              "y": 38
+            },
+            {
+              "x": 30,
+              "y": 61
+            },
+            {
+              "x": 15,
+              "y": 61
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cistern_rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Under the limewash: NW \u00b7 E \u00b7 S, depth 1.6 m, initials S.N."
+                }
+              ],
+              "id": "h-cistern-wall-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_rope",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "sluice_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-well-rub"
+                }
+              ],
+              "id": "h-cistern-wall-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Damp limewash hides etched marks. Revisit after reading the rain ledger and drain the tank to 4 fathoms."
+                }
+              ],
+              "id": "h-cistern-wall-r3"
+            }
+          ],
+          "cursor": "gear"
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "name": "Pantry",
+      "kind": "room",
+      "nav": {
+        "left": "dining-hall",
+        "back": "courtyard-well",
+        "right": "stair-landing"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/pantry.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        },
+        {
+          "id": "tins-layer",
+          "src": "assets/images/shift-tins-raw.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_tins",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/shift-tins-sorted.svg"
+            }
+          ],
+          "name": "Tins Layer",
+          "depth": "midground",
+          "parallax": 0
+        }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "seen_timber_invoice",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "shift_tins",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shift_tins",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The four spice tins have shifted into weight order \u2014 check their stamped gram labels closely!"
+            }
+          ],
+          "id": "pantry-enter-1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h-timber-invoice",
+          "label": "Timber invoice",
+          "polygon": [
+            {
+              "x": 59,
+              "y": 53
+            },
+            {
+              "x": 71,
+              "y": 53
+            },
+            {
+              "x": 71,
+              "y": 66
+            },
+            {
+              "x": 59,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-invoice-note"
+                }
+              ],
+              "id": "h-timber-invoice-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-parts-jar",
+          "label": "Brass PARTS canister",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "jar_taken",
+              "value": false
+            }
+          ],
+          "polygon": [
+            {
+              "x": 61,
+              "y": 21
+            },
+            {
+              "x": 68,
+              "y": 21
+            },
+            {
+              "x": 68,
+              "y": 33
+            },
+            {
+              "x": 61,
+              "y": 33
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "jar_taken",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Empty except for a pencil slip: 'The handle cross-bar shank moved upstairs to the trunk.'"
+                }
+              ],
+              "id": "h-parts-jar-r1"
+            }
+          ],
+          "cursor": "grab"
+        },
+        {
+          "id": "h-map-tube",
+          "label": "Brass map tube",
+          "polygon": [
+            {
+              "x": 28,
+              "y": 56
+            },
+            {
+              "x": 52,
+              "y": 56
+            },
+            {
+              "x": 52,
+              "y": 65
+            },
+            {
+              "x": 28,
+              "y": 65
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tins_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Empty \u2014 the 1938 Bungalow Deed is already in my satchel."
+                }
+              ],
+              "id": "h-map-tube-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_tins",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-pantry-tins"
+                }
+              ],
+              "id": "h-map-tube-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The brass rings won't budge yet. Read the timber invoice and revisit to inspect the shifted spice tins."
+                }
+              ],
+              "id": "h-map-tube-r3"
+            }
+          ],
+          "cursor": "gear"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Study",
+      "kind": "room",
+      "nav": {
+        "left": "drawing-room",
+        "right": "stair-landing"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/study.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        },
+        {
+          "id": "blueprint-layer",
+          "src": "assets/images/shift-blueprint-1938.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_blueprint",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/shift-blueprint-1952.svg"
+            }
+          ],
+          "name": "Blueprint Layer",
+          "depth": "midground",
+          "parallax": 0
+        }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "type": "hasItem",
+              "itemId": "deed_1938"
+            },
+            {
+              "type": "flagEquals",
+              "flag": "shift_blueprint",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shift_blueprint",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "Someone swapped the 1938 linen plan for Suresh's pencilled 1952 revision with one wall erased."
+            }
+          ],
+          "id": "study-enter-1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h-study-notes",
+          "label": "Suresh's pocket notebook",
+          "polygon": [
+            {
+              "x": 21,
+              "y": 37
+            },
+            {
+              "x": 30,
+              "y": 37
+            },
+            {
+              "x": 30,
+              "y": 46
+            },
+            {
+              "x": 21,
+              "y": 46
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-study-notebook"
+                }
+              ],
+              "id": "h-study-notes-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-cylinder-deck",
+          "label": "1941 cylinder deck",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 20
+            },
+            {
+              "x": 58,
+              "y": 20
+            },
+            {
+              "x": 58,
+              "y": 37
+            },
+            {
+              "x": 40,
+              "y": 37
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_recording",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Meenakshi's 1941 message stays clear in my mind."
+                }
+              ],
+              "id": "h-cylinder-deck-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trunk_searched",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-study-tune"
+                }
+              ],
+              "id": "h-cylinder-deck-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A brass oscillograph deck for wax cylinders. Check the Master Bedroom trunk for a cylinder sleeve first."
+                }
+              ],
+              "id": "h-cylinder-deck-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-blueprint-desk",
+          "label": "Drafting board",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 53
+            },
+            {
+              "x": 74,
+              "y": 53
+            },
+            {
+              "x": 74,
+              "y": 73
+            },
+            {
+              "x": 40,
+              "y": 73
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "annex_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "14.8 m \u2212 11.6 m = 3.2 m (320 cm) \u2014 Sealed Annex marked on plan!"
+                }
+              ],
+              "id": "h-blueprint-desk-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_blueprint",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "deed_1938"
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "surveyor_plumb"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "portrait_restored",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "seen_diary",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-blueprint-math"
+                }
+              ],
+              "id": "h-blueprint-desk-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "To subtract accurately, bring the 1938 deed, assemble the Calibrated Plumb Rule (Drawing Room ruler + Bedroom plumb bob), and gather both upper-floor widths."
+                }
+              ],
+              "id": "h-blueprint-desk-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-notes-slate",
+          "label": "Reconciliation slate",
+          "polygon": [
+            {
+              "x": 81,
+              "y": 27
+            },
+            {
+              "x": 90,
+              "y": 27
+            },
+            {
+              "x": 90,
+              "y": 48
+            },
+            {
+              "x": 81,
+              "y": 48
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "deduction_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "All six shifts reconciled!"
+                }
+              ],
+              "id": "h-notes-slate-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "annex_found",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "seal_aligned",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "cistern_rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-deduction-case"
+                }
+              ],
+              "id": "h-notes-slate-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Finish proving the missing room width, scrubbing the cistern wall, and aligning the Landing compass seal first."
+                }
+              ],
+              "id": "h-notes-slate-r3"
+            }
+          ],
+          "cursor": "gear"
+        }
+      ]
+    },
+    {
+      "id": "stair-landing",
+      "name": "Stair Landing",
+      "kind": "room",
+      "nav": {
+        "left": "study",
+        "right": "master-bedroom",
+        "back": "pantry"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/stair-landing.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        },
+        {
+          "id": "portrait-layer",
+          "src": "assets/images/shift-portrait-front.svg",
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_portrait",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/shift-portrait-turned.svg"
+            }
+          ],
+          "name": "Portrait Layer",
+          "depth": "midground",
+          "parallax": 0
+        }
+      ],
+      "onEnter": [
+        {
+          "when": [
+            {
+              "type": "hasItem",
+              "itemId": "deed_1938"
+            },
+            {
+              "type": "flagEquals",
+              "flag": "shift_portrait",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "shift_portrait",
+              "value": true
+            },
+            {
+              "type": "dread",
+              "seconds": 3
+            },
+            {
+              "type": "showDialogue",
+              "text": "A soft hush fills the landing \u2014 Govind Rao's portrait has turned face-to-the-wall."
+            }
+          ],
+          "id": "stair-landing-enter-1"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h-portrait",
+          "label": "Portrait frame",
+          "polygon": [
+            {
+              "x": 30,
+              "y": 23
+            },
+            {
+              "x": 47,
+              "y": 23
+            },
+            {
+              "x": 47,
+              "y": 54
+            },
+            {
+              "x": 30,
+              "y": 54
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "portrait_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "1941 ANNEX SEAL \u00b7 DIGIT: 1 \u00b7 LANDING: 1.1 m."
+                }
+              ],
+              "id": "h-portrait-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "shift_portrait",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-landing-portrait"
+                }
+              ],
+              "id": "h-portrait-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Govind Rao's portrait, dated 1938. Revisit once you hold the 1938 deed."
+                }
+              ],
+              "id": "h-portrait-r3"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-compass-seal",
+          "label": "Architect's brass seal",
+          "polygon": [
+            {
+              "x": 15,
+              "y": 52
+            },
+            {
+              "x": 24,
+              "y": 52
+            },
+            {
+              "x": 24,
+              "y": 64
+            },
+            {
+              "x": 15,
+              "y": 64
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seal_aligned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Compass locked: NORTH top, S.N. \u00b7 1952 \u00b7 NW."
+                }
+              ],
+              "id": "h-compass-seal-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-landing-rings"
+                }
+              ],
+              "id": "h-compass-seal-r2"
+            }
+          ],
+          "cursor": "gear"
+        }
+      ]
+    },
+    {
+      "id": "master-bedroom",
+      "name": "Master Bedroom",
+      "kind": "room",
+      "nav": {
+        "left": "stair-landing"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/master-bedroom.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "onEnter": [],
+      "hotspots": [
+        {
+          "id": "h-diary",
+          "label": "Meenakshi's diary",
+          "polygon": [
+            {
+              "x": 26,
+              "y": 51
+            },
+            {
+              "x": 35,
+              "y": 51
+            },
+            {
+              "x": 35,
+              "y": 62
+            },
+            {
+              "x": 26,
+              "y": 62
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bedroom-diary"
+                }
+              ],
+              "id": "h-diary-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-trunk",
+          "label": "Packed wooden trunk",
+          "polygon": [
+            {
+              "x": 59,
+              "y": 50
+            },
+            {
+              "x": 82,
+              "y": 50
+            },
+            {
+              "x": 82,
+              "y": 71
+            },
+            {
+              "x": 59,
+              "y": 71
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trunk_searched",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Trunk searched; plumb bob, handle shank, and wardrobe key collected."
+                }
+              ],
+              "id": "h-trunk-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bedroom-clues"
+                }
+              ],
+              "id": "h-trunk-r2"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-wardrobe",
+          "label": "Locked teak wardrobe",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 17
+            },
+            {
+              "x": 82,
+              "y": 17
+            },
+            {
+              "x": 82,
+              "y": 47
+            },
+            {
+              "x": 67,
+              "y": 47
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wardrobe_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Inside lies Kulkarni's notice: demolition crews wait until 06:00 AM sharp \u2014 one signed telegram pauses them."
+                }
+              ],
+              "id": "h-wardrobe-r1"
+            },
+            {
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "wardrobe_key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "wardrobe_open",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The iron key opens the wardrobe! Inside lies Foreman Kulkarni's stamped telegraph slip: 'Demolition may be paused 48 hours upon surveyor's discovery of an unrecorded heritage room.'"
+                }
+              ],
+              "id": "h-wardrobe-r2"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Locked with an iron ward. Search the packed trunk for the key ring."
+                }
+              ],
+              "id": "h-wardrobe-r3"
+            }
+          ],
+          "cursor": "inspect"
+        }
+      ]
+    },
+    {
+      "id": "sealed-annex",
+      "name": "The Sealed Annex",
+      "kind": "room",
+      "nav": {
+        "back": "dining-hall"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "src": "assets/images/sealed-annex.svg",
+          "name": "Bg",
+          "depth": "background",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "onEnter": [],
+      "hotspots": [
+        {
+          "id": "h-annex-note",
+          "label": "Meenakshi's cylinder rack & note",
+          "polygon": [
+            {
+              "x": 31,
+              "y": 21
+            },
+            {
+              "x": 59,
+              "y": 21
+            },
+            {
+              "x": 59,
+              "y": 39
+            },
+            {
+              "x": 31,
+              "y": 39
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-annex-note"
+                }
+              ],
+              "id": "h-annex-note-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-choice-wire",
+          "label": "WIRE \u2014 Pause demolition",
+          "polygon": [
+            {
+              "x": 58,
+              "y": 49
+            },
+            {
+              "x": 65,
+              "y": 49
+            },
+            {
+              "x": 65,
+              "y": 57
+            },
+            {
+              "x": 58,
+              "y": 57
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "choice_made",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "reported_archive",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You prepare the urgent wire to pause demolition for 48 hours. Now complete the Final Survey Ledger!"
+                }
+              ],
+              "id": "h-choice-wire-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-choice-seal",
+          "label": "SEAL \u2014 Log & proceed",
+          "polygon": [
+            {
+              "x": 66,
+              "y": 49
+            },
+            {
+              "x": 72,
+              "y": 49
+            },
+            {
+              "x": 72,
+              "y": 57
+            },
+            {
+              "x": 66,
+              "y": 57
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "choice_made",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "reported_archive",
+                  "value": false
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You stamp the quiet ledger copy so the crew proceeds on schedule, while preserving the room's record. Complete the Final Survey Ledger!"
+                }
+              ],
+              "id": "h-choice-seal-r1"
+            }
+          ],
+          "cursor": "inspect"
+        },
+        {
+          "id": "h-final-ledger",
+          "label": "Final Survey Ledger",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 42
+            },
+            {
+              "x": 56,
+              "y": 42
+            },
+            {
+              "x": 56,
+              "y": 50
+            },
+            {
+              "x": 40,
+              "y": 50
+            }
+          ],
+          "rules": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "choice_made",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-annex-finale"
+                }
+              ],
+              "id": "h-final-ledger-r1"
+            },
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Before closing the ledger, choose on the desk: WIRE the council to pause demolition, or SEAL the quiet record."
+                }
+              ],
+              "id": "h-final-ledger-r2"
+            }
+          ],
+          "cursor": "gear"
+        },
+        {
+          "id": "h-flue-grate",
+          "label": "Service flue grate",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 32
+            },
+            {
+              "x": 88,
+              "y": 32
+            },
+            {
+              "x": 88,
+              "y": 59
+            },
+            {
+              "x": 80,
+              "y": 59
+            }
+          ],
+          "rules": [
+            {
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A narrow cistern flue \u2014 bolted firmly from the inside."
+                }
+              ],
+              "id": "h-flue-grate-r1"
+            }
+          ],
+          "cursor": "inspect"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "ht-sheet",
+      "requiredFlagNotSet": "seen_assignment",
+      "viewIds": [
+        "veranda"
+      ],
+      "nudgeText": "Open the clipboard on the veranda stool.",
+      "explicitSolutionText": "Click the surveyor's clipboard to read the assignment and log Veranda span 2.1 m."
+    },
+    {
+      "id": "ht-lintel",
+      "requiredFlagNotSet": "lintel_rubbed",
+      "viewIds": [
+        "veranda"
+      ],
+      "nudgeText": "Scrub both sides of the whitewashed lintel above the door.",
+      "explicitSolutionText": "Rub left (BAY IV) and right (METER 419 \u2014 last two digits: 19)."
+    },
+    {
+      "id": "ht-mirrors",
+      "requiredFlagNotSet": "mirrors_done",
+      "viewIds": [
+        "drawing-room"
+      ],
+      "nudgeText": "Check the mirror shutter panel on the far right wall.",
+      "explicitSolutionText": "Turn mirrors m1 (2,1), m2 (2,3), m3 (4,3), and m4 (4,4) to backslash so the lamp hits the lock. You'll receive the Brass Drafting Ruler and Drawing Room span 1.4 m."
+    },
+    {
+      "id": "ht-fuse-slip",
+      "requiredFlagNotSet": "seen_fuse_slip",
+      "viewIds": [
+        "drawing-room"
+      ],
+      "nudgeText": "Read the wiring card pinned beside the fuse cabinet.",
+      "explicitSolutionText": "Click the pinned wiring card (Circuit 3 = 15 A), then leave and return to the Drawing Room."
+    },
+    {
+      "id": "ht-fan-shift",
+      "requiredFlagNotSet": "shift_fan",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "seen_fuse_slip",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "drawing-room"
+      ],
+      "nudgeText": "Leave the Drawing Room briefly and walk back in.",
+      "explicitSolutionText": "Walk to Veranda or Dining Hall and return \u2014 the regulator snaps to 3."
+    },
+    {
+      "id": "ht-fuse-box",
+      "requiredFlagNotSet": "fuse_unlocked",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "shift_fan",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "drawing-room"
+      ],
+      "nudgeText": "Pair Circuit 3's amperage from the card with the last two digits of the veranda meter plate.",
+      "explicitSolutionText": "Enter 1519 (15 A + 19) to unlock the Brass Study Key."
+    },
+    {
+      "id": "ht-postcard",
+      "requiredFlagNotSet": "seen_postcard",
+      "viewIds": [
+        "dining-hall"
+      ],
+      "nudgeText": "Read the postcard on the corner of the Dining Hall table.",
+      "explicitSolutionText": "Read Meenakshi's postcard (logs 1.8 m), leave, and return so the 5th plate appears."
+    },
+    {
+      "id": "ht-rain-ledger",
+      "requiredFlagNotSet": "seen_rain_ledger",
+      "viewIds": [
+        "courtyard-well"
+      ],
+      "nudgeText": "Open the rain ledger beside the well.",
+      "explicitSolutionText": "Read the ledger (logs 1.5 m), then leave and return so the rope shifts to 4 knots."
+    },
+    {
+      "id": "ht-sluice",
+      "requiredFlagNotSet": "sluice_done",
+      "viewIds": [
+        "courtyard-well"
+      ],
+      "nudgeText": "Use the three brass sluice wheels to lower the water from 8 to 4 fathoms.",
+      "explicitSolutionText": "Main (-7 \u2192 1), Spring (+5 \u2192 6), Spring (+5 \u2192 11), Main (-7 \u2192 4)."
+    },
+    {
+      "id": "ht-cistern",
+      "requiredFlagNotSet": "cistern_rubbed",
+      "viewIds": [
+        "courtyard-well"
+      ],
+      "nudgeText": "Scrub both spots on the dry plastered cistern wall.",
+      "explicitSolutionText": "Reveal NW \u00b7 E \u00b7 S (upper) and S.N. (lower)."
+    },
+    {
+      "id": "ht-invoice",
+      "requiredFlagNotSet": "seen_timber_invoice",
+      "viewIds": [
+        "pantry"
+      ],
+      "nudgeText": "Read the 1941 timber invoice on the lower right Pantry shelf.",
+      "explicitSolutionText": "Inspect the invoice (logs 1.0 m), leave, and return so the spice tins reorder."
+    },
+    {
+      "id": "ht-tins",
+      "requiredFlagNotSet": "tins_unlocked",
+      "viewIds": [
+        "pantry"
+      ],
+      "nudgeText": "Order the four spice initials heaviest to lightest using their stamped gram weights.",
+      "explicitSolutionText": "M (400g), L (300g), S (200g), C (100g) \u2192 dial M \u00b7 L \u00b7 S \u00b7 C."
+    },
+    {
+      "id": "ht-timeline",
+      "requiredFlagNotSet": "dining_timeline_done",
+      "viewIds": [
+        "dining-hall"
+      ],
+      "nudgeText": "Order the 4 real house events chronologically, leaving out the two things that haven't happened.",
+      "explicitSolutionText": "Original roof beam \u2192 South plaster partition \u2192 Mysore farewell postcard \u2192 Pre-demolition survey."
+    },
+    {
+      "id": "ht-study-notes",
+      "requiredFlagNotSet": "seen_study_notes",
+      "viewIds": [
+        "study"
+      ],
+      "nudgeText": "Open Suresh's spiral notebook on the Study bookcase.",
+      "explicitSolutionText": "Logs Study span 1.4 m and the Dining Hall brass rod sequence G \u2192 D \u2192 E \u2192 C."
+    },
+    {
+      "id": "ht-portrait",
+      "requiredFlagNotSet": "portrait_restored",
+      "viewIds": [
+        "stair-landing"
+      ],
+      "nudgeText": "Bring the 1938 deed back to the Stair Landing to check the turned portrait.",
+      "explicitSolutionText": "Rotate the 3\u00d73 squares to read 1941 ANNEX SEAL \u00b7 DIGIT: 1 \u00b7 LANDING: 1.1 m."
+    },
+    {
+      "id": "ht-seal",
+      "requiredFlagNotSet": "seal_aligned",
+      "viewIds": [
+        "stair-landing"
+      ],
+      "nudgeText": "Align the concentric brass compass medallion on the Stair Landing table.",
+      "explicitSolutionText": "Turn all 4 rings until NORTH sits upright at top."
+    },
+    {
+      "id": "ht-diary",
+      "requiredFlagNotSet": "seen_diary",
+      "viewIds": [
+        "master-bedroom"
+      ],
+      "nudgeText": "Read Meenakshi's leather diary on the bed.",
+      "explicitSolutionText": "Logs Master Bedroom span 1.3 m."
+    },
+    {
+      "id": "ht-trunk",
+      "requiredFlagNotSet": "trunk_searched",
+      "viewIds": [
+        "master-bedroom"
+      ],
+      "nudgeText": "Find all 6 hidden objects inside the packed Master Bedroom trunk.",
+      "explicitSolutionText": "Click plumb bob, telegram, paid receipt, key ring, wax cylinder sleeve, and brass handle shank."
+    },
+    {
+      "id": "ht-tune",
+      "requiredFlagNotSet": "heard_recording",
+      "viewIds": [
+        "study"
+      ],
+      "nudgeText": "Tune the 1941 cylinder deck in the Study once you've found the cylinder sleeve.",
+      "explicitSolutionText": "Set Pitch \u2248 70, Depth \u2248 35, Drift \u2248 60."
+    },
+    {
+      "id": "ht-blueprint",
+      "requiredFlagNotSet": "annex_found",
+      "viewIds": [
+        "study"
+      ],
+      "nudgeText": "Combine ruler + plumb bob, sum all 8 room widths from your journal, and subtract from 14.8 m.",
+      "explicitSolutionText": "Sum = 11.6 m. 14.8 \u2212 11.6 = 3.2 m = 320 cm. Enter 320."
+    },
+    {
+      "id": "ht-deduction",
+      "requiredFlagNotSet": "deduction_done",
+      "viewIds": [
+        "study"
+      ],
+      "nudgeText": "Check the Reconciliation Slate on the right wall of the Study.",
+      "explicitSolutionText": "Match each of the 6 physical shifts to its grounded human cause."
+    },
+    {
+      "id": "ht-tones",
+      "requiredFlagNotSet": "tones_done",
+      "viewIds": [
+        "dining-hall"
+      ],
+      "nudgeText": "Strike the 4 brass tuning rods in the Dining Hall using Suresh's notebook order.",
+      "explicitSolutionText": "Strike G \u2192 D \u2192 E \u2192 C."
+    },
+    {
+      "id": "ht-transit",
+      "requiredFlagNotSet": "transit_open",
+      "viewIds": [
+        "dining-hall"
+      ],
+      "nudgeText": "Combine the Brass Handle Shank and Collar, then align the three transit hatch rings.",
+      "explicitSolutionText": "Set rings to NW, 1, 3."
+    },
+    {
+      "id": "ht-finale",
+      "requiredFlagNotSet": "ledger_complete",
+      "viewIds": [
+        "sealed-annex"
+      ],
+      "nudgeText": "Pick WIRE or SEAL on the desk, then fill all six verified survey slots on the Final Ledger.",
+      "explicitSolutionText": "14.8 m deed \u00b7 11.6 m paced \u00b7 3.2 m annex \u00b7 Sealed 1941 \u00b7 Circuit 3 (15 A) \u00b7 Cistern flue."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tk-veranda",
+      "text": "Read clipboard & scrub veranda lintel (Veranda)",
+      "viewIds": [
+        "veranda"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "lintel_rubbed",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "seen_assignment",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-mirrors",
+      "text": "Bounce the inspection lamp onto the drawer lock (Drawing Room)",
+      "viewIds": [
+        "drawing-room"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "mirrors_done",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-fuse",
+      "text": "Unlock the fuse cabinet (Drawing Room)",
+      "viewIds": [
+        "drawing-room"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "fuse_unlocked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-dining",
+      "text": "Read postcard & solve table chronology (Dining Hall)",
+      "viewIds": [
+        "dining-hall"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "dining_timeline_done",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-cistern",
+      "text": "Drain cistern to 4 fathoms & scrub plaster (Courtyard)",
+      "viewIds": [
+        "courtyard-well"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "cistern_rubbed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-pantry",
+      "text": "Unlock brass map tube for 1938 deed (Pantry)",
+      "viewIds": [
+        "pantry"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "tins_unlocked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-portrait",
+      "text": "Restore masonry plate & align compass seal (Stair Landing)",
+      "viewIds": [
+        "stair-landing"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "portrait_restored",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "seal_aligned",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-bedroom",
+      "text": "Read diary & search packed trunk (Master Bedroom)",
+      "viewIds": [
+        "master-bedroom"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "seen_diary",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "trunk_searched",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-blueprint",
+      "text": "Subtract all 8 room widths from 14.8 m (Study)",
+      "viewIds": [
+        "study"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "annex_found",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-deduction",
+      "text": "Reconcile all six shifts (Study)",
+      "viewIds": [
+        "study"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "annex_found",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "deduction_done",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-transit",
+      "text": "Sound tuning rods & open transit hatch (Dining Hall)",
+      "viewIds": [
+        "dining-hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "deduction_done",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "transit_open",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tk-finale",
+      "text": "Choose WIRE or SEAL & finish the ledger (Sealed Annex)",
+      "viewIds": [
+        "sealed-annex"
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "ledger_complete",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "victory": {
+    "title": "Nine Rooms Accounted For",
+    "text": "Dawn breaks grey across the courtyard as you close the ledger. Bungalow No. 9 comes down on schedule \u2014 but not before its ninth room was measured, dated, and remembered on the official record.",
+    "toBeContinued": false,
+    "endings": [
+      {
+        "id": "end-archive-saved",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "reported_archive",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "heard_recording",
+            "value": true
+          }
+        ],
+        "title": "The Ninth Room Stays",
+        "text": "Your urgent wire \u2014 backed by Meenakshi's clear 1941 cylinder recording \u2014 stops the demolition crew at the veranda gate. By noon the heritage office opens a 48-hour stay. Bungalow No. 9 will stand long enough for its monsoon songs to be transferred out safely."
+      },
+      {
+        "id": "end-paused",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "reported_archive",
+            "value": true
+          }
+        ],
+        "title": "Forty-Eight Hours Won",
+        "text": "Foreman Kulkarni holds the crew back at dawn after reading your signed 3.2-metre discrepancy. The city agrees to inspect the south annex before tearing down the wall \u2014 and Suresh steps quietly out from the courtyard lane to nod once before walking away."
+      },
+      {
+        "id": "end-quiet",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "reported_archive",
+            "value": false
+          }
+        ],
+        "title": "Recorded on Paper",
+        "text": "You file the corrected nine-room ledger quietly before sunrise without delaying the crew. The bricks come down by afternoon, yet Bungalow No. 9's true measurement survives in the municipal archive \u2014 14.8 m, never again rounded down to eight."
+      }
+    ],
+    "report": {
+      "title": "What Really Happened",
+      "pages": [
+        {
+          "id": "r1",
+          "heading": "Why the Six Objects Shifted",
+          "text": "Nothing supernatural moved a dial or turned a frame. Suresh Naik \u2014 Govind Rao's former apprentice draftsman \u2014 slipped through the cistern service flue between your rounds to make sure you noticed every clue before dawn."
+        },
+        {
+          "id": "r2",
+          "heading": "The 1941 Partition",
+          "text": "Three years after the 1938 deed was sealed, Govind Rao walled off 3.2 metres behind the Dining Hall archway so municipal assessors would never disturb Meenakshi's acoustic archive. Standby Circuit 3 (15 A) stayed live inside the plaster."
+        },
+        {
+          "id": "r3",
+          "heading": "Why Every Room Held One Number",
+          "text": "Veranda (2.1) + Drawing (1.4) + Dining (1.8) + Courtyard (1.5) + Pantry (1.0) + Study (1.4) + Landing (1.1) + Bedroom (1.3) = 11.6 m. Compared against the 1938 deed span (14.8 m), exactly 3.2 m were hidden behind the archway."
+        },
+        {
+          "id": "r4",
+          "heading": "The Voice on the Wax Cylinder",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "heard_recording",
+              "value": true
+            }
+          ],
+          "text": "Tuning the Study oscillograph recovered Meenakshi's 1941 plea \u2014 proving the room was never a secret vault for money, only a quiet chamber built to keep the town's monsoon echoes from vanishing."
+        },
+        {
+          "id": "r5",
+          "heading": "One Quiet Detail Left Open",
+          "text": "When you locked up Bungalow No. 9 at sunrise, the service flue grate was still bolted from the inside \u2014 and the fifth porcelain plate on the Dining Hall table was still warm to the touch."
+        }
+      ]
+    }
+  }
+}

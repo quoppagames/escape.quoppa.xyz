@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><defs>
+<linearGradient id="teak" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#4e301c"/>
+  <stop offset="50%" stop-color="#362011"/>
+  <stop offset="100%" stop-color="#211209"/>
+</linearGradient>
+<linearGradient id="teakH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="#2a170c"/>
+  <stop offset="50%" stop-color="#4a2e1a"/>
+  <stop offset="100%" stop-color="#1f1108"/>
+</linearGradient>
+<linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#323836"/>
+  <stop offset="55%" stop-color="#4b4d44"/>
+  <stop offset="100%" stop-color="#272824"/>
+</linearGradient>
+<linearGradient id="warmWall" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#2f2a22"/>
+  <stop offset="50%" stop-color="#4a4031"/>
+  <stop offset="100%" stop-color="#231c15"/>
+</linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#f0cf7b"/>
+  <stop offset="48%" stop-color="#b98b34"/>
+  <stop offset="100%" stop-color="#6f4e16"/>
+</linearGradient>
+<linearGradient id="floorTile" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#1c1915"/>
+  <stop offset="100%" stop-color="#342c22"/>
+</linearGradient>
+<linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#0d1722"/>
+  <stop offset="65%" stop-color="#1c2f3e"/>
+  <stop offset="100%" stop-color="#2b3d42"/>
+</linearGradient>
+<radialGradient id="lampGlow" cx="50%" cy="42%" r="48%">
+  <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.44"/>
+  <stop offset="50%" stop-color="#d89d45" stop-opacity="0.14"/>
+  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="moonGlow" cx="50%" cy="35%" r="55%">
+  <stop offset="0%" stop-color="#b9d6e8" stop-opacity="0.28"/>
+  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+</radialGradient>
+<pattern id="plaster" width="120" height="120" patternUnits="userSpaceOnUse">
+  <rect width="120" height="120" fill="none"/>
+  <circle cx="18" cy="24" r="1.4" fill="#000" fill-opacity="0.10"/>
+  <circle cx="72" cy="48" r="1.8" fill="#fff" fill-opacity="0.04"/>
+  <circle cx="96" cy="92" r="1.3" fill="#000" fill-opacity="0.12"/>
+  <path d="M0 60 Q40 56 80 62 T120 58" stroke="#000" stroke-opacity="0.05" fill="none"/>
+</pattern>
+<pattern id="woodgrain" width="80" height="24" patternUnits="userSpaceOnUse">
+  <path d="M0 6 Q20 2 40 6 T80 6 M0 16 Q24 20 52 15 T80 17" stroke="#000" stroke-opacity="0.18" fill="none" stroke-width="1"/>
+</pattern>
+</defs><rect width="1600" height="900" fill="#0f1416"/>
+    <rect x="0" y="0" width="1600" height="90" fill="#111618"/>
+    <rect x="0" y="90" width="1600" height="530" fill="url(#lime)"/>
+    <rect x="0" y="90" width="1600" height="530" fill="url(#plaster)"/>
+    <polygon points="0,90 150,150 150,620 0,720" fill="#18120e" fill-opacity="0.45"/>
+    <polygon points="1600,90 1450,150 1450,620 1600,720" fill="#18120e" fill-opacity="0.45"/>
+    <rect x="0" y="620" width="1600" height="280" fill="url(#floorTile)"/>
+    <g><line x1="120" y1="620" x2="-288.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="240" y1="620" x2="-96.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="360" y1="620" x2="96.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="480" y1="620" x2="288.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="600" y1="620" x2="480.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="720" y1="620" x2="672.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="840" y1="620" x2="864.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="960" y1="620" x2="1056.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="1080" y1="620" x2="1248.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="1200" y1="620" x2="1440.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="1320" y1="620" x2="1632.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="1440" y1="620" x2="1824.0" y2="900" stroke="#0d0a08" stroke-opacity="0.35" stroke-width="2"/><line x1="0" y1="655" x2="1600" y2="655" stroke="#0d0a08" stroke-opacity="0.28" stroke-width="2"/><line x1="0" y1="700" x2="1600" y2="700" stroke="#0d0a08" stroke-opacity="0.28" stroke-width="2"/><line x1="0" y1="758" x2="1600" y2="758" stroke="#0d0a08" stroke-opacity="0.28" stroke-width="2"/><line x1="0" y1="825" x2="1600" y2="825" stroke="#0d0a08" stroke-opacity="0.28" stroke-width="2"/></g>
+    <rect x="0" y="84" width="1600" height="18" fill="url(#teakH)"/>
+    <rect x="0" y="608" width="1600" height="22" fill="url(#teakH)"/>
+    <rect x="145" y="90" width="22" height="530" fill="url(#teak)"/>
+    <rect x="1433" y="90" width="22" height="530" fill="url(#teak)"/>
+    
+        <rect x="0" y="0" width="1600" height="900" fill="url(#moonGlow)"/>
+        <rect x="520" y="150" width="560" height="458" fill="#0d1722" stroke="url(#teak)" stroke-width="26"/>
+        <path d="M540 595 L540 310 Q800 135 1060 310 L1060 595 Z" fill="#1a2c38" stroke="#c7a158" stroke-width="5"/>
+        <rect x="650" y="340" width="300" height="220" fill="#2c2419" stroke="url(#brass)" stroke-width="6"/>
+        <line x1="700" y1="380" x2="900" y2="380" stroke="#e4c67a" stroke-width="3" stroke-dasharray="10 6"/>
+        <line x1="700" y1="430" x2="900" y2="430" stroke="#e4c67a" stroke-width="3"/>
+        <line x1="800" y1="365" x2="800" y2="530" stroke="#e4c67a" stroke-width="2" stroke-dasharray="6 6"/>
+        <rect x="748" y="438" width="104" height="72" fill="#9d6d29" fill-opacity="0.28" stroke="#f0cf7b" stroke-width="3"/>
+        <text x="800" y="484" text-anchor="middle" fill="#f3dfb0" font-family="Georgia,serif" font-size="38" letter-spacing="6">IX?</text>
+        <circle cx="800" cy="240" r="14" fill="#ffdfa0" fill-opacity="0.85"/>
+        <rect x="0" y="0" width="1600" height="900" fill="url(#lampGlow)"/>
+        <rect x="50" y="50" width="1500" height="800" fill="none" stroke="url(#brass)" stroke-opacity="0.35" stroke-width="3"/>
+        </svg>
