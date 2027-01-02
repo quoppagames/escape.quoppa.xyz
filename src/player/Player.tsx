@@ -24,6 +24,7 @@ export function Player() {
   const g = useGameStore();
   const { level, assets, play } = g;
   const phone = usePhone(), tall = useTall();
+  const dockHint = g.hintOpen && !phone;
   const view = level?.views.find((v) => v.id === play.viewId) ?? level?.views[0];
 
   // Decode every room image up front so turning around never flashes black.
@@ -70,7 +71,7 @@ export function Player() {
       if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.chapterOpen || s.won || s.introOpen || s.scare || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
       if (e.key === 'ArrowLeft' && view?.nav.left) s.navigate(view.nav.left, 'pan-left');
       if (e.key === 'ArrowRight' && view?.nav.right) s.navigate(view.nav.right, 'pan-right');
-      if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
+      if (e.key === 'Escape') { if (s.hintOpen) s.toggleHint(); else if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
       if (e.key.toLowerCase() === 'h') s.toggleHint();
       if (e.key.toLowerCase() === 'j' && s.level && hasJournal(s.level)) s.openJournal();
       if (e.key.toLowerCase() === 'm' && s.level && hasPlan(s.level, s.play)) s.openMap();
@@ -96,7 +97,7 @@ export function Player() {
     <div className="relative h-full overflow-hidden">
       <img src={assets.picture(resolveLayer(view.layers.find((l) => l.depth === 'background') ?? view.layers[0], play).src)} alt="" aria-hidden className={`absolute inset-0 size-full object-cover ${phone ? 'scale-110 opacity-30 blur-3xl' : 'scale-105 opacity-75 blur-2xl'}`} />
       {/* On a computer the scene is as large as the window allows and its sides melt into the dark. On a phone it sits between the controls. */}
-      <div className={`absolute wide:inset-y-0 wide:right-[66px] wide:left-[58px] tall:inset-x-0 tall:top-[60px] tall:bottom-[82px] ${phone ? '' : 'inset-0'}`}>
+      <div className={`absolute wide:inset-y-0 wide:right-[66px] wide:left-[58px] tall:inset-x-0 tall:top-[60px] tall:bottom-[82px] ${phone ? '' : 'inset-0'} ${dockHint ? 'right-[min(352px,35vw)]' : ''}`}>
       <Stage framed={phone && !tall} soft={!phone} hushed={!!g.dread} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
         <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-6 phone:px-2 ${g.captionHigh ? `top-[76px] phone:top-2 ${back ? 'tall:top-14' : ''}` : 'bottom-6 phone:bottom-2'}`} aria-live="polite">
           <AnimatePresence mode="popLayout">{line && <Caption key={line.text} text={line.text} speaker={line.speaker} face={face ? assets.resolve(face) : undefined} more={g.dialogue.length > 1} high={g.captionHigh} />}</AnimatePresence>
@@ -106,7 +107,7 @@ export function Player() {
       <Tasks />
       <TopBar />
       {view.nav.left && <Arrow side="left" next={way === 'left'} label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
-      {view.nav.right && <Arrow side="right" next={way === 'right'} label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
+      {view.nav.right && <Arrow side="right" inset={dockHint} next={way === 'right'} label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
@@ -116,7 +117,7 @@ export function Player() {
       </AnimatePresence>
       {/* On a phone news arrives at the top, clear of the floor and of what people say. */}
       {phone && <div className="pointer-events-none absolute inset-x-0 z-30 flex flex-col items-center gap-2 px-2 wide:top-2 wide:right-[66px] wide:left-[58px] tall:top-[118px]" aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
-      {!phone && <div className="pointer-events-none absolute top-[72px] right-3 z-30 flex flex-col items-end gap-2" aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
+      {!phone && <div className={`pointer-events-none absolute top-[72px] z-30 flex flex-col items-end gap-2 ${dockHint ? 'right-[calc(min(352px,35vw)+12px)]' : 'right-3'}`} aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
       <InventoryDock />
       <HintPanel />
       <PuzzleHost />
@@ -141,11 +142,12 @@ export function Player() {
   );
 }
 
-function Arrow({ side, label, next, onClick }: { side: 'left' | 'right'; label: string; next?: boolean; onClick: () => void }) {
+function Arrow({ side, label, next, onClick, inset }: { side: 'left' | 'right'; label: string; next?: boolean; onClick: () => void; inset?: boolean }) {
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
+  const position = side === 'left' ? 'left-3 tall:left-1 wide:left-[62px]' : inset ? 'right-[calc(min(352px,35vw)+12px)]' : 'right-3 tall:right-1 wide:right-[70px]';
   return (
     <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
-      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3 tall:left-1 wide:left-[62px]' : 'right-3 tall:right-1 wide:right-[70px]'}`}>
+      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${position}`}>
       <span className={`glass grid h-16 w-11 place-items-center rounded-lg wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit ${next ? 'signpost text-brass-lit' : 'text-ivory'}`}><Icon size={24} /></span>
       {/* Out of the layout, so the hidden label never blocks hotspots beside the arrow. */}
       <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap ${next ? '' : 'opacity-0'} transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>

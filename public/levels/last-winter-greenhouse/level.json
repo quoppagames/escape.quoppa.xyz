@@ -1,0 +1,1217 @@
+{
+  "schemaVersion": 1,
+  "id": "last-winter-greenhouse",
+  "title": "The Last Winter",
+  "subtitle": "A frost-bound Victorian glasshouse holds the secret of a vanished botanist.",
+  "description": "Seven winters ago, botanist Eleanor Ashworth sealed her conservatory under ice and disappeared. Step inside, piece together her boiler key, restore the warmth, and discover what blooms when winter finally breaks.",
+  "author": "Vedant Pawale",
+  "difficulty": "medium",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/main-greenhouse-thawed.webp",
+  "startView": "main-greenhouse",
+  "intro": "The conservatory latch clicks shut behind you, stiff with rime.\n\nSeven winters have passed since botanist Eleanor Ashworth vanished inside this Victorian glasshouse. Her prize specimen still sleeps beneath a frost-rimed bell jar, waiting for the boiler to wake.\n\nRestore the greenhouse's heat, read what the thaw reveals, and unseal the chamber door to escape.",
+  "audio": {
+    "ambience": [
+      {
+        "src": "assets/audio/winter-wind.wav",
+        "volume": 0.22
+      }
+    ]
+  },
+  "flags": {
+    "journal_read": false,
+    "seeds_arranged": false,
+    "shaft_taken": false,
+    "key_forged": false,
+    "boiler_panel_unlocked": false,
+    "heating_restored": false,
+    "sluice_solved": false,
+    "exit_open": false
+  },
+  "items": [
+    {
+      "id": "key-bow",
+      "name": "Orchid Key Bow",
+      "description": "A tarnished brass key bow shaped like a nine-petaled flower.",
+      "lore": "Found inside Eleanor's secret potting drawer. Nine brass petals encircle an empty square socket. A slip tucked beside it reads: 'Fourth boiler digit: 9.'",
+      "icon": "assets/images/items/key-bow.svg"
+    },
+    {
+      "id": "key-shaft",
+      "name": "Copper Key Shaft",
+      "description": "A notched copper shaft with a square brass tang at its tip.",
+      "lore": "Recovered from the frozen stone ledge beneath the cistern intake pipe. Its square tang is filed to seat snugly into a matching key bow.",
+      "icon": "assets/images/items/key-shaft.svg"
+    },
+    {
+      "id": "boiler-key",
+      "name": "Brass Boiler Key",
+      "description": "Orchid bow and copper shaft joined. Fits the boiler thermostat box.",
+      "lore": "Heavy and balanced. Eleanor split her boiler key across two corners of the conservatory so the furnace could never be lit without tending the plants first.",
+      "icon": "assets/images/items/boiler-key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "forge-boiler-key",
+      "ingredients": [
+        "key-bow",
+        "key-shaft"
+      ],
+      "result": "boiler-key",
+      "text": "The square tang locks cleanly into the orchid bow. You now hold the Brass Boiler Key.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "key_forged",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "eleanor-ashworth",
+        "name": "Eleanor Ashworth",
+        "role": "Conservatory Botanist",
+        "about": "Steward of the Ashworth Glasshouse. Seven winters ago she froze the conservatory to keep her Solaris Orchid dormant until someone could restore the spring cycle.",
+        "known": true
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue-journal-seeds",
+        "title": "Germination Tray Rules",
+        "text": "Keep Winter Briar out. Glacier Snowdrop belongs at the frosty glass edge, farthest from the lamp. Solaris Orchid must sit two bays away from Copper Fern.",
+        "personId": "eleanor-ashworth"
+      },
+      {
+        "id": "clue-journal-boiler",
+        "title": "Boiler Safety Code Clues",
+        "text": "Four digits left to right: (1) arched window bays, (2) tally scratches on the brass thermometer, (3) raised brass rings on the cistern pipe, (4) petals of the Solaris key-bow.",
+        "personId": "eleanor-ashworth"
+      },
+      {
+        "id": "clue-window-panes",
+        "title": "Frosted Window Bays",
+        "text": "There are 4 tall arched glass bays along the back wall. Faint etched lines glint beneath the frost, unreadable while cold."
+      },
+      {
+        "id": "clue-thermometer",
+        "title": "Wall Thermometer Tally",
+        "text": "Tally scratches are etched into the lower face of the brass wall thermometer—one mark for every winter since the last fire."
+      },
+      {
+        "id": "clue-pipe-rings",
+        "title": "Cistern Intake Rings",
+        "text": "Exactly 2 raised brass pressure collars clamp around the vertical copper intake pipe in the Water Chamber."
+      },
+      {
+        "id": "clue-orchid-dormant",
+        "title": "Dormant Solaris Bud",
+        "text": "Inside the frozen bell jar, the tight black bud shows 0 open petals. Plaque: 'When the boiler wakes, count my living petals.'"
+      },
+      {
+        "id": "clue-slate-frozen",
+        "title": "Frosted Potting Slate",
+        "text": "Top chalk line reads: 'Exit Lock (4 digits) = [Window Bays × 6] | [Living Orchid Petals × 3]. Wait for the thaw.'"
+      },
+      {
+        "id": "clue-chamber-frozen",
+        "title": "Frosted Cistern Plaque",
+        "text": "Only the header is clear under icicles: 'Capacity XII — Base II.'"
+      },
+      {
+        "id": "clue-orchid-bloom",
+        "title": "Blooming Solaris Orchid",
+        "text": "In the warm sunlight, the Solaris Orchid opened into 5 radiant golden petals above 3 emerald leaves. Plaque: 'Count my living petals for the exit lock's second half.'"
+      },
+      {
+        "id": "clue-window-etching",
+        "title": "Sunlit Window Etching",
+        "text": "With the frost melted, etched lines on the 4 arched bays read: 'Four bays of winter, six sun-panes in each arch—take their product for the exit lock's first half.'"
+      },
+      {
+        "id": "clue-slate-thawed",
+        "title": "Cleared Potting Slate",
+        "text": "Exit Lock (4 digits): First two digits = Window Bays × 6. Last two digits = Living Solaris Orchid Petals × 3."
+      },
+      {
+        "id": "clue-chamber-thawed",
+        "title": "Thawed Cistern Plaque",
+        "text": "Cistern Capacity: 12. Winter Base: 2. Bring pressure to 8 to power the Conservatory Exit Lock."
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "botanical-journal",
+      "type": "note",
+      "title": "Eleanor's Botanical Journal",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "journal_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-journal-seeds",
+          "quiet": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "clue-journal-boiler",
+          "quiet": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Winter Germination Notes",
+          "body": "My four-bay potting tray keeps every specimen in its proper microclimate, from the icy North Glass on the left to the warm Brass Lamp on the right:\n\n• Never pot the Winter Briar in the tray—its thorns choke neighboring roots.\n• The Glacier Snowdrop needs the coldest draft; plant it against the frosty glass edge, as far from the brass lamp as possible.\n• The Solaris Orchid is a sun-seeker and must sit two bays away from the Copper Fern.\n\nOther margin rules are pinned beside the tray itself.",
+          "glyph": "lotus"
+        },
+        {
+          "heading": "Restarting the Old Boiler",
+          "body": "To prevent an apprentice from scorching the conservatory, I split the boiler key in two—half inside the germination tray's hidden drawer, half down in the water chamber.\n\nThe brass thermostat keypad takes four digits, read left to right:\nI. The tall arched window bays across the main greenhouse back wall.\nII. The tally scratches etched onto the face of the brass wall thermometer.\nIII. The raised brass pressure rings around the vertical cistern intake pipe.\nIV. The petals stamped onto the Solaris key bow inside my potting drawer.",
+          "glyph": "sun, key"
+        },
+        {
+          "heading": "When Winter Ends",
+          "body": "I sealed the glasshouse in ice to preserve the Solaris Orchid while I journeyed south for a blight-resistant graft. Before the boiler wakes, the etched windows and potting slate keep their secrets under rime.\n\nOnce warmth returns, power the hydraulic sluice and combine what the clear windows and living orchid reveal to unseal the exit lock.\n\n— Eleanor Ashworth",
+          "glyph": "moon"
+        }
+      ]
+    },
+    {
+      "id": "seed-arrangement",
+      "type": "place",
+      "title": "The Germination Tray",
+      "prompt": "Arrange the four winter specimens from the icy North Glass (left) to the Brass Lamp (right). One packet does not belong.",
+      "image": "assets/images/puzzles/seed-tray-board.svg",
+      "showScore": true,
+      "bigPictures": true,
+      "wrongText": "The drawer latch stays stubbornly shut.",
+      "notes": [
+        "The Copper Fern cannot stand beside the Brass Lamp.",
+        "Nightshade Moss thrives above the copper channel between its neighbors.",
+        "Check Eleanor's journal for which specimen belongs at the icy glass and which two must stay two bays apart."
+      ],
+      "pieces": [
+        {
+          "id": "snowdrop",
+          "label": "Glacier Snowdrop",
+          "image": "assets/images/puzzles/pack-snowdrop.svg"
+        },
+        {
+          "id": "fern",
+          "label": "Copper Fern",
+          "image": "assets/images/puzzles/pack-fern.svg"
+        },
+        {
+          "id": "moss",
+          "label": "Nightshade Moss",
+          "image": "assets/images/puzzles/pack-moss.svg"
+        },
+        {
+          "id": "orchid",
+          "label": "Solaris Orchid",
+          "image": "assets/images/puzzles/pack-orchid.svg"
+        },
+        {
+          "id": "briar",
+          "label": "Winter Briar",
+          "image": "assets/images/puzzles/pack-briar.svg"
+        }
+      ],
+      "places": [
+        {
+          "id": "bay-1",
+          "label": "Bay I",
+          "x": 21.25,
+          "y": 55,
+          "answer": "snowdrop",
+          "accepts": []
+        },
+        {
+          "id": "bay-2",
+          "label": "Bay II",
+          "x": 40,
+          "y": 55,
+          "answer": "fern",
+          "accepts": []
+        },
+        {
+          "id": "bay-3",
+          "label": "Bay III",
+          "x": 60,
+          "y": 55,
+          "answer": "moss",
+          "accepts": []
+        },
+        {
+          "id": "bay-4",
+          "label": "Bay IV",
+          "x": 78.75,
+          "y": 55,
+          "answer": "orchid",
+          "accepts": []
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seeds_arranged",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "key-bow"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The hidden drawer beneath the tray clicks open! Inside rests a tarnished 9-petaled Orchid Key Bow and a slip: 'Fourth boiler digit: 9.'"
+        }
+      ]
+    },
+    {
+      "id": "heating-keypad",
+      "type": "keypad",
+      "title": "Ashworth Boiler Thermostat",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "4729",
+      "prompt": "Enter the four winter constants (window bays, thermometer tally, pipe rings, orchid petals), then press Enter.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "heating_restored",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/boiler-wake.wav",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "Amber fire roars to life inside the iron grate! Warm steam rushes through the pipes—frost melts across the glass, sunlight floods the conservatory, and the Solaris Orchid bursts into golden bloom!"
+        }
+      ]
+    },
+    {
+      "id": "water-sluice",
+      "type": "sluice",
+      "title": "Conservatory Hydraulic Sluice",
+      "prompt": "Balance the cistern from its winter mark (2) to step 8 to pressurize the Conservatory Exit Lock.",
+      "start": 2,
+      "max": 12,
+      "goal": 8,
+      "gates": [
+        {
+          "id": "sun-inlet",
+          "label": "Sun Inlet",
+          "glyph": "sun",
+          "change": 4
+        },
+        {
+          "id": "root-cistern",
+          "label": "Root Cistern",
+          "glyph": "lotus",
+          "change": 5
+        },
+        {
+          "id": "overflow-drain",
+          "label": "Overflow Drain",
+          "glyph": "moon",
+          "change": -2
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "sluice_solved",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/water-flow.wav",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "Water settles smoothly at step 8 of 12! Hydraulic pressure hums into the brass keypad on the arched Conservatory Exit Door."
+        }
+      ]
+    },
+    {
+      "id": "exit-keypad",
+      "type": "keypad",
+      "title": "Conservatory Exit Lock",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "2415",
+      "prompt": "Enter the 4-digit code (Windows half, then Orchid half), then press Enter.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "exit_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/door-unbolt.wav",
+          "volume": 0.75
+        },
+        {
+          "type": "showDialogue",
+          "text": "The heavy brass bolt slides clear and the arched glass door swings open into crisp morning sunlight!"
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "main-greenhouse",
+      "name": "Main Greenhouse",
+      "kind": "room",
+      "nav": {
+        "left": "potting-table",
+        "right": "water-chamber"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.5
+      },
+      "layers": [
+        {
+          "id": "greenhouse-scene",
+          "name": "Greenhouse",
+          "depth": "background",
+          "src": "assets/images/main-greenhouse-frozen.webp",
+          "parallax": 8,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/main-greenhouse-thawed.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "solaris-pedestal",
+          "label": "Bell-jar pedestal",
+          "cursor": "inspect",
+          "layerId": "greenhouse-scene",
+          "polygon": [
+            { "x": 15, "y": 28 },
+            { "x": 30, "y": 28 },
+            { "x": 30, "y": 90 },
+            { "x": 15, "y": 90 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "pedestal-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-orchid-bloom"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The Solaris Orchid has bloomed inside the glass bell jar—5 radiant golden petals above 3 emerald leaves! The brass plaque gleams warmly: 'Count my living petals for the exit lock's second half.'"
+                }
+              ]
+            },
+            {
+              "id": "pedestal-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-orchid-dormant"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A frost-rimed glass bell jar encloses a tight black bud (0 open petals). The brass plaque below reads: 'In winter I sleep as nothing; when the boiler wakes, count my living petals.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arched-windows",
+          "label": "Arched conservatory windows",
+          "cursor": "inspect",
+          "layerId": "greenhouse-scene",
+          "polygon": [
+            { "x": 32, "y": 11 },
+            { "x": 73, "y": 11 },
+            { "x": 73, "y": 55 },
+            { "x": 32, "y": 55 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "windows-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-window-etching"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Morning sunlight floods through the 4 clear arched window bays, illuminating delicate glass etchings once hidden by frost: 'Four bays of winter, six sun-panes in each arch—take their product for the exit lock's first half.'"
+                }
+              ]
+            },
+            {
+              "id": "windows-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-window-panes"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Thick white rime coats the 4 tall arched window bays along the back wall. Faint etched markings glint beneath the ice, too frosted to read."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brass-thermometer",
+          "label": "Brass wall thermometer",
+          "cursor": "inspect",
+          "layerId": "greenhouse-scene",
+          "polygon": [
+            { "x": 79, "y": 21 },
+            { "x": 91, "y": 21 },
+            { "x": 91, "y": 41 },
+            { "x": 79, "y": 41 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "thermo-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The frost has melted from the brass dial, and the mercury rests comfortably in the warm green zone. Tally scratches on its lower face mark the winters since the last fire."
+                }
+              ]
+            },
+            {
+              "id": "thermo-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-thermometer"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Icicles cling to the brass wall thermometer. Deep tally scratches score its lower dial face—count them to know how many winters have passed since the last fire."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boiler-control",
+          "label": "Cast-iron boiler & control box",
+          "cursor": "gear",
+          "layerId": "greenhouse-scene",
+          "polygon": [
+            { "x": 75, "y": 44 },
+            { "x": 95, "y": 44 },
+            { "x": 95, "y": 93 },
+            { "x": 75, "y": 93 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "boiler-already-running",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Amber coals glow steadily behind the cast-iron grate, sending warm water coursing through every pipe in the conservatory."
+                }
+              ]
+            },
+            {
+              "id": "boiler-unlocked",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "boiler_panel_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "heating-keypad"
+                }
+              ]
+            },
+            {
+              "id": "boiler-unlock-with-key",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "boiler-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "boiler-key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "boiler_panel_unlocked",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/door-unbolt.wav",
+                  "volume": 0.65
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "heating-keypad"
+                }
+              ]
+            },
+            {
+              "id": "boiler-locked-hint",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The brass thermostat cover on the iron boiler is locked shut. A small keyhole shaped like an orchid stem sits on its side."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "potting-table",
+      "name": "Potting Table",
+      "kind": "room",
+      "nav": {
+        "left": "water-chamber",
+        "right": "main-greenhouse"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.25,
+        "dust": 0.45
+      },
+      "layers": [
+        {
+          "id": "potting-scene",
+          "name": "Potting bench",
+          "depth": "background",
+          "src": "assets/images/potting-table-frozen.webp",
+          "parallax": 8,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/potting-table-thawed.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "botanical-journal-spot",
+          "label": "Open botanical journal",
+          "cursor": "inspect",
+          "layerId": "potting-scene",
+          "polygon": [
+            { "x": 3, "y": 50 },
+            { "x": 33, "y": 50 },
+            { "x": 33, "y": 82 },
+            { "x": 3, "y": 82 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "open-journal-note",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "botanical-journal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seed-tray-spot",
+          "label": "Germination seed tray",
+          "cursor": "gear",
+          "layerId": "potting-scene",
+          "polygon": [
+            { "x": 34, "y": 51 },
+            { "x": 68, "y": 51 },
+            { "x": 68, "y": 95 },
+            { "x": 34, "y": 95 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "tray-already-solved",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seeds_arranged",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The four seed bays are properly sorted—Snowdrop, Fern, Moss, and Solaris Orchid. The secret drawer beneath stands empty."
+                }
+              ]
+            },
+            {
+              "id": "open-seed-tray",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "seed-arrangement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "potting-slate",
+          "label": "Botanical chalk slate",
+          "cursor": "inspect",
+          "layerId": "potting-scene",
+          "polygon": [
+            { "x": 71, "y": 29 },
+            { "x": 89, "y": 29 },
+            { "x": 89, "y": 64 },
+            { "x": 71, "y": 64 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "slate-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-slate-thawed"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The frost has melted from the slate, revealing Eleanor's complete chalk note: 'Exit Lock (4 digits): First two digits = Window Bays × 6. Last two digits = Living Solaris Orchid Petals × 3.'"
+                }
+              ]
+            },
+            {
+              "id": "slate-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-slate-frozen"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Thick white frost covers the lower half of the slate tablet. Only the top chalk words are readable: 'Exit Lock (4 digits) = [Window Bays × 6] | [Living Orchid Petals × 3]. Wait for the thaw.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thawed-bulbs-shelf",
+          "label": "Terracotta bulb shelf",
+          "cursor": "inspect",
+          "layerId": "potting-scene",
+          "polygon": [
+            { "x": 9, "y": 20 },
+            { "x": 54, "y": 20 },
+            { "x": 54, "y": 42 },
+            { "x": 9, "y": 42 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "bulbs-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Fresh emerald shoots sprout vigorously from the bulbs along the sunlit shelf—the whole potting bench smells of warm damp earth."
+                }
+              ]
+            },
+            {
+              "id": "bulbs-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Dormant brown bulbs sit frozen beside empty terracotta pots on the upper shelf."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-chamber",
+      "name": "Water Chamber",
+      "kind": "room",
+      "nav": {
+        "left": "main-greenhouse",
+        "right": "potting-table"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.22,
+        "dust": 0.45
+      },
+      "layers": [
+        {
+          "id": "chamber-scene",
+          "name": "Water chamber",
+          "depth": "background",
+          "src": "assets/images/water-chamber-frozen.webp",
+          "parallax": 8,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "exit_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/water-chamber-exit-open.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/water-chamber-thawed.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "copper-key-shaft-spot",
+          "label": "Copper key shaft",
+          "cursor": "grab",
+          "layerId": "chamber-scene",
+          "polygon": [
+            { "x": 14, "y": 71 },
+            { "x": 25, "y": 71 },
+            { "x": 25, "y": 82 },
+            { "x": 14, "y": 82 }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "shaft_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "take-shaft",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "key-shaft"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "shaft_taken",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You pick up a notched Copper Key Shaft resting on the stone pipe ledge. Its square tang looks made to seat inside a key bow."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "intake-pipe-rings",
+          "label": "Copper pipe & brass collars",
+          "cursor": "inspect",
+          "layerId": "chamber-scene",
+          "polygon": [
+            { "x": 4, "y": 12 },
+            { "x": 14, "y": 12 },
+            { "x": 14, "y": 89 },
+            { "x": 4, "y": 89 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "pipe-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Warm water hums steadily past the 2 raised brass pressure collars into the cistern, setting its starting level at step 2."
+                }
+              ]
+            },
+            {
+              "id": "pipe-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-pipe-rings"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Ice locks the heavy copper intake pipe. Exactly 2 raised brass pressure rings encircle the vertical column."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cistern-sluice",
+          "label": "Cistern & sluice wheels",
+          "cursor": "gear",
+          "layerId": "chamber-scene",
+          "polygon": [
+            { "x": 18, "y": 17 },
+            { "x": 43, "y": 17 },
+            { "x": 43, "y": 87 },
+            { "x": 18, "y": 87 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "sluice-already-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sluice_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The turquoise water column rests steady at step 8 of 12, keeping the Conservatory Exit Lock powered."
+                }
+              ]
+            },
+            {
+              "id": "sluice-open-puzzle",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "water-sluice"
+                }
+              ]
+            },
+            {
+              "id": "sluice-frozen-blocked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Solid ice locks every brass sluice wheel and fills the sight tube. Restore the greenhouse heating first to thaw the water chamber."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chamber-plaque",
+          "label": "Stone cistern plaque",
+          "cursor": "inspect",
+          "layerId": "chamber-scene",
+          "polygon": [
+            { "x": 52, "y": 38 },
+            { "x": 66, "y": 38 },
+            { "x": 66, "y": 60 },
+            { "x": 52, "y": 60 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "plaque-thawed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-chamber-thawed"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Clean of frost, the brass plaque reads: 'Cistern Capacity: 12 steps. Winter Base: 2 steps. Bring pressure to 8 to power the Conservatory Exit Lock.'"
+                }
+              ]
+            },
+            {
+              "id": "plaque-frozen",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "clue-chamber-frozen"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Icicles mask most of the stone plaque. Only the top header shows through the rime: 'Capacity XII — Base II.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "conservatory-exit-door",
+          "label": "Conservatory exit door",
+          "cursor": "gear",
+          "layerId": "chamber-scene",
+          "polygon": [
+            { "x": 69, "y": 18 },
+            { "x": 94, "y": 18 },
+            { "x": 94, "y": 89 },
+            { "x": 69, "y": 89 }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "exit-unlocked-win",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "exit_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "exit-open-keypad",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sluice_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "exit-keypad"
+                }
+              ]
+            },
+            {
+              "id": "exit-thawed-still-bolted",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heating_restored",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Sunlight warms the clear glass door, yet the hydraulic exit lock has no pressure. Balance the water chamber sluice to power it."
+                }
+              ]
+            },
+            {
+              "id": "exit-frozen-shut",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Thick frost coats the arched exit door, and a frozen hydraulic brass bolt bars the way."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-journal",
+      "requiredFlagNotSet": "journal_read",
+      "when": [],
+      "nudgeText": "Eleanor kept her botanical notes on the wooden workbench to the left of the main greenhouse.",
+      "explicitSolutionText": "Go left to the Potting Table, click the open leather Botanical Journal on the left side of the bench, and read through all three pages."
+    },
+    {
+      "id": "hint-seeds",
+      "requiredFlagNotSet": "seeds_arranged",
+      "when": [],
+      "nudgeText": "Combine Eleanor's journal rules with the margin notes beside the germination tray—especially where the Snowdrop belongs and which plant cannot stand beside the lamp.",
+      "explicitSolutionText": "Click the Germination Seed Tray on the Potting Table. Snowdrop goes at Bay I (North Glass), Fern cannot stand by the lamp and must be 2 bays from Orchid so Fern = Bay II and Orchid = Bay IV, and Moss = Bay III (leave Winter Briar off)."
+    },
+    {
+      "id": "hint-shaft",
+      "requiredFlagNotSet": "shaft_taken",
+      "when": [],
+      "nudgeText": "One half of the boiler key is in your pocket, or waiting in the drawer. Look beneath the pipes in the Water Chamber for the other half.",
+      "explicitSolutionText": "Go right from the Main Greenhouse into the Water Chamber and pick up the Copper Key Shaft resting on the lower-left stone pipe ledge."
+    },
+    {
+      "id": "hint-forge",
+      "requiredFlagNotSet": "key_forged",
+      "when": [],
+      "nudgeText": "You hold both halves of a brass key. A bow without a shaft cannot turn a lock.",
+      "explicitSolutionText": "In the inventory dock at the bottom, drag the Orchid Key Bow onto the Copper Key Shaft (or click one, then click the other) to forge the Brass Boiler Key."
+    },
+    {
+      "id": "hint-unlock-boiler",
+      "requiredFlagNotSet": "boiler_panel_unlocked",
+      "when": [],
+      "nudgeText": "Take your forged Brass Boiler Key back to the cast-iron boiler on the brick pillar in the Main Greenhouse.",
+      "explicitSolutionText": "Click the Brass Boiler Key in your inventory dock to hold it, then click the boiler control box on the right brick pillar in the Main Greenhouse."
+    },
+    {
+      "id": "hint-boiler-code",
+      "requiredFlagNotSet": "heating_restored",
+      "when": [],
+      "nudgeText": "The four digits match Eleanor's four winter constants: arched window bays, tally scratches on the thermometer dial, pipe pressure rings, and the petals on your key bow.",
+      "explicitSolutionText": "Count the 4 arched window bays (4), the 7 tally scratches on the brass thermometer (7), the 2 cistern pipe rings (2), and the 9 petals on the Orchid Key Bow (9). Enter 4729 into the boiler keypad and press Enter."
+    },
+    {
+      "id": "hint-sluice",
+      "requiredFlagNotSet": "sluice_solved",
+      "when": [],
+      "nudgeText": "Now that the conservatory has thawed, read the stone cistern plaque in the Water Chamber to see how much pressure the exit lock needs.",
+      "explicitSolutionText": "Open the Water Chamber sluice (starts at 2 of 12, target 8) and turn: Overflow Drain (-2 to 0), Sun Inlet (+4 to 4), Sun Inlet (+4 to 8)."
+    },
+    {
+      "id": "hint-exit",
+      "requiredFlagNotSet": "exit_open",
+      "when": [],
+      "nudgeText": "The Conservatory Exit Lock is powered. Check the thawed Potting Slate for how to combine the clear Arched Windows and the bloomed Solaris Orchid.",
+      "explicitSolutionText": "Windows half: 4 bays × 6 sun-panes = 24. Orchid half: 5 petals × 3 leaves = 15. Click the Conservatory Exit Door and enter 2415 on the brass keypad."
+    }
+  ],
+  "victory": {
+    "title": "Spring Returns",
+    "text": "You step through the sunlit conservatory archway into crisp winter air. Eleanor had sealed the glasshouse seven winters ago to keep the last Solaris Orchid dormant while she journeyed south for a blight-resistant graft, leaving the boiler split so only a careful botanist could wake it.\n\nThough she never returned from that winter journey, her life's work has finally bloomed—and the Ashworth glasshouse breathes again at last."
+  }
+}

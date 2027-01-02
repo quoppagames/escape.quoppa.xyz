@@ -6,7 +6,7 @@ import { useGameStore } from '../store/useGameStore';
 import { usePhone } from '../ui/phone';
 
 export function InventoryDock() {
-  const { level, assets, play, equip, inspect, combine, clickHotspot } = useGameStore();
+  const { level, assets, play, equip, inspect, combine, clickHotspot, hintOpen } = useGameStore();
   const [dragging, setDragging] = useState<string | null>(null), phone = usePhone();
   if (!level) return null;
   const items = play.inventory.map((i) => level.items.find((x) => x.id === i)!).filter(Boolean);
@@ -29,7 +29,7 @@ export function InventoryDock() {
     }
   };
   return (
-    <div className={`pointer-events-none absolute z-30 flex flex-col items-center gap-2 tall:inset-x-0 tall:bottom-2 wide:inset-y-2 wide:right-1 wide:left-auto wide:w-[60px] wide:justify-center ${phone ? '' : 'right-2 bottom-3'}`}>
+    <div className={`pointer-events-none absolute z-30 flex flex-col items-center gap-2 tall:inset-x-0 tall:bottom-2 wide:inset-y-2 wide:right-1 wide:left-auto wide:w-[60px] wide:justify-center ${phone ? '' : hintOpen ? 'right-[calc(min(352px,35vw)+8px)] bottom-3' : 'right-2 bottom-3'}`}>
       {/* No hover on a phone, so what you hold is named here, and a tap looks at it closely. */}
       {held && phone && <button onClick={() => inspect(held.id)} aria-label={`Inspect ${held.name}`} className="glass pointer-events-auto fixed top-[66px] right-2 flex h-11 max-w-[60vw] items-center gap-2 rounded-lg px-3 text-[13px] text-ivory wide:top-2 wide:right-[72px]"><Search size={16} className="shrink-0 text-brass" /><span className="truncate">Holding <b className="font-medium text-brass-lit">{held.name}</b></span></button>}
       <div className={`pointer-events-auto flex items-center gap-2 rounded-xl p-2 ${phone ? 'glass' : items.length ? 'hud' : 'sr-only'} ${phone ? '' : 'max-h-[calc(50dvh-70px)] flex-col-reverse flex-wrap-reverse !p-[5px]'} tall:min-h-[66px] tall:max-w-[calc(100vw-16px)] tall:overflow-x-auto wide:max-h-full wide:min-h-0 wide:w-full wide:flex-col wide:overflow-y-auto wide:p-1.5`} data-testid="dock" role="toolbar" aria-label="Inventory">
