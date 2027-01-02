@@ -107,9 +107,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { play } = get();
     const viewId = level.views.some((v) => v.id === play.viewId) ? play.viewId : level.startView;
     const known = new Set(level.items.map((i) => i.id));
-    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)), journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
+    const inventory = play.inventory.filter((i) => known.has(i));
+    const equipped = play.equipped && known.has(play.equipped) ? play.equipped : null;
+    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory, equipped, journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
   },
-  setMode: (mode) => set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
+  setMode: (mode) => {
+    if (mode !== 'play') clearTimeout(winTimer);
+    set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false });
+  },
   exitToHub: () => {
     get().saveProgress();
     clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });

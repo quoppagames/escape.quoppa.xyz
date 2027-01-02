@@ -3,6 +3,8 @@ export type UiSound = 'click' | 'detent' | 'key-press' | 'success' | 'error' | '
 
 interface Loop { src: string; stop: () => void; turn: (on: boolean) => void }
 
+const readMuted = () => { try { return localStorage.getItem('ec-muted') === '1'; } catch { return false; } };
+
 /** Web Audio mixer: two buses, cached buffers, and loops that crossfade so encoder padding never clicks. */
 class AudioManager {
   private ctx: AudioContext | null = null;
@@ -11,7 +13,7 @@ class AudioManager {
   private loops: Loop[] = [];
   private silent = new Set<string>();
   private generation = 0;
-  private muted = localStorage.getItem('ec-muted') === '1';
+  private muted = readMuted();
 
   /** Browsers only allow sound after a gesture, so call this from a click. */
   unlock() {
@@ -25,7 +27,7 @@ class AudioManager {
   get isMuted() { return this.muted; }
   setMuted(m: boolean) {
     this.muted = m;
-    localStorage.setItem('ec-muted', m ? '1' : '0');
+    try { localStorage.setItem('ec-muted', m ? '1' : '0'); } catch { /* storage blocked or full */ }
     if (this.ctx && this.bus) for (const g of Object.values(this.bus)) { g.gain.cancelScheduledValues(this.ctx.currentTime); g.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05); }
   }
   private load(url: string) {
