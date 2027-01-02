@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ceramic" x2="1" y2="1"><stop stop-color="#fff2cf"/><stop offset=".48" stop-color="#c5b593"/><stop offset="1" stop-color="#76664d"/></linearGradient>
+    <linearGradient id="brass" x2="1"><stop stop-color="#705022"/><stop offset=".5" stop-color="#e5be6a"/><stop offset="1" stop-color="#6e4b20"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>
+  <ellipse cx="128" cy="214" rx="85" ry="18" fill="#000" opacity=".35"/>
+  <g filter="url(#shadow)" transform="rotate(-27 128 126)">
+    <rect x="49" y="99" width="158" height="57" rx="27" fill="url(#ceramic)" stroke="#4b4030" stroke-width="7"/>
+    <path d="M68 100h20v55H68zm98 0h20v55h-20z" fill="url(#brass)" stroke="#44321d" stroke-width="5"/>
+    <path d="M104 108h50v40h-50z" fill="#d7ccb0" opacity=".68"/>
+    <path d="M111 111v34m17-34v34m17-34v34" stroke="#897854" stroke-width="3"/>
+    <circle cx="57" cy="127" r="19" fill="url(#brass)" stroke="#3c2a18" stroke-width="5"/>
+    <circle cx="199" cy="127" r="19" fill="url(#brass)" stroke="#3c2a18" stroke-width="5"/>
+  </g>
+  <path d="M70 48q15-24 31 0m-2-4q15-24 31 0m-2-4q15-24 31 0" fill="none" stroke="#d8bc79" stroke-opacity=".8" stroke-width="4"/>
+</svg>

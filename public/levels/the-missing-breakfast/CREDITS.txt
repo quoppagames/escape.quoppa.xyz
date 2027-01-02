@@ -1,0 +1,51 @@
+The Missing Breakfast, by Goutham M
+
+Made with Antigravity (Three.js WebGPU path tracing + oidn-webgpu in headless Chrome)
+and Claude (prompts and guidance).
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images (3D renders):
+  assets/images/kitchen.webp
+  assets/images/kitchen-mid.webp
+  assets/images/kitchen-fg.webp
+  assets/images/storage.webp
+  assets/images/storage-mid.webp
+  assets/images/storage-fg.webp
+  assets/images/washing.webp
+  assets/images/washing-mid.webp
+  assets/images/washing-fg.webp
+  assets/images/spiceshelf.webp
+  assets/images/spiceshelf-mid.webp
+  assets/images/spiceshelf-fg.webp
+  assets/images/cover.webp
+  assets/images/ending.webp
+  assets/images/cupboard-open.webp
+  assets/images/dosa-stack.webp
+  assets/images/served-leaf.webp
+  assets/images/coconut-on.webp
+  assets/images/scraper-on.webp
+  assets/images/item-batter.webp
+  assets/images/item-coconut.webp
+  assets/images/item-scraper.webp
+  assets/images/item-grated.webp
+  assets/images/item-chutney.webp
+
+Sound (synthesized with Node.js, CC0):
+  assets/audio/morning.wav
+  assets/audio/tap-drip.wav
+  assets/audio/steel-clink.wav
+  assets/audio/copper-ring.wav
+  assets/audio/tap-water.wav
+  assets/audio/mixer-whirr.wav
+  assets/audio/dosa-sizzle.wav
+  assets/audio/cupboard-creak.wav
+  assets/audio/temple-chime.wav
+  assets/audio/thud-wrong.wav
+
+Third-party, CC0, used inside the 3D renders:
+
+  Poly Haven, https://polyhaven.com
+  Sky HDRI: kloofendal_48d_partly_cloudy_puresky
+  Textures: wood_table_worn, marble_01, metal_plate_02
