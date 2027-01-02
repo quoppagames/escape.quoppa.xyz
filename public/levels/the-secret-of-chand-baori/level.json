@@ -1,0 +1,1916 @@
+{
+  "schemaVersion": 1,
+  "id": "the-secret-of-chand-baori",
+  "title": "The Secret of Chand Baori",
+  "author": "Tanmay Godha",
+  "subtitle": "A stepwell, a sun gate and a promise made in jars.",
+  "description": "On your first night as keeper, a monsoon locks you below the village. Follow a family trail of water and light between a stepwell and a royal pump chamber.",
+  "estimatedMinutes": 20,
+  "difficulty": "medium",
+  "cover": "assets/images/well.webp",
+  "startView": "well",
+  "intro": "On my first shift alone, the monsoon struck. The sun gate slammed shut behind me. Beyond it, someone knocked three times. Ma.\n\n“Remember who drinks first,” she called. Then the rain swallowed her voice.\n\nThe palace and the village draw from this one well. Until I can make the old pumps share the water, the gate will hold. I reach for the rope where Ma taught me the morning lift.",
+  "flags": {
+    "cups": false,
+    "fixed": false,
+    "water": false,
+    "open": false,
+    "lit": false,
+    "pact": false,
+    "won": false
+  },
+  "items": [
+    {
+      "id": "crank",
+      "name": "Bronze crank",
+      "description": "A square socket and a handle worn smooth by years of turning the pump wheel.",
+      "icon": "assets/images/crank.svg"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "order",
+      "title": "The morning lift",
+      "type": "place",
+      "prompt": "Fit each family seal to a cup, first lift to last.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cups",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "crank"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The fifth cup rises with a bronze crank tucked inside. Ma always hid tools where the water kept them cool."
+        }
+      ],
+      "pieces": [
+        {
+          "id": "fish",
+          "label": "Fish"
+        },
+        {
+          "id": "star",
+          "label": "Star"
+        },
+        {
+          "id": "lotus",
+          "label": "Lotus"
+        },
+        {
+          "id": "reed",
+          "label": "Reed"
+        },
+        {
+          "id": "heron",
+          "label": "Heron"
+        }
+      ],
+      "places": [
+        {
+          "id": "cup0",
+          "label": "1",
+          "x": 17,
+          "y": 26,
+          "answer": "star"
+        },
+        {
+          "id": "cup1",
+          "label": "2",
+          "x": 50,
+          "y": 26,
+          "answer": "heron"
+        },
+        {
+          "id": "cup2",
+          "label": "3",
+          "x": 83,
+          "y": 26,
+          "answer": "fish"
+        },
+        {
+          "id": "cup3",
+          "label": "4",
+          "x": 17,
+          "y": 74,
+          "answer": "reed"
+        },
+        {
+          "id": "cup4",
+          "label": "5",
+          "x": 50,
+          "y": 74,
+          "answer": "lotus"
+        }
+      ],
+      "notes": [
+        "Reed immediately follows Fish.",
+        "Lotus hangs two places after Fish.",
+        "Heron immediately follows Star, somewhere before Reed."
+      ],
+      "showScore": false
+    },
+    {
+      "id": "tank",
+      "title": "A weight made of rain",
+      "type": "sluice",
+      "prompt": "Fill the counterweight to the notch. A full stroke cannot be cut short.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "water",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The tank sinks. Outside, a carved slab breaks the surface of the pool."
+        }
+      ],
+      "start": 2,
+      "max": 10,
+      "goal": 8,
+      "gates": [
+        {
+          "id": "rain",
+          "label": "Rain",
+          "change": 5
+        },
+        {
+          "id": "canal",
+          "label": "Canal",
+          "change": -3
+        }
+      ]
+    },
+    {
+      "id": "sills",
+      "title": "Four spillways",
+      "type": "keypad",
+      "prompt": "From upstream to downstream, how much water clears each brass sill?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The shutter creaks open. A shaft of gold strikes the mirror relay beneath the chamber levers."
+        }
+      ],
+      "solution": "7315"
+    },
+    {
+      "id": "ray",
+      "title": "A borrowed sunrise",
+      "type": "mirrors",
+      "prompt": "Turn the mirrors to send light through the passage to the far pavilion.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lit",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "A disc on the far wall of the stepwell catches fire with reflected light."
+        }
+      ],
+      "cols": 9,
+      "rows": 6,
+      "source": {
+        "col": 0,
+        "row": 4,
+        "dir": "right"
+      },
+      "target": {
+        "col": 7,
+        "row": 0,
+        "label": "Pavilion"
+      },
+      "light": "lamp",
+      "litText": "The pavilion glows.",
+      "mirrors": [
+        {
+          "id": "glass0",
+          "col": 2,
+          "row": 4,
+          "turned": true
+        },
+        {
+          "id": "glass1",
+          "col": 2,
+          "row": 1,
+          "turned": true
+        },
+        {
+          "id": "glass2",
+          "col": 5,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "glass3",
+          "col": 5,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "glass4",
+          "col": 7,
+          "row": 3,
+          "turned": true
+        },
+        {
+          "id": "glass5",
+          "col": 1,
+          "row": 2,
+          "turned": false
+        },
+        {
+          "id": "glass6",
+          "col": 4,
+          "row": 4,
+          "turned": true
+        },
+        {
+          "id": "glass7",
+          "col": 7,
+          "row": 5,
+          "turned": false
+        }
+      ],
+      "walls": [
+        {
+          "col": 3,
+          "row": 3
+        },
+        {
+          "col": 6,
+          "row": 2
+        },
+        {
+          "col": 4,
+          "row": 0
+        },
+        {
+          "col": 1,
+          "row": 5
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "title": "Across the water",
+      "type": "dial",
+      "prompt": "The gate names three witnesses. Set each to the mark directly across the wheel.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "pact",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "ledger"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The sun on the chamber gate slides aside. A ledger slips out behind the wheel. Ma’s last entry is still damp."
+        }
+      ],
+      "rings": [
+        [
+          "Fish",
+          "Star",
+          "Lotus",
+          "Reed",
+          "Heron",
+          "Leaf",
+          "Cup",
+          "Cloud"
+        ],
+        [
+          "Fish",
+          "Star",
+          "Lotus",
+          "Reed",
+          "Heron",
+          "Leaf",
+          "Cup",
+          "Cloud"
+        ],
+        [
+          "Fish",
+          "Star",
+          "Lotus",
+          "Reed",
+          "Heron",
+          "Leaf",
+          "Cup",
+          "Cloud"
+        ]
+      ],
+      "solution": [
+        "Star",
+        "Cup",
+        "Leaf"
+      ]
+    },
+    {
+      "id": "debt",
+      "type": "keypad",
+      "title": "Before the palace",
+      "prompt": "The register lists deliveries. The covenant lists promises. Send each house its shortfall, oldest house first.",
+      "solution": "3725",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "won",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "well",
+      "name": "Chand Baori",
+      "hotspots": [
+        {
+          "id": "torope",
+          "label": "Pulley and climbing rope",
+          "polygon": [
+            {
+              "x": 3,
+              "y": 11
+            },
+            {
+              "x": 20,
+              "y": 11
+            },
+            {
+              "x": 20,
+              "y": 87
+            },
+            {
+              "x": 3,
+              "y": 87
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "torope0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "rope"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "tohall",
+          "label": "Enter the pump chamber",
+          "polygon": [
+            {
+              "x": 83,
+              "y": 23
+            },
+            {
+              "x": 99,
+              "y": 23
+            },
+            {
+              "x": 99,
+              "y": 89
+            },
+            {
+              "x": 83,
+              "y": 89
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "tohall0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "hall"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "Pump chamber"
+        },
+        {
+          "id": "tostone",
+          "label": "Raised register",
+          "polygon": [
+            {
+              "x": 29,
+              "y": 65
+            },
+            {
+              "x": 70,
+              "y": 65
+            },
+            {
+              "x": 70,
+              "y": 89
+            },
+            {
+              "x": 29,
+              "y": 89
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "tostone0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "stone"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "water",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "tolight",
+          "label": "Sunlit wheel",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 28
+            },
+            {
+              "x": 63,
+              "y": 28
+            },
+            {
+              "x": 63,
+              "y": 62
+            },
+            {
+              "x": 42,
+              "y": 62
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "tolight0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "light"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "lit",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "waterline",
+          "label": "Flooded steps",
+          "polygon": [
+            {
+              "x": 26,
+              "y": 65
+            },
+            {
+              "x": 70,
+              "y": 65
+            },
+            {
+              "x": 70,
+              "y": 89
+            },
+            {
+              "x": 26,
+              "y": 89
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "waterline0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Through the water I can just make out four carved seals. A chain runs from their slab into the pump chamber."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "water",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": "well",
+          "name": "well",
+          "src": "assets/images/well.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "raised",
+          "name": "raised",
+          "src": "assets/images/raised.svg",
+          "depth": "foreground",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "shine",
+          "name": "shine",
+          "src": "assets/images/shine.svg",
+          "depth": "foreground",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lit",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "nav": {
+        "right": "hall"
+      }
+    },
+    {
+      "id": "hall",
+      "name": "Royal pump chamber",
+      "hotspots": [
+        {
+          "id": "towell",
+          "label": "Walk back to the stepwell",
+          "polygon": [
+            {
+              "x": 73,
+              "y": 15
+            },
+            {
+              "x": 86,
+              "y": 15
+            },
+            {
+              "x": 86,
+              "y": 46
+            },
+            {
+              "x": 73,
+              "y": 46
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "towell0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "well"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "Stepwell"
+        },
+        {
+          "id": "wheel",
+          "label": "Waterwheel spindle",
+          "polygon": [
+            {
+              "x": 2,
+              "y": 27
+            },
+            {
+              "x": 26,
+              "y": 27
+            },
+            {
+              "x": 26,
+              "y": 82
+            },
+            {
+              "x": 2,
+              "y": 82
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "wheel0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The crank is locked in. The levers to the right control the counterweight."
+                }
+              ]
+            },
+            {
+              "id": "wheel1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "crank"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "crank"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "fixed",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The spindle turns. Five brass levers snap upright across the room."
+                }
+              ]
+            },
+            {
+              "id": "wheel2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The axle needs a square crank. Ma kept it under the lifting rope at the well."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "pump",
+          "label": "Counterweight tank",
+          "polygon": [
+            {
+              "x": 73,
+              "y": 47
+            },
+            {
+              "x": 97,
+              "y": 47
+            },
+            {
+              "x": 97,
+              "y": 65
+            },
+            {
+              "x": 73,
+              "y": 65
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "pump0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "water",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The counterweight holds steady. Look in the pool outside."
+                }
+              ]
+            },
+            {
+              "id": "pump1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tank"
+                }
+              ]
+            },
+            {
+              "id": "pump2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The wheel on the left must engage first."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "togate",
+          "label": "Brass markings",
+          "polygon": [
+            {
+              "x": 39,
+              "y": 24
+            },
+            {
+              "x": 62,
+              "y": 24
+            },
+            {
+              "x": 62,
+              "y": 72
+            },
+            {
+              "x": 39,
+              "y": 72
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "togate0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "gate"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "pact",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "topact",
+          "label": "Village covenant",
+          "polygon": [
+            {
+              "x": 39,
+              "y": 24
+            },
+            {
+              "x": 62,
+              "y": 24
+            },
+            {
+              "x": 62,
+              "y": 72
+            },
+            {
+              "x": 39,
+              "y": 72
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "topact0",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "pact"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "pact",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "lamp",
+          "label": "Lamplight relay",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 66
+            },
+            {
+              "x": 83,
+              "y": 66
+            },
+            {
+              "x": 83,
+              "y": 83
+            },
+            {
+              "x": 67,
+              "y": 83
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "lamp0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A line of light reaches the pavilion across the well."
+                }
+              ]
+            },
+            {
+              "id": "lamp1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ray"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "open",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": "hall",
+          "name": "hall",
+          "src": "assets/images/hall.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "hook",
+          "name": "hook",
+          "src": "assets/images/hook.svg",
+          "depth": "foreground",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fixed",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "beam",
+          "name": "beam",
+          "src": "assets/images/beam.svg",
+          "depth": "foreground",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "open",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "seal",
+          "name": "seal",
+          "src": "assets/images/seal.svg",
+          "depth": "foreground",
+          "parallax": 0,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pact",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "nav": {
+        "left": "well"
+      }
+    },
+    {
+      "id": "rope",
+      "name": "Lifting rope",
+      "hotspots": [
+        {
+          "id": "actrope",
+          "label": "Arrange the seals",
+          "polygon": [
+            {
+              "x": 25,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 90
+            },
+            {
+              "x": 25,
+              "y": 90
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "actrope0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The crank fits the waterwheel in the pump chamber."
+                }
+              ]
+            },
+            {
+              "id": "actrope1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "order"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "readrope",
+          "label": "Read the inscription",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 70
+            },
+            {
+              "x": 12,
+              "y": 70
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "readrope0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "First cup to last. Reed follows Fish immediately. Exactly one cup hangs between Fish and Lotus, with Lotus later. Heron follows Star immediately and comes before Reed."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "layers": [
+        {
+          "id": "well",
+          "name": "well",
+          "src": "assets/images/well.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "rope",
+          "name": "rope",
+          "src": "assets/images/rope.svg",
+          "depth": "background",
+          "parallax": 0
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "kind": "closeup",
+      "parentId": "well",
+      "onEnter": [
+        {
+          "id": "r",
+          "when": [],
+          "then": [
+            {
+              "type": "addClue",
+              "clueId": "ropebook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "name": "Raised register",
+      "hotspots": [
+        {
+          "id": "actstone",
+          "label": "Release the shutter",
+          "polygon": [
+            {
+              "x": 25,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 90
+            },
+            {
+              "x": 25,
+              "y": 90
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "actstone0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The shutter is up. The light now falls on a relay beside the levers in the pump chamber."
+                }
+              ]
+            },
+            {
+              "id": "actstone1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "sills"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "readstone",
+          "label": "Read the inscription",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 70
+            },
+            {
+              "x": 12,
+              "y": 70
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "readstone0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Lotus 8, Reed 6, Fish 9, Heron 4. Read in the order of the brass sills on the chamber gate. Only the depth above each sill flows."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "layers": [
+        {
+          "id": "well",
+          "name": "well",
+          "src": "assets/images/well.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "stone",
+          "name": "stone",
+          "src": "assets/images/stone.svg",
+          "depth": "background",
+          "parallax": 0
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "kind": "closeup",
+      "parentId": "well",
+      "onEnter": [
+        {
+          "id": "r",
+          "when": [],
+          "then": [
+            {
+              "type": "addClue",
+              "clueId": "depth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Brass sills",
+      "hotspots": [
+        {
+          "id": "actgate",
+          "label": "Inspect the sun lock",
+          "polygon": [
+            {
+              "x": 25,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 90
+            },
+            {
+              "x": 25,
+              "y": 90
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "actgate0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lit",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lamp points outside. Find the opposite marks at the well, in the order of the first three sills."
+                }
+              ]
+            },
+            {
+              "id": "actgate1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The bolt is driven by water. Its release is on the drowned register in the well."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "readgate",
+          "label": "Read the inscription",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 70
+            },
+            {
+              "x": 12,
+              "y": 70
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "readgate0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Upstream to downstream, Fish 2, Lotus 5, Heron 3, Reed 1. When the lamp returns, take the opposite mark for each of the first three sills."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "layers": [
+        {
+          "id": "hall",
+          "name": "hall",
+          "src": "assets/images/hall.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "gate",
+          "name": "gate",
+          "src": "assets/images/gate.svg",
+          "depth": "background",
+          "parallax": 0
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "kind": "closeup",
+      "parentId": "hall",
+      "onEnter": [
+        {
+          "id": "r",
+          "when": [],
+          "then": [
+            {
+              "type": "addClue",
+              "clueId": "brass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": "Reflection wheel",
+      "hotspots": [
+        {
+          "id": "actlight",
+          "label": "Turn the three rings",
+          "polygon": [
+            {
+              "x": 25,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 90
+            },
+            {
+              "x": 25,
+              "y": 90
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "actlight0",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "pact",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The gate now bears the village covenant."
+                }
+              ]
+            },
+            {
+              "id": "actlight1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "rings"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "readlight",
+          "label": "Read the inscription",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 70
+            },
+            {
+              "x": 12,
+              "y": 70
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "readlight0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Clockwise from the top, Fish, Heron, Lotus, Cloud, Star, Leaf, Cup, Reed. The brass sills set the order."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "layers": [
+        {
+          "id": "well",
+          "name": "well",
+          "src": "assets/images/well.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "light",
+          "name": "light",
+          "src": "assets/images/light.svg",
+          "depth": "background",
+          "parallax": 0
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "kind": "closeup",
+      "parentId": "well",
+      "onEnter": [
+        {
+          "id": "r",
+          "when": [],
+          "then": [
+            {
+              "type": "addClue",
+              "clueId": "cycle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pact",
+      "name": "Covenant plate",
+      "hotspots": [
+        {
+          "id": "actpact",
+          "label": "Set the shortfalls",
+          "polygon": [
+            {
+              "x": 25,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 90
+            },
+            {
+              "x": 25,
+              "y": 90
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "actpact0",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "debt"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "readpact",
+          "label": "Read the inscription",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 13
+            },
+            {
+              "x": 88,
+              "y": 70
+            },
+            {
+              "x": 12,
+              "y": 70
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "readpact0",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Weavers 11, Potters 8, Dyers 12, Smiths 9. Start with the oldest house. Enter the missing jars for each house in age order."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "layers": [
+        {
+          "id": "hall",
+          "name": "hall",
+          "src": "assets/images/hall.webp",
+          "depth": "background",
+          "parallax": 0
+        },
+        {
+          "id": "pact",
+          "name": "pact",
+          "src": "assets/images/pact.svg",
+          "depth": "background",
+          "parallax": 0
+        }
+      ],
+      "lighting": {
+        "vignette": 0.21,
+        "warmth": 0.09,
+        "dust": 0.18
+      },
+      "kind": "closeup",
+      "parentId": "hall",
+      "onEnter": [
+        {
+          "id": "r",
+          "when": [],
+          "then": [
+            {
+              "type": "addClue",
+              "clueId": "dues"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hintcups",
+      "requiredFlagNotSet": "cups",
+      "when": [],
+      "nudgeText": "Inspect the rope on the left. Think of two pairs that cannot be separated.",
+      "explicitSolutionText": "At the rope, arrange Star, Heron, Fish, Reed, Lotus in cups 1 to 5."
+    },
+    {
+      "id": "hintfixed",
+      "requiredFlagNotSet": "fixed",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups",
+          "value": true
+        }
+      ],
+      "nudgeText": "The square end of the crank fits a spindle in the other room.",
+      "explicitSolutionText": "Go to the pump chamber, select the crank in inventory and click the large wheel on the left."
+    },
+    {
+      "id": "hintwater",
+      "requiredFlagNotSet": "water",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "fixed",
+          "value": true
+        }
+      ],
+      "nudgeText": "After two rain strokes, leave space for a third by draining twice.",
+      "explicitSolutionText": "Use the right levers. From 2, choose Rain, Canal, Rain, Canal, Canal, Rain to reach 8."
+    },
+    {
+      "id": "hintopen",
+      "requiredFlagNotSet": "open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "water",
+          "value": true
+        }
+      ],
+      "nudgeText": "Read the central gate and the raised slab outside. The sill blocks part of each depth.",
+      "explicitSolutionText": "On the well slab, subtract the brass sills in gate order. Fish 9−2, Lotus 8−5, Heron 4−3, Reed 6−1. Enter 7315."
+    },
+    {
+      "id": "hintlit",
+      "requiredFlagNotSet": "lit",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "open",
+          "value": true
+        }
+      ],
+      "nudgeText": "Follow the beam one corner at a time. Work backwards from the pavilion too.",
+      "explicitSolutionText": "Click the bright relay below the levers. Starting from the lamp, turn the five mirrors along the path to send light up, right, down, right, then up. Leave the others alone."
+    },
+    {
+      "id": "hintpact",
+      "requiredFlagNotSet": "pact",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lit",
+          "value": true
+        }
+      ],
+      "nudgeText": "Read the gate again. Its first three emblems each have a partner half a turn away.",
+      "explicitSolutionText": "At the lit wheel above the pool, use the opposites of Fish, Lotus and Heron. Set Star, Cup, Leaf."
+    },
+    {
+      "id": "hintwon",
+      "requiredFlagNotSet": "won",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "pact",
+          "value": true
+        }
+      ],
+      "nudgeText": "Compare Ma’s deliveries in your journal with the new plate on the chamber door. Keep the order in Ma’s book.",
+      "explicitSolutionText": "On the chamber door enter 3725. Potters lack 3, Smiths 7, Weavers 2 and Dyers 5."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "taskcups",
+      "text": "Recover the crank",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "cups",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "taskfixed",
+      "text": "Engage the wheel",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cups",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "fixed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "taskwater",
+      "text": "Raise the drowned register",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "fixed",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "water",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "taskopen",
+      "text": "Free the shutter",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "water",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "open",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tasklit",
+      "text": "Light the pavilion",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "open",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "lit",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "taskpact",
+      "text": "Read the reflections",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lit",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "pact",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "taskwon",
+      "text": "Honour the covenant",
+      "viewIds": [
+        "well",
+        "hall"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "pact",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "won",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "clues": [
+      {
+        "id": "ropebook",
+        "title": "Ma’s duty book",
+        "text": "First cup to last. Reed follows Fish immediately. Exactly one cup hangs between Fish and Lotus, with Lotus later. Heron follows Star immediately and comes before Reed."
+      },
+      {
+        "id": "depth",
+        "title": "Water above stone",
+        "text": "Lotus 8, Reed 6, Fish 9, Heron 4. Read in the order of the brass sills on the chamber gate. Only the depth above each sill flows."
+      },
+      {
+        "id": "brass",
+        "title": "Brass sills",
+        "text": "Upstream to downstream, Fish 2, Lotus 5, Heron 3, Reed 1. When the lamp returns, take the opposite mark for each of the first three sills."
+      },
+      {
+        "id": "cycle",
+        "title": "Eight points",
+        "text": "Clockwise from the top, Fish, Heron, Lotus, Cloud, Star, Leaf, Cup, Reed. The brass sills set the order."
+      },
+      {
+        "id": "dues",
+        "title": "The jars due",
+        "text": "Weavers 11, Potters 8, Dyers 12, Smiths 9. Start with the oldest house. Enter the missing jars for each house in age order."
+      },
+      {
+        "id": "ledger",
+        "title": "Jars delivered • oldest to newest",
+        "text": "Potters received 5, Smiths 2, Weavers 9, Dyers 7. Ma wrote “The palace goes last. Count only what the village still needs.”"
+      }
+    ]
+  },
+  "victory": {
+    "title": "The first jar",
+    "text": "Four small channels fill before a single drop reaches the palace. The weight lifts the sun bolt and I step out into rain.\n\nMa is waiting with a chipped clay jar. She puts it in my hands. “First delivery is yours.”\n\nAt the potter’s door, I knock three times."
+  }
+}
