@@ -702,9 +702,10 @@
               "then": [
                 { "type": "setFlag", "flag": "departed", "value": true },
                 { "type": "playSound", "src": "assets/audio/latch.wav", "volume": 0.8 },
+                { "type": "navigateToView", "viewId": "cabin-front" },
                 {
                   "type": "showDialogue",
-                  "text": "The lever locks to the right! The haulage cable hums and Car No. 4 glides smoothly into Summit Station. Step back and click the station platform (or rear boarding door) to step out."
+                  "text": "The lever locks forward and Car No. 4 glides into Summit Station! Click the lit station platform ahead (or the rear boarding door) to step out."
                 }
               ]
             },
