@@ -88,6 +88,17 @@ describe('winning a room', () => {
     expect(store.getState().elapsed).toBe(6000);
   });
 
+  it('keeps the log of a story that is to be continued, with what the winning step gave', async () => {
+    const level = room(true);
+    level.views[0].hotspots[1].rules[0].then.unshift({ type: 'showDialogue', text: 'The door is open.' });
+    await enter(level);
+    win();
+    store.getState().exitToHub();
+    await enter(level);
+    expect(JSON.stringify(store.getState().log)).toContain('The door is open.');
+    expect(store.getState().log).toEqual(saved().log);
+  });
+
   it('wins once: a second winning click leaves no scorecard behind for the next room', async () => {
     await enter(room(false));
     store.getState().clickHotspot('bell', at);
