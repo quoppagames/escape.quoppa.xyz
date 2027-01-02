@@ -1,0 +1,9 @@
+The Projectionist's Last Show
+Author: Sajan Yadav (@SajanYadav)
+
+Art & SVG Assets:
+- Original SVG assets for auditorium, lobby, projector, items, and puzzles.
+- Released under CC0 1.0 Universal.
+
+AI Tools Used:
+- (Update with any AI tools used, or write "None")
