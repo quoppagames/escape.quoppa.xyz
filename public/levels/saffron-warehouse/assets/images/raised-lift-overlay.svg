@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffd48a" stop-opacity=".74"/><stop offset="1" stop-color="#e09a52" stop-opacity=".12"/></linearGradient><linearGradient id="slats" x2="0" y2="1"><stop stop-color="#bb8a54"/><stop offset="1" stop-color="#543822"/></linearGradient></defs>
+<path d="M470 204h925v432H470z" fill="url(#dawn)"/>
+<path d="M476 200h914v98H476z" fill="url(#slats)" stroke="#d7aa6e" stroke-width="12"/>
+<path d="M490 222h882m-882 24h882m-882 25h882" stroke="#37271d" stroke-width="9"/>
+<path d="M470 300h20v330h-20zm905 0h20v330h-20z" fill="#d0a26a"/>
+<path d="M506 627h840" stroke="#ffd48a" stroke-width="10" stroke-opacity=".7"/>
+<path d="M550 622v-84m730 84v-84m-693 84 108-91m477 91-108-91" stroke="#e2bd83" stroke-width="8" stroke-opacity=".65"/>
+</svg>
