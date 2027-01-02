@@ -21,16 +21,16 @@
     {
       "id": "item-2",
       "name": "Control Key",
-      "description": "",
+      "description": "A brass key marked for the engine console.",
       "lore": "",
-      "icon": "assets/images/item-2-icon.svg"
+      "icon": "assets/images/control-key.svg"
     },
     {
       "id": "item",
       "name": "Power Cell",
-      "description": "",
+      "description": "A charged battery that can power the ballast valves.",
       "lore": "",
-      "icon": "assets/images/item-icon.svg"
+      "icon": "assets/images/power-cell.svg"
     }
   ],
   "combinations": [],
@@ -91,7 +91,7 @@
       "ink": "brown",
       "pages": [
         {
-          "heading": "A note",
+          "heading": "Sonar Screen",
           "body": "Echo 1: ▇▇▇ (heavy)\nEcho 2: ▁▁▁ (faint)\nEcho 3: ▅▅▅ (medium)"
         }
       ]
@@ -130,7 +130,7 @@
       "ink": "brown",
       "pages": [
         {
-          "heading": "A note",
+          "heading": "Engineer's Log",
           "body": "Restart order: battery cells, then coolant pumps, then air tanks.\nCount today: 2 air tanks, 4 battery cells, 7 coolant pumps."
         }
       ]
@@ -199,8 +199,39 @@
       "ink": "brown",
       "pages": [
         {
-          "heading": "A note",
-          "body": "Emergency valve settings: Forward 3, Middle 5, Aft 8."
+          "heading": "Ballast Card",
+          "body": "Forward: match the engine pressure gauge.\nMiddle: two more than Forward.\nAft: Forward and Middle added together."
+        }
+      ]
+    },
+    {
+      "id": "keypad-2",
+      "title": "Locker",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "locker_open",
+          "value": true
+        }
+      ],
+      "type": "keypad",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "422",
+      "prompt": ""
+    },
+    {
+      "id": "note-4",
+      "title": "Inspection List",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Inspection List",
+          "body": "Locker code, counted through the whole boat: portholes, warning lamps, depth gauges."
         }
       ]
     }
@@ -333,36 +364,36 @@
           "label": "Log",
           "polygon": [
             {
-              "x": 3.29,
-              "y": 29.11
-            },
-            {
-              "x": 2.94,
-              "y": 72.51
-            },
-            {
-              "x": 25.02,
-              "y": 72.36
-            },
-            {
-              "x": 24.94,
-              "y": 61.89
-            },
-            {
-              "x": 24.85,
-              "y": 57.12
-            },
-            {
-              "x": 24.68,
-              "y": 50.81
-            },
-            {
-              "x": 24.85,
-              "y": 36.34
-            },
-            {
-              "x": 21.13,
+              "x": 2.77,
               "y": 28.8
+            },
+            {
+              "x": 2.42,
+              "y": 72.2
+            },
+            {
+              "x": 24.5,
+              "y": 72.05
+            },
+            {
+              "x": 24.42,
+              "y": 61.58
+            },
+            {
+              "x": 24.33,
+              "y": 56.81
+            },
+            {
+              "x": 24.16,
+              "y": 50.5
+            },
+            {
+              "x": 24.33,
+              "y": 36.03
+            },
+            {
+              "x": 20.61,
+              "y": 28.49
             }
           ],
           "cursor": "inspect",
@@ -376,6 +407,11 @@
                 {
                   "type": "openPuzzle",
                   "puzzleId": "note-2"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "log_read",
+                  "value": true
                 }
               ]
             }
@@ -440,22 +476,6 @@
           "states": []
         },
         {
-          "id": "ballast-card",
-          "name": "ballast-card",
-          "depth": "midground",
-          "src": "assets/images/ballast-card-2.svg",
-          "parallax": 17,
-          "opacity": 1,
-          "visible": true,
-          "rect": {
-            "x": 6,
-            "y": 77,
-            "w": 50,
-            "h": 24.5
-          },
-          "states": []
-        },
-        {
           "id": "window-deep",
           "name": "window-deep",
           "depth": "midground",
@@ -494,6 +514,22 @@
             "y": 8,
             "w": 74.5,
             "h": 24.5
+          },
+          "states": []
+        },
+        {
+          "id": "locker",
+          "name": "locker",
+          "depth": "midground",
+          "src": "assets/images/locker.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 18,
+            "y": 70,
+            "w": 25.3125,
+            "h": 31.5
           },
           "states": []
         }
@@ -536,6 +572,11 @@
                   "type": "playSound",
                   "src": "assets/audio/success.mp3",
                   "volume": 0.6
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "screen_read",
+                  "value": true
                 }
               ]
             }
@@ -588,19 +629,19 @@
         },
         {
           "id": "hotspot-3",
-          "label": "Ballast Card",
+          "label": "Locker",
           "polygon": [
             {
-              "x": 25.54,
-              "y": 77.74
+              "x": 24.5,
+              "y": 70.97
             },
             {
-              "x": 25.63,
-              "y": 88.52
+              "x": 24.5,
+              "y": 88.83
             },
             {
-              "x": 25.89,
-              "y": 99.75
+              "x": 24.16,
+              "y": 100
             },
             {
               "x": 36.53,
@@ -615,8 +656,12 @@
               "y": 81.53
             },
             {
-              "x": 33.85,
-              "y": 78.13
+              "x": 36.45,
+              "y": 71.28
+            },
+            {
+              "x": 30.04,
+              "y": 70.82
             }
           ],
           "cursor": "inspect",
@@ -625,11 +670,32 @@
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "locker_open",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "note-3"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "card_read",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "id": "rule",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "keypad-2"
                 }
               ]
             }
@@ -744,6 +810,22 @@
               "src": "assets/images/lamp-green-2.svg"
             }
           ]
+        },
+        {
+          "id": "pressure-gauge",
+          "name": "pressure-gauge",
+          "depth": "midground",
+          "src": "assets/images/pressure-gauge.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": -8,
+            "y": 3,
+            "w": 30.5,
+            "h": 22.5
+          },
+          "states": []
         }
       ],
       "hotspots": [
@@ -887,6 +969,22 @@
             "h": 22.5
           },
           "states": []
+        },
+        {
+          "id": "engine-log",
+          "name": "engine-log",
+          "depth": "midground",
+          "src": "assets/images/engine-log.svg",
+          "parallax": 16,
+          "opacity": 1,
+          "visible": true,
+          "rect": {
+            "x": 62,
+            "y": 47,
+            "w": 45,
+            "h": 29.5
+          },
+          "states": []
         }
       ],
       "hotspots": [
@@ -949,6 +1047,47 @@
               ]
             }
           ]
+        },
+        {
+          "id": "hotspot-2",
+          "label": "List",
+          "polygon": [
+            {
+              "x": 77.16,
+              "y": 47.58
+            },
+            {
+              "x": 89.61,
+              "y": 48.35
+            },
+            {
+              "x": 91.02,
+              "y": 51.42
+            },
+            {
+              "x": 91.13,
+              "y": 76.05
+            },
+            {
+              "x": 77.06,
+              "y": 75.09
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note-4"
+                }
+              ]
+            }
+          ]
         }
       ],
       "onEnter": [],
@@ -977,12 +1116,36 @@
       "explicitSolutionText": "Hold the Control Key, open the Engine Panel and enter 472."
     },
     {
-      "id": "hint-2",
+      "id": "hint-3",
       "requiredFlagNotSet": "ballast_done",
       "when": [],
       "viewIds": [],
-      "nudgeText": "Find the ballast card, then power the valves.",
+      "nudgeText": "Read the pressure gauge in the Engine Room, then follow the card.",
       "explicitSolutionText": "Hold the Power Cell, open Valves and set 3, 5, 8."
+    },
+    {
+      "id": "hint-2",
+      "requiredFlagNotSet": "card_read",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Look for a card at the Sonar Station.",
+      "explicitSolutionText": "Open the Ballast Card. It shows how to work out each valve from the pressure gauge."
+    },
+    {
+      "id": "hint-4",
+      "requiredFlagNotSet": "screen_read",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Start at the Sonar Station.",
+      "explicitSolutionText": "Click the round sonar screen and note the order of the bar sizes."
+    },
+    {
+      "id": "hint-5",
+      "requiredFlagNotSet": "log_read",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Look for a paper in the Control Room.",
+      "explicitSolutionText": "Open the Engine Log. Enter today's counts in the restart order it gives."
     }
   ],
   "tasks": [],
