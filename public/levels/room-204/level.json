@@ -12,6 +12,9 @@
     "power_restored": false,
     "timetable_read": false,
     "tiffin_unlocked": false,
+    "tiffin_opened": false,
+    "kettle_checked": false,
+    "calendar_checked": false,
     "almirah_open": false,
     "escaped": false
   },
@@ -387,11 +390,11 @@
           ],
           "rules": [
             {
-              "id": "tiffin-done",
+              "id": "tiffin-already-open",
               "when": [
                 {
                   "type": "flagEquals",
-                  "flag": "tiffin_unlocked",
+                  "flag": "tiffin_opened",
                   "value": true
                 }
               ],
@@ -403,12 +406,28 @@
               ]
             },
             {
+              "id": "tiffin-open-now",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tiffin_unlocked",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tiffin-note"
+                }
+              ]
+            },
+            {
               "id": "tiffin-hint",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "A classic stacked steel dabba. Rohan scribbled on the rim: 'Check our midnight study order in the spiral notebook first — I hid half the almirah code under this lid.'"
+                  "text": "A classic three-tier steel dabba latched tight. Rohan scribbled on the rim: 'Finish our midnight study order in the spiral notebook first — then lift this lid.'"
                 }
               ]
             }
@@ -438,7 +457,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Chai & Maggi first, Binary Trees second, Mock Paper last. Everything is in order — inspect Rohan's tiffin slip in your bag if you need the digits."
+                  "text": "Your midnight study plan is all set — now lift the steel tiffin lid to grab Rohan's note, and check under the electric kettle too."
                 }
               ]
             },
@@ -467,12 +486,12 @@
           ],
           "rules": [
             {
-              "id": "chai-msg",
+              "id": "chai-open",
               "when": [],
               "then": [
                 {
-                  "type": "showDialogue",
-                  "text": "Still lukewarm. Every hostel exam night runs on ginger chai and instant noodles boiled in a borrowed electric kettle."
+                  "type": "openPuzzle",
+                  "puzzleId": "kettle-note"
                 }
               ]
             }
@@ -563,12 +582,12 @@
           ],
           "rules": [
             {
-              "id": "notice-msg",
+              "id": "notice-open",
               "when": [],
               "then": [
                 {
-                  "type": "showDialogue",
-                  "text": "Block B Hostel Notice: Main gate shuts at 10:30 PM. Quiet hours after 11:00 PM. Mess breakfast at 7:00 AM sharp (Poha & chai). No immersion rods on inverter lines!"
+                  "type": "openPuzzle",
+                  "puzzleId": "calendar-note"
                 }
               ]
             }
@@ -619,7 +638,7 @@
       "name": "Rohan's Tiffin Slip",
       "icon": "assets/images/items/tiffin-slip.svg",
       "description": "A yellow sticky note pulled from under the steel tiffin lid.",
-      "lore": "Written in blue ballpoint: 'First digit = our hostel floor number (from Room 204). Second digit = how many stacked tiers this steel dabba has. Last two digits = the preponed Data Structures exam day (DD) from the corkboard! P.S. Eat the parathas before they go cold.'"
+      "lore": "Written in blue ballpoint: 'Second digit = how many stacked tiers this steel dabba has. First digit is tucked under the electric kettle. Last two digits are circled on the hostel calendar next to the almirah! P.S. Eat the parathas before they go cold.'"
     },
     {
       "id": "admit_card",
@@ -667,7 +686,7 @@
         },
         {
           "heading": "Correction Slip & Rohan's Note",
-          "body": "UPDATE (red marker): Data Structures has been PREPONED by 2 days from the printed schedule! Same 08:00 AM slot.\n\n— Rohan: Bro, went downstairs to the night canteen for cutting chai. Locked your admit card and spare key in the blue almirah so they don't vanish under your notes again.\n\nAlmirah padlock (4 digits):\n1) First 2 digits → check the note hidden under the steel tiffin lid.\n2) Last 2 digits → the NEW Data Structures exam day (DD)."
+          "body": "UPDATE (red marker): Data Structures has been PREPONED by 2 days from the printed schedule! Same 08:00 AM slot.\n\n— Rohan: Bro, went downstairs to the night canteen for cutting chai. Locked your admit card and spare key in the blue almirah so they don't vanish under your notes again.\n\nI split the 4-digit padlock clue across the room so nobody else opens it:\n• Check under the electric kettle (cutting chai receipt)\n• Sort tonight's study plan in the spiral notebook, then lift the steel tiffin lid\n• Double-check the hostel calendar next to the almirah for the final exam date"
         }
       ],
       "onSolve": [
@@ -678,7 +697,7 @@
         },
         {
           "type": "showDialogue",
-          "text": "Good thing you read the correction slip — Data Structures moved two days earlier! Now open the spiral notebook on the desk to unlock Rohan's steel tiffin note."
+          "text": "Good thing you read the correction slip! Rohan split the padlock clues across the kettle, the steel tiffin (via the spiral notebook), and the wall calendar by the almirah."
         }
       ]
     },
@@ -694,21 +713,46 @@
         "We studied binary trees right after chai."
       ],
       "pieces": [
-        { "id": "chai", "label": "Chai & Maggi" },
-        { "id": "trees", "label": "Binary Trees" },
         { "id": "mock", "label": "Mock Paper" },
-        { "id": "reels", "label": "Scrolling Reels" }
+        { "id": "reels", "label": "Scrolling Reels" },
+        { "id": "chai", "label": "Chai & Maggi" },
+        { "id": "trees", "label": "Binary Trees" }
       ],
       "places": [
         { "id": "slot1", "label": "10:00 PM", "x": 19, "y": 50, "answer": "chai" },
         { "id": "slot2", "label": "11:00 PM", "x": 50, "y": 50, "answer": "trees" },
         { "id": "slot3", "label": "12:00 AM", "x": 81, "y": 50, "answer": "mock" }
       ],
-      "wrongText": "No reels until after midnight! Chai kicks things off, then binary trees, then the mock paper.",
+      "wrongText": "Not quite! Check Rohan's rules beside the list — remember, no reels until after the mock paper.",
       "onSolve": [
         {
           "type": "setFlag",
           "flag": "tiffin_unlocked",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Click! You remember the dabba latch order. Now lift the lid on the three-tier steel tiffin on your desk to read Rohan's hidden sticky note."
+        }
+      ]
+    },
+    {
+      "id": "tiffin-note",
+      "type": "note",
+      "title": "Under the Steel Tiffin Lid",
+      "style": "parchment",
+      "paper": "spiral",
+      "ink": "blue",
+      "pages": [
+        {
+          "heading": "Rohan's Dabba Slip (Digit #2)",
+          "body": "Two warm aloo parathas wait inside — and taped under the top lid is a folded yellow sticky note:\n\n'Second digit of the padlock = how many stacked steel tiers this dabba has.\n\nFor the FIRST digit, peek under the electric kettle — I stuffed our canteen chai slip there. Don't forget the hostel calendar beside the almirah for the last two digits!'"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tiffin_opened",
           "value": true
         },
         {
@@ -717,7 +761,61 @@
         },
         {
           "type": "showDialogue",
-          "text": "That matches the dabba latch! You pull out Rohan's sticky note from under the lid. Inspect 'Rohan's Tiffin Slip' in your inventory for the first two digits."
+          "text": "Got Rohan's tiffin slip! Count the stacked tiers on the steel dabba for digit #2, then check under the electric kettle and the wall calendar next to the almirah."
+        }
+      ]
+    },
+    {
+      "id": "kettle-note",
+      "type": "note",
+      "title": "Night Canteen Chai Receipt",
+      "style": "typewriter",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Tucked Under the Kettle",
+          "body": "BLOCK B NIGHT CANTEEN — 11:15 PM\n• 2x Cutting Chai (extra ginger)\n• 1x Masala Maggi\n• Delivery: Room 204, 2nd Floor\n\nHandwritten on the back in red pen:\n'First digit of the padlock = our hostel floor number (and how many cups of cutting chai we always order!).'"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "kettle_checked",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Aha — the receipt tucked under the kettle confirms the FIRST digit is 2 (2nd floor, Room 204). Still warm enough to smell the ginger!"
+        }
+      ]
+    },
+    {
+      "id": "calendar-note",
+      "type": "note",
+      "title": "Hostel Notice & January Calendar",
+      "style": "typewriter",
+      "paper": "aged",
+      "ink": "red",
+      "pages": [
+        {
+          "heading": "Block B Wall Notice",
+          "body": "Main gate shuts at 10:30 PM. Quiet hours after 11:00 PM.\nMess breakfast at 7:00 AM sharp (Poha & chai).\nStrictly NO immersion rods on inverter backup lines!"
+        },
+        {
+          "heading": "January Exam Calendar (Updated)",
+          "body": "  07 Jan — Study Leave\n  08 Jan — ★ DATA STRUCTURES (PREPONED! 08:00 AM)\n  10 Jan — [crossed out: DS moved 2 days earlier]\n  12 Jan — Operating Systems\n  14 Jan — DBMS\n\nScribbled in the margin: 'Last two digits = the circled exam day (DD).'"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "calendar_checked",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The updated wall calendar has 08 Jan circled in red — that gives you the last two digits (08) for the brass padlock."
         }
       ]
     },
@@ -765,14 +863,35 @@
       "id": "hint-tiffin",
       "requiredFlagNotSet": "tiffin_unlocked",
       "viewIds": ["study-desk"],
-      "nudgeText": "Rohan hid the first two padlock digits under the steel tiffin lid, tied to tonight's study order in the spiral notebook. Skip the distraction!",
+      "nudgeText": "Rohan latched the steel tiffin behind tonight's study order in the spiral notebook. Skip the distraction!",
       "explicitSolutionText": "Click the open spiral notebook. Leave Scrolling Reels unused; place Chai & Maggi at 10:00 PM, Binary Trees at 11:00 PM, and Mock Paper at 12:00 AM, then press Check."
+    },
+    {
+      "id": "hint-tiffin-open",
+      "requiredFlagNotSet": "tiffin_opened",
+      "viewIds": ["study-desk"],
+      "nudgeText": "You unlocked the steel dabba order — now click the three-tier steel tiffin on the desk to lift its lid.",
+      "explicitSolutionText": "Click the stacked steel tiffin on the left side of the desk to read Rohan's slip (second digit = 3 tiers)."
+    },
+    {
+      "id": "hint-kettle",
+      "requiredFlagNotSet": "kettle_checked",
+      "viewIds": ["study-desk"],
+      "nudgeText": "Rohan left a night canteen receipt tucked near something warm on the right side of the desk.",
+      "explicitSolutionText": "Click the electric kettle and cutting chai on the right side of the Study Desk to find the first digit (2 = 2nd floor / 2 cutting chai)."
+    },
+    {
+      "id": "hint-calendar",
+      "requiredFlagNotSet": "calendar_checked",
+      "viewIds": ["hostel-room", "almirah-corner"],
+      "nudgeText": "Head over to the Steel Almirah close-up and inspect the hostel notice and calendar pinned on the wall.",
+      "explicitSolutionText": "Open the Steel Almirah close-up and click the wall notice & calendar on the right. Flip to page 2 — 08 Jan is circled in red (last two digits = 08)."
     },
     {
       "id": "hint-almirah",
       "requiredFlagNotSet": "almirah_open",
       "viewIds": ["hostel-room", "almirah-corner"],
-      "nudgeText": "Combine three clues: your hostel floor (Room 204), how many stacked tiers the steel tiffin has, and the preponed Data Structures exam day (DD).",
+      "nudgeText": "Put the three clues together: kettle receipt (floor), steel tiffin (tiers), and wall calendar (preponed exam day).",
       "explicitSolutionText": "Go to the Steel Almirah close-up, click the brass padlock, and enter 2308 (floor 2 + 3 tiffin tiers + preponed exam day 08)."
     },
     {
