@@ -60,6 +60,15 @@ describe('winning a room', () => {
     expect(store.getState().won).toBe(false);
   });
 
+  it('counts the ending at the win, also for somebody who leaves before the scorecard', async () => {
+    await enter(room(false));
+    store.getState().clickHotspot('hook', at);
+    expect(data.has('quoppa-endings:room')).toBe(false);
+    store.getState().clickHotspot('door', at);
+    store.getState().exitToHub();
+    expect(JSON.parse(data.get('quoppa-endings:room')!)).toHaveLength(1);
+  });
+
   it('stops the clock at the win, not at the scorecard', async () => {
     await enter(room(false));
     win();
