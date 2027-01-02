@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c2618"/>
+      <stop offset="100%" stop-color="#22150d"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8a248"/>
+      <stop offset="100%" stop-color="#875c1d"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer cabin walls framing the panoramic window (x:307..1612, y:108..605) -->
+  <path fill-rule="evenodd" d="M0,0 H1920 V1080 H0 Z M300,108 H1620 V605 H300 Z" fill="url(#wood)"/>
+  <!-- Window brass & frost trim -->
+  <rect x="294" y="102" width="1332" height="509" rx="14" fill="none" stroke="url(#brass)" stroke-width="14"/>
+  <line x1="740" y1="108" x2="740" y2="605" stroke="#2c1b10" stroke-width="12"/>
+  <line x1="1180" y1="108" x2="1180" y2="605" stroke="#2c1b10" stroke-width="12"/>
+  <!-- Frosted window corners -->
+  <path d="M302,110 L420,110 L302,210 Z" fill="#dbe9f6" opacity="0.22"/>
+  <path d="M1618,110 L1500,110 L1618,210 Z" fill="#dbe9f6" opacity="0.22"/>
+  <!-- Overhead cabin lamp -->
+  <ellipse cx="960" cy="80" rx="340" ry="120" fill="#f4b142" opacity="0.22"/>
+  <rect x="860" y="18" width="200" height="36" rx="10" fill="#2a1d14" stroke="#9e712b" stroke-width="4"/>
+  <ellipse cx="960" cy="64" rx="70" ry="20" fill="#ffcf70"/>
+  <!-- Control Console -->
+  <rect x="380" y="635" width="1020" height="370" rx="18" fill="#1b1f26" stroke="url(#brass)" stroke-width="10"/>
+  <rect x="410" y="665" width="960" height="310" rx="10" fill="#12161d"/>
+  <!-- Fuse panel -->
+  <rect x="445" y="700" width="190" height="230" rx="8" fill="#1c222c" stroke="#5a6578" stroke-width="3"/>
+  <circle cx="540" cy="745" r="14" fill="#f5b041"/>
+  <rect x="495" y="785" width="90" height="110" rx="6" fill="#0d1016" stroke="#7c8798" stroke-width="3"/>
+  <rect x="515" y="805" width="50" height="70" rx="6" fill="#e6a23c"/>
+  <!-- Voltmeter & Regulator Dial -->
+  <circle cx="770" cy="770" r="56" fill="#ece5d3" stroke="#b9832c" stroke-width="6"/>
+  <line x1="770" y1="770" x2="770" y2="726" stroke="#9e2a2b" stroke-width="4" transform="rotate(45 770 770)"/>
+  <circle cx="940" cy="825" r="85" fill="#2b2319" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="940" cy="825" r="54" fill="#181b22" stroke="#9b7029" stroke-width="4"/>
+  <!-- Keypad (4 rows) -->
+  <rect x="1110" y="700" width="210" height="245" rx="10" fill="#242933" stroke="url(#brass)" stroke-width="5"/>
+  <rect x="1135" y="718" width="160" height="36" rx="4" fill="#0c1218"/>
+  <rect x="1140" y="766" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1194" y="766" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1248" y="766" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1140" y="806" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1194" y="806" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1248" y="806" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1140" y="846" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1194" y="846" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1248" y="846" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1140" y="886" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1194" y="886" width="42" height="30" rx="4" fill="#7c6334"/>
+  <rect x="1248" y="886" width="42" height="30" rx="4" fill="#7c6334"/>
+  <!-- Storm Brake Lever (right side: x 1440..1650) -->
+  <rect x="1450" y="640" width="190" height="355" rx="14" fill="#231a15" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="1545" cy="690" r="18" fill="#c04838"/>
+  <g transform="rotate(-22 1545 810)">
+    <rect x="1533" y="685" width="24" height="135" rx="8" fill="#8b96a8"/>
+    <circle cx="1545" cy="680" r="28" fill="#b84232" stroke="#d8a248" stroke-width="4"/>
+  </g>
+  <circle cx="1545" cy="810" r="24" fill="#4f5866" stroke="#b9832c" stroke-width="4"/>
+</svg>

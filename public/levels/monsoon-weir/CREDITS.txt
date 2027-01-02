@@ -1,0 +1,48 @@
+The Monsoon Weir, by Omganesh Matiwade
+
+Made with an AI tool: Antigravity (Gemini), by Google Deepmind. It helped write the story and
+puzzles, generated the procedural vector SVG artwork, cover WebP, synthesized WAV ambience and
+sound effects, and built level.json. No existing art, music, characters, or recordings were used.
+
+All artwork and audio in this room are original procedural creations released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images (original procedural SVGs & cover WebP via sharp, zero scripts):
+  assets/images/cover.webp
+  assets/images/gatehouse-bg.svg
+  assets/images/gatehouse-lantern-hanging.svg
+  assets/images/gatehouse-beacon-on.svg
+  assets/images/gatehouse-bench-bg.svg
+  assets/images/gauge-room-bg.svg
+  assets/images/gauge-room-open.svg
+  assets/images/gauge-board-bg.svg
+  assets/images/radio-loft-bg.svg
+  assets/images/radio-loft-warned.svg
+  assets/images/radio-loft-silent.svg
+  assets/images/radio-panel-bg.svg
+  assets/images/valve-pit-bg.svg
+  assets/images/valve-pit-balanced.svg
+  assets/images/culvert-close-bg.svg
+  assets/images/keepers-quarters-bg.svg
+  assets/images/keepers-lockbox-open.svg
+  assets/images/control-desk-bg.svg
+  assets/images/control-desk-ready.svg
+  assets/images/clutter/breaker-tray.svg
+  assets/images/clutter/culvert-debris.svg
+  assets/images/items/broken-lantern.svg
+  assets/images/items/brass-fuse.svg
+  assets/images/items/working-lantern.svg
+  assets/images/items/official-log.svg
+  assets/images/items/shadow-ledger.svg
+  assets/images/items/radio-key.svg
+  assets/images/items/pit-key.svg
+  assets/images/items/silt-tag.svg
+  assets/images/items/brass-pin.svg
+  assets/images/items/calibrated-weight.svg
+  assets/images/items/weir-key.svg
+
+Audio (original Python-synthesized WAV loops and cues, zero external samples):
+  assets/audio/monsoon-rain.wav
+  assets/audio/weir-hum.wav
+  assets/audio/radio-chime.wav
+  assets/audio/brass-latch.wav
