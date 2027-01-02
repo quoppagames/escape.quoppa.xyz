@@ -992,7 +992,7 @@
       "id": "p_final_place",
       "type": "place",
       "title": "Assemble the Dawn Record",
-      "prompt": "Set each piece of evidence into its matching bay before committing to an ending.",
+      "prompt": "Set the right piece of evidence into each bay before committing to an ending (not every item belongs).",
       "notes": [
         "Left bay: the stamped sheets Inspector Rao will wire to headquarters at first light.",
         "Centre bay: the unfiled midnight columns Hari hid beneath the floorboards.",
