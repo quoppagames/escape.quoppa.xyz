@@ -1,0 +1,14 @@
+The Forgotten Hour
+Author: Anjali K.S
+
+Artwork included in this pack:
+- assets/images/tea-room-cover.webp — tea-room cover image supplied by Anjali K.S.
+- assets/images/tea-room.webp — tea-room background image supplied by Anjali K.S.
+- assets/images/workshop.svg, bookshelf.svg and memory-chamber.svg — retained from the original starter pack; these are placeholder illustrations and should be replaced with finished room artwork before a polished contribution is submitted.
+- Inventory SVGs (purple-cup.svg, brass-winder.svg, steel-stem.svg, whole-key.svg, glass-lens.svg) are retained from the original starter pack.
+
+Image rights:
+The source and CC0 release status of the two supplied WebP images must be confirmed by the contributor before submitting the room as a public contribution. The repository contribution guide requires own work released under CC0 or third-party CC0/public-domain assets.
+
+Audio:
+No audio files are included. The music-box clue is fully solvable visually and does not depend on hearing.
