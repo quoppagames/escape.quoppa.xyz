@@ -9,7 +9,7 @@ import { ask, tell } from '../ui/Ask';
 import { useEditorStore } from '../store/useEditorStore';
 import { useGameStore } from '../store/useGameStore';
 import { GLYPH_NAMES } from '../ui/Glyph';
-import { AddButton, DeleteButton, Field, FlagInput, ImageField, Num, Section, Select, Slider, Text, UploadButton } from './controls';
+import { AddButton, DeleteButton, Field, FlagInput, ImageField, Num, Section, Select, Slider, Text, UploadButton, toLines, useDraft } from './controls';
 import { HandsOnFields } from './HandsOn';
 import { ActionList, ConditionList } from './Logic';
 import { ListRow } from './SceneTab';
@@ -130,7 +130,7 @@ export function PuzzlesInspector() {
           {p.type === 'dial' && <>
             <Num label="Rings" min={3} max={5} value={p.rings.length} onChange={(n) => set((d) => { if (d.type !== 'dial') return; n = Math.round(n); while (d.rings.length < n) { d.rings.push([...d.rings[0]]); d.solution.push(d.rings[0][0]); } d.rings.length = n; d.solution.length = n; })} />
             {p.rings.map((ring, i) => <div key={i} className="space-y-1.5 rounded-lg border border-line bg-raised/60 p-2.5">
-              <Field label={`Ring ${i + 1} symbols, separated by commas`}><RingInput key={ring.length} ring={ring} onCommit={(next) => set((d) => { if (d.type === 'dial') { d.rings[i] = next; if (!next.includes(d.solution[i])) d.solution[i] = next[0]; } })} /></Field>
+              <Field label={`Ring ${i + 1} symbols, separated by commas`}><RingInput ring={ring} onCommit={(next) => set((d) => { if (d.type === 'dial') { d.rings[i] = next; if (!next.includes(d.solution[i])) d.solution[i] = next[0]; } })} /></Field>
               <Field label="Opens on"><Select value={p.solution[i]} options={[...new Set(ring)].map((s) => [s, s] as const)} onChange={(s) => set((d) => { if (d.type === 'dial') d.solution[i] = s; })} /></Field>
             </div>)}
             <p className="text-xs text-mist">Engraved symbols: {GLYPH_NAMES.join(', ')}. Anything else is shown as text.</p>
@@ -252,7 +252,8 @@ function PlaceFields({ p, set }: { p: PlacePuzzle; set: (fn: (d: PlacePuzzle) =>
   );
 }
 function LinesInput({ lines, onCommit }: { lines: string[]; onCommit: (l: string[]) => void }) {
-  return <textarea className="field resize-y" rows={5} defaultValue={lines.join('\n')} onBlur={(e) => { const next = e.target.value.split('\n').map((s) => s.trim().slice(0, 240)).filter(Boolean).slice(0, 12); if (next.join('\n') !== lines.join('\n')) onCommit(next); }} />;
+  const box = useDraft(lines.join('\n'), { leave: (t) => { const next = toLines(t, 240, 12); if (next.join('\n') !== lines.join('\n')) onCommit(next); } });
+  return <textarea className="field resize-y" rows={5} {...box} />;
 }
 /** The board on the stage: choose a place, then click where it goes. */
 export function PlaceCanvas({ puzzle }: { puzzle: PlacePuzzle }) {
@@ -264,7 +265,8 @@ export function PlaceCanvas({ puzzle }: { puzzle: PlacePuzzle }) {
   return <div className={`w-full ${id ? 'cursor-crosshair' : ''}`} onClick={move}><Board puzzle={puzzle} assets={assets} render={(s) => <button data-edit-place={s.id} className={`rounded-md border px-2.5 py-1.5 text-xs text-[#fbeccb] ${id === s.id ? 'border-white bg-oxblood' : 'border-[#c79a4b] bg-[#3b2413]'}`} onClick={(e) => { e.stopPropagation(); select({ kind: 'place', id: s.id }); }}>{puzzle.pieces.find((p) => p.id === s.answer)?.label}</button>} /></div>;
 }
 function RingInput({ ring, onCommit }: { ring: string[]; onCommit: (r: string[]) => void }) {
-  return <input className="field" defaultValue={ring.join(', ')} onBlur={(e) => { const next = e.target.value.split(',').map((s) => s.trim().slice(0, 24)).filter(Boolean).slice(0, 16); if (next.length > 1 && next.join() !== ring.join()) onCommit(next); else e.target.value = ring.join(', '); }} />;
+  const box = useDraft(ring.join(', '), { leave: (t) => { const next = t.split(',').map((s) => s.trim().slice(0, 24)).filter(Boolean).slice(0, 16); if (next.length > 1 && next.join() !== ring.join()) onCommit(next); } });
+  return <input className="field" {...box} />;
 }
 
 /* Room settings */
