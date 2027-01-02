@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#e7d7b3"/><stop offset="1" stop-color="#b89562"/></linearGradient><filter id="shadow" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect width="900" height="600" rx="26" fill="#29211d"/><rect x="30" y="28" width="840" height="544" rx="18" fill="url(#paper)" stroke="#583c27" stroke-width="12"/>
+<path d="M74 119h752M74 485h752" stroke="#765438" stroke-width="4"/><text x="450" y="91" text-anchor="middle" font-family="Georgia,serif" font-size="37" fill="#38291f" letter-spacing="4">WEIGH BEFORE YOU SHELVE</text>
+<g fill="#493326" font-family="Georgia,serif" font-size="28" text-anchor="middle"><text x="165" y="173">LIGHTEST</text><text x="450" y="173">MIDDLE</text><text x="735" y="173">HEAVIEST</text></g>
+<g fill="#a47340" stroke="#3b2a20" stroke-width="8"><path d="M94 219h142v202H94z"/><path d="M379 219h142v202H379z"/><path d="M664 219h142v202H664z"/></g>
+<g stroke="#d1a364" stroke-width="7"><path d="M117 243h96m-96 27h74m-74 27h86m-96 27h60m-60 27h87"/><path d="M402 243h96m-96 27h74m-74 27h86m-96 27h60m-60 27h87"/><path d="M687 243h96m-96 27h74m-74 27h86m-96 27h60m-60 27h87"/></g>
+<g fill="#e7d7b3" font-family="Georgia,serif" font-size="28" text-anchor="middle"><text x="165" y="398">TIN</text><text x="450" y="398">SACK</text><text x="735" y="398">CRATE</text></g>
+</svg>
