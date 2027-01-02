@@ -1,0 +1,17 @@
+The Secret of Chand Baori — Tanmay Godha
+A fictional story and hydraulic system inspired by the stepwell at Abhaneri.
+Created with OpenAI ChatGPT / Codex for concept, writing, puzzle logic, SVG diagrams and level data.
+Original artwork released under CC0 1.0. No additional sound or music files.
+assets/images/beam.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/crank.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/gate.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/hall.webp — OpenAI ChatGPT Image Generation, converted to WebP
+assets/images/hook.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/light.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/pact.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/raised.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/rope.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/seal.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/shine.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/stone.svg — Original SVG drawn in code with OpenAI Codex
+assets/images/well.webp — OpenAI ChatGPT Image Generation, converted to WebP
