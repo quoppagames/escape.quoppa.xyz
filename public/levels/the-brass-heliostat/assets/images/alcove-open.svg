@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7d58b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6d486"/>
+      <stop offset="50%" stop-color="#c98a2c"/>
+      <stop offset="100%" stop-color="#6e440d"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b3d26"/>
+      <stop offset="100%" stop-color="#332012"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22324d"/>
+      <stop offset="52%" stop-color="#d98a4e"/>
+      <stop offset="100%" stop-color="#f3c871"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#1a120b"/>
+  
+    
+  <rect width="1920" height="1080" fill="#241b13"/>
+  <rect x="80" y="80" width="1760" height="920" fill="#2d2218" stroke="#473525" stroke-width="10"/>
+  <line x1="80" y1="360" x2="1840" y2="360" stroke="#221911" stroke-width="5"/>
+  <line x1="80" y1="700" x2="1840" y2="700" stroke="#221911" stroke-width="5"/>
+  <rect x="330" y="240" width="580" height="600" rx="22" fill="#1b140e" stroke="#5e432c" stroke-width="10"/>
+  <circle cx="620" cy="540" r="240" fill="#3a2b1e" stroke="url(#brass)" stroke-width="22"/>
+  <circle cx="620" cy="540" r="175" fill="none" stroke="#8a6235" stroke-width="6" stroke-dasharray="12 18"/>
+  <circle cx="620" cy="540" r="140" fill="#1d140e" stroke="#c98a2c" stroke-width="10"/>
+  <circle cx="620" cy="540" r="65" fill="url(#brass)" stroke="#fff0c2" stroke-width="4"/>
+  <rect x="1080" y="310" width="540" height="460" rx="18" fill="#2a313a" stroke="#7a8490" stroke-width="16"/>
+  <circle cx="1115" cy="345" r="10" fill="#9aa5b1"/>
+  <circle cx="1585" cy="345" r="10" fill="#9aa5b1"/>
+  <circle cx="1115" cy="735" r="10" fill="#9aa5b1"/>
+  <circle cx="1585" cy="735" r="10" fill="#9aa5b1"/>
+
+    <rect x="1140" y="370" width="420" height="340" rx="10" fill="#11151a" stroke="#515c69" stroke-width="6"/>
+    <rect x="1200" y="430" width="300" height="220" rx="8" fill="#1a2028"/>
+    <circle cx="1350" cy="540" r="36" fill="url(#brass)"/>
+  
+</svg>

@@ -1,0 +1,31 @@
+The Brass Heliostat, by Khushhal Kumar Bansal
+
+Made with an AI tool: Antigravity (Gemini), by Google Deepmind. It helped design the story and
+puzzles, generated the procedural vector SVG artwork and cover WebP, and wrote level.json.
+No existing art, music, characters, or recordings were used.
+
+All artwork in this room is original procedural work released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images (original procedural SVGs and cover WebP via sharp, zero scripts):
+  assets/images/cover.webp
+  assets/images/cover.svg
+  assets/images/cabin-bg.svg
+  assets/images/cabin-heliostat-stopped.svg
+  assets/images/cabin-heliostat-drum.svg
+  assets/images/cabin-heliostat-mirrors.svg
+  assets/images/cabin-heliostat-running.svg
+  assets/images/desk-bg.svg
+  assets/images/terrace-bg.svg
+  assets/images/terrace-lit.svg
+  assets/images/alcove-bg.svg
+  assets/images/alcove-open.svg
+  assets/images/clutter/tool-tray.svg
+  assets/images/rub/plaque-dusty.svg
+  assets/images/rub/plaque-clean.svg
+  assets/images/turn/condenser-lens.svg
+  assets/images/items/drive-pin.svg
+  assets/images/items/oil-can.svg
+  assets/images/items/oiled-pin.svg
+  assets/images/items/lens-cloth.svg
+  assets/images/items/hatch-key.svg

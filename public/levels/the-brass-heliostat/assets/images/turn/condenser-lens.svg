@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7d58b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6d486"/>
+      <stop offset="50%" stop-color="#c98a2c"/>
+      <stop offset="100%" stop-color="#6e440d"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b3d26"/>
+      <stop offset="100%" stop-color="#332012"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22324d"/>
+      <stop offset="52%" stop-color="#d98a4e"/>
+      <stop offset="100%" stop-color="#f3c871"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#1a120b"/>
+  
+    <circle cx="864" cy="492" r="340" fill="#1e2a38" stroke="url(#brass)" stroke-width="22"/>
+    <circle cx="864" cy="492" r="240" fill="#2b4560" stroke="#9bc4e2" stroke-width="10"/>
+    <line x1="560" y1="492" x2="1168" y2="492" stroke="#f3c871" stroke-width="12"/>
+    <line x1="864" y1="188" x2="864" y2="796" stroke="#f3c871" stroke-width="12"/>
+    <polygon points="864,330 980,492 864,654 748,492" fill="none" stroke="#ffe89e" stroke-width="10"/>
+  
+</svg>

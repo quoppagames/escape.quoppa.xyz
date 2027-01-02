@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7d58b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6d486"/>
+      <stop offset="50%" stop-color="#c98a2c"/>
+      <stop offset="100%" stop-color="#6e440d"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b3d26"/>
+      <stop offset="100%" stop-color="#332012"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22324d"/>
+      <stop offset="52%" stop-color="#d98a4e"/>
+      <stop offset="100%" stop-color="#f3c871"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#1a120b"/>
+  
+    <rect x="240" y="180" width="1440" height="720" rx="24" fill="url(#brass)" stroke="#5a3b20" stroke-width="20"/>
+    <text x="960" y="480" text-anchor="middle" font-family="serif" font-size="96" font-weight="bold" fill="#2c1908">BASE ANGLE: 24</text>
+    <text x="960" y="610" text-anchor="middle" font-family="serif" font-size="44" fill="#4a2c10">FOLLOW WITH DRUM TOOTH COUNT</text>
+  
+</svg>
