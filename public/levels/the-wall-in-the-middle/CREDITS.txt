@@ -1,0 +1,103 @@
+The Wall in the Middle, by Rishav Raj
+
+Made with an AI tool: Claude Code, by Anthropic. It helped write the story and puzzles, wrote
+the code that builds and renders the 3D scenes, and synthesised the sounds.
+
+The Joshi family and their house are invented.
+
+My own work, released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+  assets/images/bench.webp
+  assets/images/clockDawn.webp
+  assets/images/cover.webp
+  assets/images/cupB.webp
+  assets/images/cupBpic.webp
+  assets/images/cupBrod.webp
+  assets/images/cupBtin.webp
+  assets/images/cupK.webp
+  assets/images/cupKpic.webp
+  assets/images/cupKrod.webp
+  assets/images/cupKtin.webp
+  assets/images/faceB1.webp
+  assets/images/faceB2.webp
+  assets/images/faceK1.webp
+  assets/images/faceK2.webp
+  assets/images/front.webp
+  assets/images/items/duster.webp
+  assets/images/items/half-b.webp
+  assets/images/items/half-k.webp
+  assets/images/items/key.webp
+  assets/images/items/letter.webp
+  assets/images/items/picture.webp
+  assets/images/items/screwdriver.webp
+  assets/images/items/wet.webp
+  assets/images/kitchenB.webp
+  assets/images/kitchenK.webp
+  assets/images/lane.webp
+  assets/images/laneDawn.webp
+  assets/images/ledger.webp
+  assets/images/lineDown.webp
+  assets/images/lineUp1.webp
+  assets/images/lineUp2.webp
+  assets/images/morning.webp
+  assets/images/nailB.webp
+  assets/images/nailK.webp
+  assets/images/pailDown1.webp
+  assets/images/pailDown2.webp
+  assets/images/pailFull.webp
+  assets/images/people/balram.webp
+  assets/images/people/kishan.webp
+  assets/images/people/nani.webp
+  assets/images/plan.webp
+  assets/images/postBare.webp
+  assets/images/postClean.webp
+  assets/images/postDawn.webp
+  assets/images/postK.webp
+  assets/images/postWhite.webp
+  assets/images/sitB.webp
+  assets/images/sitK.webp
+  assets/images/stoodB.webp
+  assets/images/stoodK.webp
+  assets/images/switchB.webp
+  assets/images/switchK.webp
+  assets/images/tinOpen.webp
+  assets/images/yardB.webp
+  assets/images/yardBb.webp
+  assets/images/yardBbk.webp
+  assets/images/yardBdawn.webp
+  assets/images/yardBk.webp
+  assets/images/yardK.webp
+  assets/images/yardKb.webp
+  assets/images/yardKbk.webp
+  assets/images/yardKdawn.webp
+  assets/images/yardKk.webp
+  assets/audio/birds.mp3
+  assets/audio/blinks.mp3
+  assets/audio/cupboard.mp3
+  assets/audio/door.mp3
+  assets/audio/drawer.mp3
+  assets/audio/knock.mp3
+  assets/audio/latch.mp3
+  assets/audio/lid.mp3
+  assets/audio/night.mp3
+  assets/audio/screws.mp3
+  assets/audio/splash.mp3
+  assets/audio/switch.mp3
+  assets/audio/winch.mp3
+
+Third-party, CC0, used inside the 3D renders:
+
+  Poly Haven, https://polyhaven.com
+  Models: adjustable_wrench, ceramic_pot, desk_lamp_arm_01, metal_toolbox,
+  painted_wooden_stool, pot_enamel_01, round_spectacles, small_oil_can_01,
+  wicker_basket_01
+  Textures: castle_wall_slates, concrete_floor_worn_001, dark_wooden_planks,
+  green_metal_rust, hessian_230, old_sandstone_02, painted_plaster_wall,
+  plastered_wall_03, red_brick_plaster_patch_02, rosewood_veneer1, rusty_metal_02,
+  slate_floor_03, wood_peeling_paint_weathered, wood_table_worn, worn_plaster_wall
+
+  MakeHuman, https://github.com/makehumancommunity/makehuman
+  The people: base mesh, skeleton and shape targets, and the skins, hair
+  and clothes in the CC0 asset packs makehuman_system_assets, bodyparts05 and shirts01,
+  https://static.makehumancommunity.org/assets/assetpacks.html
