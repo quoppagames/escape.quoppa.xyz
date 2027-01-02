@@ -9990,11 +9990,6 @@
       "type": "flagEquals",
       "flag": "truth",
       "value": true
-     },
-     {
-      "type": "flagEquals",
-      "flag": "harileft",
-      "value": true
      }
     ],
     "title": "What it said",
@@ -10026,11 +10021,6 @@
       "type": "flagEquals",
       "flag": "made",
       "value": true
-     },
-     {
-      "type": "flagEquals",
-      "flag": "harileft",
-      "value": true
      }
     ],
     "title": "Number 132",
@@ -10061,11 +10051,6 @@
      {
       "type": "flagEquals",
       "flag": "sent",
-      "value": true
-     },
-     {
-      "type": "flagEquals",
-      "flag": "harileft",
       "value": true
      }
     ],
