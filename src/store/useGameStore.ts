@@ -26,6 +26,8 @@ interface GameStore {
   hintOpen: boolean;
   /** The checklist is unfolded. */
   tasksOpen: boolean;
+  /** Captions go to the top when the player looked at something low down, so they never cover it. */
+  captionHigh: boolean;
   /** The room has been won. Set at once, so leaving before the scorecard appears cannot undo it. */
   finished: boolean;
   /** The scorecard is showing. Follows `finished` after a short pause. */
@@ -89,6 +91,7 @@ interface GameStore {
 
 const readCalm = () => { try { const v = localStorage.getItem('quoppa-calm'); return v ? v === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 const session = {
+  captionHigh: false,
   elapsed: 0, scare: null, dread: null, hintsUsed: {}, hintOpen: false, finished: false, won: false, activePuzzle: null, inspecting: null,
   dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
@@ -175,12 +178,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!h) return;
     const rule = matchRule(h.rules, play);
     if (!rule) return set({ dialogue: [{ text: 'Nothing happens.' }] });
-    set({ dialogue: [] });
+    set({ dialogue: [], captionHigh: origin.y > 52 });
     run(rule.then, origin);
   },
   navigate: (viewId, dir) => {
     audio.ui('drawer');
-    set({ dialogue: [], mapOpen: false });
+    set({ dialogue: [], mapOpen: false, captionHigh: false });
     get().run([{ type: 'navigateToView', viewId }]);
     set({ zoom: { x: 50, y: 50, dir } });
   },
