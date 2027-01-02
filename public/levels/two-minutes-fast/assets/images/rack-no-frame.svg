@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#efe3c9"/>
+    <stop offset="68%" stop-color="#dfcca7"/>
+    <stop offset="100%" stop-color="#c4ab82"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#6e472b"/>
+    <stop offset="30%" stop-color="#53331d"/>
+    <stop offset="100%" stop-color="#351f11"/>
+  </linearGradient>
+  <linearGradient id="walnutDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e301c"/>
+    <stop offset="100%" stop-color="#2a180d"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2cf7c"/>
+    <stop offset="50%" stop-color="#c9953b"/>
+    <stop offset="100%" stop-color="#875d1b"/>
+  </linearGradient>
+  <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#256651"/>
+    <stop offset="100%" stop-color="#133d30"/>
+  </linearGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="35%" r="55%">
+    <stop offset="0%" stop-color="#ffde8a" stop-opacity="0.50"/>
+    <stop offset="55%" stop-color="#f5b84b" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#f5b84b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#fff4cf" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fbf4e2"/>
+    <stop offset="100%" stop-color="#e9d8b3"/>
+  </linearGradient>
+</defs>
+
+  <rect width="1600" height="900" fill="url(#walnutDark)"/>
+  <rect x="90" y="65" width="1420" height="770" rx="18" fill="#6f4a2e" stroke="#9e7144" stroke-width="10"/>
+  <rect x="130" y="105" width="1340" height="690" rx="10" fill="#5b3b23" stroke="#3c2414" stroke-width="4"/>
+  <!-- Pegboard subtle dots -->
+  <text x="800" y="165" font-family="Georgia, serif" font-size="34" font-weight="700" text-anchor="middle" fill="#f3e6c8" letter-spacing="2">READY FOR PICKUP</text>
+  <!-- 4 customer watches ALL stopped at 10:10 -->
+  <circle cx="340.0" cy="261.8" r="17.6" fill="none" stroke="#c9973e" stroke-width="9.9"/>
+<rect x="326.8" y="267.3" width="26.4" height="17.6" rx="3" fill="#c9973e"/>
+<circle cx="340.0" cy="385.0" r="116.6" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="340.0" cy="385.0" r="112.2" fill="#c9973e" stroke="#704f18" stroke-width="4.4"/>
+<circle cx="340.0" cy="385.0" r="97.9" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="340.0" y1="297.0" x2="340.0" y2="286.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="384.0" y1="308.8" x2="389.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="416.2" y1="341.0" x2="425.7" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="428.0" y1="385.0" x2="439.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="416.2" y1="429.0" x2="425.7" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="384.0" y1="461.2" x2="389.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="340.0" y1="473.0" x2="340.0" y2="484.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="296.0" y1="461.2" x2="290.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="263.8" y1="429.0" x2="254.3" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="252.0" y1="385.0" x2="241.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="263.8" y1="341.0" x2="254.3" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="296.0" y1="308.8" x2="290.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="340.0" y1="385.0" x2="294.9" y2="353.5" stroke="#231912" stroke-width="9.4" stroke-linecap="round"/>
+<line x1="340.0" y1="385.0" x2="408.6" y2="345.4" stroke="#231912" stroke-width="6.0" stroke-linecap="round"/>
+<circle cx="340.0" cy="385.0" r="8.2" fill="#b34432"/>
+  <circle cx="645.0" cy="261.8" r="17.6" fill="none" stroke="#c2c7ce" stroke-width="9.9"/>
+<rect x="631.8" y="267.3" width="26.4" height="17.6" rx="3" fill="#c2c7ce"/>
+<circle cx="645.0" cy="385.0" r="116.6" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="645.0" cy="385.0" r="112.2" fill="#c2c7ce" stroke="#704f18" stroke-width="4.4"/>
+<circle cx="645.0" cy="385.0" r="97.9" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="645.0" y1="297.0" x2="645.0" y2="286.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="689.0" y1="308.8" x2="694.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="721.2" y1="341.0" x2="730.7" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="733.0" y1="385.0" x2="744.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="721.2" y1="429.0" x2="730.7" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="689.0" y1="461.2" x2="694.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="645.0" y1="473.0" x2="645.0" y2="484.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="601.0" y1="461.2" x2="595.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="568.8" y1="429.0" x2="559.3" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="557.0" y1="385.0" x2="546.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="568.8" y1="341.0" x2="559.3" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="601.0" y1="308.8" x2="595.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="645.0" y1="385.0" x2="599.9" y2="353.5" stroke="#231912" stroke-width="9.4" stroke-linecap="round"/>
+<line x1="645.0" y1="385.0" x2="713.6" y2="345.4" stroke="#231912" stroke-width="6.0" stroke-linecap="round"/>
+<circle cx="645.0" cy="385.0" r="8.2" fill="#b34432"/>
+  <circle cx="950.0" cy="261.8" r="17.6" fill="none" stroke="#c9973e" stroke-width="9.9"/>
+<rect x="936.8" y="267.3" width="26.4" height="17.6" rx="3" fill="#c9973e"/>
+<circle cx="950.0" cy="385.0" r="116.6" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="950.0" cy="385.0" r="112.2" fill="#c9973e" stroke="#704f18" stroke-width="4.4"/>
+<circle cx="950.0" cy="385.0" r="97.9" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="950.0" y1="297.0" x2="950.0" y2="286.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="994.0" y1="308.8" x2="999.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1026.2" y1="341.0" x2="1035.7" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1038.0" y1="385.0" x2="1049.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="1026.2" y1="429.0" x2="1035.7" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="994.0" y1="461.2" x2="999.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="950.0" y1="473.0" x2="950.0" y2="484.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="906.0" y1="461.2" x2="900.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="873.8" y1="429.0" x2="864.3" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="862.0" y1="385.0" x2="851.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="873.8" y1="341.0" x2="864.3" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="906.0" y1="308.8" x2="900.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="950.0" y1="385.0" x2="904.9" y2="353.5" stroke="#231912" stroke-width="9.4" stroke-linecap="round"/>
+<line x1="950.0" y1="385.0" x2="1018.6" y2="345.4" stroke="#231912" stroke-width="6.0" stroke-linecap="round"/>
+<circle cx="950.0" cy="385.0" r="8.2" fill="#b34432"/>
+  <circle cx="1255.0" cy="261.8" r="17.6" fill="none" stroke="#c2c7ce" stroke-width="9.9"/>
+<rect x="1241.8" y="267.3" width="26.4" height="17.6" rx="3" fill="#c2c7ce"/>
+<circle cx="1255.0" cy="385.0" r="116.6" fill="#1d140e" opacity="0.28" transform="translate(4,6)"/>
+<circle cx="1255.0" cy="385.0" r="112.2" fill="#c2c7ce" stroke="#704f18" stroke-width="4.4"/>
+<circle cx="1255.0" cy="385.0" r="97.9" fill="#f7efd9" stroke="#b89862" stroke-width="1.5"/>
+<line x1="1255.0" y1="297.0" x2="1255.0" y2="286.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="1299.0" y1="308.8" x2="1304.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1331.2" y1="341.0" x2="1340.7" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1343.0" y1="385.0" x2="1354.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="1331.2" y1="429.0" x2="1340.7" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1299.0" y1="461.2" x2="1304.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1255.0" y1="473.0" x2="1255.0" y2="484.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="1211.0" y1="461.2" x2="1205.5" y2="470.7" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1178.8" y1="429.0" x2="1169.3" y2="434.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1167.0" y1="385.0" x2="1156.0" y2="385.0" stroke="#2f241c" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="1178.8" y1="341.0" x2="1169.3" y2="335.5" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1211.0" y1="308.8" x2="1205.5" y2="299.3" stroke="#2f241c" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1255.0" y1="385.0" x2="1209.9" y2="353.5" stroke="#231912" stroke-width="9.4" stroke-linecap="round"/>
+<line x1="1255.0" y1="385.0" x2="1323.6" y2="345.4" stroke="#231912" stroke-width="6.0" stroke-linecap="round"/>
+<circle cx="1255.0" cy="385.0" r="8.2" fill="#b34432"/>
+  <!-- Paper repair tags -->
+  <rect x="260" y="555" width="160" height="190" rx="6" fill="url(#paper)" stroke="#bfa67a" stroke-width="3"/>
+  <text x="340" y="618" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1e16">TAG #12</text>
+  <text x="340" y="665" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#8b3326">10:10</text>
+  <text x="340" y="712" font-family="Georgia, serif" font-size="18" text-anchor="middle" fill="#5c4731">display pose</text>
+
+  <rect x="565" y="555" width="160" height="190" rx="6" fill="url(#paper)" stroke="#bfa67a" stroke-width="3"/>
+  <text x="645" y="618" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1e16">TAG #14</text>
+  <text x="645" y="665" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#8b3326">10:10</text>
+  <text x="645" y="712" font-family="Georgia, serif" font-size="18" text-anchor="middle" fill="#5c4731">display pose</text>
+
+  <rect x="870" y="555" width="160" height="190" rx="6" fill="url(#paper)" stroke="#bfa67a" stroke-width="3"/>
+  <text x="950" y="618" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1e16">TAG #19</text>
+  <text x="950" y="665" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#8b3326">10:10</text>
+  <text x="950" y="712" font-family="Georgia, serif" font-size="18" text-anchor="middle" fill="#5c4731">display pose</text>
+  
+  <circle cx="1220" cy="640" r="10" fill="url(#brass)"/>
+
+  <ellipse cx="800" cy="400" rx="650" ry="380" fill="url(#lampGlow)" opacity="0.55"/>
+
+</svg>

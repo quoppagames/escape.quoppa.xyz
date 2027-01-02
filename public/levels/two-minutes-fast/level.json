@@ -1,0 +1,1151 @@
+{
+  "schemaVersion": 1,
+  "id": "two-minutes-fast",
+  "title": "Two Minutes Fast",
+  "subtitle": "Every waiting watch reads 10:10. Their own never does.",
+  "description": "A neighborhood watchmaker stepped out just before the morning bus, leaving the shop door latched behind you. Notice what they set apart from the display rack, open the tray beneath the velvet mat, and leave their secret safely behind.",
+  "author": "Ghanendra Chakradhari",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/cover.svg",
+  "startView": "shop",
+  "intro": "The street door clicks shut while the morning kettle is still warm.\n\nWhoever runs this small repair bench stepped out in a hurry. Every customer watch on the rack is posed neatly at 10:10, and their own things are still right where they left them. Look closely before trying the brass lock.",
+  "flags": {
+    "tags_read": false,
+    "bus_read": false,
+    "frame_taken": false,
+    "lens_found": false,
+    "loupe_made": false,
+    "tray_open": false,
+    "pawn_read": false,
+    "plate_read": false,
+    "key_taken": false
+  },
+  "items": [
+    {
+      "id": "brass-frame",
+      "name": "Empty loupe rim",
+      "description": "A brass jeweler's rim missing its glass lens.",
+      "lore": "Worn smooth along the upper ridge where an eyebrow rests all afternoon.",
+      "icon": "assets/images/items/brass-frame.svg"
+    },
+    {
+      "id": "magnifier-lens",
+      "name": "Glass lens",
+      "description": "A small convex lens wrapped in clean tissue.",
+      "lore": "Sized perfectly for a standard brass jeweler's rim.",
+      "icon": "assets/images/items/magnifier-lens.svg"
+    },
+    {
+      "id": "loupe",
+      "name": "Watchmaker's loupe",
+      "description": "Rim and lens pressed snug together. Reads tiny engravings.",
+      "lore": "Sharp enough to read hair-thin scratches inside a watch back or brass plate.",
+      "icon": "assets/images/items/loupe.svg"
+    },
+    {
+      "id": "shop-key",
+      "name": "Brass shop key",
+      "description": "The front door key kept inside the hidden tray.",
+      "lore": "Warm from resting on the green velvet beside the paid-off slips.",
+      "icon": "assets/images/items/shop-key.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "build-loupe",
+      "ingredients": [
+        "brass-frame",
+        "magnifier-lens"
+      ],
+      "result": "loupe",
+      "text": "The lens clicks cleanly into the brass rim. Now you can read fine engravings.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "loupe_made",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "repair-tags",
+      "type": "note",
+      "title": "Waiting Pickup Tags",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tags_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Display rack habit",
+          "body": "TAG #12 \u2014 Ready. Set to 10:10 for the rack.\nTAG #14 \u2014 Ready. Set to 10:10 for the rack.\nTAG #19 \u2014 Ready. Set to 10:10 for the rack.\n\nA penciled note along the bottom reads:\n\"Customer pieces always smile at 10:10. My own pocket watch hangs by the bus schedule.\""
+        }
+      ]
+    },
+    {
+      "id": "bus-note",
+      "type": "note",
+      "title": "Morning Bus Timetable & Notes",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "bus_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "two_min_habit"
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Route 14 \u2014 Corner Stop",
+          "body": "First morning bus: 07:45\nSecond bus: 08:30\nMidday bus: 12:15\n\nA coffee mug ring stains the lower margin."
+        },
+        {
+          "heading": "Sunday Winding Habit",
+          "body": "Missed the 07:45 twice in March.\n\nEver since, I keep my own watch two minutes fast so I always reach the corner stop early.\n\nThe brass tray lock beneath the mat matches my own watch for the morning bus, never the 10:10 display rack."
+        }
+      ]
+    },
+    {
+      "id": "toolbox",
+      "type": "clutter",
+      "title": "The parts toolbox",
+      "image": "assets/images/toolbox.svg",
+      "prompt": "Sort through the bench tools to recover the spare lens.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "lens_found",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "magnifier-lens"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Under the clean rag lies a convex glass lens. It looks like it belongs inside a brass rim."
+        }
+      ],
+      "targets": [
+        {
+          "id": "driver",
+          "label": "Brass screwdriver",
+          "polygon": [
+            {
+              "x": 20.0,
+              "y": 26.0
+            },
+            {
+              "x": 27.5,
+              "y": 26.0
+            },
+            {
+              "x": 27.5,
+              "y": 72.0
+            },
+            {
+              "x": 20.0,
+              "y": 72.0
+            }
+          ]
+        },
+        {
+          "id": "tweezers",
+          "label": "Steel tweezers",
+          "polygon": [
+            {
+              "x": 45.5,
+              "y": 27.0
+            },
+            {
+              "x": 54.5,
+              "y": 27.0
+            },
+            {
+              "x": 54.5,
+              "y": 72.0
+            },
+            {
+              "x": 45.5,
+              "y": 72.0
+            }
+          ]
+        },
+        {
+          "id": "lens",
+          "label": "Glass magnifier lens",
+          "polygon": [
+            {
+              "x": 69.0,
+              "y": 38.0
+            },
+            {
+              "x": 83.0,
+              "y": 38.0
+            },
+            {
+              "x": 83.0,
+              "y": 62.0
+            },
+            {
+              "x": 69.0,
+              "y": 62.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tray-dial",
+      "type": "dial",
+      "title": "Velvet Tray Regulator Lock",
+      "prompt": "Set the watchmaker's own morning time (not the 10:10 rack pose).",
+      "rings": [
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "solution": [
+        "0",
+        "7",
+        "4",
+        "7"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tray_open",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "pawn_secret"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The brass regulator clicks open. Inside lie restored family watches, a bundle of paid-off pawn receipts, and the shop key."
+        }
+      ]
+    },
+    {
+      "id": "pawn-note",
+      "type": "note",
+      "title": "Bundle of Paid Pawn Receipts",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "pawn_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Paid in full \u2014 no charge",
+          "body": "Three folded pawn tickets tied neatly with red twine:\n\n1. Gold bangle watch (Mrs. Nair) \u2014 redeemed and oiled.\n2. Railroad pocket watch (Ravi's grandfather) \u2014 crystal replaced.\n3. Silver nurse fob (Maya) \u2014 mainspring wound.\n\nAlong the back slip: \"Keep it quiet. They think they only came in for a tune-up.\""
+        }
+      ]
+    },
+    {
+      "id": "door-latch",
+      "type": "keypad",
+      "title": "Brass Street Door Latch",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "612",
+      "prompt": "Enter the 3-digit bolt code scratched inside the velvet tray.",
+      "onSolve": [
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "owner",
+        "name": "The Shopkeeper",
+        "role": "Neighborhood watchmaker",
+        "about": "You never see them, only the tools, careful tags, and a warm mug by the bus timetable.",
+        "known": true,
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "tray_open",
+                "value": true
+              }
+            ],
+            "about": "Sets customer pieces at 10:10, keeps their own watch two minutes fast for the 07:45 bus, and quietly buys back neighbors' pawned heirlooms for free."
+          }
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "id": "two_min_habit",
+        "title": "Two minutes fast",
+        "text": "The first Route 14 bus leaves at 07:45. The watchmaker winds their own pocket watch two minutes fast (07:47) so they never miss it.",
+        "personId": "owner"
+      },
+      {
+        "id": "pawn_secret",
+        "title": "The velvet tray secret",
+        "text": "Inside the locked tray are restored heirloom watches tied with paid-off pawn receipts so neighbors never have to pay to get them back.",
+        "personId": "owner"
+      }
+    ]
+  },
+  "views": [
+    {
+      "id": "shop",
+      "name": "The Repair Bench",
+      "kind": "room",
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.35,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "shop_bg",
+          "name": "Shop bench",
+          "depth": "background",
+          "src": "assets/images/shop.svg",
+          "parallax": 6,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/shop-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "rack_spot",
+          "label": "Waiting watch rack",
+          "polygon": [
+            {
+              "x": 6.0,
+              "y": 14.0
+            },
+            {
+              "x": 28.5,
+              "y": 14.0
+            },
+            {
+              "x": 28.5,
+              "y": 49.5
+            },
+            {
+              "x": 6.0,
+              "y": 49.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "shop_bg",
+          "rules": [
+            {
+              "id": "go_rack",
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "rack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cork_spot",
+          "label": "Bus timetable & pocket watch",
+          "polygon": [
+            {
+              "x": 54.0,
+              "y": 16.0
+            },
+            {
+              "x": 76.0,
+              "y": 16.0
+            },
+            {
+              "x": 76.0,
+              "y": 49.5
+            },
+            {
+              "x": 54.0,
+              "y": 49.5
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "shop_bg",
+          "rules": [
+            {
+              "id": "go_timetable",
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "timetable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mat_spot",
+          "label": "Velvet repair mat",
+          "polygon": [
+            {
+              "x": 30.5,
+              "y": 62.0
+            },
+            {
+              "x": 59.0,
+              "y": 62.0
+            },
+            {
+              "x": 59.0,
+              "y": 86.0
+            },
+            {
+              "x": 30.5,
+              "y": 86.0
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "shop_bg",
+          "rules": [
+            {
+              "id": "go_tray",
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "tray"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "toolbox_spot",
+          "label": "Parts toolbox",
+          "polygon": [
+            {
+              "x": 7.0,
+              "y": 65.5
+            },
+            {
+              "x": 25.0,
+              "y": 65.5
+            },
+            {
+              "x": 25.0,
+              "y": 86.0
+            },
+            {
+              "x": 7.0,
+              "y": 86.0
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "shop_bg",
+          "rules": [
+            {
+              "id": "already_lens",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lens_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Only neat rows of brass screws remain inside the toolbox."
+                }
+              ]
+            },
+            {
+              "id": "open_toolbox",
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "toolbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door_spot",
+          "label": "Street door",
+          "polygon": [
+            {
+              "x": 81.0,
+              "y": 10.0
+            },
+            {
+              "x": 98.0,
+              "y": 10.0
+            },
+            {
+              "x": 98.0,
+              "y": 95.0
+            },
+            {
+              "x": 81.0,
+              "y": 95.0
+            }
+          ],
+          "cursor": "gear",
+          "layerId": "shop_bg",
+          "rules": [
+            {
+              "id": "door_no_key",
+              "when": [
+                {
+                  "type": "notHasItem",
+                  "itemId": "shop-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The brass street door is locked. The spare key is kept under the velvet mat."
+                }
+              ]
+            },
+            {
+              "id": "door_unlock",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "shop-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "door-latch"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rack",
+      "name": "Waiting Watch Rack",
+      "kind": "closeup",
+      "parentId": "shop",
+      "nav": {
+        "back": "shop"
+      },
+      "lighting": {
+        "vignette": 0.4,
+        "warmth": 0.3,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "rack_bg",
+          "name": "Pegboard rack",
+          "depth": "background",
+          "src": "assets/images/rack.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "frame_taken",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/rack-no-frame.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tags_spot",
+          "label": "Paper repair tags",
+          "polygon": [
+            {
+              "x": 15.0,
+              "y": 60.0
+            },
+            {
+              "x": 66.0,
+              "y": 60.0
+            },
+            {
+              "x": 66.0,
+              "y": 84.0
+            },
+            {
+              "x": 15.0,
+              "y": 84.0
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "rack_bg",
+          "rules": [
+            {
+              "id": "read_tags",
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "repair-tags"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "frame_spot",
+          "label": "Empty loupe rim",
+          "polygon": [
+            {
+              "x": 71.0,
+              "y": 68.0
+            },
+            {
+              "x": 82.0,
+              "y": 68.0
+            },
+            {
+              "x": 82.0,
+              "y": 87.0
+            },
+            {
+              "x": 71.0,
+              "y": 87.0
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "rack_bg",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "frame_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "take_frame",
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "frame_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "brass-frame"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "An empty brass jeweler's rim. It just needs a convex lens."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timetable",
+      "name": "Timetable & Pocket Watch",
+      "kind": "closeup",
+      "parentId": "shop",
+      "nav": {
+        "back": "shop"
+      },
+      "lighting": {
+        "vignette": 0.35,
+        "warmth": 0.25,
+        "dust": 0.2
+      },
+      "layers": [
+        {
+          "id": "time_bg",
+          "name": "Corkboard close-up",
+          "depth": "background",
+          "src": "assets/images/timetable.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bus_spot",
+          "label": "Bus 14 timetable & note",
+          "polygon": [
+            {
+              "x": 8.0,
+              "y": 12.0
+            },
+            {
+              "x": 89.0,
+              "y": 12.0
+            },
+            {
+              "x": 89.0,
+              "y": 47.0
+            },
+            {
+              "x": 52.0,
+              "y": 47.0
+            },
+            {
+              "x": 52.0,
+              "y": 87.0
+            },
+            {
+              "x": 8.0,
+              "y": 87.0
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "time_bg",
+          "rules": [
+            {
+              "id": "read_bus",
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "bus-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "watch_spot",
+          "label": "Owner's pocket watch",
+          "polygon": [
+            {
+              "x": 61.0,
+              "y": 52.0
+            },
+            {
+              "x": 82.0,
+              "y": 52.0
+            },
+            {
+              "x": 82.0,
+              "y": 86.0
+            },
+            {
+              "x": 61.0,
+              "y": 86.0
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "time_bg",
+          "rules": [
+            {
+              "id": "look_watch",
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "two_min_habit"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The watchmaker's own pocket watch is stopped at 07:47 \u2014 exactly two minutes ahead of the 07:45 bus."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tray",
+      "name": "Under the Velvet Mat",
+      "kind": "closeup",
+      "parentId": "shop",
+      "nav": {
+        "back": "shop"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.38,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "tray_bg",
+          "name": "Velvet tray",
+          "depth": "background",
+          "src": "assets/images/tray-closed.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_open",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "key_taken",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/tray-open-no-key.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/tray-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "dial_spot",
+          "label": "Regulator dial lock",
+          "polygon": [
+            {
+              "x": 25.0,
+              "y": 28.0
+            },
+            {
+              "x": 75.0,
+              "y": 28.0
+            },
+            {
+              "x": 75.0,
+              "y": 72.0
+            },
+            {
+              "x": 25.0,
+              "y": 72.0
+            }
+          ],
+          "cursor": "gear",
+          "layerId": "tray_bg",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "tray_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "open_dial",
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tray-dial"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plate_spot",
+          "label": "Tiny brass plate",
+          "polygon": [
+            {
+              "x": 38.0,
+              "y": 17.0
+            },
+            {
+              "x": 62.0,
+              "y": 17.0
+            },
+            {
+              "x": 62.0,
+              "y": 29.0
+            },
+            {
+              "x": 38.0,
+              "y": 29.0
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "tray_bg",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "tray_open",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "read_with_loupe",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "loupe"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "plate_read",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Through the loupe, the hair-thin scratch clearly reads: door bolt 612."
+                }
+              ]
+            },
+            {
+              "id": "too_small",
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A line of digits is scratched onto the brass plate, far too tiny for bare eyes. You need a loupe."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slips_spot",
+          "label": "Bundle of pawn receipts",
+          "polygon": [
+            {
+              "x": 47.0,
+              "y": 38.0
+            },
+            {
+              "x": 66.0,
+              "y": 38.0
+            },
+            {
+              "x": 66.0,
+              "y": 65.0
+            },
+            {
+              "x": 47.0,
+              "y": 65.0
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "tray_bg",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "tray_open",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "read_slips",
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "pawn-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "key_spot",
+          "label": "Brass shop key",
+          "polygon": [
+            {
+              "x": 68.0,
+              "y": 48.0
+            },
+            {
+              "x": 86.0,
+              "y": 48.0
+            },
+            {
+              "x": 86.0,
+              "y": 68.0
+            },
+            {
+              "x": 68.0,
+              "y": 68.0
+            }
+          ],
+          "cursor": "grab",
+          "layerId": "tray_bg",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "tray_open",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "key_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "take_key",
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "key_taken",
+                  "value": true
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "shop-key"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You pick up the brass shop key. The street door bolt waits on the right."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h_habit",
+      "requiredFlagNotSet": "bus_read",
+      "nudgeText": "Every watch on the left rack shows 10:10 \u2014 check the corkboard with the bus schedule and the watchmaker's own pocket watch.",
+      "explicitSolutionText": "Inspect the Bus 14 timetable on the right wall: the first bus departs at 07:45 and the owner keeps their watch two minutes fast (07:47)."
+    },
+    {
+      "id": "h_tray",
+      "requiredFlagNotSet": "tray_open",
+      "nudgeText": "The velvet mat hides a 4-digit regulator lock. Use the watchmaker's own morning time, not 10:10.",
+      "explicitSolutionText": "Open the velvet tray lock and dial 0-7-4-7 (two minutes ahead of the 07:45 bus)."
+    },
+    {
+      "id": "h_loupe",
+      "requiredFlagNotSet": "loupe_made",
+      "nudgeText": "The engraving inside the tray is too tiny to read bare-eyed. Find an empty brass rim on the watch rack and a spare glass lens in the toolbox, then combine them.",
+      "explicitSolutionText": "Take the empty loupe rim from the Waiting Watch Rack, solve the Parts Toolbox to get the glass lens, and combine both items in your inventory to make the watchmaker's loupe."
+    },
+    {
+      "id": "h_plate",
+      "requiredFlagNotSet": "plate_read",
+      "when": [
+        {
+          "type": "hasItem",
+          "itemId": "loupe"
+        }
+      ],
+      "nudgeText": "With your loupe assembled, inspect the tiny brass plate at the top of the open velvet tray.",
+      "explicitSolutionText": "Go back to the open velvet tray and click the tiny brass plate with the loupe to read the door bolt code: 612."
+    },
+    {
+      "id": "h_key",
+      "requiredFlagNotSet": "key_taken",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "tray_open",
+          "value": true
+        }
+      ],
+      "nudgeText": "Don't forget the brass key resting inside the open velvet tray.",
+      "explicitSolutionText": "Click the brass shop key on the right side of the open velvet tray to take it."
+    },
+    {
+      "id": "h_door",
+      "requiredFlagNotSet": "door_open",
+      "when": [
+        {
+          "type": "hasItem",
+          "itemId": "shop-key"
+        }
+      ],
+      "nudgeText": "Use the street door on the far right with the bolt code from the tiny tray plate.",
+      "explicitSolutionText": "Click the street door and enter 612 on the brass keypad to unlock the shop and step out."
+    }
+  ],
+  "victory": {
+    "title": "Out Before the Next Bus",
+    "text": "The brass bolt slides back smoothly. Behind you, the restored heirlooms and paid-off pawn receipts stay safely tucked beneath the emerald velvet mat \u2014 nobody needs to know who paid them off. You pull the door gently shut and step into the warm morning light.",
+    "toBeContinued": false,
+    "endings": []
+  }
+}
