@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#050c14"/>
+    <stop offset="48%" stop-color="#0f2335"/>
+    <stop offset="100%" stop-color="#1f3b4f"/>
+  </linearGradient>
+  <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2d3b43"/>
+    <stop offset="60%" stop-color="#1b252b"/>
+    <stop offset="100%" stop-color="#0e1418"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4e616d"/>
+    <stop offset="45%" stop-color="#2b3840"/>
+    <stop offset="100%" stop-color="#161f24"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f7d883"/>
+    <stop offset="40%" stop-color="#c99335"/>
+    <stop offset="78%" stop-color="#875c18"/>
+    <stop offset="100%" stop-color="#54360a"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#614027"/>
+    <stop offset="50%" stop-color="#422a18"/>
+    <stop offset="100%" stop-color="#24160c"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2e6c8"/>
+    <stop offset="100%" stop-color="#cfb989"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#165163"/>
+    <stop offset="45%" stop-color="#0c3442"/>
+    <stop offset="100%" stop-color="#04151c"/>
+  </linearGradient>
+  <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffdd8c" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe6a8" stop-opacity="0.88"/>
+    <stop offset="40%" stop-color="#e39d2f" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#e39d2f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#9cf7eb" stop-opacity="0.78"/>
+    <stop offset="45%" stop-color="#2ea69b" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#0f4742" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#020609" stop-opacity="0.62"/>
+  </radialGradient>
+  <clipPath id="winRadio"><rect x="178" y="158" width="1244" height="314"/></clipPath>
+</defs>
+  <rect width="1600" height="900" fill="#091014"/>
+  <!-- Outer stone culvert masonry -->
+  <line x1="0" y1="0.0" x2="1600" y2="0.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0.0" y1="0.0" x2="0.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="160.0" y1="0.0" x2="160.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="320.0" y1="0.0" x2="320.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="480.0" y1="0.0" x2="480.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="640.0" y1="0.0" x2="640.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="800.0" y1="0.0" x2="800.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="960.0" y1="0.0" x2="960.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1120.0" y1="0.0" x2="1120.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1280.0" y1="0.0" x2="1280.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1440.0" y1="0.0" x2="1440.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0.0" y1="0.0" x2="0.0" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><rect x="2.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="162.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="322.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="482.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="642.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="802.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="962.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="1122.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="1282.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="1442.0" y="2.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><line x1="0" y1="150.0" x2="1600" y2="150.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="80.0" y1="150.0" x2="80.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="240.0" y1="150.0" x2="240.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="400.0" y1="150.0" x2="400.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="560.0" y1="150.0" x2="560.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="720.0" y1="150.0" x2="720.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="880.0" y1="150.0" x2="880.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1040.0" y1="150.0" x2="1040.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1200.0" y1="150.0" x2="1200.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1360.0" y1="150.0" x2="1360.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1520.0" y1="150.0" x2="1520.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="80.0" y1="150.0" x2="80.0" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0" y1="300.0" x2="1600" y2="300.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0.0" y1="300.0" x2="0.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="160.0" y1="300.0" x2="160.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="320.0" y1="300.0" x2="320.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="480.0" y1="300.0" x2="480.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="640.0" y1="300.0" x2="640.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="800.0" y1="300.0" x2="800.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="960.0" y1="300.0" x2="960.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1120.0" y1="300.0" x2="1120.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1280.0" y1="300.0" x2="1280.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1440.0" y1="300.0" x2="1440.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0.0" y1="300.0" x2="0.0" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0" y1="450.0" x2="1600" y2="450.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="80.0" y1="450.0" x2="80.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="240.0" y1="450.0" x2="240.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="400.0" y1="450.0" x2="400.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="560.0" y1="450.0" x2="560.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="720.0" y1="450.0" x2="720.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="880.0" y1="450.0" x2="880.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1040.0" y1="450.0" x2="1040.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1200.0" y1="450.0" x2="1200.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1360.0" y1="450.0" x2="1360.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1520.0" y1="450.0" x2="1520.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="80.0" y1="450.0" x2="80.0" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><rect x="2.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="162.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="322.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="482.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="642.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="802.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="962.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="1122.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="1282.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><rect x="1442.0" y="452.0" width="156.0" height="146.0" fill="#000" opacity="0.1"/><line x1="0" y1="600.0" x2="1600" y2="600.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0.0" y1="600.0" x2="0.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="160.0" y1="600.0" x2="160.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="320.0" y1="600.0" x2="320.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="480.0" y1="600.0" x2="480.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="640.0" y1="600.0" x2="640.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="800.0" y1="600.0" x2="800.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="960.0" y1="600.0" x2="960.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1120.0" y1="600.0" x2="1120.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1280.0" y1="600.0" x2="1280.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1440.0" y1="600.0" x2="1440.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0.0" y1="600.0" x2="0.0" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="0" y1="750.0" x2="1600" y2="750.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="80.0" y1="750.0" x2="80.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="240.0" y1="750.0" x2="240.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="400.0" y1="750.0" x2="400.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="560.0" y1="750.0" x2="560.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="720.0" y1="750.0" x2="720.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="880.0" y1="750.0" x2="880.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1040.0" y1="750.0" x2="1040.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1200.0" y1="750.0" x2="1200.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1360.0" y1="750.0" x2="1360.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="1520.0" y1="750.0" x2="1520.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/><line x1="80.0" y1="750.0" x2="80.0" y2="900.0" stroke="#070c0f" stroke-width="2" opacity="0.34"/>
+  <!-- Recessed dark culvert vault arch -->
+  <path d="M180 780 L180 340 Q800 40 1420 340 L1420 780 Z" fill="#0f181d" stroke="#536873" stroke-width="14"/>
+  <!-- Inner stone arch rings -->
+  <path d="M235 760 L235 370 Q800 105 1365 370 L1365 760 Z" fill="#152026" stroke="#2c3d46" stroke-width="6"/>
+  <!-- Warm lantern light cone falling from the opened grating -->
+  <polygon points="610,0 990,0 1320,760 280,760" fill="url(#lampCone)" opacity="0.58"/>
+  <!-- Iron grate bars silhouetted near the top opening -->
+  <rect x="620" y="0" width="14" height="128" fill="#1d272e" stroke="#475b66" stroke-width="2"/><rect x="700" y="0" width="14" height="128" fill="#1d272e" stroke="#475b66" stroke-width="2"/><rect x="780" y="0" width="14" height="128" fill="#1d272e" stroke="#475b66" stroke-width="2"/><rect x="860" y="0" width="14" height="128" fill="#1d272e" stroke="#475b66" stroke-width="2"/><rect x="940" y="0" width="14" height="128" fill="#1d272e" stroke="#475b66" stroke-width="2"/>
+  <!-- Standing drain water pooling across lower culvert -->
+  <rect x="235" y="545" width="1130" height="215" fill="url(#water)" opacity="0.92"/>
+  <path d="M235 552 Q420 536 620 554 T1010 546 T1365 556 L1365 580 L235 580 Z" fill="#2c7c8f" opacity="0.34"/>
+  <!-- Amber lantern reflection shimmering in culvert water -->
+  <ellipse cx="800" cy="605" rx="180" ry="18" fill="#f7c867" opacity="0.22"/>
+  <ellipse cx="800" cy="656" rx="250" ry="20" fill="#e6a63e" opacity="0.14"/>
+  <!-- Silt mounds & driftwood protruding from shallow water -->
+  <ellipse cx="470" cy="590" rx="210" ry="62" fill="#2b261e" stroke="#423a2d" stroke-width="3"/>
+  <ellipse cx="1120" cy="600" rx="225" ry="68" fill="#26221b" stroke="#3c3529" stroke-width="3"/>
+  <rect x="330" y="505" width="270" height="28" rx="8" fill="url(#wood)" transform="rotate(-10 465 519)"/>
+  <rect x="960" y="518" width="265" height="26" rx="8" fill="url(#wood)" transform="rotate(8 1092 531)"/>
+  <!-- Glints hinting at items caught in the silt -->
+  <polygon points="560,572 608,572 616,594 608,614 560,614" fill="url(#brass)" opacity="0.9"/>
+  <rect x="1030" y="566" width="84" height="14" rx="6" fill="url(#brass)" opacity="0.88"/>
+  <rect x="748" y="516" width="96" height="62" rx="4" fill="url(#paper)" stroke="#7d6238" stroke-width="3"/>
+  <circle cx="796" cy="547" r="9" fill="#9c2d23"/>
+  <!-- Wall drain pipes entering left & right -->
+  <rect x="0" y="420" width="235" height="58" fill="url(#steel)" stroke="#536873" stroke-width="4"/>
+  <ellipse cx="235" cy="449" rx="18" ry="29" fill="#090e12" stroke="#536873" stroke-width="4"/>
+  <rect x="1365" y="405" width="235" height="58" fill="url(#steel)" stroke="#536873" stroke-width="4"/>
+  <ellipse cx="1365" cy="434" rx="18" ry="29" fill="#090e12" stroke="#536873" stroke-width="4"/>
+  <!-- Tide depth ruler painted on right inner wall -->
+  <rect x="1290" y="290" width="44" height="255" rx="4" fill="#1d2b33" stroke="#7d94a1" stroke-width="3"/>
+  <line x1="1294" y1="320" x2="1326" y2="320" stroke="#e8cfa0" stroke-width="3"/><line x1="1294" y1="360" x2="1314" y2="360" stroke="#e8cfa0" stroke-width="3"/><line x1="1294" y1="400" x2="1326" y2="400" stroke="#e8cfa0" stroke-width="3"/><line x1="1294" y1="440" x2="1314" y2="440" stroke="#e8cfa0" stroke-width="3"/><line x1="1294" y1="480" x2="1326" y2="480" stroke="#e8cfa0" stroke-width="3"/><line x1="1294" y1="520" x2="1314" y2="520" stroke="#e8cfa0" stroke-width="3"/>
+  <text x="800" y="730" text-anchor="middle" fill="#f5d99d" font-family="serif" font-size="24" letter-spacing="4">CULVERT DEBRIS — SEARCH THE SILT</text>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>
