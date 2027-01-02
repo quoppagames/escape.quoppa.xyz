@@ -18,6 +18,7 @@ const raw = {
     { id: 'h-key', requiredFlagNotSet: 'key', viewIds: ['cellar'], nudgeText: 'Dig.', explicitSolutionText: 'Take it.' },
     { id: 'h-door', requiredFlagNotSet: 'door', when: [on('key')], nudgeText: 'Turn it.', explicitSolutionText: 'Open it.' },
   ],
+  showcase: [{ viewId: 'cellar', flags: { lamp: true } }],
 };
 const ok = (x: unknown): LevelDefinition => { const r = parseLevel(x); if (!r.ok) throw new Error(JSON.stringify(r.errors)); return r.level; };
 const level = ok(raw), at = (viewId: string, flags: PlayState['flags'] = {}): PlayState => ({ ...initialPlay(level), viewId, flags: { ...level.flags, ...flags } });
@@ -36,13 +37,13 @@ describe('the checklist', () => {
     expect(taskList(level, at('hall', { lamp: true, key: true, door: true })).next).toBeUndefined();
   });
   it('refuses places that do not exist', () => {
-    const r = parseLevel({ ...raw, tasks: [{ ...raw.tasks[0], viewIds: ['attic'] }] });
+    const r = parseLevel({ ...raw, tasks: [{ ...raw.tasks[0], viewIds: ['attic'] }], showcase: [{ viewId: 'attic' }] });
     expect(!r.ok && JSON.stringify(r.errors)).toContain('attic');
   });
   it('loses its lines with the place they were for', () => {
     const cut = structuredClone(level); cut.views = cut.views.filter((v) => v.id !== 'cellar');
     const left = pruneReferences(cut);
-    expect([left.tasks.map((t) => t.id), left.hints.find((h) => h.id === 'h-key')?.viewIds]).toEqual([['light', 'door'], []]);
+    expect([left.tasks.map((t) => t.id), left.showcase, left.hints.find((h) => h.id === 'h-key')?.viewIds]).toEqual([['light', 'door'], [], []]);
   });
 });
 

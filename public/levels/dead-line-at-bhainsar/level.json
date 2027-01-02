@@ -1,0 +1,6316 @@
+{
+  "schemaVersion": 1,
+  "id": "dead-line-at-bhainsar",
+  "title": "The Dead Line at Bhainsar",
+  "subtitle": "A night telegraphist vanished. The wire died mid-word at 2:14.",
+  "description": "A hill railway halt in 1961. The night telegraphist is gone, the office lamp is still burning, and the last line in the dispatch book is half written. Six people were on this platform at two in the morning and the manifest names five. Work the station room by room, fill the journal, and end by naming who gave the order, how it was done, and why.",
+  "author": "Abhinav Shukla",
+  "difficulty": "hard",
+  "estimatedMinutes": 50,
+  "cover": "assets/images/cover.svg",
+  "startView": "office",
+  "intro": "You are the relief telegraphist. You have come up the hill to a station that is pretending nothing happened. The down mail is held below, the district office wants a line that has gone dead, and the man who should be in that chair is not in it.\n\nHow this works: click anything that might tell you something. What you find is kept in your journal. The map moves you between the platform, the sheds and the tower. If a puzzle stops making sense, the Hint button points you at the next step without giving the answer away.\n\nStart with the dispatch book on the desk. The line stops in the middle of a word.",
+  "contentNote": "A disappearance at a hill railway station at night. Nothing graphic. A man is feared dead, and one character is shut in a cold water tank and survives. No flashing lights.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "f_ch1": false,
+    "f_dispatch": false,
+    "f_tape": false,
+    "f_key": false,
+    "f_bell": false,
+    "f_clock": false,
+    "f_book": false,
+    "f_cash": false,
+    "f_desk": false,
+    "f_tank": false,
+    "f_mirror": false,
+    "proof_complete": false,
+    "win_done": false,
+    "f_bench": false,
+    "f_stall": false,
+    "f_timetable": false,
+    "f_safe": false,
+    "f_log": false,
+    "f_lamp": false,
+    "f_bag": false,
+    "f_code": false,
+    "f-cargo-returns": false,
+    "f-night-sequence": false,
+    "f-sundari-note": false,
+    "f-devraj-message": false,
+    "f-tej-carbon": false,
+    "f-rukmini-copies": false,
+    "f-ansel-record": false
+  },
+  "items": [
+    {
+      "id": "brass-key",
+      "name": "Brass key",
+      "icon": "assets/images/clutter-platform.svg",
+      "description": "Worn bright at the bow. Fits the goods shed.",
+      "lore": "Devraj never carried a shed key. Somebody lent him this one, or left it where he would find it."
+    },
+    {
+      "id": "ledger-page",
+      "name": "Ledger page",
+      "icon": "assets/images/sm-mid.svg",
+      "description": "A page torn from the stationmaster ledger.",
+      "lore": "Eleven columns of grain, none of them paid for. The total comes to 2,014 maunds."
+    },
+    {
+      "id": "manifest",
+      "name": "Night manifest",
+      "icon": "assets/images/waiting-mid.svg",
+      "description": "Five names for a night that had six.",
+      "lore": "The sixth line is blank, but the ink has been pressed hard enough to read through."
+    },
+    {
+      "id": "evidence",
+      "name": "The two papers together",
+      "icon": "assets/images/sm-bg.svg",
+      "description": "The ledger page laid over the night manifest.",
+      "lore": "The dates line up. On every night the ledger shows grain, the manifest shows a stop it should not."
+    }
+  ],
+  "combinations": [
+    {
+      "id": "combo-papers",
+      "ingredients": [
+        "ledger-page",
+        "manifest"
+      ],
+      "result": "evidence",
+      "text": "You lay the ledger page over the manifest. The same eleven nights. The same unofficial stop."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "p-dispatch",
+      "type": "note",
+      "title": "The dispatch book",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "Bhainsar dispatch book",
+          "body": "Entry after entry in a careful hand, one line to each train. The last line is not finished."
+        },
+        {
+          "heading": "2:14 a.m.",
+          "body": "\"Down mail halted at home signal without order. Have asked Rukmini why. If this reaches the district office before the down mail leaves Bhainsar, look at the"
+        },
+        {
+          "heading": "(the page ends)",
+          "body": "The last word is half written. The nib has torn the paper."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_dispatch",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-wire"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-2"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-bell-order"
+        }
+      ]
+    },
+    {
+      "id": "p-tape",
+      "type": "place",
+      "title": "Reassemble the torn tape",
+      "prompt": "Lay the four torn strips on the desk so the message reads true.",
+      "notes": [
+        "The strips were torn left to right, so the message runs the way you read."
+      ],
+      "wrongText": "The words will not sit together like that.",
+      "pieces": [
+        {
+          "id": "tape-a",
+          "label": "DOWN MAIL"
+        },
+        {
+          "id": "tape-b",
+          "label": "STOPPED WITHOUT"
+        },
+        {
+          "id": "tape-c",
+          "label": "ORDER - RUKMINI -"
+        },
+        {
+          "id": "tape-d",
+          "label": "AND THE WIRE DIED"
+        }
+      ],
+      "places": [
+        {
+          "id": "slot-1",
+          "label": "first",
+          "x": 20,
+          "y": 40,
+          "answer": "tape-a"
+        },
+        {
+          "id": "slot-2",
+          "label": "second",
+          "x": 40,
+          "y": 40,
+          "answer": "tape-b"
+        },
+        {
+          "id": "slot-3",
+          "label": "third",
+          "x": 60,
+          "y": 40,
+          "answer": "tape-c"
+        },
+        {
+          "id": "slot-4",
+          "label": "fourth",
+          "x": 80,
+          "y": 40,
+          "answer": "tape-d"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_tape",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-tape"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-3"
+        }
+      ]
+    },
+    {
+      "id": "p-platform",
+      "type": "clutter",
+      "title": "Search the platform edge",
+      "image": "assets/images/clutter-platform.svg",
+      "prompt": "Find the three things that do not belong on a platform at dawn.",
+      "targets": [
+        {
+          "id": "t-key",
+          "label": "A brass key",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 42
+            },
+            {
+              "x": 30,
+              "y": 38
+            },
+            {
+              "x": 30,
+              "y": 58
+            },
+            {
+              "x": 10,
+              "y": 62
+            }
+          ]
+        },
+        {
+          "id": "t-coins",
+          "label": "Three coins",
+          "polygon": [
+            {
+              "x": 57,
+              "y": 60
+            },
+            {
+              "x": 72,
+              "y": 56
+            },
+            {
+              "x": 74,
+              "y": 76
+            },
+            {
+              "x": 58,
+              "y": 78
+            }
+          ]
+        },
+        {
+          "id": "t-stub",
+          "label": "A torn ticket stub",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 70
+            },
+            {
+              "x": 49,
+              "y": 70
+            },
+            {
+              "x": 49,
+              "y": 84
+            },
+            {
+              "x": 34,
+              "y": 84
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_key",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass-key"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-key"
+        }
+      ]
+    },
+    {
+      "id": "p-bell",
+      "type": "tones",
+      "title": "Ring the platform bell",
+      "prompt": "The dispatch book records three strokes on the platform bell. Reproduce that order.",
+      "pillars": [
+        {
+          "id": "bell-low",
+          "label": "Low bell",
+          "hz": 220,
+          "size": 0.9
+        },
+        {
+          "id": "bell-mid",
+          "label": "Middle bell",
+          "hz": 330,
+          "size": 0.65
+        },
+        {
+          "id": "bell-high",
+          "label": "High bell",
+          "hz": 495,
+          "size": 0.4
+        },
+        {
+          "id": "bell-2",
+          "label": "Cracked bell",
+          "hz": 264,
+          "size": 0.8
+        },
+        {
+          "id": "bell-3",
+          "label": "Rusted bell",
+          "hz": 396,
+          "size": 0.55
+        }
+      ],
+      "solution": [
+        "bell-low",
+        "bell-high",
+        "bell-low"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_bell",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-bell"
+        }
+      ]
+    },
+    {
+      "id": "p-clock",
+      "type": "dial",
+      "title": "Set the waiting-room clock",
+      "prompt": "Somebody stopped this clock by hand. Set the three rings to the hour it stopped.",
+      "rings": [
+        [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "IX",
+          "X",
+          "XI",
+          "XII"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ],
+      "solution": [
+        "II",
+        "1",
+        "4"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_clock",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-clock"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-4"
+        }
+      ]
+    },
+    {
+      "id": "p-guestbook",
+      "type": "clutter",
+      "title": "Read the guest book closely",
+      "image": "assets/images/clutter-guestbook.svg",
+      "prompt": "Find the three things on this page that do not agree with each other.",
+      "targets": [
+        {
+          "id": "t-sixth",
+          "label": "The sixth name, in red",
+          "polygon": [
+            {
+              "x": 54,
+              "y": 56
+            },
+            {
+              "x": 82,
+              "y": 56
+            },
+            {
+              "x": 82,
+              "y": 62
+            },
+            {
+              "x": 54,
+              "y": 62
+            }
+          ]
+        },
+        {
+          "id": "t-ink",
+          "label": "The date after midnight",
+          "polygon": [
+            {
+              "x": 54,
+              "y": 20
+            },
+            {
+              "x": 86,
+              "y": 20
+            },
+            {
+              "x": 86,
+              "y": 34
+            },
+            {
+              "x": 54,
+              "y": 34
+            }
+          ]
+        },
+        {
+          "id": "t-date",
+          "label": "A line pressed hard into the paper",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 20
+            },
+            {
+              "x": 46,
+              "y": 20
+            },
+            {
+              "x": 46,
+              "y": 56
+            },
+            {
+              "x": 12,
+              "y": 56
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_book",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-book"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "manifest"
+        }
+      ]
+    },
+    {
+      "id": "p-cashbox",
+      "type": "keypad",
+      "title": "The station cash box",
+      "mode": "numeric",
+      "solution": "1961",
+      "prompt": "Four figures. The year the hill line opened, if the plaque is to be believed.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_cash",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cash"
+        }
+      ]
+    },
+    {
+      "id": "p-desk",
+      "type": "keypad",
+      "title": "The stationmaster's drawer",
+      "mode": "numeric",
+      "solution": "0214",
+      "prompt": "Four figures. The hour the clock in the waiting room was stopped.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_desk",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-desk"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "ledger-page"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "ch-5"
+        }
+      ]
+    },
+    {
+      "id": "p-tank",
+      "type": "sluice",
+      "title": "Bring the tank to its mark",
+      "prompt": "The tank should stand at nine steps at dawn. Bring it there.",
+      "start": 2,
+      "max": 12,
+      "goal": 9,
+      "gates": [
+        {
+          "id": "g-inlet",
+          "label": "Inlet valve",
+          "change": 3,
+          "glyph": "+"
+        },
+        {
+          "id": "g-main",
+          "label": "Main gate",
+          "change": 4,
+          "glyph": "++"
+        },
+        {
+          "id": "g-bleed",
+          "label": "Bleed cock",
+          "change": -2,
+          "glyph": "-"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_tank",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-tank"
+        }
+      ]
+    },
+    {
+      "id": "p-mirror",
+      "type": "mirrors",
+      "title": "Turn the signal mirror",
+      "prompt": "Turn the mirrors until the signal lamp throws light on the down home signal.",
+      "cols": 6,
+      "rows": 5,
+      "source": {
+        "col": 0,
+        "row": 1,
+        "dir": "right"
+      },
+      "target": {
+        "col": 4,
+        "row": 0,
+        "label": "Down home signal"
+      },
+      "mirrors": [
+        {
+          "id": "m1",
+          "col": 2,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "m2",
+          "col": 2,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 4,
+          "row": 3,
+          "turned": false
+        }
+      ],
+      "walls": [],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_mirror",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-mirror"
+        }
+      ]
+    },
+    {
+      "id": "p-lostproperty",
+      "type": "clutter",
+      "title": "Search under the bench",
+      "image": "assets/images/cu-bench.svg",
+      "prompt": "Find the three things a man does not leave behind when he runs away.",
+      "targets": [
+        {
+          "id": "lp-cap",
+          "label": "Devraj's cap",
+          "polygon": [
+            {
+              "x": 23.0,
+              "y": 47.0
+            },
+            {
+              "x": 37.0,
+              "y": 47.0
+            },
+            {
+              "x": 37.0,
+              "y": 63.0
+            },
+            {
+              "x": 23.0,
+              "y": 63.0
+            }
+          ]
+        },
+        {
+          "id": "lp-button",
+          "label": "A brass button",
+          "polygon": [
+            {
+              "x": 49.0,
+              "y": 64.0
+            },
+            {
+              "x": 55.0,
+              "y": 64.0
+            },
+            {
+              "x": 55.0,
+              "y": 72.0
+            },
+            {
+              "x": 49.0,
+              "y": 72.0
+            }
+          ]
+        },
+        {
+          "id": "lp-tally",
+          "label": "A grain tally stick",
+          "polygon": [
+            {
+              "x": 66.0,
+              "y": 42.0
+            },
+            {
+              "x": 78.0,
+              "y": 42.0
+            },
+            {
+              "x": 78.0,
+              "y": 62.0
+            },
+            {
+              "x": 66.0,
+              "y": 62.0
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_bench",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cap"
+        }
+      ]
+    },
+    {
+      "id": "p-stall",
+      "type": "clutter",
+      "title": "Look along the counter",
+      "image": "assets/images/cu-stall.svg",
+      "prompt": "Find the three things that show the stall was busy after the last train.",
+      "targets": [
+        {
+          "id": "st-cup1",
+          "label": "A used cup",
+          "polygon": [
+            {
+              "x": 24.0,
+              "y": 54.0
+            },
+            {
+              "x": 32.0,
+              "y": 54.0
+            },
+            {
+              "x": 32.0,
+              "y": 66.0
+            },
+            {
+              "x": 24.0,
+              "y": 66.0
+            }
+          ]
+        },
+        {
+          "id": "st-cup2",
+          "label": "A second used cup",
+          "polygon": [
+            {
+              "x": 40.0,
+              "y": 56.0
+            },
+            {
+              "x": 48.0,
+              "y": 56.0
+            },
+            {
+              "x": 48.0,
+              "y": 68.0
+            },
+            {
+              "x": 40.0,
+              "y": 68.0
+            }
+          ]
+        },
+        {
+          "id": "st-note",
+          "label": "A folded note",
+          "polygon": [
+            {
+              "x": 61.0,
+              "y": 54.0
+            },
+            {
+              "x": 71.0,
+              "y": 54.0
+            },
+            {
+              "x": 71.0,
+              "y": 62.0
+            },
+            {
+              "x": 61.0,
+              "y": 62.0
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_stall",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cups"
+        }
+      ]
+    },
+    {
+      "id": "p-timetable",
+      "type": "place",
+      "title": "Set the timetable right",
+      "prompt": "Four slips have fallen off the board. Put each train in its own row.",
+      "notes": [
+        "The rows run in the order the trains pass through the halt."
+      ],
+      "wrongText": "That train does not pass at that hour.",
+      "pieces": [
+        {
+          "id": "tt-up",
+          "label": "Up mail, 23:40"
+        },
+        {
+          "id": "tt-down",
+          "label": "Down mail, 02:14"
+        },
+        {
+          "id": "tt-goods",
+          "label": "Goods, 01:05"
+        },
+        {
+          "id": "tt-last",
+          "label": "Last passenger, 21:15"
+        },
+        {
+          "id": "tt-night",
+          "label": "Night special, 03:30"
+        },
+        {
+          "id": "tt-relief",
+          "label": "Relief engine, 05:00"
+        }
+      ],
+      "places": [
+        {
+          "id": "tt-p1",
+          "label": "21:15",
+          "x": 20,
+          "y": 45,
+          "answer": "tt-last"
+        },
+        {
+          "id": "tt-p2",
+          "label": "23:40",
+          "x": 40,
+          "y": 45,
+          "answer": "tt-up"
+        },
+        {
+          "id": "tt-p3",
+          "label": "01:05",
+          "x": 60,
+          "y": 45,
+          "answer": "tt-goods"
+        },
+        {
+          "id": "tt-p4",
+          "label": "02:14",
+          "x": 80,
+          "y": 45,
+          "answer": "tt-down"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_timetable",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-nostop"
+        }
+      ]
+    },
+    {
+      "id": "p-safe",
+      "type": "keypad",
+      "title": "The stationmaster safe",
+      "mode": "numeric",
+      "solution": "4102",
+      "prompt": "Four figures. The ledger totals, read the other way round.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_safe",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-safe"
+        }
+      ]
+    },
+    {
+      "id": "p-log",
+      "type": "note",
+      "title": "The signal log",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "Down home signal",
+          "body": "One line to each movement. At 2:08 there is a line, rubbed out so hard the paper has gone thin."
+        },
+        {
+          "heading": "Written again above it",
+          "body": "\"2:08 - down home to danger. No entry in the train register. T.R.\" Then, in a different pen: \"nothing to report.\""
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_log",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-log"
+        }
+      ]
+    },
+    {
+      "id": "p-lamp",
+      "type": "tones",
+      "title": "Work the lamp shutters",
+      "prompt": "The district code book records a three-flash halt signal. Reproduce the tower keeper’s order.",
+      "pillars": [
+        {
+          "id": "lm-long1",
+          "label": "Long flash",
+          "hz": 180,
+          "size": 0.9
+        },
+        {
+          "id": "lm-short",
+          "label": "Short flash",
+          "hz": 420,
+          "size": 0.4
+        },
+        {
+          "id": "lm-long2",
+          "label": "Second long flash",
+          "hz": 200,
+          "size": 0.85
+        },
+        {
+          "id": "lm-double",
+          "label": "Double flash",
+          "hz": 300,
+          "size": 0.6
+        },
+        {
+          "id": "lm-dark",
+          "label": "Dark",
+          "hz": 120,
+          "size": 0.2
+        }
+      ],
+      "solution": [
+        "lm-long1",
+        "lm-short",
+        "lm-long2"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_lamp",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-lamp"
+        }
+      ]
+    },
+    {
+      "id": "p-bag",
+      "type": "place",
+      "title": "Sort the doctor's bag",
+      "prompt": "Three bottles, and three people who might have needed one. Put each where it belongs.",
+      "notes": [
+        "A chest physician carries little. What he carries says who he came for."
+      ],
+      "wrongText": "He would not have brought that for them.",
+      "pieces": [
+        {
+          "id": "bg-tonic",
+          "label": "A heart tonic"
+        },
+        {
+          "id": "bg-iodine",
+          "label": "Iodine and lint"
+        },
+        {
+          "id": "bg-laundry",
+          "label": "A blue laundry mark"
+        },
+        {
+          "id": "bg-sedative",
+          "label": "A sedative"
+        },
+        {
+          "id": "bg-spoon",
+          "label": "A silver spoon"
+        }
+      ],
+      "places": [
+        {
+          "id": "bg-p1",
+          "label": "For a split palm",
+          "x": 25,
+          "y": 50,
+          "answer": "bg-iodine"
+        },
+        {
+          "id": "bg-p2",
+          "label": "For a bad chest",
+          "x": 50,
+          "y": 50,
+          "answer": "bg-tonic"
+        },
+        {
+          "id": "bg-p3",
+          "label": "For a man who must sleep",
+          "x": 75,
+          "y": 50,
+          "answer": "bg-sedative"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_bag",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-bag"
+        }
+      ]
+    },
+    {
+      "id": "p-codebook",
+      "type": "note",
+      "title": "The district code book",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Opening groups",
+          "body": "Every message begins with the office it is going to. The district office is 41. The traffic office is 12. The police post is 07."
+        },
+        {
+          "heading": "Why it matters",
+          "body": "The torn tape began with 41. Whatever Devraj was sending, he was sending it to the district office, in the proper form, on the office wire."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f_code",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-code"
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-lamp-order"
+        }
+      ]
+    },
+    {
+      "id": "p-cargo-returns",
+      "type": "place",
+      "title": "The goods returns",
+      "prompt": "Match the porter's tally to the dates on the private returns. The public manifest is not one of these papers.",
+      "notes": [
+        "Read each return by its date. The sack count is written beside the loading mark.",
+        "The private slips are carbon copies; the pale one still has the same figures."
+      ],
+      "wrongText": "The date and the count belong to different nights.",
+      "pieces": [
+        {
+          "id": "cr-3",
+          "label": "Third night — 8 sacks"
+        },
+        {
+          "id": "cr-8",
+          "label": "Eighth night — 6 sacks"
+        },
+        {
+          "id": "cr-now",
+          "label": "Tonight — 11 sacks"
+        },
+        {
+          "id": "cr-manifest",
+          "label": "Public sheet — 4 sacks"
+        },
+        {
+          "id": "cr-empty",
+          "label": "No loading entered"
+        }
+      ],
+      "places": [
+        {
+          "id": "cr-p3",
+          "label": "3rd night carbon",
+          "x": 22,
+          "y": 48,
+          "answer": "cr-3"
+        },
+        {
+          "id": "cr-p8",
+          "label": "8th night carbon",
+          "x": 50,
+          "y": 48,
+          "answer": "cr-8"
+        },
+        {
+          "id": "cr-pn",
+          "label": "Tonight's carbon",
+          "x": 78,
+          "y": 48,
+          "answer": "cr-now"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-cargo-returns",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-cargo-returns"
+        }
+      ]
+    },
+    {
+      "id": "p-night-sequence",
+      "type": "place",
+      "title": "Four minutes, four records",
+      "prompt": "Set the four records in time order. Each one was made by a different station hand or instrument.",
+      "notes": [
+        "The tower lamp was seen before the bell. The dispatch book gives the last time."
+      ],
+      "wrongText": "Those records cannot have happened in that order.",
+      "pieces": [
+        {
+          "id": "ns-lamp",
+          "label": "Tower lamp: long, short, long"
+        },
+        {
+          "id": "ns-signal",
+          "label": "Down home signal put to danger"
+        },
+        {
+          "id": "ns-bell",
+          "label": "Platform bell rings twice"
+        },
+        {
+          "id": "ns-wire",
+          "label": "Dispatch wire dies mid-word"
+        },
+        {
+          "id": "ns-clock",
+          "label": "Waiting-room clock stopped"
+        }
+      ],
+      "places": [
+        {
+          "id": "ns-205",
+          "label": "2:05",
+          "x": 16,
+          "y": 48,
+          "answer": "ns-lamp"
+        },
+        {
+          "id": "ns-208",
+          "label": "2:08",
+          "x": 36,
+          "y": 48,
+          "answer": "ns-signal"
+        },
+        {
+          "id": "ns-210",
+          "label": "2:10",
+          "x": 56,
+          "y": 48,
+          "answer": "ns-bell"
+        },
+        {
+          "id": "ns-214",
+          "label": "2:14",
+          "x": 76,
+          "y": 48,
+          "answer": "ns-wire"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-night-sequence",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-night-sequence"
+        }
+      ]
+    },
+    {
+      "id": "p-sundari-note",
+      "type": "note",
+      "title": "The note under the saucer",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "For the stationmaster",
+          "body": "I kept the stall open as you asked. The second cup has no sugar. I will not put the doctor in the guest book: he came up the track, and he came for Devraj, not for a train."
+        },
+        {
+          "heading": "On the back",
+          "body": "His hand was split on the iron stair. He wanted the district wire before dawn. I gave him a chair and tea. I did not give him the key to your shed."
+        },
+        {
+          "heading": "The last line",
+          "body": "You may call that hiding him. I call it keeping a hurt man from being sent away before he can speak. I will tell the relief man what I saw."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-sundari-note",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-sundari-note"
+        }
+      ]
+    },
+    {
+      "id": "p-devraj-message",
+      "type": "note",
+      "title": "The message inside the cap",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "A strip sewn into the lining",
+          "body": "If I am not at the desk by dawn, send this to 41. The eleven loading dates are in the drawer. Do not let Rukmini call them a porter's mistake."
+        },
+        {
+          "heading": "The fold beneath it",
+          "body": "I will put my own name under the report. Tej can say what he did with the signal. I have not asked him to carry the blame for the grain."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-devraj-message",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-devraj-message"
+        }
+      ]
+    },
+    {
+      "id": "p-tej-carbon",
+      "type": "note",
+      "title": "The carbon under the log",
+      "style": "typewriter",
+      "pages": [
+        {
+          "heading": "The thin copy",
+          "body": "2:08. Put the down home to danger when the tower gives long-short-long. Keep the mail at the signal until the goods are clear."
+        },
+        {
+          "heading": "The initials",
+          "body": "R.B. in the corner, not T.R. The pencil pressure is the same as the stationmaster's signed loading slips. Tej wrote his own initials only on the line recording that he obeyed."
+        },
+        {
+          "heading": "What was erased",
+          "body": "Tej rubbed out the movement because he had no authority to hold the train. He did not write the order, and he did not sign the cargo returns."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-tej-carbon",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-tej-order"
+        }
+      ]
+    },
+    {
+      "id": "p-rukmini-copies",
+      "type": "place",
+      "title": "The second set of returns",
+      "prompt": "Put each private receipt beside the ledger date it copies. Look for the name that occurs on every one.",
+      "notes": [
+        "The station ledger uses day numbers; the receipts use the same dates.",
+        "A carbon impression can be faint and still be a signature."
+      ],
+      "wrongText": "That receipt belongs to another date.",
+      "pieces": [
+        {
+          "id": "rc-3",
+          "label": "Receipt, third night — R. Baig"
+        },
+        {
+          "id": "rc-8",
+          "label": "Receipt, eighth night — R. Baig"
+        },
+        {
+          "id": "rc-11",
+          "label": "Receipt, eleventh night — R. Baig"
+        },
+        {
+          "id": "rc-t",
+          "label": "Tonight — unsigned public sheet"
+        },
+        {
+          "id": "rc-b",
+          "label": "Porter's tally — B. Ram"
+        }
+      ],
+      "places": [
+        {
+          "id": "rc-p3",
+          "label": "Ledger date 3",
+          "x": 18,
+          "y": 48,
+          "answer": "rc-3"
+        },
+        {
+          "id": "rc-p8",
+          "label": "Ledger date 8",
+          "x": 42,
+          "y": 48,
+          "answer": "rc-8"
+        },
+        {
+          "id": "rc-p11",
+          "label": "Ledger date 11",
+          "x": 66,
+          "y": 48,
+          "answer": "rc-11"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-rukmini-copies",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-rukmini-copies"
+        }
+      ]
+    },
+    {
+      "id": "p-ansel-record",
+      "type": "note",
+      "title": "The medical note",
+      "style": "parchment",
+      "pages": [
+        {
+          "heading": "Private case note — 1:50 a.m.",
+          "body": "Devraj Mistry. Split right palm, bruising at the wrist. Cleaned and bound with iodine and lint. He was steady on his feet and refused a sedative."
+        },
+        {
+          "heading": "What he asked me to witness",
+          "body": "He says the grain returns have been altered for eleven nights. He means to send the dates to the district office. I advised him to wait for the relief telegraphist. He said he would not let another sack go."
+        },
+        {
+          "heading": "For the morning train",
+          "body": "I was not called for a chest complaint. Sundari said a man was hurt at the tower stair. I came to dress the hand and to witness his statement. I did not see who shut the tank-house door."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "f-ansel-record",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "c-ansel-record"
+        }
+      ]
+    },
+    {
+      "id": "p-accuse",
+      "type": "place",
+      "title": "Name who, and how, and why",
+      "prompt": "Everything you need is on the table. Put the three answers where they belong.",
+      "notes": [
+        "The proof is in the journal. A wrong answer costs you nothing but time."
+      ],
+      "wrongText": "The night will not carry that answer.",
+      "pieces": [
+        {
+          "id": "sus-rukmini",
+          "label": "Rukmini Baig"
+        },
+        {
+          "id": "sus-tej",
+          "label": "Tej Ram"
+        },
+        {
+          "id": "sus-bhola",
+          "label": "Bhola"
+        },
+        {
+          "id": "sus-sundari",
+          "label": "Sundari"
+        },
+        {
+          "id": "sus-ansel",
+          "label": "Dr Ansel"
+        },
+        {
+          "id": "means-signal",
+          "label": "The signal set to halt"
+        },
+        {
+          "id": "means-cash",
+          "label": "The cash box"
+        },
+        {
+          "id": "means-bell",
+          "label": "The platform bell"
+        },
+        {
+          "id": "motive-grain",
+          "label": "Grain carried off the books"
+        },
+        {
+          "id": "motive-debt",
+          "label": "A gambling debt"
+        },
+        {
+          "id": "motive-jealousy",
+          "label": "A jealousy"
+        }
+      ],
+      "places": [
+        {
+          "id": "who",
+          "label": "Who ordered it",
+          "x": 20,
+          "y": 55,
+          "answer": "sus-rukmini"
+        },
+        {
+          "id": "how",
+          "label": "How it was done",
+          "x": 50,
+          "y": 55,
+          "answer": "means-signal"
+        },
+        {
+          "id": "why",
+          "label": "Why",
+          "x": 80,
+          "y": 55,
+          "answer": "motive-grain"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "addClue",
+          "clueId": "c-proof"
+        },
+        {
+          "type": "setFlag",
+          "flag": "win_done",
+          "value": true
+        },
+        {
+          "type": "winGame"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "office",
+      "name": "The telegraph office",
+      "kind": "room",
+      "nav": {
+        "right": "platform"
+      },
+      "layers": [
+        {
+          "id": "office-l-bg",
+          "name": "Office wall",
+          "depth": "background",
+          "src": "assets/images/office-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "office-l-mid",
+          "name": "Desk and sounder",
+          "depth": "midground",
+          "src": "assets/images/office-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "office-l-fg",
+          "name": "Hanging lamp",
+          "depth": "foreground",
+          "src": "assets/images/office-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-dispatch",
+          "label": "The dispatch book",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 60,
+              "y": 58
+            },
+            {
+              "x": 76,
+              "y": 58
+            },
+            {
+              "x": 76,
+              "y": 66
+            },
+            {
+              "x": 60,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "r7395022099",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Dispatch book",
+                  "text": "The last line is the half-written one. You have already read it."
+                }
+              ]
+            },
+            {
+              "id": "r3088881013",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-dispatch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tape",
+          "label": "The torn tape",
+          "cursor": "grab",
+          "polygon": [
+            {
+              "x": 44,
+              "y": 58
+            },
+            {
+              "x": 56,
+              "y": 58
+            },
+            {
+              "x": 56,
+              "y": 66
+            },
+            {
+              "x": 44,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "r3140653623",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tape",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Tape",
+                  "text": "The strips are laid out. DOWN MAIL STOPPED WITHOUT ORDER."
+                }
+              ]
+            },
+            {
+              "id": "r2194269207",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-office-window",
+          "label": "The window",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 14
+            },
+            {
+              "x": 92,
+              "y": 14
+            },
+            {
+              "x": 92,
+              "y": 52
+            },
+            {
+              "x": 68,
+              "y": 52
+            }
+          ],
+          "rules": [
+            {
+              "id": "r7170068657",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The hill is still dark. Somewhere below, the down mail is waiting for a reason to move."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-codebook",
+          "label": "A code book",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 13.0,
+              "y": 60.0
+            },
+            {
+              "x": 27.0,
+              "y": 60.0
+            },
+            {
+              "x": 27.0,
+              "y": 72.0
+            },
+            {
+              "x": 13.0,
+              "y": 72.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-codebook-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-codebook"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-sounder",
+          "label": "The sounder key",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 33,
+              "y": 52
+            },
+            {
+              "x": 43,
+              "y": 52
+            },
+            {
+              "x": 43,
+              "y": 68
+            },
+            {
+              "x": 33,
+              "y": 68
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-sounder",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-tej-carbon"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The brass key of the sounder has a fresh bright patch where a thumb worked it hard. There is a second, dark crescent on the screw head: somebody opened the contact after the last message. The wire was not merely quiet. Somebody had been at the instrument."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-inkstand",
+          "label": "The inkstand and spare nib",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 46,
+              "y": 50
+            },
+            {
+              "x": 55,
+              "y": 50
+            },
+            {
+              "x": 55,
+              "y": 57
+            },
+            {
+              "x": 46,
+              "y": 57
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-inkstand",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The spare nib is bent at the point. A thread of cheap blue cotton is caught in its split, the same blue used to bind the signal log. Devraj wrote the last line in black ink; the blue mark came from a different desk and a hurried hand."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-forms",
+          "label": "The district forms",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20,
+              "y": 38
+            },
+            {
+              "x": 31,
+              "y": 38
+            },
+            {
+              "x": 31,
+              "y": 48
+            },
+            {
+              "x": 20,
+              "y": 48
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-forms",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Carbon forms sit under the dispatch book, ruled for sender, hour, and subject. The top sheet is missing, but the pressure of the pen remains: eleven dates, one after another, and the word grain at the edge. Devraj had prepared a report before the wire stopped."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r6223528507",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "f_ch1",
+              "value": true
+            }
+          ],
+          "then": []
+        },
+        {
+          "id": "r6200569969",
+          "when": [],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "f_ch1",
+              "value": true
+            },
+            {
+              "type": "startChapter",
+              "chapterId": "ch-1"
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.62,
+        "warmth": 0.35,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "platform",
+      "name": "The platform",
+      "kind": "room",
+      "nav": {
+        "left": "office",
+        "right": "waiting"
+      },
+      "layers": [
+        {
+          "id": "plat-l-bg",
+          "name": "Night and hills",
+          "depth": "background",
+          "src": "assets/images/platform-bg.svg",
+          "parallax": 5
+        },
+        {
+          "id": "plat-l-mid",
+          "name": "Platform and station",
+          "depth": "midground",
+          "src": "assets/images/platform-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "plat-l-fg",
+          "name": "Near lamp",
+          "depth": "foreground",
+          "src": "assets/images/platform-fg.svg",
+          "parallax": 20
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-plat-edge",
+          "label": "The platform edge",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 6,
+              "y": 66
+            },
+            {
+              "x": 46,
+              "y": 62
+            },
+            {
+              "x": 48,
+              "y": 84
+            },
+            {
+              "x": 4,
+              "y": 88
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8241886548",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_key",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Platform",
+                  "text": "Coins, a ticket stub, and the brass key you have already taken."
+                }
+              ]
+            },
+            {
+              "id": "r5091477201",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-platform"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bell",
+          "label": "The bell on the lamp post",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 48,
+              "y": 20
+            },
+            {
+              "x": 56,
+              "y": 20
+            },
+            {
+              "x": 56,
+              "y": 34
+            },
+            {
+              "x": 48,
+              "y": 34
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8888312996",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Bell",
+                  "text": "Two rings. A halt nobody wrote down."
+                }
+              ]
+            },
+            {
+              "id": "r4553602671",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bell"
+                }
+              ]
+            },
+            {
+              "id": "r-bell-not-yet",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Five stones on the bell and no marks on any of them. You do not know the order yet. The dispatch book on the desk records the strokes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-bench",
+          "label": "The bench",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 53.0,
+              "y": 53.0
+            },
+            {
+              "x": 73.0,
+              "y": 53.0
+            },
+            {
+              "x": 73.0,
+              "y": 63.0
+            },
+            {
+              "x": 53.0,
+              "y": 63.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-bench-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-bench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-stall",
+          "label": "The tea stall",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 33
+            },
+            {
+              "x": 19,
+              "y": 33
+            },
+            {
+              "x": 19,
+              "y": 47
+            },
+            {
+              "x": 8,
+              "y": 47
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-stall-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-stall"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bhola",
+          "label": "Ask Bhola about the sacks",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 22,
+              "y": 23
+            },
+            {
+              "x": 38,
+              "y": 23
+            },
+            {
+              "x": 38,
+              "y": 32
+            },
+            {
+              "x": 22,
+              "y": 32
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bhola-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-bhola"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Bhola",
+                  "text": "Eleven sacks, sahib. I notch them because I cannot read the sheet. Tonight the sheet said four."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-platform-sign",
+          "label": "The station nameboard",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 22
+            },
+            {
+              "x": 19,
+              "y": 22
+            },
+            {
+              "x": 19,
+              "y": 32
+            },
+            {
+              "x": 8,
+              "y": 32
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-platform-sign",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The board has been repainted twice. The first coat says Bhainsar; the second says Bhainsar Halt. A halt has no booking clerk and no regular goods stop. That is why the down mail passing here on its printed timetable matters."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-rail-scrape",
+          "label": "The rail beside the platform",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 50,
+              "y": 70
+            },
+            {
+              "x": 70,
+              "y": 70
+            },
+            {
+              "x": 70,
+              "y": 84
+            },
+            {
+              "x": 50,
+              "y": 84
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-rail-scrape",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-bhola-rope"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A fresh grey streak crosses the rail head at the place where the down mail would have stood. Grain husks are caught in the grease. A train stopped here recently, and something came down from a wagon close to the platform edge."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-lamp-post",
+          "label": "The lamp-post base",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 47,
+              "y": 35
+            },
+            {
+              "x": 58,
+              "y": 35
+            },
+            {
+              "x": 58,
+              "y": 56
+            },
+            {
+              "x": 47,
+              "y": 56
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-lamp-post",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The iron base is scuffed on the side facing the waiting room. A length of twine has left a clean band through the soot. The bell rope was pulled from below, not from the tower, and the two rings were made by somebody who knew the old halt signal."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.3,
+        "dust": 0.7
+      }
+    },
+    {
+      "id": "waiting",
+      "name": "The waiting room",
+      "kind": "room",
+      "nav": {
+        "left": "platform",
+        "right": "shed"
+      },
+      "layers": [
+        {
+          "id": "wait-l-bg",
+          "name": "Waiting room wall",
+          "depth": "background",
+          "src": "assets/images/waiting-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "wait-l-mid",
+          "name": "Bench, clock and book",
+          "depth": "midground",
+          "src": "assets/images/waiting-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "wait-l-fg",
+          "name": "Hanging lamp",
+          "depth": "foreground",
+          "src": "assets/images/waiting-fg.svg",
+          "parallax": 18
+        },
+        {
+          "id": "wait-l-hands",
+          "name": "The clock hands",
+          "depth": "foreground",
+          "src": "assets/images/waiting-hands-214.svg",
+          "parallax": 10,
+          "visible": false,
+          "rect": {
+            "x": 63.0,
+            "y": 19.4,
+            "w": 12.5,
+            "h": 22.2
+          },
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_clock",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-clock",
+          "label": "The stopped clock",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 62,
+              "y": 18
+            },
+            {
+              "x": 78,
+              "y": 18
+            },
+            {
+              "x": 78,
+              "y": 42
+            },
+            {
+              "x": 62,
+              "y": 42
+            }
+          ],
+          "rules": [
+            {
+              "id": "r2373001182",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_clock",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Clock",
+                  "text": "Two fourteen. Somebody stopped it by hand."
+                }
+              ]
+            },
+            {
+              "id": "r6617473450",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-clock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-guestbook",
+          "label": "The guest book",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 52
+            },
+            {
+              "x": 93,
+              "y": 52
+            },
+            {
+              "x": 93,
+              "y": 60
+            },
+            {
+              "x": 80,
+              "y": 60
+            }
+          ],
+          "rules": [
+            {
+              "id": "r2432135064",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_book",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Guest book",
+                  "text": "Six names. The sixth is in a different ink."
+                }
+              ]
+            },
+            {
+              "id": "r3059060321",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-guestbook"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-board",
+          "label": "The timetable",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 79.0,
+              "y": 22.0
+            },
+            {
+              "x": 93.0,
+              "y": 22.0
+            },
+            {
+              "x": 93.0,
+              "y": 38.0
+            },
+            {
+              "x": 79.0,
+              "y": 38.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-board-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-timetable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bench-seat",
+          "label": "The waiting-room bench",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 18,
+              "y": 60
+            },
+            {
+              "x": 43,
+              "y": 60
+            },
+            {
+              "x": 43,
+              "y": 78
+            },
+            {
+              "x": 18,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-bench-seat",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "One plank is warm from the sun by now, but the dust around its ends is still packed flat. A person sat there for a long time with wet shoes. The mud is not from the platform; it has the fine black grit found under the tower ladder."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bench-leg",
+          "label": "The left bench leg",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 62
+            },
+            {
+              "x": 16,
+              "y": 62
+            },
+            {
+              "x": 16,
+              "y": 78
+            },
+            {
+              "x": 8,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-bench-leg",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The left leg has been replaced with a piece of rough pine. Its nail heads are bright and its feet are sunk deeper than the right side. Someone has wedged paper under it to stop the bench rocking; the paper is gone, but the crease remains."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.6
+      }
+    },
+    {
+      "id": "shed",
+      "name": "The goods shed",
+      "kind": "room",
+      "nav": {
+        "left": "waiting",
+        "right": "sm-room"
+      },
+      "layers": [
+        {
+          "id": "shed-l-bg",
+          "name": "Shed wall",
+          "depth": "background",
+          "src": "assets/images/shed-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "shed-l-mid",
+          "name": "Crates and cash box",
+          "depth": "midground",
+          "src": "assets/images/shed-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "shed-l-fg",
+          "name": "Foreground rope",
+          "depth": "foreground",
+          "src": "assets/images/shed-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-cashbox",
+          "label": "The cash box",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 55,
+              "y": 52
+            },
+            {
+              "x": 65,
+              "y": 52
+            },
+            {
+              "x": 65,
+              "y": 60
+            },
+            {
+              "x": 55,
+              "y": 60
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8219112865",
+              "when": [
+                {
+                  "type": "notHasItem",
+                  "itemId": "brass-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Cash box",
+                  "text": "Locked, and the hasp is brass. A brass key would open it, if you had one."
+                }
+              ]
+            },
+            {
+              "id": "r8554854525",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_cash",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Cash box",
+                  "text": "Full to the last rupee. Nobody ran off with the takings."
+                }
+              ]
+            },
+            {
+              "id": "r3973109304",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-cashbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-crates",
+          "label": "The grain crates",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 58
+            },
+            {
+              "x": 34,
+              "y": 56
+            },
+            {
+              "x": 34,
+              "y": 78
+            },
+            {
+              "x": 10,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-cargo-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-cargo-returns",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-cargo-returns"
+                }
+              ]
+            },
+            {
+              "id": "r-cargo-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-cargo-returns",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The public sheet says four. The dated private returns say eleven."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-weigh-scale",
+          "label": "The platform weighing scale",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 37,
+              "y": 58
+            },
+            {
+              "x": 52,
+              "y": 58
+            },
+            {
+              "x": 52,
+              "y": 79
+            },
+            {
+              "x": 37,
+              "y": 79
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-weigh-scale",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The scale needle rests at four hundredweight, but the beam has a clean arc beyond it where a heavier load was recently set down. The grain dust on the pan is fresh. Four sacks were declared; more than four were weighed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-sack-ties",
+          "label": "The twine and sack tags",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4,
+              "y": 47
+            },
+            {
+              "x": 9,
+              "y": 47
+            },
+            {
+              "x": 9,
+              "y": 66
+            },
+            {
+              "x": 4,
+              "y": 66
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-sack-ties",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-bhola-rope"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The tags are cut from the same roll and numbered in a hand that presses through the paper. Eleven tags are missing from the bundle. A strand of the twine is caught on the shed hasp, bright where it was pulled tight."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.68,
+        "warmth": 0.4,
+        "dust": 0.8
+      }
+    },
+    {
+      "id": "sm-room",
+      "name": "The stationmaster's room",
+      "kind": "room",
+      "nav": {
+        "left": "shed",
+        "right": "tower"
+      },
+      "layers": [
+        {
+          "id": "sm-l-bg",
+          "name": "Office wall and board",
+          "depth": "background",
+          "src": "assets/images/sm-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "sm-l-mid",
+          "name": "Desk and drawer",
+          "depth": "midground",
+          "src": "assets/images/sm-mid.svg",
+          "parallax": 10,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/sm-mid-drawer-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "sm-l-fg",
+          "name": "Desk lamp",
+          "depth": "foreground",
+          "src": "assets/images/sm-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-drawer",
+          "label": "The locked drawer",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 60,
+              "y": 62
+            },
+            {
+              "x": 78,
+              "y": 62
+            },
+            {
+              "x": 78,
+              "y": 70
+            },
+            {
+              "x": 60,
+              "y": 70
+            }
+          ],
+          "rules": [
+            {
+              "id": "r8271164296",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Drawer",
+                  "text": "Empty now. The ledger page is in your pocket."
+                }
+              ]
+            },
+            {
+              "id": "r4486164033",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-desk"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-noticeboard",
+          "label": "The notice board",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 36,
+              "y": 20
+            },
+            {
+              "x": 36,
+              "y": 46
+            },
+            {
+              "x": 10,
+              "y": 46
+            }
+          ],
+          "rules": [
+            {
+              "id": "r4447694906",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Notices",
+                  "text": "Timetables, a safety notice, and a plaque: BHAINSAR HALT OPENED 1961."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-safe",
+          "label": "The safe",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 79.0,
+              "y": 54.0
+            },
+            {
+              "x": 93.0,
+              "y": 54.0
+            },
+            {
+              "x": 93.0,
+              "y": 70.0
+            },
+            {
+              "x": 79.0,
+              "y": 70.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-safe-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-safe"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-bag",
+          "label": "A doctor's bag",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 15.0,
+              "y": 60.0
+            },
+            {
+              "x": 29.0,
+              "y": 60.0
+            },
+            {
+              "x": 29.0,
+              "y": 72.0
+            },
+            {
+              "x": 15.0,
+              "y": 72.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-bag-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-bag"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-rukmini",
+          "label": "The signature in the ledger",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 32.0,
+              "y": 47.0
+            },
+            {
+              "x": 48.0,
+              "y": 47.0
+            },
+            {
+              "x": 48.0,
+              "y": 57.0
+            },
+            {
+              "x": 32.0,
+              "y": 57.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-rukmini-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-rukmini-order"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "The ledger",
+                  "text": "Eleven unofficial halts, and the same signature under every one."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-date-stamp",
+          "label": "The date stamp",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 49,
+              "y": 50
+            },
+            {
+              "x": 57,
+              "y": 50
+            },
+            {
+              "x": 57,
+              "y": 60
+            },
+            {
+              "x": 49,
+              "y": 60
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-date-stamp",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-rukmini-seal"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The stamp is set to yesterday, though the station ledger has already been dated for this morning. A smear of violet ink is on the handle. It is the colour of the signature on the private receipts, not the black ink on the public manifest."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-chair",
+          "label": "The stationmaster chair",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 72
+            },
+            {
+              "x": 94,
+              "y": 72
+            },
+            {
+              "x": 94,
+              "y": 88
+            },
+            {
+              "x": 80,
+              "y": 88
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-chair",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The leather at the right arm is polished bright. A narrow groove runs from the chair to the drawer, where somebody dragged a box across the floor more than once. The drawer was used often, despite the dust on the rest of the desk."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-plaque",
+          "label": "The opening plaque",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 40,
+              "y": 20
+            },
+            {
+              "x": 57,
+              "y": 20
+            },
+            {
+              "x": 57,
+              "y": 37
+            },
+            {
+              "x": 40,
+              "y": 37
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-plaque",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "BHAINSAR HALT — OPENED 1961. The date is cut deep, not painted. The cash box code comes from the plaque; the safe figures come from the ledger. The year tells you nothing about who used the room after midnight."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.62,
+        "warmth": 0.34,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "tower",
+      "name": "The water tower",
+      "kind": "room",
+      "nav": {
+        "left": "sm-room",
+        "right": "cabin"
+      },
+      "layers": [
+        {
+          "id": "tower-l-bg",
+          "name": "Night and hills",
+          "depth": "background",
+          "src": "assets/images/tower-bg.svg",
+          "parallax": 5
+        },
+        {
+          "id": "tower-l-mid",
+          "name": "Tank and legs",
+          "depth": "midground",
+          "src": "assets/images/tower-mid.svg",
+          "parallax": 10,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tank",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/tower-mid-tank-full.svg"
+            }
+          ]
+        },
+        {
+          "id": "tower-l-fg",
+          "name": "Foreground ground",
+          "depth": "foreground",
+          "src": "assets/images/tower-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-tank",
+          "label": "The tank gauge",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 24
+            },
+            {
+              "x": 72,
+              "y": 24
+            },
+            {
+              "x": 72,
+              "y": 54
+            },
+            {
+              "x": 68,
+              "y": 54
+            }
+          ],
+          "rules": [
+            {
+              "id": "r7909181652",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tank",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Gauge",
+                  "text": "Nine steps. As it should be at dawn."
+                }
+              ]
+            },
+            {
+              "id": "r1026983376",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tank"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-ladder",
+          "label": "The ladder",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 40
+            },
+            {
+              "x": 44,
+              "y": 40
+            },
+            {
+              "x": 44,
+              "y": 84
+            },
+            {
+              "x": 36,
+              "y": 84
+            }
+          ],
+          "rules": [
+            {
+              "id": "r2913663527",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The rungs are wet four steps up, and dry above. Somebody stood in the water and waited."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-to-lamp",
+          "label": "The tower lamp",
+          "cursor": "navigate",
+          "polygon": [
+            {
+              "x": 15.0,
+              "y": 42.0
+            },
+            {
+              "x": 29.0,
+              "y": 42.0
+            },
+            {
+              "x": 29.0,
+              "y": 58.0
+            },
+            {
+              "x": 15.0,
+              "y": 58.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-to-lamp-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-lamp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tankhouse",
+          "label": "The padlock on the tank house",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 51.0,
+              "y": 60.0
+            },
+            {
+              "x": 65.0,
+              "y": 60.0
+            },
+            {
+              "x": 65.0,
+              "y": 72.0
+            },
+            {
+              "x": 51.0,
+              "y": 72.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-tankhouse-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-tank-house"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A new padlock, on the outside, on a door nobody uses."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-pipe-joint",
+          "label": "The overflow pipe",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 75,
+              "y": 55
+            },
+            {
+              "x": 92,
+              "y": 55
+            },
+            {
+              "x": 92,
+              "y": 71
+            },
+            {
+              "x": 75,
+              "y": 71
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-pipe-joint",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The pipe joint is wet on the outside and dry underneath. It was loosened and tightened again with a spanner. Water did not leak by accident; somebody used the overflow to lower the tank without leaving the main valve open."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-ladder-foot",
+          "label": "The ladder foot",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 28,
+              "y": 78
+            },
+            {
+              "x": 38,
+              "y": 78
+            },
+            {
+              "x": 38,
+              "y": 91
+            },
+            {
+              "x": 28,
+              "y": 91
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-ladder-foot",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The ladder foot has a new crescent of mud beside it. A short length of rope is caught on the lowest rung, frayed cleanly rather than cut. Whoever climbed down in a hurry did not use the path back to the platform."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.64,
+        "warmth": 0.22,
+        "dust": 0.75
+      }
+    },
+    {
+      "id": "cabin",
+      "name": "The signal cabin",
+      "kind": "room",
+      "nav": {
+        "left": "tower"
+      },
+      "layers": [
+        {
+          "id": "cab-l-bg",
+          "name": "Cabin window",
+          "depth": "background",
+          "src": "assets/images/cabin-bg.svg",
+          "parallax": 6
+        },
+        {
+          "id": "cab-l-mid",
+          "name": "Levers and mirror",
+          "depth": "midground",
+          "src": "assets/images/cabin-mid.svg",
+          "parallax": 10
+        },
+        {
+          "id": "cab-l-fg",
+          "name": "Foreground floor",
+          "depth": "foreground",
+          "src": "assets/images/cabin-fg.svg",
+          "parallax": 18
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-mirror",
+          "label": "The signal mirror",
+          "cursor": "gear",
+          "polygon": [
+            {
+              "x": 72,
+              "y": 48
+            },
+            {
+              "x": 88,
+              "y": 48
+            },
+            {
+              "x": 88,
+              "y": 80
+            },
+            {
+              "x": 72,
+              "y": 80
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1401723650",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Mirror",
+                  "text": "The lamp throws onto the down home signal. It was set to halt, and put back."
+                }
+              ]
+            },
+            {
+              "id": "r3979260875",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-mirror"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-accuse",
+          "label": "The signal log",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 62
+            },
+            {
+              "x": 30,
+              "y": 62
+            },
+            {
+              "x": 30,
+              "y": 80
+            },
+            {
+              "x": 8,
+              "y": 80
+            }
+          ],
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "r-open-log",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cu-log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-tej",
+          "label": "Ask Tej about half past one",
+          "cursor": "talk",
+          "polygon": [
+            {
+              "x": 41.0,
+              "y": 16.0
+            },
+            {
+              "x": 59.0,
+              "y": 16.0
+            },
+            {
+              "x": 59.0,
+              "y": 28.0
+            },
+            {
+              "x": 41.0,
+              "y": 28.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-tej-r",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-tej-silent"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Tej Ram",
+                  "text": "Nothing after half past one. Nothing at all. Why does everybody keep asking me that?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-lever",
+          "label": "The signal lever",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 43
+            },
+            {
+              "x": 53,
+              "y": 43
+            },
+            {
+              "x": 53,
+              "y": 72
+            },
+            {
+              "x": 38,
+              "y": 72
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-lever",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The lever has a fresh nick where it struck the stop. Its brass collar is scratched in the direction of danger. The movement was made with force, then returned. A locked lever would have left the collar unmarked."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-telephone",
+          "label": "The cabin telephone",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 8,
+              "y": 28
+            },
+            {
+              "x": 22,
+              "y": 28
+            },
+            {
+              "x": 22,
+              "y": 45
+            },
+            {
+              "x": 8,
+              "y": 45
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-telephone",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The line test gives a click, then silence. A chalk mark on the casing says 2:14. The instrument was alive when Devraj began his dispatch, and dead before the district could answer. The break lies beyond the cabin."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-cabin-window",
+          "label": "The cabin window",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 15
+            },
+            {
+              "x": 93,
+              "y": 15
+            },
+            {
+              "x": 93,
+              "y": 33
+            },
+            {
+              "x": 80,
+              "y": 33
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-hs-cabin-window",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The wire window faces the water tower. From here a man at the lever could see the shutter lamp, but could not see the platform bell. Tej could follow the order without hearing who rang it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-name-it",
+          "label": "Lay out what happened",
+          "cursor": "talk",
+          "visibleWhen": [],
+          "polygon": [
+            {
+              "x": 55,
+              "y": 62
+            },
+            {
+              "x": 68,
+              "y": 62
+            },
+            {
+              "x": 68,
+              "y": 78
+            },
+            {
+              "x": 55,
+              "y": 78
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-name-it-with-all-records",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tape",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_key",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_clock",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_book",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_cash",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_tank",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-cargo-returns",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "proof_complete",
+                  "value": true
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-accuse"
+                }
+              ]
+            },
+            {
+              "id": "r-name-it-not-yet",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Your own notes",
+                  "text": "The case is not ready. Search every room and compare the station records before naming anyone; the goods returns and the signal mirror matter as much as the dispatch and the private receipts."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.3,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-bench",
+      "name": "Under the platform bench",
+      "kind": "closeup",
+      "parentId": "platform",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-bench-bg",
+          "name": "Under the platform bench",
+          "depth": "background",
+          "src": "assets/images/cu-bench.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-bench-search",
+          "label": "Search under the bench",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 29.0
+            },
+            {
+              "x": 96.0,
+              "y": 29.0
+            },
+            {
+              "x": 96.0,
+              "y": 91.0
+            },
+            {
+              "x": 4.0,
+              "y": 91.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-devraj-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-devraj-message"
+                }
+              ]
+            },
+            {
+              "id": "r-hs-bench-search-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Devraj's note makes his intention clear."
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-search-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Search under the bench",
+                  "text": "A cap, a brass button and a grain tally. You have taken what matters."
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-search-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lostproperty"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bench-button",
+          "label": "The torn button",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 45,
+              "y": 61
+            },
+            {
+              "x": 59,
+              "y": 61
+            },
+            {
+              "x": 59,
+              "y": 76
+            },
+            {
+              "x": 45,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bench-button-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The button has a crescent of blue thread still caught in its eye. It is the size used on Devraj's railway coat. The edge is bent outward, as if it caught on a nail or was pulled hard while he was being held."
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-button-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bench",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-devraj-message",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The button has a crescent of blue thread still caught in its eye. It is the size used on Devraj's railway coat. The edge is bent outward, as if it caught on a nail or was pulled hard while he was being held."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-devraj-message"
+                }
+              ]
+            },
+            {
+              "id": "hs-bench-button-first",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The button has a crescent of blue thread still caught in its eye. It is the size used on Devraj's railway coat. The edge is bent outward, as if it caught on a nail or was pulled hard while he was being held."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lostproperty"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-stall",
+      "name": "The tea stall counter",
+      "kind": "closeup",
+      "parentId": "platform",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-stall-bg",
+          "name": "The tea stall counter",
+          "depth": "background",
+          "src": "assets/images/cu-stall.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-stall-search",
+          "label": "Look along the counter",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 58,
+              "y": 51
+            },
+            {
+              "x": 76,
+              "y": 51
+            },
+            {
+              "x": 76,
+              "y": 67
+            },
+            {
+              "x": 58,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-sundari-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-sundari-note"
+                }
+              ]
+            },
+            {
+              "id": "r-hs-stall-search-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Sundari has said what she knows about the second cup."
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-search-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Look along the counter",
+                  "text": "Two cups, both used, and a folded note. Sundari was not alone."
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-search-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-stall"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-stall-sugar",
+          "label": "The second cup",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 38,
+              "y": 52
+            },
+            {
+              "x": 51,
+              "y": 52
+            },
+            {
+              "x": 51,
+              "y": 70
+            },
+            {
+              "x": 38,
+              "y": 70
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-stall-sugar-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-sundari-sugar"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "There is no sugar in this cup, and no lipstick on its rim. A tea ring lies over a faint print of a folded page. Somebody put the note down before the tea cooled, then left without finishing the drink."
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-sugar-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_stall",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-sundari-note",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-sundari-sugar"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "There is no sugar in this cup, and no lipstick on its rim. A tea ring lies over a faint print of a folded page. Somebody put the note down before the tea cooled, then left without finishing the drink."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-sundari-note"
+                }
+              ]
+            },
+            {
+              "id": "hs-stall-sugar-first",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-sundari-sugar"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "There is no sugar in this cup, and no lipstick on its rim. A tea ring lies over a faint print of a folded page. Somebody put the note down before the tea cooled, then left without finishing the drink."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-stall"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-timetable",
+      "name": "The timetable board",
+      "kind": "closeup",
+      "parentId": "waiting",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-timetable-bg",
+          "name": "The timetable board",
+          "depth": "background",
+          "src": "assets/images/cu-timetable.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-timetable",
+          "label": "Read the timetable",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 10.0
+            },
+            {
+              "x": 96.0,
+              "y": 10.0
+            },
+            {
+              "x": 96.0,
+              "y": 90.0
+            },
+            {
+              "x": 4.0,
+              "y": 90.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-sequence-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-night-sequence"
+                }
+              ]
+            },
+            {
+              "id": "r-hs-timetable-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The four times now agree: tower, signal, bell, wire."
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Read the timetable",
+                  "text": "The down mail has no scheduled stop at Bhainsar. Keep that beside the dispatch, lamp, bell and cabin records; the pinholes may make sense once those accounts agree."
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-timetable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-timetable-corner",
+          "label": "The board pinholes",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 80,
+              "y": 72
+            },
+            {
+              "x": 94,
+              "y": 72
+            },
+            {
+              "x": 94,
+              "y": 89
+            },
+            {
+              "x": 80,
+              "y": 89
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-timetable-corner-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Two empty pinholes are brighter than the wood around them. The old timetable was removed before the new one went up, and the holes do not line up. Somebody wanted the change to look like routine maintenance."
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-corner-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_dispatch",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bell",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f_mirror",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Two empty pinholes are brighter than the wood around them. The old timetable was removed before the new one went up, and the holes do not line up. Somebody wanted the change to look like routine maintenance."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-night-sequence"
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-corner-first",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Two empty pinholes are brighter than the wood around them. The old timetable was removed before the new one went up, and the holes do not line up. Somebody wanted the change to look like routine maintenance."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-timetable"
+                }
+              ]
+            },
+            {
+              "id": "hs-timetable-corner-need-records",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_timetable",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-night-sequence",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The pinholes need the dispatch, lamp, bell and cabin records beside the timetable. Read those accounts, then return to the board."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-safe",
+      "name": "The stationmaster safe",
+      "kind": "closeup",
+      "parentId": "sm-room",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-safe-bg",
+          "name": "The stationmaster safe",
+          "depth": "background",
+          "src": "assets/images/cu-safe.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cu-safe-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-safe",
+          "label": "Turn the safe dial",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 85.0
+            },
+            {
+              "x": 20.0,
+              "y": 85.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-rukmini-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-rukmini-copies"
+                }
+              ]
+            },
+            {
+              "id": "r-hs-safe-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The private receipts carry the same signature."
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Turn the safe dial",
+                  "text": "Empty. The grain ledger page is in your pocket."
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-safe"
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-need-ledger",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The safe dial asks for figures that belong to the station ledger. Open the stationmaster's drawer and read the page before trying the safe."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-safe-hinge",
+          "label": "The safe hinge",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 37
+            },
+            {
+              "x": 28,
+              "y": 37
+            },
+            {
+              "x": 28,
+              "y": 62
+            },
+            {
+              "x": 12,
+              "y": 62
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-safe-hinge-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The lower hinge carries a black smear and a single grain husk. The safe was opened in a hurry, but the inside was wiped clean after the papers were removed. Whoever came back for the ledger page did not want fingerprints on it."
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-hinge-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_safe",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-rukmini-copies",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The lower hinge carries a black smear and a single grain husk. The safe was opened in a hurry, but the inside was wiped clean after the papers were removed. Whoever came back for the ledger page did not want fingerprints on it."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-rukmini-copies"
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-hinge-first",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The lower hinge carries a black smear and a single grain husk. The safe was opened in a hurry, but the inside was wiped clean after the papers were removed. Whoever came back for the ledger page did not want fingerprints on it."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-safe"
+                }
+              ]
+            },
+            {
+              "id": "hs-safe-hinge-need-ledger",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_desk",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The safe hinge is marked by a ledger grain husk. Read the ledger page in the stationmaster's drawer before trying the safe."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-log",
+      "name": "The signal log",
+      "kind": "closeup",
+      "parentId": "cabin",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-log-bg",
+          "name": "The signal log",
+          "depth": "background",
+          "src": "assets/images/cu-log.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-log",
+          "label": "Read the log",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 4.0,
+              "y": 11.0
+            },
+            {
+              "x": 96.0,
+              "y": 11.0
+            },
+            {
+              "x": 96.0,
+              "y": 89.0
+            },
+            {
+              "x": 4.0,
+              "y": 89.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-tej-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tej-carbon"
+                }
+              ]
+            },
+            {
+              "id": "r-hs-log-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The carbon gives the order and the initials."
+                }
+              ]
+            },
+            {
+              "id": "hs-log-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Read the log",
+                  "text": "The 2:08 entry has been rubbed out and written again above it."
+                }
+              ]
+            },
+            {
+              "id": "hs-log-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-log-carbon",
+          "label": "The carbon edge",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 68,
+              "y": 72
+            },
+            {
+              "x": 93,
+              "y": 72
+            },
+            {
+              "x": 93,
+              "y": 87
+            },
+            {
+              "x": 68,
+              "y": 87
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-log-carbon-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A blue edge shows beneath the page where the log was rubbed thin. The top sheet has been scraped; the copy below still holds the pressure of the original pen strokes. The blank line is not blank on the second sheet."
+                }
+              ]
+            },
+            {
+              "id": "hs-log-carbon-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_log",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-tej-carbon",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A blue edge shows beneath the page where the log was rubbed thin. The top sheet has been scraped; the copy below still holds the pressure of the original pen strokes. The blank line is not blank on the second sheet."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-tej-carbon"
+                }
+              ]
+            },
+            {
+              "id": "hs-log-carbon-first",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A blue edge shows beneath the page where the log was rubbed thin. The top sheet has been scraped; the copy below still holds the pressure of the original pen strokes. The blank line is not blank on the second sheet."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-log"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-lamp",
+      "name": "The tower lamp",
+      "kind": "closeup",
+      "parentId": "tower",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-lamp-bg",
+          "name": "The tower lamp",
+          "depth": "background",
+          "src": "assets/images/cu-lamp.svg",
+          "parallax": 4,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/cu-lamp-lit.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-lamp",
+          "label": "Work the lamp shutters",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 6.0,
+              "y": 11.0
+            },
+            {
+              "x": 94.0,
+              "y": 11.0
+            },
+            {
+              "x": 94.0,
+              "y": 85.0
+            },
+            {
+              "x": 6.0,
+              "y": 85.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-lamp-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Work the lamp shutters",
+                  "text": "Long, short, long. Halt, and stand by."
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-go",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lamp"
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-need-codebook",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The shutter order is in the district code book. Read the entry for 41 before working the lamp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-lamp-shutter",
+          "label": "The shutter screw",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 74,
+              "y": 32
+            },
+            {
+              "x": 90,
+              "y": 32
+            },
+            {
+              "x": 90,
+              "y": 54
+            },
+            {
+              "x": 74,
+              "y": 54
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-lamp-shutter-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_lamp",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The screw is polished at one side and dark with oil at the other. The shutter was moved in three deliberate strokes. The lamp keeper did not improvise a signal; the pattern was set before the train came into view."
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-shutter-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The screw is polished at one side and dark with oil at the other. The shutter was moved in three deliberate strokes. The lamp keeper did not improvise a signal; the pattern was set before the train came into view."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-lamp"
+                }
+              ]
+            },
+            {
+              "id": "hs-lamp-shutter-need-codebook",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The shutter pattern is recorded in the district code book. Read the entry for 41 before testing the lamp."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-bag",
+      "name": "Dr Ansel's bag",
+      "kind": "closeup",
+      "parentId": "sm-room",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-bag-bg",
+          "name": "Dr Ansel's bag",
+          "depth": "background",
+          "src": "assets/images/cu-bag.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-bag",
+          "label": "Open the bag",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 20.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 19.0
+            },
+            {
+              "x": 80.0,
+              "y": 81.0
+            },
+            {
+              "x": 20.0,
+              "y": 81.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-ansel-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-ansel-record"
+                }
+              ]
+            },
+            {
+              "id": "r-hs-bag-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "Ansel's note accounts for the bottles and the visit."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Open the bag",
+                  "text": "Three bottles, one nearly empty. Somebody was treated here tonight."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bag"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bag-ticket",
+          "label": "A ticket folded in the lining",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 23,
+              "y": 72
+            },
+            {
+              "x": 44,
+              "y": 72
+            },
+            {
+              "x": 44,
+              "y": 84
+            },
+            {
+              "x": 23,
+              "y": 84
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bag-ticket-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-ansel-ticket"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A tonga receipt, not a railway ticket: paid from the lower road at 1:32, arriving at the halt before two. The doctor came up the hill after the last passenger train and did not board the down mail."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-ticket-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-ansel-ticket"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A tonga receipt, not a railway ticket: paid from the lower road at 1:32, arriving at the halt before two. The doctor came up the hill after the last passenger train and did not board the down mail."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-ansel-record"
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-ticket-first",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "c-ansel-ticket"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A tonga receipt, not a railway ticket: paid from the lower road at 1:32, arriving at the halt before two. The doctor came up the hill after the last passenger train and did not board the down mail."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bag"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-bag-pocket",
+          "label": "The inside pocket",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 60,
+              "y": 68
+            },
+            {
+              "x": 78,
+              "y": 68
+            },
+            {
+              "x": 78,
+              "y": 82
+            },
+            {
+              "x": 60,
+              "y": 82
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-bag-pocket-second-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A clean rectangle remains where a small notebook was kept. The stitches have been opened and sewn again with ordinary white thread. The missing paper was removed by the owner, not taken by someone searching the bag."
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-pocket-followup",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_bag",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "f-ansel-record",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A clean rectangle remains where a small notebook was kept. The stitches have been opened and sewn again with ordinary white thread. The missing paper was removed by the owner, not taken by someone searching the bag."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-ansel-record"
+                }
+              ]
+            },
+            {
+              "id": "hs-bag-pocket-first",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "A clean rectangle remains where a small notebook was kept. The stitches have been opened and sewn again with ordinary white thread. The missing paper was removed by the owner, not taken by someone searching the bag."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-bag"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "cu-codebook",
+      "name": "The district code book",
+      "kind": "closeup",
+      "parentId": "office",
+      "nav": {},
+      "layers": [
+        {
+          "id": "cu-codebook-bg",
+          "name": "The district code book",
+          "depth": "background",
+          "src": "assets/images/cu-codebook.svg",
+          "parallax": 4
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-codebook",
+          "label": "Open the code book",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 5.0,
+              "y": 10.0
+            },
+            {
+              "x": 95.0,
+              "y": 10.0
+            },
+            {
+              "x": 95.0,
+              "y": 90.0
+            },
+            {
+              "x": 5.0,
+              "y": 90.0
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-codebook-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Open the code book",
+                  "text": "The opening group is the district office. Devraj was reporting, not running."
+                }
+              ]
+            },
+            {
+              "id": "hs-codebook-go",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-codebook"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hs-code-margin",
+          "label": "The codebook margin",
+          "cursor": "inspect",
+          "polygon": [
+            {
+              "x": 69,
+              "y": 74
+            },
+            {
+              "x": 92,
+              "y": 74
+            },
+            {
+              "x": 92,
+              "y": 88
+            },
+            {
+              "x": 69,
+              "y": 88
+            }
+          ],
+          "rules": [
+            {
+              "id": "hs-code-margin-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "f_code",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The margin has a note in pencil: “41 first, then the dates.” The pencil is sharpened with a knife and the point has left a small nick in the page. This was a working book, not a reference left untouched on a shelf."
+                }
+              ]
+            },
+            {
+              "id": "hs-code-margin-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "You",
+                  "text": "The margin has a note in pencil: “41 first, then the dates.” The pencil is sharpened with a knife and the point has left a small nick in the page. This was a working book, not a reference left untouched on a shelf."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p-codebook"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.32,
+        "dust": 0.5
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "h-dispatch",
+      "requiredFlagNotSet": "f_dispatch",
+      "nudgeText": "The dispatch book is open on the desk. Read past the last finished line.",
+      "explicitSolutionText": "Open the dispatch book on the telegraph desk and turn to the last page."
+    },
+    {
+      "id": "h-tape",
+      "requiredFlagNotSet": "f_tape",
+      "nudgeText": "Four strips, one message. Start with the words that name the train.",
+      "explicitSolutionText": "Order the strips: DOWN MAIL / STOPPED WITHOUT / ORDER - RUKMINI - / AND THE WIRE DIED."
+    },
+    {
+      "id": "h-platform",
+      "requiredFlagNotSet": "f_key",
+      "nudgeText": "Search the platform edge for things a station does not keep.",
+      "explicitSolutionText": "Find the brass key, the three coins and the torn ticket stub on the platform edge."
+    },
+    {
+      "id": "h-bell",
+      "requiredFlagNotSet": "f_bell",
+      "nudgeText": "Two rings after hours means a halt nobody wrote down. Ring it as he says he heard it.",
+      "explicitSolutionText": "Ring the low bell, then the high bell, then the low bell again."
+    },
+    {
+      "id": "h-clock",
+      "requiredFlagNotSet": "f_clock",
+      "nudgeText": "The clock did not run down. It was stopped. Set it to the minute the wire died.",
+      "explicitSolutionText": "Set the rings to II, 1, 4 - two fourteen."
+    },
+    {
+      "id": "h-guestbook",
+      "requiredFlagNotSet": "f_book",
+      "nudgeText": "Six people were here. The manifest names five. Look for the line that does not match.",
+      "explicitSolutionText": "Find the sixth name, the different ink and the date after midnight."
+    },
+    {
+      "id": "h-cashbox",
+      "requiredFlagNotSet": "f_cash",
+      "nudgeText": "The cash box wants a year. The station plaque carries one.",
+      "explicitSolutionText": "The code is 1961, the year the hill line opened."
+    },
+    {
+      "id": "h-desk",
+      "requiredFlagNotSet": "f_desk",
+      "nudgeText": "The drawer wants an hour, and you have just set that hour on a clock.",
+      "explicitSolutionText": "The code is 0214 - the hour the waiting-room clock was stopped."
+    },
+    {
+      "id": "h-tank",
+      "requiredFlagNotSet": "f_tank",
+      "nudgeText": "The tank is low. The valves will not overflow it or run it dry.",
+      "explicitSolutionText": "From 2: open the inlet valve (+3) to 5, then the main gate (+4) to 9."
+    },
+    {
+      "id": "h-mirror",
+      "requiredFlagNotSet": "f_mirror",
+      "nudgeText": "Light leaves the lamp going right. It has to come down, then along, then up.",
+      "explicitSolutionText": "Turn the first mirror and the second mirror. Leave the third as it is."
+    },
+    {
+      "id": "h-bench",
+      "requiredFlagNotSet": "f_bench",
+      "nudgeText": "Look under the bench, where a man would drop things in a hurry.",
+      "explicitSolutionText": "Find the cap, the brass button and the grain tally stick."
+    },
+    {
+      "id": "h-stall",
+      "requiredFlagNotSet": "f_stall",
+      "nudgeText": "Count the cups. One cup is one person.",
+      "explicitSolutionText": "Find the two used cups and the folded note."
+    },
+    {
+      "id": "h-timetable",
+      "requiredFlagNotSet": "f_timetable",
+      "nudgeText": "Put the trains in the order they pass, earliest first.",
+      "explicitSolutionText": "21:15 last passenger, 23:40 up mail, 01:05 goods, 02:14 down mail."
+    },
+    {
+      "id": "h-safe",
+      "requiredFlagNotSet": "f_safe",
+      "nudgeText": "The ledger total, read the other way round.",
+      "explicitSolutionText": "The safe code is 4102."
+    },
+    {
+      "id": "h-log",
+      "requiredFlagNotSet": "f_log",
+      "nudgeText": "Something was rubbed out at 2:08. Read what was written above it.",
+      "explicitSolutionText": "Open the signal log and turn to the page with the erased line."
+    },
+    {
+      "id": "h-lamp",
+      "requiredFlagNotSet": "f_lamp",
+      "nudgeText": "Halt and stand by is long, short, long.",
+      "explicitSolutionText": "Work the first long flash, the short flash, then the second long flash."
+    },
+    {
+      "id": "h-bag",
+      "requiredFlagNotSet": "f_bag",
+      "nudgeText": "A chest physician brought iodine and a sedative. Who needed those?",
+      "explicitSolutionText": "Iodine and lint for Devraj's split right palm, the tonic for a bad chest, the sedative for a man who must sleep."
+    },
+    {
+      "id": "h-code",
+      "requiredFlagNotSet": "f_code",
+      "nudgeText": "Every message opens with the office it is going to. Look up 41.",
+      "explicitSolutionText": "Open the district code book. 41 is the district office."
+    },
+    {
+      "id": "h-cargo-returns",
+      "requiredFlagNotSet": "f-cargo-returns",
+      "nudgeText": "The papers have dates and sack counts. The public sheet is a decoy; compare the private slips with the tally.",
+      "explicitSolutionText": "Put Third night — 8 sacks, Eighth night — 6 sacks, and Tonight — 11 sacks on their matching dated carbon slips. The public sheet says four for tonight."
+    },
+    {
+      "id": "h-night-sequence",
+      "requiredFlagNotSet": "f-night-sequence",
+      "nudgeText": "Start with the tower message. The cabin log comes next; the station bell rings after that.",
+      "explicitSolutionText": "Place the tower lamp at 2:05, the signal at 2:08, the bell at 2:10, and the dead wire at 2:14. The clock was stopped at that same final minute."
+    },
+    {
+      "id": "h-sundari-note",
+      "requiredFlagNotSet": "f-sundari-note",
+      "nudgeText": "The folded note has writing on both sides. Read the second cup as a clue to who came to the stall.",
+      "explicitSolutionText": "Open and read all three pages of the note under the saucer. Sundari says Dr Ansel came by the track to treat Devraj, and she hid his name to keep him there."
+    },
+    {
+      "id": "h-devraj-message",
+      "requiredFlagNotSet": "f-devraj-message",
+      "nudgeText": "The cap has a stiff seam that does not belong to its lining. Follow the fold through to the end.",
+      "explicitSolutionText": "Read both parts of the strip sewn inside the cap. Devraj planned to report the eleven dates to district office 41 and clear Tej of the grain theft."
+    },
+    {
+      "id": "h-tej-carbon",
+      "requiredFlagNotSet": "f-tej-carbon",
+      "nudgeText": "The entry is not the only writing on the page. Hold the lamp order against the carbon and look at the initials.",
+      "explicitSolutionText": "Read all three pages beneath the signal log. R.B. ordered the danger signal; T.R. recorded that he obeyed, then erased the unauthorized movement."
+    },
+    {
+      "id": "h-rukmini-copies",
+      "requiredFlagNotSet": "f-rukmini-copies",
+      "nudgeText": "The carbon receipts repeat dates from the ledger. Match them by date before judging the signatures.",
+      "explicitSolutionText": "Place the third-night, eighth-night and eleventh-night receipts on their matching ledger dates. Each carries R. Baig's signature; the unsigned public sheet is not a receipt."
+    },
+    {
+      "id": "h-ansel-record",
+      "requiredFlagNotSet": "f-ansel-record",
+      "nudgeText": "The bottle labels tell you what was used. The folded medical note tells you why Ansel carried those things.",
+      "explicitSolutionText": "Read all three pages of Dr Ansel's case note. He treated Devraj's hand and came to witness a report about the altered grain returns; he did not see who locked the tank house."
+    },
+    {
+      "id": "h-accuse",
+      "requiredFlagNotSet": "win_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "proof_complete",
+          "value": true
+        }
+      ],
+      "nudgeText": "You have every piece. Who gave the order, what was done, and what was being carried off?",
+      "explicitSolutionText": "Rukmini Baig ordered it; the signal was set to halt; the motive was grain carried off the books."
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "p-rukmini",
+        "name": "Rukmini Baig",
+        "role": "Stationmaster",
+        "about": "Twenty-two years on the hill line, and the only person who can halt a train here without asking anyone. Signs for everything that moves through Bhainsar, and for a good deal that does not. Keeps her own ledger, which is the first thing anybody should find suspicious.",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "clueFound",
+                "clueId": "c-rukmini-copies"
+              }
+            ],
+            "about": "The receipts have her signature, not just her figures. The public manifest was kept clean so the private loading could pass as ordinary station work."
+          }
+        ]
+      },
+      {
+        "id": "p-tej",
+        "name": "Tej Ram",
+        "role": "Signalman",
+        "about": "Keeps the cabin and the log. Says he heard nothing after half past one, and says it before anyone asks him. The log has a line rubbed out at 2:08 in his hand.",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "clueFound",
+                "clueId": "c-tej-order"
+              }
+            ],
+            "about": "He moved the signal at Rukmini's written instruction. He erased the line because the movement had no authority in the official book, then repeated that he heard nothing."
+          }
+        ]
+      },
+      {
+        "id": "p-bhola",
+        "name": "Bhola",
+        "role": "Goods porter",
+        "about": "Carries what the down mail leaves, and counts it on a stick because he cannot read the sheets. Slept on the job, by his own account, and is ashamed of it. His stick is notched for eleven sacks.",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "clueFound",
+                "clueId": "c-bhola-rope"
+              }
+            ],
+            "about": "His count was exact. The grain on the rail and the twine at the shed show that the sacks were loaded and handled, not merely entered on a page."
+          }
+        ]
+      },
+      {
+        "id": "p-sundari",
+        "name": "Sundari",
+        "role": "Tea seller on the platform",
+        "about": "Stays open past the last train, which nobody has questioned until tonight. Poured two cups after the last passenger went through. Will not say who drank the second.",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "clueFound",
+                "clueId": "c-sundari-note"
+              }
+            ],
+            "about": "She hid Ansel's name because she wanted Devraj treated and heard. The second cup was a private meeting, but it was not part of the grain theft."
+          }
+        ]
+      },
+      {
+        "id": "p-ansel",
+        "name": "Dr Ansel",
+        "role": "Passenger who missed the down mail",
+        "about": "A chest physician from the plains, stranded by a slow tonga. Kind, tired, and carrying iodine, lint and a sedative, and nothing at all for a chest. Came up this hill for one man, and will not say which.",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "clueFound",
+                "clueId": "c-ansel-record"
+              }
+            ],
+            "about": "His bag was prepared for a wound, not a chest. He came to bind Devraj's hand and witness the report, and was honest about the treatment in his private note."
+          }
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "id": "c-wire",
+        "title": "The wire died mid-word",
+        "text": "The dispatch book ends at 2:14 with a half-written word. Devraj was sending when the line went dead.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-tape",
+        "title": "The torn tape",
+        "text": "Reassembled, the tape reads: DOWN MAIL STOPPED WITHOUT ORDER - RUKMINI - AND THE WIRE DIED.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-key",
+        "title": "A brass key on the platform",
+        "text": "A brass key, worn bright at the bow. It fits the goods shed, and Devraj never carried one."
+      },
+      {
+        "id": "c-bell-order",
+        "title": "Devraj’s bell notation",
+        "text": "Beside the unfinished dispatch, Devraj marked the platform bell in three strokes: low, high, low. The marks are a record of the signal, not a tune.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-lamp-order",
+        "title": "The halt code in the district book",
+        "text": "The district code book gives the tower halt as two long shutter flashes with a short flash between them: long, short, long. It had to be sent before the train reached the home signal."
+      },
+      {
+        "id": "c-bell",
+        "title": "Two rings after hours",
+        "text": "The platform bell was rung twice at about 2:10. Two rings is the old signal for an unscheduled halt."
+      },
+      {
+        "id": "c-clock",
+        "title": "The waiting-room clock",
+        "text": "The clock was stopped by hand at 2:14, not run down. Somebody wanted the hour remembered.",
+        "personId": "p-sundari"
+      },
+      {
+        "id": "c-book",
+        "title": "A name added in another hand",
+        "text": "The guest book has a sixth name for the night, added after midnight in different ink: a name that appears on no manifest."
+      },
+      {
+        "id": "c-cash",
+        "title": "The cash box is full",
+        "text": "The station cash box holds every rupee it should. Devraj did not run with the takings."
+      },
+      {
+        "id": "c-desk",
+        "title": "The stationmaster ledger",
+        "text": "Rukmini's ledger shows grain loaded off the books on eleven nights. The eleventh is tonight.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-tank",
+        "title": "The water tank is low",
+        "text": "The tank should be full at dawn. It is four steps low, as though a man stood in it for an hour."
+      },
+      {
+        "id": "c-mirror",
+        "title": "The signal was set to halt",
+        "text": "The cabin mirror shows the down signal set to halt at 2:08, then put back. Tej never logged it.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-proof",
+        "title": "What the night adds up to",
+        "text": "Rukmini ordered the halt; Tej threw the signal; the down mail stopped to take off grain. Devraj saw it, reached for the district wire, and was shut in the tank house to keep him quiet."
+      },
+      {
+        "id": "c-cap",
+        "title": "A cap left behind",
+        "text": "Devraj's own cap was under the bench, with a brass button torn off his coat beside it. A man running away takes his cap."
+      },
+      {
+        "id": "c-cups",
+        "title": "Two cups after the last train",
+        "text": "Sundari poured two cups after the last passenger train. One was drunk by someone who left a folded note under the saucer.",
+        "personId": "p-sundari"
+      },
+      {
+        "id": "c-nostop",
+        "title": "The down mail has no stop here",
+        "text": "On the timetable the down mail passes Bhainsar at 2:14 without stopping. It stopped tonight, and the timetable was never altered."
+      },
+      {
+        "id": "c-safe",
+        "title": "The safe held nothing",
+        "text": "The safe was empty except for a second page of grain weights, in the same hand as the ledger.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-log",
+        "title": "An entry rubbed out",
+        "text": "The signal log shows the down home signal put to danger at 2:08, then the entry rubbed out and replaced with \"nothing to report\".",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-lamp",
+        "title": "Three flashes, long, short, long",
+        "text": "The tower lamp was worked in three flashes, long, short, long, at about 2:05 - the old signal for halt and stand by. Somebody on the tower was stopping that train."
+      },
+      {
+        "id": "c-bag",
+        "title": "A doctor who came for one man",
+        "text": "Dr Ansel's bag holds iodine, lint and a sedative, and nothing for a chest. He did not come to this hill for a patient he admits to.",
+        "personId": "p-ansel"
+      },
+      {
+        "id": "c-code",
+        "title": "Sent in the proper form",
+        "text": "The torn tape opened with 41, the district office. Devraj was not sending a private cry for help. He was filing a report on the office wire."
+      },
+      {
+        "id": "c-bhola",
+        "title": "Bhola counted eleven sacks",
+        "text": "Bhola's tally stick is notched for eleven sacks. Tonight's manifest lists four. He was counting what he was told not to count.",
+        "personId": "p-bhola"
+      },
+      {
+        "id": "c-tej-silent",
+        "title": "Tej says it a little too often",
+        "text": "Tej has told three people he heard nothing after half past one. Nobody had asked him.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-rukmini-order",
+        "title": "The same signature eleven times",
+        "text": "Every unofficial halt needs a signature. The ledger carries the same one under every entry.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-tank-house",
+        "title": "A padlock on the tank house",
+        "text": "The tank house is padlocked from the outside. A padlock that new, on a door nobody uses, is a statement."
+      },
+      {
+        "id": "c-tej-carbon",
+        "title": "The sounder was opened",
+        "text": "The sounder contact has a fresh thumb mark and a newly turned screw. The wire was deliberately interrupted after Devraj began his report; it was not a storm fault.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-bhola-rope",
+        "title": "The goods were handled here",
+        "text": "Fresh grain husks sit in the rail grease, and the shed twine is caught on the hasp. Bhola counted the sacks that passed through; the train and the shed both show the load was moved.",
+        "personId": "p-bhola"
+      },
+      {
+        "id": "c-sundari-sugar",
+        "title": "The second cup was left plain",
+        "text": "The second cup was poured without sugar and left before it was finished. Sundari had a guest after the last train, and kept the cup and note out of the register.",
+        "personId": "p-sundari"
+      },
+      {
+        "id": "c-ansel-ticket",
+        "title": "Ansel came by the lower road",
+        "text": "A tonga receipt in the doctor's bag places him at Bhainsar before two. He came up after the last passenger train and was not waiting to board the down mail.",
+        "personId": "p-ansel"
+      },
+      {
+        "id": "c-rukmini-seal",
+        "title": "The private slips used the station stamp",
+        "text": "The date stamp carries the same violet ink as the private loading slips. Rukmini could make an unofficial entry look like a station record, then leave the public manifest clean.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-cargo-returns",
+        "title": "Three private cargo returns",
+        "text": "The carbon slips show eight sacks on the third night, six on the eighth, and eleven tonight. Their dates match the private ledger, while the public sheet lists four for tonight. The missing freight was a repeated practice, not one porter's mistake.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-night-sequence",
+        "title": "The four-minute sequence",
+        "text": "The tower pattern came at 2:05, Tej moved the signal at 2:08, the platform bell rang at 2:10, and Devraj's wire died at 2:14. Separate instruments place the same operation inside one short window.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-sundari-note",
+        "title": "Sundari hid the doctor's name",
+        "text": "Sundari admits she kept a second cup and left Ansel off the guest book. He came by the track to dress Devraj's split hand, not to travel. She concealed the meeting so Devraj could finish his report.",
+        "personId": "p-sundari"
+      },
+      {
+        "id": "c-devraj-message",
+        "title": "Devraj meant to report the dates",
+        "text": "The strip sewn into Devraj's cap says to send the eleven dates to district office 41. He intended to report the loading and says Tej need not take the blame for it.",
+        "personId": "p-tej"
+      },
+      {
+        "id": "c-tej-order",
+        "title": "The order was signed R. Baig",
+        "text": "The carbon under the signal log carries R.B. beside the instruction to set danger at 2:08 when the tower gave its pattern. Tej made the movement, but Rukmini wrote the order.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-rukmini-copies",
+        "title": "Rukmini signed the private returns",
+        "text": "The third, eighth and eleventh-night carbon receipts all carry R. Baig's signature. The public sheet for tonight is unsigned and lists four sacks; the private count is eleven.",
+        "personId": "p-rukmini"
+      },
+      {
+        "id": "c-ansel-record",
+        "title": "Ansel treated Devraj",
+        "text": "Ansel cleaned and bound Devraj's split right palm at 1:50. He came to witness a statement about the altered grain returns, did not give Devraj a sedative, and did not see who locked the tank house.",
+        "personId": "p-ansel"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "title": "The line goes dead",
+      "text": "You reach Bhainsar at first light. The office lamp is still burning, which means somebody left it burning, which means somebody meant to come back. Devraj Mistry is not in his chair. The sounder is cold. The dispatch book is open at a line that stops in the middle of a word. The sounder has been opened after the line went quiet. A bent nib, a fresh screw mark, and a missing carbon sheet are all small things. Together they say the last message had an audience inside the station before it had one at the district office.",
+      "image": "assets/images/office-bg.svg"
+    },
+    {
+      "id": "ch-2",
+      "title": "The telegram that stopped midway",
+      "text": "The tape is torn into four strips, and the strips are not where a man in a hurry would leave them. They are laid out on the desk, almost in order, as though somebody began to read them and was interrupted. The code book fixes the destination as a district office. It is a report, not a private plea. Under the desk, the station forms still carry the pressure of eleven dates. Somebody had time to prepare the accusation; somebody else had time to tear it apart.",
+      "image": "assets/images/office-mid.svg"
+    },
+    {
+      "id": "ch-3",
+      "title": "The name in the book",
+      "text": "Six people were on this platform at two in the morning. The manifest names five. The sixth line is in a different ink, in a different hand, and the date above it has been changed. Nobody adds a name to a station book at midnight for a good reason. Sundari kept two cups and hid the doctor's name. A tonga receipt puts him here before two, while the guest book has no honest place for him. Her silence is suspicious until the note under the saucer explains what she was trying to protect.",
+      "image": "assets/images/waiting-mid.svg"
+    },
+    {
+      "id": "ch-4",
+      "title": "The minute that did stop",
+      "text": "The down mail stopped where it has no business stopping, the tank is four steps low, and the lamp on the tower was worked in three flashes, long, short, long. Three separate things, all pointing at the same four minutes. Put the records together and the room stops being a collection of strange objects. The lamp, lever, bell and dead wire each bear on that interval; read their entries and work out when each belongs. There is no long gap in which the story can be moved to another night.",
+      "image": "assets/images/tower-mid.svg"
+    },
+    {
+      "id": "ch-5",
+      "title": "What the night adds up to",
+      "text": "Everything you need is already on the table: the cap under the bench, the second cup, the erased line, the shutter flashes and the grain on eleven nights. Name who gave the order, how it was done, and why. Compare the private receipts with the carbon under the log; decide what each record proves, and what it cannot prove. Follow the evidence before you name anyone. Each piece has a place in the same four minutes.",
+      "image": "assets/images/cabin-mid.svg"
+    }
+  ],
+  "map": {
+    "title": "Bhainsar halt",
+    "doorTotal": 6,
+    "travel": true,
+    "rooms": [
+      {
+        "id": "map-office",
+        "name": "Telegraph office",
+        "viewIds": [
+          "office"
+        ],
+        "polygon": [
+          {
+            "x": 6,
+            "y": 20
+          },
+          {
+            "x": 28,
+            "y": 20
+          },
+          {
+            "x": 28,
+            "y": 46
+          },
+          {
+            "x": 6,
+            "y": 46
+          }
+        ]
+      },
+      {
+        "id": "map-platform",
+        "name": "Platform",
+        "viewIds": [
+          "platform"
+        ],
+        "polygon": [
+          {
+            "x": 30,
+            "y": 20
+          },
+          {
+            "x": 52,
+            "y": 20
+          },
+          {
+            "x": 52,
+            "y": 46
+          },
+          {
+            "x": 30,
+            "y": 46
+          }
+        ]
+      },
+      {
+        "id": "map-waiting",
+        "name": "Waiting room",
+        "viewIds": [
+          "waiting"
+        ],
+        "polygon": [
+          {
+            "x": 54,
+            "y": 20
+          },
+          {
+            "x": 76,
+            "y": 20
+          },
+          {
+            "x": 76,
+            "y": 46
+          },
+          {
+            "x": 54,
+            "y": 46
+          }
+        ]
+      },
+      {
+        "id": "map-shed",
+        "name": "Goods shed",
+        "viewIds": [
+          "shed"
+        ],
+        "polygon": [
+          {
+            "x": 6,
+            "y": 50
+          },
+          {
+            "x": 28,
+            "y": 50
+          },
+          {
+            "x": 28,
+            "y": 76
+          },
+          {
+            "x": 6,
+            "y": 76
+          }
+        ]
+      },
+      {
+        "id": "map-sm",
+        "name": "Stationmaster's room",
+        "viewIds": [
+          "sm-room"
+        ],
+        "polygon": [
+          {
+            "x": 30,
+            "y": 50
+          },
+          {
+            "x": 52,
+            "y": 50
+          },
+          {
+            "x": 52,
+            "y": 76
+          },
+          {
+            "x": 30,
+            "y": 76
+          }
+        ]
+      },
+      {
+        "id": "map-tower",
+        "name": "Water tower",
+        "viewIds": [
+          "tower"
+        ],
+        "polygon": [
+          {
+            "x": 54,
+            "y": 50
+          },
+          {
+            "x": 76,
+            "y": 50
+          },
+          {
+            "x": 76,
+            "y": 76
+          },
+          {
+            "x": 54,
+            "y": 76
+          }
+        ]
+      },
+      {
+        "id": "map-cabin",
+        "name": "Signal cabin",
+        "viewIds": [
+          "cabin"
+        ],
+        "polygon": [
+          {
+            "x": 78,
+            "y": 50
+          },
+          {
+            "x": 96,
+            "y": 50
+          },
+          {
+            "x": 96,
+            "y": 76
+          },
+          {
+            "x": 78,
+            "y": 76
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "id": "door-office",
+        "name": "Office door",
+        "x": 17,
+        "y": 33
+      },
+      {
+        "id": "door-platform",
+        "name": "Platform step",
+        "x": 41,
+        "y": 33
+      },
+      {
+        "id": "door-waiting",
+        "name": "Waiting room door",
+        "x": 65,
+        "y": 33
+      },
+      {
+        "id": "door-shed",
+        "name": "Shed door",
+        "x": 17,
+        "y": 63
+      },
+      {
+        "id": "door-sm",
+        "name": "Stationmaster's door",
+        "x": 41,
+        "y": 63
+      },
+      {
+        "id": "door-cabin",
+        "name": "Cabin stair",
+        "x": 87,
+        "y": 63
+      }
+    ]
+  },
+  "victory": {
+    "title": "The line is open again",
+    "text": "You name Rukmini Baig, the signal set to halt, and eleven nights of grain carried off the books. By noon the district officer is on the platform, and the tank house is open. Devraj Mistry walks out of it on his own feet, stiff and furious and very much alive. He had been shouting into the pipe for two hours and nobody on the hill had thought to listen."
+  }
+}
