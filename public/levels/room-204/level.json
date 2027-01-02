@@ -4,7 +4,7 @@
   "title": "Room 204: The Night Before Finals",
   "subtitle": "Block B Hostel · Power Cut Edition",
   "author": "Dev Saxena",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "estimatedMinutes": 8,
   "cover": "assets/images/cover.webp",
   "startView": "hostel-room",
@@ -285,7 +285,7 @@
               "id": "door-exit-win",
               "when": [
                 {
-                  "type": "hasItem",
+                  "type": "itemEquipped",
                   "itemId": "admit_card"
                 }
               ],
@@ -297,6 +297,21 @@
                 },
                 {
                   "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "door-exit-hold",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "admit_card"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The door is latched from the inside. Select your Admit Card & Spare Key in your inventory to hold it, then click the corridor door to head out."
                 }
               ]
             },
@@ -584,7 +599,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "You've got your laminated admit card and the spare brass room key. Step back to the room and head out the corridor door!"
+                  "text": "You've got your laminated admit card and the spare brass room key. Step back to the room, select them in your inventory to hold them, and click the corridor door!"
                 }
               ]
             }
@@ -726,7 +741,7 @@
         },
         {
           "type": "showDialogue",
-          "text": "Clack! The heavy brass padlock drops open. Inside sit your laminated admit card and spare room key. Step back to Room 204 and head out the corridor door!"
+          "text": "Clack! The heavy brass padlock drops open. Inside sit your laminated admit card and spare room key. Step back to Room 204, equip them from your inventory, and click the corridor door!"
         }
       ]
     }
@@ -764,8 +779,8 @@
       "id": "hint-exit",
       "requiredFlagNotSet": "escaped",
       "viewIds": ["hostel-room", "almirah-corner"],
-      "nudgeText": "You already have your admit card and spare key — head back to the main room and check the wooden corridor door.",
-      "explicitSolutionText": "Step back to Hostel Room 204 and click the corridor door on the far right (Exit) to finish."
+      "nudgeText": "You already have your admit card and spare key — head back to the main room, select them in your inventory to hold them, and click the wooden corridor door.",
+      "explicitSolutionText": "Step back to Hostel Room 204, click 'Admit Card & Spare Key' in your inventory bar to hold it, and then click the corridor door on the far right (Exit) to finish."
     }
   ],
   "victory": {
