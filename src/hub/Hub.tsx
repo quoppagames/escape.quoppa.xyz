@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, FolderOpen, Link, Pencil, Play, RotateCcw, Trash2, WandSparkles } from 'lucide-react';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import { Check, FolderOpen, Link, Pencil, Play, RotateCcw, Settings, Trash2, WandSparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { audio } from '../audio/AudioManager';
 import { createBlankRoom } from '../engine/blank';
@@ -9,6 +9,7 @@ import { openProgress } from '../engine/progress';
 import { Stage } from '../player/Stage';
 import { useGameStore } from '../store/useGameStore';
 import { BUILT_IN, loadCartridge, roomPath, useLibrary, type Loaded } from '../store/useLibrary';
+import { useMoving, useSettings } from '../store/useSettings';
 import { ask } from '../ui/Ask';
 import { Diagnostics, type Problem } from '../ui/Diagnostics';
 import { Modal } from '../ui/Modal';
@@ -25,7 +26,7 @@ export function Hub() {
   const [copied, setCopied] = useState<string | null>(null);
   const [busy, setBusy] = useState(false), [over, setOver] = useState(false);
   const picker = useRef<HTMLInputElement>(null), depth = useRef(0), taken = useRef(false);
-  const still = useReducedMotion();
+  const still = !useMoving();
 
   const fail = (e: unknown) => setProblem({ message: (e as Error).message, details: e instanceof ImportError ? e.details : [] });
   // A browser that blocks storage still gets the built-in rooms.
@@ -100,9 +101,9 @@ export function Hub() {
     const { level } = loaded, start = initialPlay(level);
     return [{ viewId: level.startView, flags: {} }, ...level.showcase].map((s) => {
       const v = level.views.find((x) => x.id === s.viewId) ?? level.views[0];
-      return { view: { ...v, hotspots: [], lighting: { ...v.lighting, vignette: 0.35, dust: 1 } }, play: { ...start, viewId: v.id, flags: { ...start.flags, ...s.flags } } };
+      return { view: { ...v, hotspots: [], lighting: { ...v.lighting, vignette: 0.35, dust: still ? 0 : 1 } }, play: { ...start, viewId: v.id, flags: { ...start.flags, ...s.flags } } };
     });
-  }, [loaded]);
+  }, [loaded, still]);
   const [shot, setShot] = useState(0), backdrop = shots[shot % (shots.length || 1)];
   useEffect(() => {
     setShot(0);
@@ -112,13 +113,14 @@ export function Hub() {
   }, [shots, still]);
 
   return (
-    <main className="relative h-full overflow-y-auto overflow-x-hidden bg-obsidian"
+    <MotionConfig reducedMotion={still ? 'always' : 'never'}>
+    <main className={`relative h-full overflow-y-auto overflow-x-hidden bg-obsidian ${still ? '' : 'moving'}`}
       onDragEnter={(e) => { e.preventDefault(); depth.current++; setOver(true); }} onDragOver={(e) => e.preventDefault()}
       onDragLeave={() => { if (--depth.current <= 0) { depth.current = 0; setOver(false); } }}
       onDrop={(e) => { e.preventDefault(); depth.current = 0; setOver(false); void openFile(e.dataTransfer.files[0]); }}>
       <div className="fixed inset-0">
         <AnimatePresence initial={false}>
-          {ready && backdrop && <motion.div key={`${ready.key} ${shot % shots.length}`} className="absolute inset-0" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: inserting ? 1.16 : 1 }} exit={{ opacity: 0 }} transition={{ duration: inserting ? 0.9 : 1.8, ease: [0.2, 0.7, 0.2, 1] }}><div className={`absolute inset-0 ${shot % 2 ? 'drift-back' : 'drift'}`}><Stage cover view={backdrop.view} play={backdrop.play} assets={ready.assets} /></div></motion.div>}
+          {ready && backdrop && <motion.div key={`${ready.key} ${shot % shots.length}`} className="absolute inset-0" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: inserting ? 1.16 : 1 }} exit={{ opacity: 0 }} transition={{ duration: inserting ? 0.9 : 1.8, ease: [0.2, 0.7, 0.2, 1] }}><div className={`absolute inset-0 ${shot % 2 ? 'drift-back' : 'drift'}`}><Stage cover frozen={still} view={backdrop.view} play={backdrop.play} assets={ready.assets} /></div></motion.div>}
         </AnimatePresence>
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#07080be8_0%,#07080ba6_30%,#07080b14_62%,#07080b59),linear-gradient(0deg,#07080bfa_6%,transparent_46%)]" />
       </div>
@@ -126,11 +128,12 @@ export function Hub() {
       <div className="pointer-events-none relative z-10 flex min-h-full flex-col justify-between gap-6 px-8 py-6 lg:px-14 lg:py-8 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_ul]:pointer-events-auto">
         <header className="flex flex-wrap items-center gap-3">
           <img src="/favicon.svg" alt="" className="size-9" />
-          <span className="font-display text-lg font-bold">Quoppa Escape Studio</span>
-          <nav aria-label="Add a room" className="ml-auto flex gap-2">
+          <span className="font-display text-lg font-bold tall:text-[15px]">Quoppa Escape Studio</span>
+          <nav aria-label="Add a room" className="ml-auto flex gap-2 tall:order-last tall:ml-0 tall:w-full">
             <button className="btn glass hover:text-brass-lit" onClick={() => setArchitect(true)}><WandSparkles size={16} className="text-brass" />AI Level Architect</button>
             <button className="btn glass hover:text-brass-lit" title="Choose a room file, or drop one anywhere on this page" onClick={() => picker.current?.click()} disabled={busy}><FolderOpen size={16} className="text-brass" />{busy ? 'Unpacking…' : 'Open a Room'}</button>
           </nav>
+          <button className="btn glass -ml-1 !px-2.5 tall:ml-auto tall:h-11 tall:!px-3.5 hover:text-brass-lit" aria-label="Settings" title="Settings" onClick={() => useSettings.getState().show(true)}><Settings size={16} className="text-brass" /></button>
           <input ref={picker} data-testid="zip-input" type="file" hidden accept=".zip,.json,application/zip,application/json" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void openFile(f); }} />
         </header>
 
@@ -167,12 +170,13 @@ export function Hub() {
         )}
       </AnimatePresence>
     </main>
+    </MotionConfig>
   );
 }
 
 /** The title comes out of the dark one letter at a time. */
 function Letters({ text }: { text: string }) {
-  const still = useReducedMotion();
+  const still = !useMoving();
   if (still) return <>{text}</>;
   let n = 0;
   return <>{text.split(' ').map((word, w) => (

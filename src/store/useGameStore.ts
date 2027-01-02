@@ -4,6 +4,7 @@ import { applyActions, currentHint, findCombination, placePiece, initialPlay, ma
 import { AssetStore } from '../engine/assets';
 import { hasStarted, openProgress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
+import { useSettings } from './useSettings';
 
 type Toast = { id: number; kind: 'item' | 'clue' | 'door'; of: string };
 interface Dialogue { text: string; speaker?: string }
@@ -236,10 +237,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const h = level && currentHint(level, play);
     if (h) set({ hintsUsed: { ...hintsUsed, [h.id]: 2 } });
   },
-  // Solving a puzzle is play, so it counts. Reading the journal, the map or a hint does not.
+  // Solving a puzzle is play, so it counts. Reading the journal, the map or a hint, or changing a setting, does not.
   tick: (ms) => {
     const g = get();
-    if (g.mode === 'play' && !g.finished && !g.introOpen && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen) set({ elapsed: g.elapsed + ms });
+    if (g.mode === 'play' && !g.finished && !g.introOpen && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen && !useSettings.getState().open) set({ elapsed: g.elapsed + ms });
   },
   toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
   toggleCalm: () => set((g) => { try { localStorage.setItem('quoppa-calm', g.calm ? '0' : '1'); } catch { /* only forgets */ } return { calm: !g.calm }; }),

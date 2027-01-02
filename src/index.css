@@ -76,7 +76,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .keycap { border-radius: 10px; color: #f6d793; background: radial-gradient(circle at 50% 25%, #4a3620, #20150b 75%); border: 1px solid #0d0703; box-shadow: inset 0 1px 0 #8f6f42, 0 4px 0 #120a04, 0 7px 12px #0009; font-weight: 700; text-shadow: 0 1px 2px #000; }
 .keycap:hover { color: #fff0c9; filter: brightness(1.18); }
 .brass-tube { display: block; background: linear-gradient(#3e2708, #b17e30 22%, #f7d68f 40%, #b27f31 58%, #2c1a05); }
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+/* Somebody can ask for less motion and still want the home page to move: .moving is only there when they do. */
+@media (prefers-reduced-motion: reduce) { :not(.moving, .moving *), :not(.moving, .moving *)::before, :not(.moving, .moving *)::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 /* The room shelf: cartridges standing in a brass-trimmed console. */
 .deck { --cart: clamp(136px, 20vh, 216px); position: relative; }
@@ -87,11 +88,11 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .cart::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 244 214 / .30), transparent 55%); }
 .cart:hover::after { opacity: 1; }
 .cart[aria-pressed=true] { filter: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 16px 26px -12px #000, 0 0 46px -6px rgb(243 200 113 / .45); }
-.cart[aria-pressed=true] .cart-label img { animation: breathe 14s ease-in-out infinite alternate; }
+.moving .cart[aria-pressed=true] .cart-label img { animation: breathe 14s ease-in-out infinite alternate; }
 @keyframes breathe { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2%, 1.5%); } }
 /* The scene behind the shelf is never quite still. */
-.drift { animation: drift 24s ease-in-out infinite alternate; }
-.drift-back { animation: drift 24s ease-in-out infinite alternate-reverse; }
+.moving .drift { animation: drift 24s ease-in-out infinite alternate; }
+.moving .drift-back { animation: drift 24s ease-in-out infinite alternate-reverse; }
 @keyframes drift { from { transform: scale(1.03) translate(-.9%, .5%); } to { transform: scale(1.12) translate(1.4%, -1.2%); } }
 .cart-grip { flex: none; height: 11%; margin: 4% 14% 5%; border-radius: 3px; background: repeating-linear-gradient(90deg, rgb(0 0 0 / .42) 0 3px, rgb(255 255 255 / .13) 3px 4px, transparent 4px 8px); }
 .cart-label { position: relative; flex: none; height: 64%; overflow: hidden; border-radius: 5px; background: #15110c; box-shadow: 0 0 0 1px rgb(0 0 0 / .55), 0 0 0 2px rgb(255 226 170 / .2); }
