@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
 import { currentHint, initialPlay } from './logic';
-import { hasStarted, restore } from './progress';
+import { hasStarted, openProgress, restore } from './progress';
 
 const box = [{ x: 0, y: 0 }, { x: 9, y: 0 }, { x: 9, y: 9 }], view = (id: string) => ({ id, name: id, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'a.png' }] });
 const parsed = parseLevel({
@@ -15,6 +15,45 @@ const parsed = parseLevel({
 });
 const level = (parsed as { level: LevelDefinition }).level;
 const saved = { v: 1, elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { viewId: 'b', inventory: ['key'], equipped: 'key', flags: { open: true }, solved: ['desk'], found: { desk: ['pen'] }, journal: ['ink'], doors: [], placed: {}, chapter: null } };
+
+describe('progress shared between tabs', () => {
+  const resume = () => openProgress('room', level);
+  beforeEach(() => {
+    const data = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, value: string) => data.set(key, value),
+      removeItem: (key: string) => data.delete(key),
+    });
+    resume().commit(restore(saved, level)!);
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('protects new progress from another tab saving its clock or clearing its game', () => {
+    const old = resume(), active = resume();
+    const newer = { ...active.from!, unread: [] };
+    expect(active.commit(newer)).toBe(true);
+    expect(old.commit({ ...old.from!, elapsed: 90_000 })).toBe(false);
+    expect(old.commit(null)).toBe(false);
+    expect(resume().from).toEqual(newer);
+  });
+
+  it('does not resurrect a cleared game on page hide', () => {
+    const old = resume(), active = resume();
+    expect(active.commit(null)).toBe(true);
+    expect(old.commit(old.from)).toBe(false);
+    expect(resume().from).toBeNull();
+    expect(active.commit({ ...old.from!, elapsed: 1000 })).toBe(true);
+    expect(resume().from?.elapsed).toBe(1000);
+  });
+
+  it('allows a move after another tab saved only time and keeps the later clock', () => {
+    const idle = resume(), active = resume();
+    idle.commit({ ...idle.from!, elapsed: 80_000 });
+    expect(active.commit({ ...active.from!, unread: [] })).toBe(true);
+    expect(resume().from).toMatchObject({ elapsed: 80_000, unread: [] });
+  });
+});
 
 describe('saved progress', () => {
   it('drops retired hints but keeps the hint history for completed and pending steps', () => {
