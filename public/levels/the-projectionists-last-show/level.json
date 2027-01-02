@@ -269,6 +269,29 @@
           "text": "A brass key was tucked beneath the middle seat. Someone really wanted to hide it."
         }
       ]
+    },
+    {
+      "id": "projector_reel_code",
+      "title": "Projector Control Panel",
+      "type": "keypad",
+      "mode": "alphanumeric",
+      "prompt": "Enter the 4-letter word etched on the film reel casing to stop the last show.",
+      "hint": "Look closely at the projectionist's note — what spins to carry the movie?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "projectorStopped",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The projector hums to a halt. The exit latch in the auditorium clicks open."
+        },
+        {
+          "type": "winGame"
+        }
+      ],
+      "solution": "REEL"
     }
   ],
   "views": [
@@ -426,6 +449,40 @@
                 {
                   "type": "showDialogue",
                   "text": "A blank cinema screen. It has seen better films."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "open_projector_panel",
+          "label": "Projector Control Panel",
+          "polygon": [
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 25,
+              "y": 20
+            },
+            {
+              "x": 25,
+              "y": 40
+            },
+            {
+              "x": 10,
+              "y": 40
+            }
+          ],
+          "rules": [
+            {
+              "id": "open_projector_rule",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "projector_reel_code"
                 }
               ]
             }
