@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
+import JSZip from 'jszip';
+import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy, onPhone } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -473,6 +474,49 @@ export async function toBeContinued({ page, shot, expect }) {
     await page.reload(); await page.getByRole('button', { name: title, exact: true }).click(); await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
   }
 }
+/** A room with two ways out: the first one somebody finds says that there is another. */
+async function twoEndings({ page, shot, expect }) {
+  const box = (x) => [{ x, y: 40 }, { x: x + 14, y: 40 }, { x: x + 14, y: 64 }, { x, y: 64 }], lit = { flag: 'lit', value: true };
+  const room = {
+    schemaVersion: 1, id: 'lamp', title: 'The Lamp Room', startView: 'hall', flags: { lit: false },
+    victory: { title: 'Out in the dark', text: 'You feel your way along the wall.', endings: [{ id: 'light', when: [{ type: 'flagEquals', ...lit }], title: 'Out with a light', text: 'You see every step.' }] },
+    views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [
+      { id: 'lamp', label: 'Lamp', polygon: box(30), rules: [{ id: 'r', then: [{ type: 'setFlag', ...lit }] }] }, { id: 'way-out', label: 'Way out', polygon: box(56), rules: [{ id: 'r', then: [{ type: 'winGame' }] }] }] }],
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: room.title, exact: true }).waitFor();
+  const play = page.getByRole('button', { name: 'Play', exact: true }), card = page.getByTestId('endings');
+  await play.click(); await hot(page, 'way-out'); await card.waitFor(); await shot('first', 900);
+  expect((await card.textContent()).includes('You have found 1 of 2 endings') && (await card.textContent()).includes('Not found yet'), 'the card says that there is another ending');
+  expect(!(await page.content()).includes('Out with a light'), 'the headline of the other one stays a secret');
+  await page.getByRole('button', { name: 'Play again' }).click(); await hot(page, 'lamp'); await hot(page, 'way-out');
+  await page.getByRole('heading', { name: 'Out with a light' }).waitFor(); await shot('both', 900);
+  expect((await card.textContent()).includes('You have found all 2 endings') && (await card.textContent()).includes('Out in the dark'), 'the first one is remembered');
+  await page.reload(); await page.getByRole('button', { name: room.title, exact: true }).click(); await play.click(); await hot(page, 'way-out'); await card.waitFor();
+  expect((await card.textContent()).includes('You have found all 2 endings'), 'both are still there after a reload');
+}
+export const endingsOnPhone = twoEndings;
+/** The same, and then the endings in the editor: add one, see why it is never shown, put it right, look at it, and move it. */
+export async function endings(t) {
+  const { page, shot, expect } = t;
+  await twoEndings(t);
+  await page.getByRole('button', { name: 'All rooms', exact: true }).click(); await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('tab', { name: 'Room' }).click();
+  const main = page.locator('[data-ending="*"]'), light = page.locator('[data-ending="light"]'), added = page.locator('[data-ending="ending"]');
+  await main.scrollIntoViewIfNeeded(); await page.getByRole('button', { name: 'Ending', exact: true }).click(); await added.waitFor();
+  await added.getByText('an ending above it always fits first').waitFor(); await added.scrollIntoViewIfNeeded(); await shot('hidden', 300);
+  await added.getByLabel('Flag name').fill('never_set'); await added.getByText('nothing in the room makes this true').waitFor();
+  await added.getByLabel('Flag name').fill('lit'); await added.getByLabel('Flag value').selectOption('false');
+  await main.getByText('one of the endings below always fits').waitFor(); expect(!(await page.getByText(/Never shown/).count() - 1), 'only the main one is never shown now');
+  await added.getByLabel('Headline').fill('Out, and lost'); await added.getByRole('button', { name: 'See it on the scorecard' }).click();
+  await page.getByTestId('victory').getByText('Out, and lost').waitFor(); await shot('preview', 900);
+  expect((await page.getByTestId('endings').textContent()).includes('1 of 2'), 'the preview shows what a player would see first');
+  await page.getByRole('button', { name: 'Back to the editor' }).click(); await page.getByTestId('victory').waitFor({ state: 'detached' });
+  await added.getByRole('button', { name: 'Move ending up' }).click(); await added.getByText('First, check').waitFor(); await light.getByText('Otherwise, check').waitFor();
+  await added.getByRole('button', { name: 'Remove ending' }).click(); await added.waitFor({ state: 'detached' });
+  expect((await page.getByTestId('issues').textContent()).includes('No problems'), 'the room is still valid');
+}
 /** Wheels that move water, mirrors that turn light, a map that keeps a secret, and an ending that depends on a choice. */
 export async function waterAndLight({ page, shot, expect }) {
   const box = (x) => [{ x, y: 40 }, { x: x + 14, y: 40 }, { x: x + 14, y: 64 }, { x, y: 64 }], rule = (when, ...then) => ({ id: `r${when.length}`, when, then });
@@ -737,6 +781,37 @@ export async function sharedSave({ page, shot }) {
   await shot('resumed', 800);
 }
 
+/** A win counts as soon as the door opens, even if the player leaves before the scorecard. */
+export async function leaveOnWin({ page, shot, expect }) {
+  const key = 'quoppa-progress:/levels/clockmakers-study', play = page.getByRole('button', { name: 'Play', exact: true });
+  const card = page.getByTestId('victory');
+  const atTheDoor = async () => {
+    await page.goto(new URL('/room/clockmakers-study/', URL_).href); await play.waitFor();
+    // One step from the end: the front door key is in hand.
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ v: 1, elapsed: 61_000, play: { viewId: 'study', inventory: ['master-key'], equipped: 'master-key' } })), key);
+    await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await page.getByTestId('timer').waitFor();
+  };
+  const leavings = { reload: () => page.reload(), back: () => page.getByLabel('Back to all rooms').click() };
+  for (const [name, leave] of Object.entries(leavings)) {
+    await atTheDoor(); await hot(page, 'door');
+    await page.waitForFunction((k) => !localStorage.getItem(k), key, { timeout: 1500 });
+    expect(!(await card.count()), `${name}: left before the scorecard`);
+    await leave(); await play.waitFor(); await shot(name, 900);
+    expect(!(await page.getByRole('button', { name: 'Continue', exact: true }).count()), `${name}: a finished room is not offered again`);
+  }
+  // A phone has no Edit tab.
+  if (!onPhone(page)) {
+    await atTheDoor(); await hot(page, 'door');
+    await page.getByRole('tab', { name: 'Edit' }).click(); await page.waitForTimeout(2500);
+    expect(!(await card.count()), 'edit: the scorecard does not cover the editor');
+    await page.getByRole('tab', { name: 'Play' }).click();
+    await card.waitFor(); await shot('edit-and-back', 1500);
+  }
+  await atTheDoor(); await hot(page, 'door');
+  await card.waitFor(); await shot('stayed', 1500);
+}
+
 export async function sceneRecovery({ page, shot, expect }) {
   let broken = true, requests = 0;
   await page.route('**/dining-mid.webp*', (route) => {
@@ -854,4 +929,61 @@ export async function scares({ page, shot, expect }) {
   expect(Number(await page.getByTestId('scare').evaluate((e) => getComputedStyle(e).opacity)) < 0.9, 'with scares off it darkens gently, not at once');
   await page.getByTestId('scare').waitFor({ state: 'detached' });
   await act(page, 'relight');
+}
+
+/** Reimporting a revised ZIP with identical level.json but different art keeps both rooms across reload, while an identical reimport deduplicates. */
+export async function reimportArt({ page, expect }) {
+  const makeZip = async (color) => {
+    const zip = new JSZip();
+    zip.file('level.json', JSON.stringify({
+      schemaVersion: 1, id: 'reimport-art-e2e', title: 'Reimport Art E2E', startView: 'main',
+      views: [{ id: 'main', name: 'Main', layers: [{ id: 'bg', name: 'BG', depth: 'background', src: 'assets/images/scene.svg' }] }],
+    }));
+    zip.file('assets/images/scene.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="${color}"/></svg>`);
+    return zip.generateAsync({ type: 'nodebuffer' });
+  };
+  const v1 = await makeZip('#ff0000'), v2 = await makeZip('#00ff00');
+  const readStored = () => page.evaluate(async () => {
+    const db = await new Promise((ok, no) => { const r = indexedDB.open('quoppa-escape-studio', 1); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    try {
+      const tx = db.transaction(['rooms', 'files'], 'readonly');
+      const keys = await new Promise((ok, no) => { const r = tx.objectStore('rooms').getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      const fkeys = await new Promise((ok, no) => { const r = tx.objectStore('files').getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      const fvals = await new Promise((ok, no) => { const r = tx.objectStore('files').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      const texts = await Promise.all(fvals.map((b) => b.text()));
+      return { keys, files: fkeys.map((k, i) => [k[0], k[1], texts[i]]) };
+    } finally {
+      db.close();
+    }
+  });
+  const waitForRoomCount = (count) => page.waitForFunction(async (expected) => {
+    const db = await new Promise((ok, no) => { const r = indexedDB.open('quoppa-escape-studio', 1); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    try {
+      const tx = db.transaction('rooms', 'readonly');
+      const keys = await new Promise((ok, no) => { const r = tx.objectStore('rooms').getAllKeys(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      return keys.length === expected;
+    } finally {
+      db.close();
+    }
+  }, count);
+  const send = async (buf, name, expectedCount) => {
+    await page.getByTestId('zip-input').setInputFiles({ name, mimeType: 'application/zip', buffer: buf });
+    await page.locator('[data-cart^="room-"][aria-pressed="true"]').waitFor();
+    await waitForRoomCount(expectedCount);
+  };
+
+  await home(page);
+  await send(v1, 'room-v1.zip', 1);
+  // Wait for the duplicate import to finish (it selects the existing room without adding a second record).
+  await page.getByTestId('zip-input').setInputFiles({ name: 'room-v1-again.zip', mimeType: 'application/zip', buffer: v1 });
+  await page.waitForFunction(() => !document.querySelector('[data-testid="zip-input"]')?.hasAttribute('disabled'));
+  await waitForRoomCount(1);
+  expect((await readStored()).keys.length === 1, 'identical ZIP reimport does not duplicate');
+  await send(v2, 'room-v2.zip', 2);
+  await page.reload();
+  await page.locator('button:text-is("Play"):not(:disabled)').waitFor();
+  const after = await readStored();
+  expect(after.keys.length === 2, 'revised ZIP with same-length SVG creates a second room that survives reload');
+  const scenes = after.files.filter(([, p]) => p === 'assets/images/scene.svg').map(([, , text]) => text);
+  expect(scenes.some((t) => t.includes('#ff0000')) && scenes.some((t) => t.includes('#00ff00')), 'both stored rooms keep their distinct artwork bytes');
 }

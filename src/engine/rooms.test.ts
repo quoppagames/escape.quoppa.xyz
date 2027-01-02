@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { extOf, mimeOf } from './assets';
+import { possibleEndings } from './endings';
 import { mapAssets } from './refs';
 import { importZip } from './bundle';
 import { roomSearch } from './search';
@@ -25,12 +26,17 @@ describe.each(slugs)('%s', (slug) => {
 
   it('has every file it refers to', () => mapAssets(level, (s) => { expect(fs.existsSync(s.startsWith('/') ? `public${s}` : `${ROOT}/${slug}/${s}`), s).toBe(true); return s; }));
 
-  /** The room must be winnable, and never able to get stuck. */
+  /** The room must be winnable, and never able to get stuck. Every ending that the scorecard counts must be one that somebody can get. */
+  const possible = possibleEndings(level);
+  it('has no ending that nobody can see', () => expect(level.victory.endings.map((e) => e.id).filter((e) => !possible.includes(e))).toEqual([]));
   it('can be finished from every reachable state', () => {
     const search = roomSearch(level), found = search.run();
+    // Random games can miss an ending, so there it only counts if the scorecard would show one that it did not expect.
+    expect([...search.ended].filter((e) => !possible.includes(e)), 'endings that were not expected').toEqual([]);
     if (!found.complete) return expect(found.failed && `game ${found.failed.game} is ${found.failed.why} at ${search.key(found.failed.at)}`).toBeUndefined();
     expect(found.wins.length, 'ways to win').toBeGreaterThan(0);
     expect(found.stuck.slice(0, 3).map(search.key), 'states with no way out').toEqual([]);
+    expect([...search.ended].sort(), 'endings that somebody can get').toEqual([...possible].sort());
   }, 60_000);
 });
 
