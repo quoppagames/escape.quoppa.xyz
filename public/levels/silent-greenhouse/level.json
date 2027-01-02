@@ -3,61 +3,80 @@
   "schemaVersion": 1,
   "id": "silent-greenhouse",
   "title": "The Silent Greenhouse",
-  "subtitle": "A forgotten garden holds one final secret.",
-  "description": "Explore an abandoned botanical research station, uncover a botanist's final discovery, and bring a forgotten garden back to life.",
-  "author": "Gangalakshmi Raja",
+  "subtitle": "A forgotten botanist’s sanctuary",
+  "description": "Step into an abandoned greenhouse, trace the careful habits of its missing botanist and uncover the secret of a rare orchid. Restore the forgotten experiment and find the hidden garden.",
+  "author": "Gangalakshmi R",
   "difficulty": "medium",
-  "estimatedMinutes": 15,
+  "estimatedMinutes": 10,
   "startView": "view-2",
-  "intro": "",
+  "intro": "The gate of the old greenhouse stands open. Inside, the air smells of damp soil, and a research desk has been left exactly as it was. The path through the glasshouse is locked. Follow the traces of the person who worked here, discover what they were trying to save, and find a way into the hidden garden.",
   "audio": {
     "ambience": []
   },
   "flags": {
-    "door_open": false
+    "entered": false,
+    "calendar_read": false,
+    "flower_lock_solved": false,
+    "greenhouse_key_found": false,
+    "door_open": false,
+    "archive_clue_1": false,
+    "archive_clue_2": false,
+    "orchid_lock_solved": false,
+    "archive_key_found": false,
+    "cupboard_open": false,
+    "seed_found": false,
+    "lab_key_found": false,
+    "lab_open": false,
+    "bloom_found": false,
+    "moon_found": false,
+    "seed_planted": false,
+    "bloom_added": false,
+    "exp": false,
+    "garden_open": false,
+    "wall_revealed": false
   },
   "items": [
     {
       "id": "item",
       "name": "Greenhouse Door Key",
-      "description": "A small brass key engraved with a leaf symbol. It fits the central greenhouse door.",
+      "description": "A brass key hidden in the last-saved orchid’s pot. It opens the glass door beside the research desk.",
       "lore": "",
-      "icon": "assets/images/screenshot-2027-01-01-185501.png"
+      "icon": "assets/images/greenhouse-key-icon.webp"
     },
     {
       "id": "item-2",
-      "name": "Seed archive key",
-      "description": "",
+      "name": "Seed Archive Key",
+      "description": "A small key recovered from the glass display jar. It unlocks the seed cupboard.",
       "lore": "",
-      "icon": "assets/images/screenshot-2027-01-01-185501-2.png"
+      "icon": "assets/images/greenhouse-key-icon.webp"
     },
     {
       "id": "item-3",
-      "name": "Seed",
-      "description": "",
+      "name": "Rare Orchid Seed",
+      "description": "The last seed from the botanist’s rare orchid, Diplocentrum. Carry it to the Growth Laboratory.",
       "lore": "",
-      "icon": "assets/images/screenshot-2027-01-02-100905.png"
+      "icon": "assets/images/orchid-seed-icon.webp"
     },
     {
       "id": "item-4",
-      "name": "Bloom extract",
-      "description": "",
+      "name": "Bloom Extract",
+      "description": "A bottle marked Bloom Extract (Chemical A). The chart identifies it as the orchid’s growth activator.",
       "lore": "",
-      "icon": "assets/images/screenshot-2027-01-02-112753.png"
+      "icon": "assets/images/bloom-extract-icon.webp"
     },
     {
       "id": "item-5",
       "name": "Moon Dew",
-      "description": "",
+      "description": "A bottle marked Moon Dew (Chemical B). The chart identifies it as the orchid’s second experiment ingredient.",
       "lore": "",
-      "icon": "assets/images/screenshot-2027-01-02-112759.png"
+      "icon": "assets/images/moon-dew-icon.webp"
     },
     {
       "id": "item-7",
-      "name": "Lab key",
-      "description": "",
+      "name": "Laboratory Key",
+      "description": "A brass flower-shaped key found beside the seed chest. It opens the Growth Laboratory.",
       "lore": "",
-      "icon": "assets/images/screenshot-2027-01-02-100856-2.png"
+      "icon": "assets/images/laboratory-key-icon.webp"
     }
   ],
   "combinations": [],
@@ -73,11 +92,11 @@
       "pages": [
         {
           "heading": "A Botanist's Observation",
-          "body": "Three flowers follow different blooming cycles:\n\n- Duskwisp opens only at midnight.\n- Sunbell welcomes the first morning light.\n- Moonveil blooms after sunset.\n\nArrange the flowers by their blooming time, from earliest to latest.\n\nTake the first letter of the first flower's name, the second letter of the second flower's name, and the third letter of the third flower's name.\n\nEnter the resulting three letters in CAPITALS."
+          "body": "Three flowers follow different blooming cycles:\n\n• Duskwisp opens only at midnight.\n• Sunbell welcomes the first morning light.\n• Moonveil blooms after sunset.\n\nI always begin my daily observations at morning light, then return at sunset and finally at midnight. Arrange the flowers in that order. Take letter 1 of the first flower, letter 2 of the second, and letter 3 of the third. Enter the three letters in capitals."
         },
         {
           "heading": "The Flowering Order",
-          "body": "A reminder written in the margin:\n\n\"Morning gives way to evening. Evening gives way to midnight.\n\nDo not rush the flowers. Their timing will reveal the way.\""
+          "body": "Morning gives way to evening. Evening gives way to midnight. My chest follows my own daily observation routine. I keep the key to the next glasshouse in the pot of the last flower I saved."
         }
       ]
     },
@@ -86,20 +105,30 @@
       "title": "The Flowering Sequence",
       "onSolve": [
         {
+          "type": "setFlag",
+          "flag": "flower_lock_solved",
+          "value": true
+        },
+        {
           "type": "showDialogue",
-          "text": "A soft click echoes from the chest.\n\nThe brass lock releases, and the lid slowly opens.\n\nInside, you discover an old nursery map and a handwritten message:\n\n\"Begin where the first flowers greet the morning. The nursery holds the next part of my story.\""
+          "text": "The chest clicks open. Inside is a nursery note: “I hid the next greenhouse key in the pot of the very last flower I saved. Find it among the nine flowers, using the labels on their pots.” The flower shelf is now available."
         }
       ],
       "type": "keypad",
       "mode": "alphanumeric",
       "finish": "brass",
       "solution": "SOS",
-      "prompt": "Enter the flowers in the order they bloom: morning, evening, midnight."
+      "prompt": "Use the journal: morning, evening, midnight. Take letters 1, 2 and 3 respectively."
     },
     {
       "id": "keypad-2",
       "title": "The Botanist's Final Discovery",
       "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "orchid_lock_solved",
+          "value": true
+        },
         {
           "type": "navigateToView",
           "viewId": "view-7"
@@ -109,12 +138,17 @@
       "mode": "alphanumeric",
       "finish": "steel",
       "solution": "ILCNRM",
-      "prompt": "Enter the letters found in the even-numbered positions of the orchid's name."
+      "prompt": "Join the five region letters and the numbered books. Count from 1 and enter the letters at positions 2, 4, 6, 8, 10 and 12."
     },
     {
       "id": "keypad-3",
-      "title": "Garden exit",
+      "title": "The Garden Door",
       "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "garden_open",
+          "value": true
+        },
         {
           "type": "navigateToView",
           "viewId": "view-23"
@@ -124,29 +158,34 @@
       "mode": "alphanumeric",
       "finish": "brass",
       "solution": "REVIVE",
-      "prompt": ""
+      "prompt": "Enter the word revealed by the completed orchid experiment."
     },
     {
       "id": "rub",
-      "title": "Wall message",
+      "title": "The Hidden Garden Inscription",
       "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "wall_revealed",
+          "value": true
+        },
         {
           "type": "navigateToView",
           "viewId": "view-24"
         }
       ],
       "type": "rub",
-      "prompt": "",
+      "prompt": "Rub the moss from the stone inscription in the middle-right of the wall to uncover the botanist’s last message.",
       "image": "assets/images/garden.webp",
       "under": "assets/images/exit-3.webp",
       "spots": [
         {
           "id": "spot-1",
-          "x": 50,
-          "y": 50,
-          "rx": 10,
-          "ry": 10,
-          "text": ""
+          "x": 60,
+          "y": 45,
+          "rx": 12,
+          "ry": 9,
+          "text": "The botanist’s message is revealed."
         }
       ],
       "brush": 6
@@ -163,7 +202,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/desk1-3.png",
+          "src": "assets/images/research-desk.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -233,12 +272,13 @@
           "visibleWhen": [],
           "rules": [
             {
-              "id": "rule",
+              "id": "rule-1",
               "when": [],
               "then": [
                 {
-                  "type": "showDialogue",
-                  "text": "The journal is filled with delicate sketches of flowers. Beside each drawing, someone has carefully recorded the time its petals open and close.\n\nA note in the margin reads:\n\n\"I arrange them by the hour they bloom. A flower has its own time, and I would rather follow nature's order than force it into mine.\"\n\nThe handwriting is neat, precise, and unmistakably that of someone who spent countless hours observing these plants."
+                  "type": "setFlag",
+                  "flag": "calendar_read",
+                  "value": true
                 },
                 {
                   "type": "openPuzzle",
@@ -250,7 +290,7 @@
         },
         {
           "id": "hotspot-3",
-          "label": "Locked Chest",
+          "label": "Flower Sequence Chest",
           "polygon": [
             {
               "x": 31.69,
@@ -283,11 +323,43 @@
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "flower_lock_solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The chest is open. Its nursery note points to the nine flower pots: look for the last flower the botanist saved."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "calendar_read",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "keypad"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The three-letter lock follows the botanist’s daily routine. Read the research journal first."
                 }
               ]
             }
@@ -328,7 +400,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "A framed botanical illustration shows three unfamiliar flowers. Their names have faded, but small numbers remain beneath each drawing: 03, 07 and 11.\n\nSomeone has written beneath the frame:\n\n\"Names may change. The seasons do not.\""
+                  "text": "Three drawings are annotated in the same tidy hand: a morning observation, an evening observation, and a midnight observation. The dates and times are filed carefully."
                 }
               ]
             }
@@ -336,7 +408,7 @@
         },
         {
           "id": "hotspot-6",
-          "label": "The Hidden pots",
+          "label": "Nursery Flower Shelf",
           "polygon": [
             {
               "x": 91.34,
@@ -415,17 +487,33 @@
               "y": 38.42
             }
           ],
-          "cursor": "grab",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "flower_lock_solved",
+                  "value": true
+                }
+              ],
               "then": [
                 {
                   "type": "navigateToView",
                   "viewId": "view"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A small latch holds the nursery shelf shut. Open the flower sequence chest to find out how to access it."
                 }
               ]
             }
@@ -433,7 +521,7 @@
         },
         {
           "id": "hotspot-7",
-          "label": "Door",
+          "label": "Glass Door to Seed Archive",
           "polygon": [
             {
               "x": 67.93,
@@ -468,13 +556,34 @@
               "y": 26.04
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
               "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-4"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "flower_lock_solved",
+                  "value": true
+                },
                 {
                   "type": "hasItem",
                   "itemId": "item"
@@ -486,19 +595,48 @@
                   "itemId": "item"
                 },
                 {
-                  "type": "scare",
-                  "seconds": 0.8
+                  "type": "setFlag",
+                  "flag": "door_open",
+                  "value": true
                 },
                 {
                   "type": "navigateToView",
                   "viewId": "view-4"
                 }
               ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The glass door is locked. The chest’s nursery note leads to its key."
+                }
+              ]
             }
           ]
         }
       ],
-      "onEnter": [],
+      "onEnter": [
+        {
+          "id": "rule-1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "entered",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "entered",
+              "value": true
+            }
+          ]
+        }
+      ],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
@@ -507,7 +645,7 @@
     },
     {
       "id": "view",
-      "name": "The Hidden Flowers",
+      "name": "The Nursery Flower Shelf",
       "kind": "closeup",
       "nav": {},
       "layers": [
@@ -515,7 +653,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/hiddenflower.png",
+          "src": "assets/images/hiddenflower.webp",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
@@ -525,7 +663,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "1",
+          "label": "Jasmine Pot",
           "polygon": [
             {
               "x": 25.09,
@@ -554,7 +692,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Jasmine: Fragrant and cherished, yet it was not the last. This is not the last flower."
                 }
               ]
             }
@@ -562,7 +700,7 @@
         },
         {
           "id": "hotspot-2",
-          "label": "2",
+          "label": "Orchid Pot",
           "polygon": [
             {
               "x": 44.07,
@@ -593,8 +731,25 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item"
+                  "type": "flagEquals",
+                  "flag": "greenhouse_key_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-10"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "flower_lock_solved",
+                  "value": true
                 }
               ],
               "then": [
@@ -605,17 +760,12 @@
               ]
             },
             {
-              "id": "rule",
-              "when": [
-                {
-                  "type": "hasItem",
-                  "itemId": "item"
-                }
-              ],
+              "id": "rule-3",
+              "when": [],
               "then": [
                 {
-                  "type": "navigateToView",
-                  "viewId": "view-10"
+                  "type": "showDialogue",
+                  "text": "The chest contains the clue to the correct pot."
                 }
               ]
             }
@@ -623,7 +773,7 @@
         },
         {
           "id": "hotspot-3",
-          "label": "3",
+          "label": "Rose Pot",
           "polygon": [
             {
               "x": 63.18,
@@ -646,7 +796,7 @@
               "y": 58.01
             }
           ],
-          "cursor": "grab",
+          "cursor": "inspect",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -656,7 +806,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Rose: A classic beauty, but it faded before the final day. This is not the last flower."
                 }
               ]
             }
@@ -664,7 +814,7 @@
         },
         {
           "id": "hotspot-4",
-          "label": "4",
+          "label": "Hydrangea Pot",
           "polygon": [
             {
               "x": 24.71,
@@ -697,7 +847,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Hydrangea: A favored flower, but not the final one. This is not the last flower."
                 }
               ]
             }
@@ -705,7 +855,7 @@
         },
         {
           "id": "hotspot-5",
-          "label": "5",
+          "label": "Hibiscus Pot",
           "polygon": [
             {
               "x": 27.13,
@@ -738,7 +888,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Hibiscus: A bold bloom that dances in summer. This is not the last flower."
                 }
               ]
             }
@@ -746,7 +896,7 @@
         },
         {
           "id": "hotspot-6",
-          "label": "6",
+          "label": "Marigold Pot",
           "polygon": [
             {
               "x": 43.31,
@@ -779,7 +929,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Marigold: A resilient flower, yet short-lived. This is not the last flower."
                 }
               ]
             }
@@ -787,7 +937,7 @@
         },
         {
           "id": "hotspot-7",
-          "label": "7",
+          "label": "Periwinkle Pot",
           "polygon": [
             {
               "x": 49.42,
@@ -820,7 +970,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Periwinkle: It thrives easily and returns each year. This is not the last flower."
                 }
               ]
             }
@@ -828,7 +978,7 @@
         },
         {
           "id": "hotspot-8",
-          "label": "8",
+          "label": "Lavender Pot",
           "polygon": [
             {
               "x": 64.58,
@@ -851,7 +1001,7 @@
               "y": 55.07
             }
           ],
-          "cursor": "grab",
+          "cursor": "inspect",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -861,7 +1011,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Lavender: A calming bloom, preserved for its oil. This is not the last flower."
                 }
               ]
             }
@@ -869,7 +1019,7 @@
         },
         {
           "id": "hotspot-9",
-          "label": "9",
+          "label": "Lily Pot",
           "polygon": [
             {
               "x": 62.16,
@@ -902,7 +1052,44 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Oops...not right !!"
+                  "text": "Lily: A graceful bloom, often the first to open. This is not the last flower."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nursery-note",
+          "label": "Botanist’s Nursery Note",
+          "polygon": [
+            {
+              "x": 1,
+              "y": 18
+            },
+            {
+              "x": 19,
+              "y": 18
+            },
+            {
+              "x": 19,
+              "y": 61
+            },
+            {
+              "x": 1,
+              "y": 61
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Among these nine flowers, one is the last I saved. It was chosen when the others had begun to fade. Look for the flower that held on until the end. Read the individual pot labels."
                 }
               ]
             }
@@ -914,7 +1101,8 @@
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "room-1"
     },
     {
       "id": "view-2",
@@ -928,7 +1116,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/entrance.png",
+          "src": "assets/images/entrance.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -938,7 +1126,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Door",
+          "label": "Greenhouse Entrance",
           "polygon": [
             {
               "x": 63.82,
@@ -957,7 +1145,7 @@
               "y": 57.56
             }
           ],
-          "cursor": "grab",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -965,6 +1153,11 @@
               "id": "rule-1",
               "when": [],
               "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "entered",
+                  "value": true
+                },
                 {
                   "type": "navigateToView",
                   "viewId": "room-1"
@@ -975,7 +1168,7 @@
         },
         {
           "id": "hotspot-2",
-          "label": "Gate",
+          "label": "Garden Path and Sign",
           "polygon": [
             {
               "x": 30.65,
@@ -1020,7 +1213,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "A narrow stone path leads through the woods to an old greenhouse.\n\nThe sign reads:\n\n\"The Botanist's Greenhouse\"\n\nThe gate is unlocked, but the greenhouse beyond has been silent for years.\n\nPerhaps someone left something waiting inside."
+                  "text": "The sign reads “The Botanist’s Greenhouse”. The entrance is unlocked; follow the stone path to the glass door."
                 }
               ]
             }
@@ -1036,7 +1229,7 @@
     },
     {
       "id": "view-3",
-      "name": "Pot and key",
+      "name": "The Last Orchid’s Pot",
       "kind": "closeup",
       "nav": {},
       "layers": [
@@ -1044,7 +1237,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/key-and-pot.png",
+          "src": "assets/images/key-and-pot.webp",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
@@ -1054,7 +1247,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Click to take the key",
+          "label": "Collect Greenhouse Door Key",
           "polygon": [
             {
               "x": 39.26,
@@ -1125,7 +1318,7 @@
               "y": 47.71
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -1133,8 +1326,9 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item"
+                  "type": "flagEquals",
+                  "flag": "greenhouse_key_found",
+                  "value": false
                 }
               ],
               "then": [
@@ -1143,12 +1337,23 @@
                   "itemId": "item"
                 },
                 {
-                  "type": "navigateToView",
-                  "viewId": "view-10"
+                  "type": "setFlag",
+                  "flag": "greenhouse_key_found",
+                  "value": true
                 },
                 {
                   "type": "navigateToView",
-                  "viewId": "room-1"
+                  "viewId": "view-10"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-10"
                 }
               ]
             }
@@ -1160,7 +1365,8 @@
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "view"
     },
     {
       "id": "view-4",
@@ -1172,7 +1378,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/seed-archive.png",
+          "src": "assets/images/seed-archive.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -1182,7 +1388,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Seeds",
+          "label": "Seed Cupboard",
           "polygon": [
             {
               "x": 64.45,
@@ -1210,15 +1416,22 @@
           "visibleWhen": [],
           "rules": [
             {
-              "id": "rule-2",
+              "id": "rule-1",
               "when": [
                 {
-                  "type": "hasItem",
-                  "itemId": "item-7"
+                  "type": "flagEquals",
+                  "flag": "cupboard_open",
+                  "value": true
                 },
                 {
-                  "type": "hasItem",
-                  "itemId": "item-3"
+                  "type": "flagEquals",
+                  "flag": "seed_found",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "lab_key_found",
+                  "value": true
                 }
               ],
               "then": [
@@ -1229,26 +1442,74 @@
               ]
             },
             {
-              "id": "rule",
+              "id": "rule-2",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-2"
+                  "type": "flagEquals",
+                  "flag": "cupboard_open",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_found",
+                  "value": true
                 }
               ],
               "then": [
                 {
-                  "type": "showDialogue",
-                  "text": "The cupboard is locked. Find its key first!"
+                  "type": "navigateToView",
+                  "viewId": "view-13"
                 }
               ]
             },
             {
-              "id": "rule-1",
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cupboard_open",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "lab_key_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-12"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cupboard_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-8"
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
               "when": [
                 {
                   "type": "hasItem",
                   "itemId": "item-2"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "orchid_lock_solved",
+                  "value": true
                 }
               ],
               "then": [
@@ -1257,8 +1518,23 @@
                   "itemId": "item-2"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "cupboard_open",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-8"
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The seed cupboard is locked. The glass jar holds its key."
                 }
               ]
             }
@@ -1266,7 +1542,7 @@
         },
         {
           "id": "hotspot-2",
-          "label": "note",
+          "label": "Botanist’s Archive Note",
           "polygon": [
             {
               "x": 15.34,
@@ -1299,7 +1575,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The newest seed I collected belongs to a rare orchid.\n\nI have hidden its identity in two separate records. One record reveals the beginning of its name, while the other holds the remaining letters.\n\nTwo puzzles guard these records. Neither will reveal the answer alone.\n\nWhen you discover the complete name, visit the glass jar on the right. It will tell you how to obtain the key to my Seed Cupboard.\n\nThe latest seed I collected must be taken to the Growth Laboratory.\n\nDo not let my final discovery remain forgotten."
+                  "text": "My newest seed belongs to a rare orchid. Its name is divided between my seed-region record and numbered books. Match the five regions in the order written, then read books numbered 1 to 4. Put both halves together before visiting the glass key jar. The latest seed belongs in the growth laboratory."
                 }
               ]
             }
@@ -1307,7 +1583,7 @@
         },
         {
           "id": "hotspot-3",
-          "label": "Puzzle spot 1",
+          "label": "Seed Region Record",
           "polygon": [
             {
               "x": 81.45,
@@ -1326,7 +1602,7 @@
               "y": 49.23
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -1344,7 +1620,7 @@
         },
         {
           "id": "hotspot-4",
-          "label": "Puzzle spot 2",
+          "label": "Numbered Books Record",
           "polygon": [
             {
               "x": 36.47,
@@ -1363,7 +1639,7 @@
               "y": 54.09
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -1381,7 +1657,7 @@
         },
         {
           "id": "hotspot-5",
-          "label": "Key jar",
+          "label": "Glass Key Jar",
           "polygon": [
             {
               "x": 86.47,
@@ -1409,11 +1685,12 @@
           "visibleWhen": [],
           "rules": [
             {
-              "id": "rule-4",
+              "id": "rule-1",
               "when": [
                 {
-                  "type": "hasItem",
-                  "itemId": "item-2"
+                  "type": "flagEquals",
+                  "flag": "archive_key_found",
+                  "value": true
                 }
               ],
               "then": [
@@ -1427,12 +1704,9 @@
               "id": "rule-2",
               "when": [
                 {
-                  "type": "puzzleSolved",
-                  "puzzleId": "keypad-2"
-                },
-                {
-                  "type": "notHasItem",
-                  "itemId": "item-2"
+                  "type": "flagEquals",
+                  "flag": "orchid_lock_solved",
+                  "value": true
                 }
               ],
               "then": [
@@ -1443,39 +1717,33 @@
               ]
             },
             {
-              "id": "rule",
+              "id": "rule-3",
               "when": [
                 {
-                  "type": "puzzleSolved",
-                  "puzzleId": "keypad-2"
+                  "type": "flagEquals",
+                  "flag": "archive_clue_1",
+                  "value": true
                 },
                 {
-                  "type": "hasItem",
-                  "itemId": "item-3"
-                },
-                {
-                  "type": "hasItem",
-                  "itemId": "item-7"
+                  "type": "flagEquals",
+                  "flag": "archive_clue_2",
+                  "value": true
                 }
               ],
               "then": [
                 {
-                  "type": "navigateToView",
-                  "viewId": "view-25"
-                },
-                {
-                  "type": "navigateToView",
-                  "viewId": "view-4"
+                  "type": "openPuzzle",
+                  "puzzleId": "keypad-2"
                 }
               ]
             },
             {
-              "id": "rule-3",
+              "id": "rule-4",
               "when": [],
               "then": [
                 {
-                  "type": "openPuzzle",
-                  "puzzleId": "keypad-2"
+                  "type": "showDialogue",
+                  "text": "The glass jar is locked. Examine both the seed-region record and numbered books to reconstruct the orchid name first."
                 }
               ]
             }
@@ -1483,7 +1751,7 @@
         },
         {
           "id": "hotspot-6",
-          "label": "Door",
+          "label": "Door to Growth Laboratory",
           "polygon": [
             {
               "x": 89.2,
@@ -1514,7 +1782,7 @@
               "y": 21.13
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -1522,8 +1790,33 @@
               "id": "rule-1",
               "when": [
                 {
+                  "type": "flagEquals",
+                  "flag": "lab_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-9"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
                   "type": "hasItem",
                   "itemId": "item-7"
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "item-3"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "cupboard_open",
+                  "value": true
                 }
               ],
               "then": [
@@ -1532,8 +1825,23 @@
                   "itemId": "item-7"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "lab_open",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-9"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You need BOTH the Laboratory Key and the rare orchid seed from the seed cupboard before entering the laboratory."
                 }
               ]
             }
@@ -1549,7 +1857,7 @@
     },
     {
       "id": "view-5",
-      "name": "Puzzle seed 1",
+      "name": "Seed and Region Match",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -1558,15 +1866,65 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/puzzle-1.png",
+          "src": "assets/images/puzzle-1.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
           "states": []
         }
       ],
-      "hotspots": [],
-      "onEnter": [],
+      "hotspots": [
+        {
+          "id": "region-note",
+          "label": "Read Seed Region Instructions",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 18
+            },
+            {
+              "x": 98,
+              "y": 18
+            },
+            {
+              "x": 98,
+              "y": 78
+            },
+            {
+              "x": 70,
+              "y": 78
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Match the jars by climate, in order: 1 Eastern Himalayas (cold and misty), 2 Western Ghats (heavy rain, lush forest), 3 Northeast India (warm humid valley), 4 Coastal Plains (hot, humid, salty breeze), 5 Subtropical Region (moderate rain, humid). The archivist marked five regions; use all five jar letters even though only four blank boxes are drawn."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "rule-1",
+          "when": [],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "archive_clue_1",
+              "value": true
+            }
+          ]
+        }
+      ],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
@@ -1575,7 +1933,7 @@
     },
     {
       "id": "view-6",
-      "name": "Puzzle seed 2",
+      "name": "Numbered Botanical Books",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -1584,7 +1942,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/puzzle-2.png",
+          "src": "assets/images/puzzle-2.webp",
           "parallax": -19,
           "opacity": 1,
           "visible": true,
@@ -1597,8 +1955,58 @@
           "states": []
         }
       ],
-      "hotspots": [],
-      "onEnter": [],
+      "hotspots": [
+        {
+          "id": "books-note",
+          "label": "Read Numbered Book Instructions",
+          "polygon": [
+            {
+              "x": 70,
+              "y": 53
+            },
+            {
+              "x": 95,
+              "y": 53
+            },
+            {
+              "x": 95,
+              "y": 74
+            },
+            {
+              "x": 70,
+              "y": 74
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Ignore books marked 0. Read the letter groups on books numbered 1, 2, 3 and 4 in that order. Append the resulting letters to the five letters from the seed-region record."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "rule-1",
+          "when": [],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "archive_clue_2",
+              "value": true
+            }
+          ]
+        }
+      ],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
@@ -1607,7 +2015,7 @@
     },
     {
       "id": "view-7",
-      "name": "Seed key",
+      "name": "Unlocked Seed Archive Key Jar",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -1616,7 +2024,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/seed-archive-key.png",
+          "src": "assets/images/seed-archive-key.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -1632,7 +2040,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Key",
+          "label": "Collect Seed Archive Key",
           "polygon": [
             {
               "x": 52.58,
@@ -1697,12 +2105,33 @@
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "archive_key_found",
+                  "value": false
+                }
+              ],
               "then": [
                 {
                   "type": "giveItem",
                   "itemId": "item-2"
                 },
+                {
+                  "type": "setFlag",
+                  "flag": "archive_key_found",
+                  "value": true
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-25"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
                 {
                   "type": "navigateToView",
                   "viewId": "view-25"
@@ -1721,7 +2150,7 @@
     },
     {
       "id": "view-8",
-      "name": "Hidden seed",
+      "name": "Open Seed Cupboard",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -1730,7 +2159,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/archive.png",
+          "src": "assets/images/archive.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -1740,7 +2169,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Door key",
+          "label": "Collect Laboratory Key",
           "polygon": [
             {
               "x": 36.16,
@@ -1803,21 +2232,42 @@
               "y": 53.53
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
-              "id": "rule",
-              "when": [],
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lab_key_found",
+                  "value": false
+                }
+              ],
               "then": [
                 {
                   "type": "giveItem",
                   "itemId": "item-7"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "lab_key_found",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-12"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The key has already been collected."
                 }
               ]
             }
@@ -1825,7 +2275,7 @@
         },
         {
           "id": "hotspot-2",
-          "label": "Seed",
+          "label": "Collect Rare Orchid Seed",
           "polygon": [
             {
               "x": 48.47,
@@ -1844,52 +2294,49 @@
               "y": 50.14
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_found",
+                  "value": false
+                }
+              ],
               "then": [
                 {
                   "type": "giveItem",
                   "itemId": "item-3"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "seed_found",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-13"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The seed has already been collected."
                 }
               ]
             }
           ]
         }
       ],
-      "onEnter": [
-        {
-          "id": "rule-3",
-          "when": [
-            {
-              "type": "hasItem",
-              "itemId": "item-2"
-            },
-            {
-              "type": "hasItem",
-              "itemId": "item-3"
-            }
-          ],
-          "then": [
-            {
-              "type": "navigateToView",
-              "viewId": "view-11"
-            },
-            {
-              "type": "navigateToView",
-              "viewId": "view-4"
-            }
-          ]
-        }
-      ],
+      "onEnter": [],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
@@ -1898,7 +2345,7 @@
     },
     {
       "id": "view-9",
-      "name": "Laboratory",
+      "name": "The Growth Laboratory",
       "kind": "room",
       "nav": {},
       "layers": [
@@ -1906,7 +2353,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/lab.png",
+          "src": "assets/images/lab.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -1916,7 +2363,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "chemi room",
+          "label": "Chemical Stock Room",
           "polygon": [
             {
               "x": 82.14,
@@ -1943,7 +2390,7 @@
               "y": 29.6
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -1951,28 +2398,62 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-4"
+                  "type": "flagEquals",
+                  "flag": "bloom_found",
+                  "value": true
                 },
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-5"
+                  "type": "flagEquals",
+                  "flag": "moon_found",
+                  "value": true
                 }
               ],
               "then": [
                 {
                   "type": "navigateToView",
-                  "viewId": "view-14"
+                  "viewId": "view-17"
                 }
               ]
             },
             {
-              "id": "rule",
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bloom_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-15"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "moon_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-16"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
               "when": [],
               "then": [
                 {
                   "type": "navigateToView",
-                  "viewId": "view-17"
+                  "viewId": "view-14"
                 }
               ]
             }
@@ -1980,7 +2461,7 @@
         },
         {
           "id": "hotspot-2",
-          "label": "Exit door",
+          "label": "Locked Garden Door",
           "polygon": [
             {
               "x": 60.33,
@@ -2007,13 +2488,43 @@
               "y": 25.45
             }
           ],
-          "cursor": "inspect",
+          "cursor": "gear",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "garden_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-23"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "exp",
+                  "value": true
+                },
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                },
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad-2"
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
@@ -2022,12 +2533,12 @@
               ]
             },
             {
-              "id": "rule",
+              "id": "rule-3",
               "when": [],
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Something catches your eye."
+                  "text": "The garden door will not accept a password until you complete the growth experiment. The reaction will reveal the word."
                 }
               ]
             }
@@ -2035,7 +2546,7 @@
         },
         {
           "id": "hotspot-3",
-          "label": "Lab table",
+          "label": "Experiment Table",
           "polygon": [
             {
               "x": 48.47,
@@ -2058,17 +2569,13 @@
               "y": 51.93
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
               "when": [
-                {
-                  "type": "notHasItem",
-                  "itemId": "item-3"
-                },
                 {
                   "type": "flagEquals",
                   "flag": "exp",
@@ -2083,30 +2590,39 @@
               ]
             },
             {
-              "id": "rule",
+              "id": "rule-2",
               "when": [
                 {
-                  "type": "hasItem",
-                  "itemId": "item-5"
-                },
-                {
-                  "type": "hasItem",
-                  "itemId": "item-4"
-                },
-                {
-                  "type": "hasItem",
-                  "itemId": "item-3"
+                  "type": "flagEquals",
+                  "flag": "bloom_added",
+                  "value": true
                 }
               ],
               "then": [
                 {
                   "type": "navigateToView",
-                  "viewId": "view-18"
+                  "viewId": "view-21"
                 }
               ]
             },
             {
-              "id": "rule-2",
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_planted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-20"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
               "when": [],
               "then": [
                 {
@@ -2127,7 +2643,7 @@
     },
     {
       "id": "view-10",
-      "name": "Empty Pot",
+      "name": "The Empty Orchid Pot",
       "kind": "closeup",
       "parentId": "room-1",
       "nav": {},
@@ -2136,7 +2652,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/empty-pot.png",
+          "src": "assets/images/empty-pot.webp",
           "parallax": 10,
           "opacity": 1,
           "visible": true,
@@ -2153,16 +2669,16 @@
     },
     {
       "id": "view-11",
-      "name": "Empty Hidden Seed",
+      "name": "Empty Seed Cupboard",
       "kind": "closeup",
-      "parentId": "room-1",
+      "parentId": "view-4",
       "nav": {},
       "layers": [
         {
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/empty-rack.png",
+          "src": "assets/images/empty-rack.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -2172,7 +2688,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "New hotspot",
+          "label": "Return to Seed Archive",
           "polygon": [
             {
               "x": 10.48,
@@ -2191,7 +2707,7 @@
               "y": 84.89
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -2208,18 +2724,7 @@
           ]
         }
       ],
-      "onEnter": [
-        {
-          "id": "rule",
-          "when": [],
-          "then": [
-            {
-              "type": "navigateToView",
-              "viewId": "view-4"
-            }
-          ]
-        }
-      ],
+      "onEnter": [],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
@@ -2228,7 +2733,7 @@
     },
     {
       "id": "view-12",
-      "name": "Empty seed only",
+      "name": "Seed Remaining in Cupboard",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -2237,7 +2742,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/seed-only.png",
+          "src": "assets/images/seed-only.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -2247,7 +2752,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "New hotspot",
+          "label": "Collect Rare Orchid Seed",
           "polygon": [
             {
               "x": 44.56,
@@ -2270,18 +2775,39 @@
               "y": 78.18
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_found",
+                  "value": false
+                }
+              ],
               "then": [
                 {
                   "type": "giveItem",
                   "itemId": "item-3"
                 },
+                {
+                  "type": "setFlag",
+                  "flag": "seed_found",
+                  "value": true
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-11"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
                 {
                   "type": "navigateToView",
                   "viewId": "view-11"
@@ -2300,7 +2826,7 @@
     },
     {
       "id": "view-13",
-      "name": "Empty key only",
+      "name": "Laboratory Key Remaining in Cupboard",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -2309,7 +2835,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/key-only.png",
+          "src": "assets/images/key-only.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -2319,7 +2845,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Key",
+          "label": "Collect Laboratory Key",
           "polygon": [
             {
               "x": 30.54,
@@ -2386,18 +2912,39 @@
               "y": 57.61
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lab_key_found",
+                  "value": false
+                }
+              ],
               "then": [
                 {
                   "type": "giveItem",
                   "itemId": "item-7"
                 },
+                {
+                  "type": "setFlag",
+                  "flag": "lab_key_found",
+                  "value": true
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-11"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
                 {
                   "type": "navigateToView",
                   "viewId": "view-11"
@@ -2416,7 +2963,7 @@
     },
     {
       "id": "view-14",
-      "name": "chemical room",
+      "name": "Chemical Stock Room",
       "kind": "closeup",
       "parentId": "view-9",
       "nav": {},
@@ -2425,7 +2972,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/cchemi.png",
+          "src": "assets/images/chemical-stock.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -2435,7 +2982,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "1",
+          "label": "Growth Elixir",
           "polygon": [
             {
               "x": 56.38,
@@ -2464,7 +3011,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right..."
+                  "text": "Growth Elixir is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2472,7 +3019,7 @@
         },
         {
           "id": "hotspot-2",
-          "label": "2",
+          "label": "Mineral Salts",
           "polygon": [
             {
               "x": 64.05,
@@ -2501,7 +3048,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Mineral Salts is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2509,7 +3056,7 @@
         },
         {
           "id": "hotspot-3",
-          "label": "3",
+          "label": "Plant Hormone",
           "polygon": [
             {
               "x": 72.79,
@@ -2538,7 +3085,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Plant Hormone is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2546,7 +3093,7 @@
         },
         {
           "id": "hotspot-4",
-          "label": "4",
+          "label": "Leaf Solution",
           "polygon": [
             {
               "x": 81.61,
@@ -2575,7 +3122,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Leaf Solution is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2583,7 +3130,7 @@
         },
         {
           "id": "hotspot-5",
-          "label": "5",
+          "label": "pH Stabilizer",
           "polygon": [
             {
               "x": 56.23,
@@ -2612,7 +3159,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "pH Stabilizer is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2620,7 +3167,7 @@
         },
         {
           "id": "hotspot-6",
-          "label": "6",
+          "label": "Nutrient Elixir",
           "polygon": [
             {
               "x": 64.74,
@@ -2649,7 +3196,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !"
+                  "text": "Nutrient Elixir is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2657,7 +3204,7 @@
         },
         {
           "id": "hotspot-7",
-          "label": "7",
+          "label": "Collect Bloom Extract",
           "polygon": [
             {
               "x": 73.4,
@@ -2676,7 +3223,7 @@
               "y": 38.15
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -2684,12 +3231,9 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-4"
-                },
-                {
-                  "type": "notHasItem",
-                  "itemId": "item-5"
+                  "type": "flagEquals",
+                  "flag": "bloom_found",
+                  "value": false
                 }
               ],
               "then": [
@@ -2698,8 +3242,23 @@
                   "itemId": "item-4"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "bloom_found",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-15"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Bloom Extract has already been collected."
                 }
               ]
             }
@@ -2707,7 +3266,7 @@
         },
         {
           "id": "hotspot-8",
-          "label": "8",
+          "label": "Stabilizer",
           "polygon": [
             {
               "x": 81,
@@ -2736,7 +3295,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Stabilizer is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2744,7 +3303,7 @@
         },
         {
           "id": "hotspot-9",
-          "label": "9",
+          "label": "Enzyme Mix",
           "polygon": [
             {
               "x": 55.77,
@@ -2773,7 +3332,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Enzyme Mix is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2781,7 +3340,7 @@
         },
         {
           "id": "hotspot-10",
-          "label": "10",
+          "label": "Root Activator",
           "polygon": [
             {
               "x": 64.28,
@@ -2810,7 +3369,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Root Activator is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2818,7 +3377,7 @@
         },
         {
           "id": "hotspot-11",
-          "label": "11",
+          "label": "Collect Moon Dew",
           "polygon": [
             {
               "x": 72.49,
@@ -2837,7 +3396,7 @@
               "y": 52.2
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -2845,12 +3404,9 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-4"
-                },
-                {
-                  "type": "notHasItem",
-                  "itemId": "item-5"
+                  "type": "flagEquals",
+                  "flag": "moon_found",
+                  "value": false
                 }
               ],
               "then": [
@@ -2859,8 +3415,23 @@
                   "itemId": "item-5"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "moon_found",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-16"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Moon Dew has already been collected."
                 }
               ]
             }
@@ -2868,7 +3439,7 @@
         },
         {
           "id": "hotspot-12",
-          "label": "12",
+          "label": "Fertilizer",
           "polygon": [
             {
               "x": 81.3,
@@ -2901,7 +3472,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Fertilizer is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2909,7 +3480,7 @@
         },
         {
           "id": "hotspot-13",
-          "label": "13",
+          "label": "Soil Activator",
           "polygon": [
             {
               "x": 56.38,
@@ -2938,7 +3509,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Soil Activator is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2946,7 +3517,7 @@
         },
         {
           "id": "hotspot-14",
-          "label": "14",
+          "label": "Growth Catalyst",
           "polygon": [
             {
               "x": 64.43,
@@ -2975,7 +3546,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Growth Catalyst is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -2983,7 +3554,7 @@
         },
         {
           "id": "hotspot-15",
-          "label": "15",
+          "label": "Vine Extract",
           "polygon": [
             {
               "x": 72.39,
@@ -3012,7 +3583,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Vine Extract is not listed for the rare orchid. Check the plant-chemical reference chart."
                 }
               ]
             }
@@ -3020,7 +3591,7 @@
         },
         {
           "id": "hotspot-16",
-          "label": "16",
+          "label": "Light Essence",
           "polygon": [
             {
               "x": 81.91,
@@ -3053,31 +3624,51 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Not right !!"
+                  "text": "Light Essence is not listed for the rare orchid. Check the plant-chemical reference chart."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemical-chart",
+          "label": "Plant–Chemical Reference Chart",
+          "polygon": [
+            {
+              "x": 22,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 57
+            },
+            {
+              "x": 22,
+              "y": 57
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Plant | Chemical A | Chemical B\nOrchid: Bloom Extract / Moon Dew\nRose: Growth Catalyst / Nutrient Elixir\nFern: Leaf Solution / Mineral Salts\nLotus: Root Activator / pH Stabilizer\nUse the row for the seed you recovered."
                 }
               ]
             }
           ]
         }
       ],
-      "onEnter": [
-        {
-          "id": "rule",
-          "when": [
-            {
-              "type": "flagEquals",
-              "flag": "exp",
-              "value": true
-            }
-          ],
-          "then": [
-            {
-              "type": "navigateToView",
-              "viewId": "view-17"
-            }
-          ]
-        }
-      ],
+      "onEnter": [],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
@@ -3086,7 +3677,7 @@
     },
     {
       "id": "view-15",
-      "name": "No Bloom",
+      "name": "Stock Room — Bloom Extract Collected",
       "kind": "closeup",
       "nav": {},
       "layers": [
@@ -3094,7 +3685,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/empty-1.png",
+          "src": "assets/images/empty-1.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3104,7 +3695,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Moon",
+          "label": "Collect Moon Dew",
           "polygon": [
             {
               "x": 72.94,
@@ -3123,7 +3714,7 @@
               "y": 51.93
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -3131,8 +3722,9 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-5"
+                  "type": "flagEquals",
+                  "flag": "moon_found",
+                  "value": false
                 }
               ],
               "then": [
@@ -3141,8 +3733,60 @@
                   "itemId": "item-5"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "moon_found",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-17"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-17"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemical-chart",
+          "label": "Plant–Chemical Reference Chart",
+          "polygon": [
+            {
+              "x": 22,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 57
+            },
+            {
+              "x": 22,
+              "y": 57
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Plant | Chemical A | Chemical B\nOrchid: Bloom Extract / Moon Dew\nRose: Growth Catalyst / Nutrient Elixir\nFern: Leaf Solution / Mineral Salts\nLotus: Root Activator / pH Stabilizer\nUse the row for the seed you recovered."
                 }
               ]
             }
@@ -3154,11 +3798,12 @@
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "view-9"
     },
     {
       "id": "view-16",
-      "name": "No moon",
+      "name": "Stock Room — Moon Dew Collected",
       "kind": "closeup",
       "nav": {},
       "layers": [
@@ -3166,7 +3811,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/empty-2.png",
+          "src": "assets/images/empty-2.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3176,7 +3821,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "New hotspot",
+          "label": "Collect Bloom Extract",
           "polygon": [
             {
               "x": 72.94,
@@ -3195,7 +3840,7 @@
               "y": 38.17
             }
           ],
-          "cursor": "inspect",
+          "cursor": "grab",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -3203,8 +3848,9 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "notHasItem",
-                  "itemId": "item-4"
+                  "type": "flagEquals",
+                  "flag": "bloom_found",
+                  "value": false
                 }
               ],
               "then": [
@@ -3213,8 +3859,60 @@
                   "itemId": "item-4"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "bloom_found",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-17"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-17"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemical-chart",
+          "label": "Plant–Chemical Reference Chart",
+          "polygon": [
+            {
+              "x": 22,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 15
+            },
+            {
+              "x": 51,
+              "y": 57
+            },
+            {
+              "x": 22,
+              "y": 57
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Plant | Chemical A | Chemical B\nOrchid: Bloom Extract / Moon Dew\nRose: Growth Catalyst / Nutrient Elixir\nFern: Leaf Solution / Mineral Salts\nLotus: Root Activator / pH Stabilizer\nUse the row for the seed you recovered."
                 }
               ]
             }
@@ -3226,11 +3924,12 @@
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "view-9"
     },
     {
       "id": "view-17",
-      "name": "No chem",
+      "name": "Stock Room — Ingredients Collected",
       "kind": "closeup",
       "parentId": "view-9",
       "nav": {},
@@ -3239,7 +3938,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/no-chm.png",
+          "src": "assets/images/empty-chemical-stock.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3249,7 +3948,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "New hotspot",
+          "label": "Return to Laboratory",
           "polygon": [
             {
               "x": 98.93,
@@ -3268,7 +3967,7 @@
               "y": 100
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -3294,7 +3993,7 @@
     },
     {
       "id": "view-18",
-      "name": "Table",
+      "name": "Experiment Table — Empty Beaker",
       "kind": "closeup",
       "parentId": "view-9",
       "nav": {},
@@ -3303,7 +4002,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/table.png",
+          "src": "assets/images/table.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3313,7 +4012,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Beaker",
+          "label": "Add Rare Orchid Seed",
           "polygon": [
             {
               "x": 47.27,
@@ -3376,12 +4075,60 @@
               "y": 30.32
             }
           ],
-          "cursor": "inspect",
+          "cursor": "gear",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "exp",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-22"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bloom_added",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-21"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_planted",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-20"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
               "when": [
                 {
                   "type": "hasItem",
@@ -3402,73 +4149,47 @@
                   "itemId": "item-3"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "seed_planted",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-20"
                 }
               ]
             },
             {
-              "id": "rule",
-              "when": [
-                {
-                  "type": "hasItem",
-                  "itemId": "item-3"
-                }
-              ],
+              "id": "rule-5",
+              "when": [],
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Something is missing !!\n\nCollect all items to start the experiment !!"
+                  "text": "Collect the rare orchid seed, Bloom Extract and Moon Dew before starting."
                 }
               ]
             }
           ]
-        }
-      ],
-      "onEnter": [],
-      "lighting": {
-        "vignette": 0.55,
-        "warmth": 0.25,
-        "dust": 0.5
-      }
-    },
-    {
-      "id": "view-19",
-      "name": "Chem reaction",
-      "kind": "room",
-      "nav": {},
-      "layers": [
+        },
         {
-          "id": "backdrop",
-          "name": "Backdrop",
-          "depth": "background",
-          "src": "assets/images/table.png",
-          "parallax": -38,
-          "opacity": 1,
-          "visible": true,
-          "states": []
-        }
-      ],
-      "hotspots": [
-        {
-          "id": "hotspot",
-          "label": "New hotspot",
+          "id": "experiment-instructions",
+          "label": "Read Experiment Steps",
           "polygon": [
             {
-              "x": 2.12,
-              "y": 1.14
+              "x": 6,
+              "y": 14
             },
             {
-              "x": 2.12,
-              "y": 98.13
+              "x": 28,
+              "y": 14
             },
             {
-              "x": 99.08,
-              "y": 98.67
+              "x": 28,
+              "y": 51
             },
             {
-              "x": 99.08,
-              "y": 0.6
+              "x": 6,
+              "y": 51
             }
           ],
           "cursor": "inspect",
@@ -3481,11 +4202,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Note the wording..."
-                },
-                {
-                  "type": "navigateToView",
-                  "viewId": "view-9"
+                  "text": "Experiment steps: 1. Add the rare orchid seed. 2. Add Chemical A, Bloom Extract. 3. Add Chemical B, Moon Dew. 4. Watch the reaction for the password. Collect both bottles before starting."
                 }
               ]
             }
@@ -3501,15 +4218,15 @@
     },
     {
       "id": "view-20",
-      "name": "Table seed",
-      "kind": "room",
+      "name": "Experiment Table — Seed Added",
+      "kind": "closeup",
       "nav": {},
       "layers": [
         {
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/seed-put.png",
+          "src": "assets/images/seed-put.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3519,7 +4236,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "New hotspot",
+          "label": "Add Bloom Extract",
           "polygon": [
             {
               "x": 46.95,
@@ -3566,7 +4283,7 @@
               "y": 31.67
             }
           ],
-          "cursor": "inspect",
+          "cursor": "gear",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -3574,12 +4291,29 @@
               "id": "rule-1",
               "when": [
                 {
-                  "type": "hasItem",
-                  "itemId": "item-4"
+                  "type": "flagEquals",
+                  "flag": "bloom_added",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-21"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_planted",
+                  "value": true
                 },
                 {
                   "type": "hasItem",
-                  "itemId": "item-5"
+                  "itemId": "item-4"
                 }
               ],
               "then": [
@@ -3588,18 +4322,60 @@
                   "itemId": "item-4"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "bloom_added",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-21"
                 }
               ]
             },
             {
-              "id": "rule",
+              "id": "rule-3",
               "when": [],
               "then": [
                 {
-                  "type": "navigateToView",
-                  "viewId": "view-9"
+                  "type": "showDialogue",
+                  "text": "First add the seed and collect Bloom Extract."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "experiment-instructions",
+          "label": "Read Experiment Steps",
+          "polygon": [
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 28,
+              "y": 14
+            },
+            {
+              "x": 28,
+              "y": 51
+            },
+            {
+              "x": 6,
+              "y": 51
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Experiment steps: 1. Add the rare orchid seed. 2. Add Chemical A, Bloom Extract. 3. Add Chemical B, Moon Dew. 4. Watch the reaction for the password. Collect both bottles before starting."
                 }
               ]
             }
@@ -3611,19 +4387,20 @@
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "view-9"
     },
     {
       "id": "view-21",
-      "name": "Table seed + bloom",
-      "kind": "room",
+      "name": "Experiment Table — Bloom Extract Added",
+      "kind": "closeup",
       "nav": {},
       "layers": [
         {
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/seed-bloom.png",
+          "src": "assets/images/seed-bloom.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3633,7 +4410,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Seed + bloom",
+          "label": "Add Moon Dew",
           "polygon": [
             {
               "x": 47.17,
@@ -3692,13 +4469,39 @@
               "y": 31.4
             }
           ],
-          "cursor": "inspect",
+          "cursor": "gear",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
             {
               "id": "rule-1",
               "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "exp",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-22"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seed_planted",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "bloom_added",
+                  "value": true
+                },
                 {
                   "type": "hasItem",
                   "itemId": "item-5"
@@ -3710,44 +4513,85 @@
                   "itemId": "item-5"
                 },
                 {
+                  "type": "setFlag",
+                  "flag": "exp",
+                  "value": true
+                },
+                {
                   "type": "navigateToView",
                   "viewId": "view-22"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The experiment needs Moon Dew as its final ingredient."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "experiment-instructions",
+          "label": "Read Experiment Steps",
+          "polygon": [
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 28,
+              "y": 14
+            },
+            {
+              "x": 28,
+              "y": 51
+            },
+            {
+              "x": 6,
+              "y": 51
+            }
+          ],
+          "cursor": "inspect",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Experiment steps: 1. Add the rare orchid seed. 2. Add Chemical A, Bloom Extract. 3. Add Chemical B, Moon Dew. 4. Watch the reaction for the password. Collect both bottles before starting."
                 }
               ]
             }
           ]
         }
       ],
-      "onEnter": [
-        {
-          "id": "rule",
-          "when": [],
-          "then": [
-            {
-              "type": "setFlag",
-              "flag": "exp",
-              "value": false
-            }
-          ]
-        }
-      ],
+      "onEnter": [],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "view-9"
     },
     {
       "id": "view-22",
-      "name": "seed + bloom + moon",
-      "kind": "room",
+      "name": "Experiment Table — Result",
+      "kind": "closeup",
       "nav": {},
       "layers": [
         {
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/revice.png",
+          "src": "assets/images/experiment-result.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3757,7 +4601,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Result",
+          "label": "Read Experiment Result and Return",
           "polygon": [
             {
               "x": 1.97,
@@ -3776,7 +4620,7 @@
               "y": 98.19
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -3784,6 +4628,10 @@
               "id": "rule-1",
               "when": [],
               "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The restored experiment reveals a word on the glass: REVIVE. This is the password for the door to the hidden garden."
+                },
                 {
                   "type": "navigateToView",
                   "viewId": "view-9"
@@ -3793,28 +4641,17 @@
           ]
         }
       ],
-      "onEnter": [
-        {
-          "id": "rule",
-          "when": [],
-          "then": [
-            {
-              "type": "setFlag",
-              "flag": "exp",
-              "value": true
-            }
-          ]
-        }
-      ],
+      "onEnter": [],
       "lighting": {
         "vignette": 0.55,
         "warmth": 0.25,
         "dust": 0.5
-      }
+      },
+      "parentId": "view-9"
     },
     {
       "id": "view-23",
-      "name": "Garden",
+      "name": "The Hidden Garden",
       "kind": "room",
       "nav": {},
       "layers": [
@@ -3832,7 +4669,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "Wall",
+          "label": "Moss-Covered Garden Wall",
           "polygon": [
             {
               "x": 33.88,
@@ -3869,15 +4706,55 @@
           "rules": [
             {
               "id": "rule-1",
-              "when": [],
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_revealed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-24"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "exp",
+                  "value": true
+                },
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad"
+                },
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad-2"
+                },
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "keypad-3"
+                }
+              ],
               "then": [
                 {
                   "type": "openPuzzle",
                   "puzzleId": "rub"
-                },
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
                 {
-                  "type": "navigateToView",
-                  "viewId": "view-24"
+                  "type": "showDialogue",
+                  "text": "The garden’s secret can only be uncovered after restoring the experiment."
                 }
               ]
             }
@@ -3893,7 +4770,7 @@
     },
     {
       "id": "view-24",
-      "name": "Exit",
+      "name": "The Revealed Garden Message",
       "kind": "room",
       "nav": {},
       "layers": [
@@ -3901,7 +4778,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/exit-4.webp",
+          "src": "assets/images/exit-3.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3911,8 +4788,35 @@
       "hotspots": [],
       "onEnter": [
         {
-          "id": "rule",
-          "when": [],
+          "id": "rule-1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "exp",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "wall_revealed",
+              "value": true
+            },
+            {
+              "type": "puzzleSolved",
+              "puzzleId": "keypad"
+            },
+            {
+              "type": "puzzleSolved",
+              "puzzleId": "keypad-2"
+            },
+            {
+              "type": "puzzleSolved",
+              "puzzleId": "keypad-3"
+            },
+            {
+              "type": "puzzleSolved",
+              "puzzleId": "rub"
+            }
+          ],
           "then": [
             {
               "type": "winGame"
@@ -3928,7 +4832,7 @@
     },
     {
       "id": "view-25",
-      "name": "empty jar of key",
+      "name": "Empty Glass Key Jar",
       "kind": "closeup",
       "parentId": "view-4",
       "nav": {},
@@ -3937,7 +4841,7 @@
           "id": "backdrop",
           "name": "Backdrop",
           "depth": "background",
-          "src": "assets/images/screenshot-2027-01-02-130106.png",
+          "src": "assets/images/empty-key-jar.webp",
           "parallax": -38,
           "opacity": 1,
           "visible": true,
@@ -3953,7 +4857,7 @@
       "hotspots": [
         {
           "id": "hotspot",
-          "label": "New hotspot",
+          "label": "Return to Seed Archive",
           "polygon": [
             {
               "x": 25.53,
@@ -3972,7 +4876,7 @@
               "y": 1.37
             }
           ],
-          "cursor": "inspect",
+          "cursor": "navigate",
           "layerId": "backdrop",
           "visibleWhen": [],
           "rules": [
@@ -3999,12 +4903,385 @@
   ],
   "hints": [
     {
-      "id": "hint-1",
-      "requiredFlagNotSet": "door_open",
+      "id": "hint-entered",
+      "requiredFlagNotSet": "entered",
       "when": [],
-      "viewIds": [],
-      "nudgeText": "It is not locked yet.",
-      "explicitSolutionText": "Click the door."
+      "viewIds": [
+        "view-2"
+      ],
+      "nudgeText": "The garden path leads to a welcoming entrance.",
+      "explicitSolutionText": "Click the glass greenhouse door to enter."
+    },
+    {
+      "id": "hint-calendar-read",
+      "requiredFlagNotSet": "calendar_read",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "entered",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "room-1"
+      ],
+      "nudgeText": "The botanist’s notes explain their daily habit.",
+      "explicitSolutionText": "Click the open research journal on the desk."
+    },
+    {
+      "id": "hint-flower-lock-solved",
+      "requiredFlagNotSet": "flower_lock_solved",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "calendar_read",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "room-1"
+      ],
+      "nudgeText": "Follow the botanist’s daily observations from morning until midnight.",
+      "explicitSolutionText": "Sunbell, Moonveil, Duskwisp. Take S (1st), O (2nd), S (3rd). Enter SOS in the chest lock."
+    },
+    {
+      "id": "hint-greenhouse-key-found",
+      "requiredFlagNotSet": "greenhouse_key_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "flower_lock_solved",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "room-1",
+        "view",
+        "view-3"
+      ],
+      "nudgeText": "The nursery note points to the flower saved last. Read the pot labels.",
+      "explicitSolutionText": "Open the nursery shelf on the right of the desk. Click the Orchid pot in the bottom middle; its tag says it was protected until the end. Collect the brass key."
+    },
+    {
+      "id": "hint-door-open",
+      "requiredFlagNotSet": "door_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "greenhouse_key_found",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "room-1",
+        "view-10"
+      ],
+      "nudgeText": "The key belongs to the glass door near the desk.",
+      "explicitSolutionText": "Step back to the research desk and click the glass door to use the Greenhouse Door Key."
+    },
+    {
+      "id": "hint-archive-clue-1",
+      "requiredFlagNotSet": "archive_clue_1",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "door_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-5"
+      ],
+      "nudgeText": "The five regions on the parchment match five labeled seed jars.",
+      "explicitSolutionText": "Open the seed-region record. Eastern Himalayas = D, Western Ghats = I, Northeast India = P, Coastal Plains = L, Subtropical = O. First half: DIPLO."
+    },
+    {
+      "id": "hint-archive-clue-2",
+      "requiredFlagNotSet": "archive_clue_2",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "door_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-6"
+      ],
+      "nudgeText": "Only the numbered books matter.",
+      "explicitSolutionText": "Open the numbered books record. Read books 1–4: CE, NT, R, UM. Second half: CENTRUM."
+    },
+    {
+      "id": "hint-orchid-lock-solved",
+      "requiredFlagNotSet": "orchid_lock_solved",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "archive_clue_1",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "archive_clue_2",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4"
+      ],
+      "nudgeText": "Combine the two records, then read every other letter starting with the second.",
+      "explicitSolutionText": "DIPLO + CENTRUM = DIPLOCENTRUM. Positions 2, 4, 6, 8, 10, 12 spell ILCNRM. Enter ILCNRM at the glass key jar."
+    },
+    {
+      "id": "hint-read-region-record",
+      "requiredFlagNotSet": "orchid_lock_solved",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "archive_clue_1",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-5"
+      ],
+      "nudgeText": "The weather and regions on the paper match the labels on the jars. There are five entries, not four.",
+      "explicitSolutionText": "In the listed order the jars are D (Eastern Himalayas), I (Western Ghats), P (Northeast India), L (Coastal Plains), O (Subtropical Region). Record DIPLO."
+    },
+    {
+      "id": "hint-read-numbered-books",
+      "requiredFlagNotSet": "orchid_lock_solved",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "archive_clue_2",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-6"
+      ],
+      "nudgeText": "Find the books numbered 1 through 4. Ignore the books marked 0.",
+      "explicitSolutionText": "Read CE (1), NT (2), R (3), UM (4). Record CENTRUM."
+    },
+    {
+      "id": "hint-archive-key-found",
+      "requiredFlagNotSet": "archive_key_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "orchid_lock_solved",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-7"
+      ],
+      "nudgeText": "The unlocked jar holds something useful.",
+      "explicitSolutionText": "Click the key inside the jar to collect the Seed Archive Key."
+    },
+    {
+      "id": "hint-cupboard-open",
+      "requiredFlagNotSet": "cupboard_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "archive_key_found",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-25"
+      ],
+      "nudgeText": "The jar key opens the cupboard below the archive records.",
+      "explicitSolutionText": "Return to the Seed Archive and click the lower seed cupboard to unlock it."
+    },
+    {
+      "id": "hint-seed-found",
+      "requiredFlagNotSet": "seed_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cupboard_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-8",
+        "view-12"
+      ],
+      "nudgeText": "The botanist’s rare seed is stored in a small open chest.",
+      "explicitSolutionText": "Collect the seed from the open chest in the cupboard. Reopen the cupboard if you stepped back."
+    },
+    {
+      "id": "hint-lab-key-found",
+      "requiredFlagNotSet": "lab_key_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "cupboard_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-8",
+        "view-13"
+      ],
+      "nudgeText": "There is a second useful object beside the seed.",
+      "explicitSolutionText": "Collect the flower-shaped Laboratory Key from the left side of the cupboard."
+    },
+    {
+      "id": "hint-lab-open",
+      "requiredFlagNotSet": "lab_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "seed_found",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "lab_key_found",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-4",
+        "view-11"
+      ],
+      "nudgeText": "The seed needs to be taken to the laboratory.",
+      "explicitSolutionText": "Step back and click the laboratory door at the right of the archive with the seed and Laboratory Key."
+    },
+    {
+      "id": "hint-bloom-found",
+      "requiredFlagNotSet": "bloom_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lab_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-9",
+        "view-14",
+        "view-16"
+      ],
+      "nudgeText": "Check the reference chart for the rare orchid’s Chemical A.",
+      "explicitSolutionText": "Open the Chemical Stock Room. Take Bloom Extract, row 2, column 3, labelled Bloom Extract."
+    },
+    {
+      "id": "hint-moon-found",
+      "requiredFlagNotSet": "moon_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "lab_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-9",
+        "view-14",
+        "view-15"
+      ],
+      "nudgeText": "The orchid needs a second chemical listed in the chart.",
+      "explicitSolutionText": "Take Moon Dew, row 3, column 3, labelled Moon Dew."
+    },
+    {
+      "id": "hint-seed-planted",
+      "requiredFlagNotSet": "seed_planted",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "bloom_found",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "moon_found",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-9",
+        "view-18"
+      ],
+      "nudgeText": "The laboratory table instructions show the order of the experiment.",
+      "explicitSolutionText": "Return to the laboratory, open the experiment table, then click the beaker to add the seed."
+    },
+    {
+      "id": "hint-bloom-added",
+      "requiredFlagNotSet": "bloom_added",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "seed_planted",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-9",
+        "view-20"
+      ],
+      "nudgeText": "Chemical A is the first ingredient after the seed.",
+      "explicitSolutionText": "Click the seed beaker to add Bloom Extract. If you stepped back, reopen the experiment table."
+    },
+    {
+      "id": "hint-exp",
+      "requiredFlagNotSet": "exp",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "bloom_added",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-9",
+        "view-21"
+      ],
+      "nudgeText": "The reaction requires Chemical B to finish.",
+      "explicitSolutionText": "Click the partially filled beaker to add Moon Dew. The completed experiment reveals REVIVE."
+    },
+    {
+      "id": "hint-garden-open",
+      "requiredFlagNotSet": "garden_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "exp",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-9",
+        "view-22"
+      ],
+      "nudgeText": "The reaction reveals a word on the glass.",
+      "explicitSolutionText": "Read REVIVE, return to the lab and enter REVIVE at the garden door keypad."
+    },
+    {
+      "id": "hint-wall-revealed",
+      "requiredFlagNotSet": "wall_revealed",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "garden_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-23"
+      ],
+      "nudgeText": "The moss conceals a message on the stone wall.",
+      "explicitSolutionText": "Click the garden wall, then rub across the inscription area in the center-right until the full message is revealed."
     }
   ],
   "tasks": [],
@@ -4016,9 +5293,10 @@
   },
   "chapters": [],
   "victory": {
-    "title": "You escaped",
-    "text": "",
+    "title": "The Silent Greenhouse — Restored",
+    "text": "The garden is no longer forgotten. You followed the botanist’s records, revived the rare seed and uncovered the message left beneath the moss. The sanctuary’s future is in your hands. You have found the way out — and a reason to keep the garden alive.",
     "toBeContinued": false,
     "endings": []
-  }
+  },
+  "cover": "assets/images/entrance.webp"
 }
