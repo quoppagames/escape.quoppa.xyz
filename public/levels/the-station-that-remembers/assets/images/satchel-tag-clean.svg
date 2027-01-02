@@ -28,10 +28,9 @@
     <rect x="1110" y="528" width="16" height="72" rx="3"/>
     <rect x="1170" y="528" width="16" height="72" rx="3"/>
   </g>
-  <text x="960" y="646" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#3a250b">9 NOTCHES (NOT 0!)</text>
+  <text x="960" y="646" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#3a250b">9 NOTCHES</text>
   <line x1="650" y1="680" x2="1270" y2="680" stroke="#6b4914" stroke-width="5"/>
-  <!-- SPOT 3 (bottom, y=75% / 810px): W — WAIT / REPLY NEEDED -->
-  <text x="960" y="810" text-anchor="middle" font-family="Georgia, serif" font-size="118" font-weight="bold" fill="#2b1906">‖ W</text>
-  <text x="960" y="878" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="3" fill="#3a250b">WAIT — DO NOT LOCK</text>
+  <!-- SPOT 3 (bottom, y=75% / 810px): engraved ‖ W -->
+  <text x="960" y="832" text-anchor="middle" font-family="Georgia, serif" font-size="118" font-weight="bold" fill="#2b1906">‖ W</text>
   <text x="960" y="965" text-anchor="middle" font-family="monospace" font-size="30" fill="#3a250b">PARCEL #104 — CLARA BRAM</text>
 </svg>

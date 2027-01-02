@@ -79,18 +79,18 @@
       ],
       "pages": [
         {
-          "heading": "I. Route & Wait Examples",
+          "heading": "I. Early June Entries",
           "glyph": "sun,moon",
-          "body": "Every parcel carries three marks: a Route glyph, a Wait digit, and a Status mark.\n\nWait digit = Logged Day − Found Day (whole calendar days elapsed, capped at 9; same day = 0).\n\n• #041 Umbrella\n  Morning Eastbound (sun = S)\n  Found Day: Jun 04  ·  Logged Day: Jun 06\n  Wait: 6 − 4 = 2  →  sun · 2 · O\n  (\"Owner expected; keep open on shelf.\")\n\n• #047 Mail Satchel\n  Night Westbound (moon = M)\n  Found Day: Jun 02  ·  Logged Day: Jun 05\n  Wait: 5 − 2 = 3  →  moon · 3 · R\n  (\"Return on next Westbound train.\")"
+          "body": "• #041 Umbrella\n  Morning Eastbound\n  Found: Jun 04  ·  Logged: Jun 06\n  Tag: sun · 2 · O\n  Note: \"Owner expected this evening; left open on shelf.\"\n\n• #047 Mail Satchel\n  Night Westbound\n  Found: Jun 02  ·  Logged: Jun 05\n  Tag: moon · 3 · R\n  Note: \"Sent back on the next Westbound train.\""
         },
         {
-          "heading": "II. Threshold & Wait Rules",
+          "heading": "II. Further June Entries",
           "glyph": "anchor,crown",
-          "body": "• #053 Tin Lunchbox\n  Coastline Freight (anchor = A)\n  Found Day: Jun 01  ·  Logged Day: Jun 09\n  Wait: 9 − 1 = 8  →  anchor · 8 · K\n  (\"Wait of 7 or more days: MUST lock in vault as K.\")\n\n• #059 Brass Whistle\n  Mail Express (crown = C)\n  Found Day: Jun 07  ·  Logged Day: Jun 08\n  Wait: 8 − 7 = 1  →  crown · 1 · W\n  (\"Address unclear; hold open for a reply.\")\n\nStatus Marks:\nO (○) Hold / Open  ·  R (←) Return\nK (☒) Keep / Lock  ·  W (‖) Wait / Reply Needed"
+          "body": "• #053 Tin Lunchbox\n  Coastline Freight\n  Found: Jun 01  ·  Logged: Jun 09\n  Tag: anchor · 8 · K\n  Note: \"Unclaimed past the week; moved into the vault.\"\n\n• #056 Leather Gloves\n  Night Westbound\n  Found: Jun 03  ·  Logged: Jun 10\n  Tag: moon · 7 · K\n  Note: \"Seven days without word; placed under lock.\"\n\n• #059 Brass Whistle\n  Mail Express\n  Found: Jun 07  ·  Logged: Jun 08\n  Tag: crown · 1 · W\n  Note: \"Address smudged; held open awaiting reply.\""
         },
         {
           "heading": "III. Closed Receipts (Margin)",
-          "body": "Two older entries stamped closed once word arrived:\n\n• #062 Harbour Parcels\n  Coastline Freight (A)\n  Found Day: May 10  ·  Logged Day: May 14  (Wait: 4)\n  Open tag: A4W — \"Word sent to harbour master.\"\n  Receipt below: \"Returned at counter May 14. Slate wiped clean; no days left waiting.\"  →  A0R\n\n• #074 Mrs. Wren's Hatbox\n  Morning Eastbound (S)\n  Found Day: May 18  ·  Logged Day: May 21  (Wait: 3)\n  Open tag: S3W — \"Held for Mrs. Wren's reply.\"\n  Receipt below: \"Collected at dawn. Nothing left waiting. Returned to her hands.\"  →  S0R"
+          "body": "Two older entries stamped closed once word arrived:\n\n• #062 Harbour Parcels\n  Coastline Freight\n  Found: May 10  ·  Logged: May 14\n  Open tag: A4W — \"Word sent to harbour master.\"\n  Receipt below: \"Returned at counter May 14. Slate wiped clean; no days left waiting.\"  →  A0R\n\n• #074 Mrs. Wren's Hatbox\n  Morning Eastbound\n  Found: May 18  ·  Logged: May 21\n  Open tag: S3W — \"Held for Mrs. Wren's reply.\"\n  Receipt below: \"Collected at dawn. Nothing left waiting. Returned to her hands.\"  →  S0R"
         }
       ]
     },
@@ -98,22 +98,22 @@
       "id": "shelf-sort",
       "type": "place",
       "title": "Sorting Rack — Four Bays",
-      "prompt": "Place each tagged parcel into the bay matching its final Status mark.",
+      "prompt": "Sort each parcel into the right bay using the dates and notes below.",
       "image": "assets/images/sorting-board.svg",
       "paper": "aged",
       "showScore": true,
       "notes": [
-        "O (○) = Hold / Open on Shelf",
-        "R (←) = Return to Line",
-        "K (☒) = Keep / Lock in Vault",
-        "W (‖) = Wait / Reply Needed"
+        "#112 Morning Eastbound — Found Jun 10, Logged Jun 12. Owner coming today; leave on shelf.",
+        "#115 Night Westbound — Found Jun 08, Logged Jun 12. Forward back on tonight's train.",
+        "#118 Mail Express — Found Jun 01, Logged Jun 08. Unclaimed a full week.",
+        "#121 Coastline Freight — Found Jun 14, Logged Jun 15. Label smudged; inquiry sent."
       ],
-      "wrongText": "One or more parcels are in the wrong bay. Check the last letter of each tag.",
+      "wrongText": "One or more parcels are in the wrong bay. Compare their dates and notes against the ledger examples.",
       "pieces": [
-        { "id": "p-hold", "label": "sun · 2 · O" },
-        { "id": "p-return", "label": "moon · 4 · R" },
-        { "id": "p-lock", "label": "crown · 7 · K" },
-        { "id": "p-wait", "label": "anchor · 1 · W" }
+        { "id": "p-hold", "label": "#112 · sun · Jun 10→12" },
+        { "id": "p-return", "label": "#115 · moon · Jun 08→12" },
+        { "id": "p-lock", "label": "#118 · crown · Jun 01→08" },
+        { "id": "p-wait", "label": "#121 · anchor · Jun 14→15" }
       ],
       "places": [
         { "id": "bay-hold", "label": "HOLD (O)", "x": 12.5, "y": 55, "answer": "p-hold" },
@@ -177,7 +177,7 @@
       "id": "reclaim-locker",
       "type": "dial",
       "title": "Reclaim Vault Dial",
-      "prompt": "Set Route, Wait (Logged − Found), and Status for Ticket #088.",
+      "prompt": "Set the three-part Bram mark for Ticket #088.",
       "rings": [
         ["sun", "moon", "anchor", "crown", "eye"],
         ["0", "2", "4", "6", "8", "9"],
@@ -212,7 +212,7 @@
           "y": 51,
           "rx": 16,
           "ry": 10,
-          "text": "Found Oct 14 · Logged Oct 14—yet nine deep notches (9)!"
+          "text": "Found Oct 14 · Logged Oct 14 — nine deep notches carved in the brass."
         },
         {
           "id": "spot-status",
@@ -220,7 +220,7 @@
           "y": 75,
           "rx": 14,
           "ry": 10,
-          "text": "Marked W (Wait / Reply Needed), NOT K!"
+          "text": "Engraved mark: ‖ W."
         }
       ],
       "onSolve": [
@@ -950,9 +950,9 @@
     "clues": [
       {
         "id": "clue_rules_1_3",
-        "title": "The Bram Code (Rules 1–3)",
+        "title": "June Ledger Examples",
         "personId": "bram",
-        "text": "Route: sun (S) Eastbound, moon (M) Westbound, anchor (A) Coastline, crown (C) Mail Express. Wait = Logged Day − Found Day (capped at 9; same day = 0). Status: O Hold, R Return, K Lock (required when Wait ≥ 7), W Wait for Reply."
+        "text": "#041 Umbrella (Morning Eastbound): Jun 04→06, sun·2·O (owner expected). #047 Satchel (Night Westbound): Jun 02→05, moon·3·R (sent back). #053 Lunchbox (Coastline Freight): Jun 01→09, anchor·8·K (unclaimed past week, vault). #056 Gloves (Night Westbound): Jun 03→10, moon·7·K (seven days, vault). #059 Whistle (Mail Express): Jun 07→08, crown·1·W (address smudged, awaiting reply)."
       },
       {
         "id": "clue_closing_pattern",
@@ -974,7 +974,7 @@
         "id": "clue_parcel_104",
         "title": "Parcel #104 — Brass Tag",
         "personId": "clara",
-        "text": "Unlisted fifth glyph: eye (E) 'Watching.' Found Oct 14, Logged Oct 14 — yet carved with 9 notches. Marked W (Wait / Reply Needed), NOT K."
+        "text": "Unlisted fifth glyph: eye (E) 'Watching.' Found Oct 14, Logged Oct 14 — carved with nine notches (9). Final engraved mark: ‖ W."
       },
       {
         "id": "clue_clara_story",
@@ -996,8 +996,8 @@
       "id": "h-sort",
       "requiredFlagNotSet": "shelves_sorted",
       "viewIds": ["shelves"],
-      "nudgeText": "Go right to the Pigeonhole Racks and match each parcel's final letter to its bay.",
-      "explicitSolutionText": "Place sun · 2 · O in HOLD (O), moon · 4 · R in RETURN (R), crown · 7 · K in LOCK (K), and anchor · 1 · W in WAIT (W)."
+      "nudgeText": "Go right to the Pigeonhole Racks. Compare each parcel's elapsed days and note against the June ledger examples.",
+      "explicitSolutionText": "Place #112 (Jun 10→12, owner coming) in HOLD (O), #115 (Jun 08→12, forward back) in RETURN (R), #118 (Jun 01→08, 7 days unclaimed) in LOCK (K), and #121 (Jun 14→15, inquiry sent) in WAIT (W)."
     },
     {
       "id": "h-rack",

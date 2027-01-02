@@ -11,7 +11,7 @@
   </defs>
   <rect width="1920" height="1080" fill="url(#wood)"/>
   <text x="960" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="42" letter-spacing="6" fill="#f2cf7e">SORTING BAYS</text>
-  <text x="960" y="178" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#d9c6a3">Match each parcel's final status mark to its bay</text>
+  <text x="960" y="178" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#d9c6a3">Sort each parcel using the Bram Code examples</text>
   <!-- 4 wooden bays centered at x = 12.5%, 37.5%, 62.5%, 87.5% -->
   <g stroke="#5c3e27" stroke-width="10">
     <rect x="65" y="250" width="350" height="650" rx="14" fill="#1d140e"/>

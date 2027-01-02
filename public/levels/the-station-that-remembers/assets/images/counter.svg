@@ -51,18 +51,17 @@
     </g>
     <text x="670" y="750" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#6b4a2b">Click to read all 3 pages</text>
     <!-- Right page receipt sketch -->
-    <text x="1130" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#3b2412">BRAM'S MARKS</text>
+    <text x="1130" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#3b2412">CLOSED RECEIPTS</text>
     <line x1="955" y1="310" x2="1305" y2="310" stroke="#7d5f3a" stroke-width="3"/>
-    <g fill="#4b321d" font-family="Georgia, serif" font-size="22">
-      <text x="975" y="370">S = Morning Eastbound</text>
-      <text x="975" y="420">M = Night Westbound</text>
-      <text x="975" y="470">A = Coastline Freight</text>
-      <text x="975" y="520">C = Mail Express</text>
+    <g fill="#4b321d" font-family="monospace" font-size="20">
+      <text x="970" y="385">#062  May 10 → May 14</text>
+      <text x="970" y="425">      [A4W]  →  [A0R]</text>
+      <text x="970" y="515">#074  May 18 → May 21</text>
+      <text x="970" y="555">      [S3W]  →  [S0R]</text>
     </g>
-    <rect x="965" y="590" width="330" height="190" rx="6" fill="none" stroke="#8a6539" stroke-width="3" stroke-dasharray="8 6"/>
-    <text x="1130" y="650" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4b321d">Wait = Logged − Found</text>
-    <text x="1130" y="698" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#5e3e22">7 or more → Lock (K)</text>
-    <text x="1130" y="746" text-anchor="middle" font-family="monospace" font-size="20" fill="#6b3424">A4W → A0R · S3W → S0R</text>
+    <rect x="965" y="615" width="330" height="150" rx="6" fill="none" stroke="#8a6539" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="1130" y="678" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#4b321d">Every tag keeps</text>
+    <text x="1130" y="716" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#4b321d">its own record.</text>
   </g>
   <!-- Inkwell & brass pen on upper left -->
   <circle cx="240" cy="300" r="64" fill="#1b1815" stroke="url(#brass)" stroke-width="8"/>
