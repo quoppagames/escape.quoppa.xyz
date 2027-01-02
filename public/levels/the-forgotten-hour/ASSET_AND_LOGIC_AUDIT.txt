@@ -1,0 +1,14 @@
+THE FORGOTTEN HOUR — ASSET AND LOGIC AUDIT
+
+JSON parsed: PASS
+Asset references: 10 checked; missing: 0
+Unique IDs: PASS (items, puzzles, views, hints, tasks, clues)
+Cross-references: PASS (flags, items, puzzles, clues, views)
+Progression checklist: cup -> diary -> clock -> key -> wind -> music -> lens/year -> bookshelf -> final keypad.
+Premature memory_recovered flag: corrected; now set only by final keypad.
+Library navigation bypass: removed; library requires decoded music.
+Memory chamber shortcut: requires both bookshelf and year evidence.
+Final keypad: requires all progression flags and uses 1947.
+Tea-room artwork: two 1344x756 WebP files verified and referenced.
+Other room backgrounds and item icons: original SVGs retained because the additional replacement room images were not present in the accessible uploads.
+Full repository npm test/build: NOT run here; requires the repository checkout and dependencies.
