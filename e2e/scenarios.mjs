@@ -533,6 +533,22 @@ async function tryOut(page, puzzles) {
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
 }
 
+/** What people say waits for a click, a key or Escape, and never leaves by itself. */
+export async function captions({ page, shot, expect }) {
+  const art = 'assets/images/hall.svg', say = (...lines) => [{ id: 'r', then: lines.map((text) => ({ type: 'showDialogue', text })) }];
+  const room = { schemaVersion: 1, id: 'try', title: 'Try out', startView: 'hall', views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots: [{ id: 'bell', label: 'Bell', polygon: [[40, 40], [60, 40], [60, 60], [40, 60]].map(([x, y]) => ({ x, y })), rules: say('One.', 'Two.', 'Three.') }] }] };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900);
+  const line = (text) => page.getByTestId('dialogue').getByText(text);
+  await hot(page, 'bell'); await line('One.').waitFor();
+  await page.waitForTimeout(6000);
+  expect(await line('One.').isVisible(), 'a short line is still there after six seconds'); await shot('waiting');
+  await line('One.').click(); await line('Two.').waitFor(); await line('One.').waitFor({ state: 'detached' });
+  await page.getByTestId('dialogue').focus(); await page.keyboard.press('Enter'); await line('Three.').waitFor(); await line('Two.').waitFor({ state: 'detached' });
+  await page.keyboard.press('Escape'); await page.getByTestId('dialogue').waitFor({ state: 'detached' });
+}
+
 /** Tab stays in a puzzle after the focused button is disabled or removed. */
 export async function trappedFocus({ page, expect }) {
   await tryOut(page, [
@@ -686,7 +702,7 @@ export async function fortyDoors({ page, shot, expect }) {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   const bride = page.getByRole('button', { name: 'Valli, the bride', exact: true });
   await bride.click();
-  await page.getByTestId('dialogue').getByText('Valli:', { exact: true }).waitFor();
+  await page.getByTestId('dialogue').getByText('Valli', { exact: true }).waitFor();
   await shot('valli', 400);
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
