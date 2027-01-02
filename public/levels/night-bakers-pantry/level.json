@@ -1,0 +1,740 @@
+{
+  "generator": "Quoppa Escape Studio",
+  "schemaVersion": 1,
+  "id": "night-bakers-pantry",
+  "title": "The Night Baker's Pantry",
+  "subtitle": "",
+  "description": "A baker's kitchen just after a shift. Search for the delivery-door key and piece together who worked here from the objects left behind.",
+  "author": "Deepesh Sharma",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "startView": "room-1",
+  "intro": "The night shift is over. An uncollected loaf still waits in the pantry. Find the delivery-door key and get it outside before it goes stale.",
+  "audio": {
+    "ambience": []
+  },
+  "flags": {
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "item",
+      "name": "Delivery-door key",
+      "description": "A flour-dusted key tagged DELIVERY.",
+      "lore": "",
+      "icon": "assets/images/key-old-800px.png"
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "keypad",
+      "title": "Proofing drawer",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "drawer_open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The drawer clicks open. Inside is a folded delivery note."
+        },
+        {
+          "type": "openPuzzle",
+          "puzzleId": "note-3"
+        }
+      ],
+      "type": "keypad",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "241",
+      "prompt": "Knot counts in today's bake order."
+    },
+    {
+      "id": "note",
+      "title": "Bake docket",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Tonight's bake",
+          "body": "Bake order: rye, oat, wheat. Keep each recipe tag with its cloth."
+        }
+      ]
+    },
+    {
+      "id": "note-2",
+      "title": "Proofing cloths",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Cloths and tags",
+          "body": "A rye tag is tied to a cloth with two knots. An oat tag is tied to four knots; a wheat tag to one."
+        }
+      ]
+    },
+    {
+      "id": "note-3",
+      "title": "Delivery note",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "For the morning delivery",
+          "body": "One loaf for the shelter. No charge. The usual collector missed the shift; leave it by the delivery door before the bread goes stale. The shelter loaf is marked sun, moon, star from left to right."
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "title": "Closing rack",
+      "onSolve": [
+        {
+          "type": "showDialogue",
+          "text": "The rack clicks. A small tin slides out from behind it."
+        },
+        {
+          "type": "setFlag",
+          "flag": "rack_open",
+          "value": true
+        }
+      ],
+      "type": "place",
+      "prompt": "Set the tools left to right in the baker's closing order. On a narrow screen, swipe the rack sideways to see all three places.",
+      "paper": "aged",
+      "notes": [
+        "A worn label says to hang the tools in closing order."
+      ],
+      "showScore": true,
+      "wrongText": "",
+      "bigPictures": false,
+      "pieces": [
+        {
+          "id": "piece-1",
+          "label": "Scraper"
+        },
+        {
+          "id": "piece-2",
+          "label": "Brush"
+        },
+        {
+          "id": "piece-3",
+          "label": "Scale"
+        }
+      ],
+      "places": [
+        {
+          "id": "place-1",
+          "label": "First",
+          "x": 25,
+          "y": 50,
+          "answer": "piece-3",
+          "accepts": []
+        },
+        {
+          "id": "place-2",
+          "label": "Second",
+          "x": 50,
+          "y": 50,
+          "answer": "piece-1",
+          "accepts": []
+        },
+        {
+          "id": "place-3",
+          "label": "Third",
+          "x": 75,
+          "y": 50,
+          "answer": "piece-2",
+          "accepts": []
+        }
+      ]
+    },
+    {
+      "id": "note-4",
+      "title": "Closing routine",
+      "onSolve": [],
+      "type": "note",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "pages": [
+        {
+          "heading": "Before leaving",
+          "body": "Weigh tomorrow's flour on the scale first. Then scrape the bench. Finish by brushing the crumbs away. Return the tools to the rack in the same order, left to right."
+        }
+      ]
+    },
+    {
+      "id": "dial",
+      "title": "Delivery tin",
+      "onSolve": [
+        {
+          "type": "showDialogue",
+          "text": "The tin opens. Inside is a key tagged DELIVERY."
+        },
+        {
+          "type": "giveItem",
+          "itemId": "item"
+        },
+        {
+          "type": "setFlag",
+          "flag": "tin_open",
+          "value": true
+        }
+      ],
+      "type": "dial",
+      "rings": [
+        [
+          "sun",
+          "moon",
+          "star",
+          "key",
+          "eye",
+          "gear"
+        ],
+        [
+          "sun",
+          "moon",
+          "star",
+          "key",
+          "eye",
+          "gear"
+        ],
+        [
+          "sun",
+          "moon",
+          "star",
+          "key",
+          "eye",
+          "gear"
+        ]
+      ],
+      "solution": [
+        "sun",
+        "moon",
+        "star"
+      ],
+      "prompt": "Match the shelter loaf's marks from left to right."
+    }
+  ],
+  "views": [
+    {
+      "id": "room-1",
+      "name": "Delivery wall",
+      "kind": "room",
+      "nav": {
+        "right": "view"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/delivery-wall-png-001.png",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drawer_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/delivery-wall-open-png-001.png"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "door",
+          "label": "Door",
+          "polygon": [
+            {
+              "x": 11.32,
+              "y": 30
+            },
+            {
+              "x": 27.32,
+              "y": 30
+            },
+            {
+              "x": 27.32,
+              "y": 79
+            },
+            {
+              "x": 11.32,
+              "y": 79
+            }
+          ],
+          "cursor": "gear",
+          "signpost": "Door",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "item"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The key turns. You set the shelter loaf by the delivery door and step out into morning."
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The delivery door is locked. Its key is missing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot",
+          "label": "Bake docket",
+          "polygon": [
+            {
+              "x": 40.07,
+              "y": 23.33
+            },
+            {
+              "x": 60.81,
+              "y": 23.33
+            },
+            {
+              "x": 60.81,
+              "y": 47.15
+            },
+            {
+              "x": 40.07,
+              "y": 47.15
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Bake docket",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot-2",
+          "label": "Proofing cloths",
+          "polygon": [
+            {
+              "x": 60.91,
+              "y": 18.97
+            },
+            {
+              "x": 94.44,
+              "y": 18.97
+            },
+            {
+              "x": 94.44,
+              "y": 50.59
+            },
+            {
+              "x": 60.91,
+              "y": 50.59
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Proofing cloths",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note-2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot-3",
+          "label": "Proofing drawer",
+          "polygon": [
+            {
+              "x": 55.21,
+              "y": 62.08
+            },
+            {
+              "x": 78.64,
+              "y": 62.08
+            },
+            {
+              "x": 78.64,
+              "y": 83.01
+            },
+            {
+              "x": 55.21,
+              "y": 83.01
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Proofing drawer",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drawer_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note-3"
+                }
+              ]
+            },
+            {
+              "id": "rule",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "keypad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "view",
+      "name": "Worktable",
+      "kind": "room",
+      "nav": {
+        "left": "room-1"
+      },
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/image-16844712036hj.jpg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot",
+          "label": "Oven shelf",
+          "polygon": [
+            {
+              "x": 63.25,
+              "y": 24.65
+            },
+            {
+              "x": 79.33,
+              "y": 24.65
+            },
+            {
+              "x": 79.33,
+              "y": 73.75
+            },
+            {
+              "x": 63.25,
+              "y": 73.75
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Oven shelf",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "view-2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot-2",
+          "label": "Closing list",
+          "polygon": [
+            {
+              "x": 80.52,
+              "y": 35.38
+            },
+            {
+              "x": 93.26,
+              "y": 35.38
+            },
+            {
+              "x": 93.26,
+              "y": 48.21
+            },
+            {
+              "x": 80.52,
+              "y": 48.21
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Closing list",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note-4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    },
+    {
+      "id": "view-2",
+      "name": "Oven shelf",
+      "kind": "closeup",
+      "parentId": "view",
+      "nav": {},
+      "layers": [
+        {
+          "id": "backdrop",
+          "name": "Backdrop",
+          "depth": "background",
+          "src": "assets/images/oven-shelf.jpg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot",
+          "label": "Closing rack",
+          "polygon": [
+            {
+              "x": 19.33,
+              "y": 15.09
+            },
+            {
+              "x": 53.7,
+              "y": 15.09
+            },
+            {
+              "x": 53.7,
+              "y": 64.02
+            },
+            {
+              "x": 19.33,
+              "y": 64.02
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Closing rack",
+          "layerId": "backdrop",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "place"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hotspot-2",
+          "label": "Delivery tin",
+          "polygon": [
+            {
+              "x": 22.6,
+              "y": 69.01
+            },
+            {
+              "x": 44.39,
+              "y": 69.01
+            },
+            {
+              "x": 44.39,
+              "y": 98.85
+            },
+            {
+              "x": 22.6,
+              "y": 98.85
+            }
+          ],
+          "cursor": "inspect",
+          "signpost": "Delivery tin",
+          "layerId": "backdrop",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "rack_open",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "dial"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.5
+      }
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-1",
+      "requiredFlagNotSet": "drawer_open",
+      "when": [],
+      "viewIds": [
+        "room-1"
+      ],
+      "nudgeText": "Compare the bake docket with the tags on the cloths.",
+      "explicitSolutionText": "In bake order, rye has two knots, oat four, wheat one. Enter 241 in the drawer."
+    },
+    {
+      "id": "hint",
+      "requiredFlagNotSet": "rack_open",
+      "when": [],
+      "viewIds": [
+        "view",
+        "view-2"
+      ],
+      "nudgeText": "Look for the baker's closing list by the worktable.",
+      "explicitSolutionText": "On the closing rack, place scale, scraper, brush from left to right."
+    },
+    {
+      "id": "hint-2",
+      "requiredFlagNotSet": "tin_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "rack_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "view-2"
+      ],
+      "nudgeText": "The delivery note in the drawer describes the shelter loaf's marks.",
+      "explicitSolutionText": "Set the tin's rings to sun, moon, star from left to right, then pull the cylinder."
+    },
+    {
+      "id": "hint-3",
+      "requiredFlagNotSet": "door_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "tin_open",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "room-1"
+      ],
+      "nudgeText": "What might the key from the tin open?",
+      "explicitSolutionText": "Select the delivery-door key in your things, then click the door on the delivery wall."
+    }
+  ],
+  "tasks": [],
+  "journal": {
+    "look": "notebook",
+    "people": [],
+    "story": [],
+    "clues": []
+  },
+  "chapters": [],
+  "victory": {
+    "title": "You escaped",
+    "text": "",
+    "toBeContinued": false,
+    "endings": []
+  }
+}

@@ -1,0 +1,17 @@
+The Night Baker's Pantry — asset credits
+
+assets/images/image-16844712036hj.jpg — “Rustic Country Kitchen Watercolor” by Linnaea Mallette, PublicDomainPictures.net. AI-generated; released by the source under CC0.
+Source: https://www.publicdomainpictures.net/en/view-image.php?image=508429
+
+assets/images/oven-shelf.jpg — cropped from the same image above; CC0.
+
+assets/images/key-old-800px.png — “Tango style golden key icon” by @tsr, remixed from @warszawianka. Openclipart, CC0 1.0.
+Source: https://openclipart.org/detail/351643/tango-style-golden-key-icon
+License: https://openclipart.org/share
+
+assets/images/delivery-wall-png-001.png — original illustration created for this room in Keynote.
+
+assets/images/delivery-wall-open-png-001.png — open-drawer variant of the original illustration, created for this room in Keynote.
+
+AI assistance: OpenAI ChatGPT via Skydive assisted with room design, text, Studio setup, the original Keynote illustrations and testing.
+OpenAI terms: https://openai.com/policies/terms-of-use/
