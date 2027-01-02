@@ -1,0 +1,2461 @@
+{
+  "schemaVersion": 1,
+  "id": "the-second-shadow",
+  "title": "The Second Shadow",
+  "subtitle": "A mystery in four acts",
+  "author": "YashvanthsKernel",
+  "description": "The puppeteer has vanished. The front row would swear she took the final bow. Search a travelling theatre and put five stories to the test.",
+  "difficulty": "hard",
+  "estimatedMinutes": 45,
+  "cover": "cover.svg",
+  "startView": "v0",
+  "intro": "THE LAST BOW\n\nAt 8:16 the audience rose for Mira. Her stool was empty. Start at the box office. Read the notes on the left before working the brass dial. Use the side arrows to move. Watch for new labels after every discovery.",
+  "views": [
+    {
+      "id": "v0",
+      "name": "Box office",
+      "nav": {
+        "right": "v1"
+      },
+      "layers": [
+        {
+          "id": "scene",
+          "name": "Box office",
+          "depth": "background",
+          "src": "v0.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "paper",
+          "label": "Read notes in Box office",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 76
+            },
+            {
+              "x": 12,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note0"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "p1",
+          "label": "Roll call",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 76
+            },
+            {
+              "x": 67,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p1"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p1",
+              "value": false
+            }
+          ],
+          "signpost": "Roll call"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "name": "Stalls",
+      "nav": {
+        "left": "v0",
+        "right": "v2"
+      },
+      "layers": [
+        {
+          "id": "scene",
+          "name": "Stalls",
+          "depth": "background",
+          "src": "v1.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "paper",
+          "label": "Read notes in Stalls",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 76
+            },
+            {
+              "x": 12,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "read",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note1"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "p2",
+          "label": "Witnesses",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 76
+            },
+            {
+              "x": 67,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "ticket",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "ticket"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p2"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The usher wants your ticket. Hold it from the inventory, then try again."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p1",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p2",
+              "value": false
+            }
+          ],
+          "signpost": "Witnesses"
+        },
+        {
+          "id": "p3",
+          "label": "Bell card",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 91
+            },
+            {
+              "x": 34,
+              "y": 91
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p3"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p2",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p3",
+              "value": false
+            }
+          ],
+          "signpost": "Bell card"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "name": "Silk stage",
+      "nav": {
+        "left": "v1",
+        "right": "v3"
+      },
+      "layers": [
+        {
+          "id": "scene",
+          "name": "Silk stage",
+          "depth": "background",
+          "src": "v2.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p5",
+                  "value": true
+                }
+              ],
+              "src": "bow.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "paper",
+          "label": "Read notes in Silk stage",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 76
+            },
+            {
+              "x": 12,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p3",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note2"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The stage manager will release these papers after you reconstruct the performance order."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "p4",
+          "label": "Sleeve",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 76
+            },
+            {
+              "x": 67,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p4"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p3",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p4",
+              "value": false
+            }
+          ],
+          "signpost": "Sleeve"
+        },
+        {
+          "id": "p12",
+          "label": "Accusation",
+          "polygon": [
+            {
+              "x": 35,
+              "y": 20
+            },
+            {
+              "x": 65,
+              "y": 20
+            },
+            {
+              "x": 65,
+              "y": 67
+            },
+            {
+              "x": 35,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p12"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p11",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p12",
+              "value": false
+            }
+          ],
+          "signpost": "Accusation"
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "name": "Lamp booth",
+      "nav": {
+        "left": "v2",
+        "right": "v4"
+      },
+      "layers": [
+        {
+          "id": "scene",
+          "name": "Lamp booth",
+          "depth": "background",
+          "src": "v3.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "paper",
+          "label": "Read notes in Lamp booth",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 76
+            },
+            {
+              "x": 12,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p3",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note3"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The stage manager will release these papers after you reconstruct the performance order."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "p5",
+          "label": "Relay",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 76
+            },
+            {
+              "x": 67,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p5"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p4",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p5",
+              "value": false
+            }
+          ],
+          "signpost": "Relay"
+        },
+        {
+          "id": "p6",
+          "label": "Cue wheel",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 91
+            },
+            {
+              "x": 34,
+              "y": 91
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p6"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p5",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p6",
+              "value": false
+            }
+          ],
+          "signpost": "Cue wheel"
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "name": "Fly loft",
+      "nav": {
+        "left": "v3",
+        "right": "v5"
+      },
+      "layers": [
+        {
+          "id": "scene",
+          "name": "Fly loft",
+          "depth": "background",
+          "src": "v4.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "paper",
+          "label": "Read notes in Fly loft",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 76
+            },
+            {
+              "x": 12,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p6",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note4"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Reconstruct the cue wheel in the lamp booth to unlock the backstage files."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "p7",
+          "label": "Crossing",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 76
+            },
+            {
+              "x": 67,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p7"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p6",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p7",
+              "value": false
+            }
+          ],
+          "signpost": "Crossing"
+        },
+        {
+          "id": "p8",
+          "label": "Staff seals",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 91
+            },
+            {
+              "x": 34,
+              "y": 91
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p8"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p7",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p8",
+              "value": false
+            }
+          ],
+          "signpost": "Staff seals"
+        },
+        {
+          "id": "p11",
+          "label": "Release",
+          "polygon": [
+            {
+              "x": 35,
+              "y": 20
+            },
+            {
+              "x": 65,
+              "y": 20
+            },
+            {
+              "x": 65,
+              "y": 67
+            },
+            {
+              "x": 35,
+              "y": 67
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p11"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p10",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p11",
+              "value": false
+            }
+          ],
+          "signpost": "Release"
+        }
+      ]
+    },
+    {
+      "id": "v5",
+      "name": "Pay office",
+      "nav": {
+        "left": "v4"
+      },
+      "layers": [
+        {
+          "id": "scene",
+          "name": "Pay office",
+          "depth": "background",
+          "src": "v5.svg",
+          "parallax": 0
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "paper",
+          "label": "Read notes in Pay office",
+          "polygon": [
+            {
+              "x": 12,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 47
+            },
+            {
+              "x": 33,
+              "y": 76
+            },
+            {
+              "x": 12,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p6",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "note5"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Reconstruct the cue wheel in the lamp booth to unlock the backstage files."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "p9",
+          "label": "Balance",
+          "polygon": [
+            {
+              "x": 67,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 47
+            },
+            {
+              "x": 88,
+              "y": 76
+            },
+            {
+              "x": 67,
+              "y": 76
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p9"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p8",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p9",
+              "value": false
+            }
+          ],
+          "signpost": "Balance"
+        },
+        {
+          "id": "p10",
+          "label": "Route",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 81
+            },
+            {
+              "x": 66,
+              "y": 91
+            },
+            {
+              "x": 34,
+              "y": 91
+            }
+          ],
+          "rules": [
+            {
+              "id": "play",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "p10"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p9",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "p10",
+              "value": false
+            }
+          ],
+          "signpost": "Route"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ticket",
+      "name": "Seat 6 ticket",
+      "description": "Punched twice by Mira. Hold this and visit Witnesses in the stalls.",
+      "icon": "ticket.svg"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "note0",
+      "type": "note",
+      "title": "Box office",
+      "pages": [
+        {
+          "heading": "Ila’s pocket book",
+          "body": "Mira signed the chalk board in person at the quarter before eight. At eight she was already hidden behind cloth. I still have the ticket she punched for me. I hid it in the brass roll. The combination is the time of that signature, four digits on our evening clock."
+        },
+        {
+          "heading": "The seating plan",
+          "body": "The front rail faces silk. Only the side aisle looks behind the screen. Odd seats sit by the rail. Even seats sit on the aisle. My brother got in free through the loading door. Please leave him out of your report."
+        }
+      ]
+    },
+    {
+      "id": "note1",
+      "type": "note",
+      "title": "Stalls",
+      "pages": [
+        {
+          "heading": "Seat slips",
+          "body": "The ticket from the box office was punched by Mira and handed back to Ila. Ben took the odd seat between 1 and 5. Uma sat two numbers above him. All three say they watched Mira. The screen blocked every odd seat."
+        },
+        {
+          "heading": "Bell card",
+          "body": "At eight the painted moon rose. The paper kite appeared immediately before the final star. The bird came after the moon but before the kite. The rings run from first to last. Each picture stood for four minutes. The bow came after all four."
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "title": "Roll call",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p1",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p1"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "ticket"
+        }
+      ],
+      "type": "keypad",
+      "solution": "0745",
+      "mode": "numeric",
+      "prompt": "When did Mira sign in? Use the four digits on a twelve-hour clock."
+    },
+    {
+      "id": "p2",
+      "title": "Witnesses",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p2",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p2"
+        },
+        {
+          "type": "consumeItem",
+          "itemId": "ticket"
+        }
+      ],
+      "type": "tell",
+      "steps": [
+        {
+          "id": "q0",
+          "text": "Which person could see behind the silk?",
+          "choices": [
+            {
+              "text": "Ben",
+              "right": false
+            },
+            {
+              "text": "Ila",
+              "right": true
+            },
+            {
+              "text": "Uma",
+              "right": false
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "Why does Ben’s claim fail?",
+          "choices": [
+            {
+              "text": "His seat faced silk",
+              "right": true
+            },
+            {
+              "text": "He arrived late",
+              "right": false
+            },
+            {
+              "text": "He was on stage",
+              "right": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Bell card",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p3",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p3"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "act2"
+        }
+      ],
+      "type": "dial",
+      "solution": [
+        "Moon",
+        "Bird",
+        "Kite",
+        "Star"
+      ],
+      "rings": [
+        [
+          "Bird",
+          "Star",
+          "Moon",
+          "Kite"
+        ],
+        [
+          "Bird",
+          "Star",
+          "Moon",
+          "Kite"
+        ],
+        [
+          "Bird",
+          "Star",
+          "Moon",
+          "Kite"
+        ],
+        [
+          "Bird",
+          "Star",
+          "Moon",
+          "Kite"
+        ]
+      ],
+      "prompt": "Set the four pictures in performance order."
+    },
+    {
+      "id": "note2",
+      "type": "note",
+      "title": "Silk stage",
+      "pages": [
+        {
+          "heading": "Jin’s repair sheet",
+          "body": "Mira works the paper figure during Bird, but always takes the bow herself in a plain sleeve. Her paper understudy has a missing triangle in its raised cuff. I glued a scrap of Sol’s touring ledger behind it. The triangle now glows instead of going black. I told Sol I had burned every scrap."
+        },
+        {
+          "heading": "Two screens",
+          "body": "An audience in front sees the raised cuff on its RIGHT. From behind the same silk the cuff appears on the LEFT. The touring screen in the wings is viewed from the reverse side. The main screen is viewed from the front. Compare the sketches against those two rules."
+        },
+        {
+          "heading": "Scratched into the margin",
+          "body": "On the cue wheel, Fish takes the strain. Star shuts out the house. Leaf lights the wings. Moon is for rehearsal. A rope imprint records the instant it is pulled. The smaller mark beside it belongs to the operator."
+        },
+        {
+          "heading": "Front row sketches",
+          "body": "Ben drew the bright cuff on the right. Uma drew it on the left. Both sat facing the stage.",
+          "image": "sketch.svg"
+        }
+      ]
+    },
+    {
+      "id": "note3",
+      "type": "note",
+      "title": "Lamp booth",
+      "pages": [
+        {
+          "heading": "Ben’s confession",
+          "body": "I sold the spare wick. The house lamp ran out halfway through the kite. I went to fetch oil. Of the two lamps in this booth, only the wings lamp still burned at the bow. To feed its light into the screen, take the high route over the iron post."
+        },
+        {
+          "heading": "Carbon copy",
+          "body": "Three impressions survive on a strip filed backwards, newest on the LEFT. Read from the left edge I see a taut rope, a pair of wings, then a shutter. The wheel wants the oldest cue first. I scratched its key onto the repair sheet at the silk stage so I could read it from the ladder."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Sleeve",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p4",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p4"
+        }
+      ],
+      "type": "tell",
+      "steps": [
+        {
+          "id": "q0",
+          "text": "Ben at 8:04 drew the bright notch on the right. Which view fits?",
+          "choices": [
+            {
+              "text": "Wings, from behind",
+              "right": false
+            },
+            {
+              "text": "Main screen, from the front",
+              "right": true
+            },
+            {
+              "text": "No screen",
+              "right": false
+            }
+          ],
+          "image": "sketch.svg"
+        },
+        {
+          "id": "q1",
+          "text": "Uma drew the notch on the left at the bow. What changed?",
+          "choices": [
+            {
+              "text": "Mira switched hands",
+              "right": false
+            },
+            {
+              "text": "The cuff was mended",
+              "right": false
+            },
+            {
+              "text": "The reverse screen was used",
+              "right": true
+            }
+          ],
+          "image": "sketch.svg"
+        },
+        {
+          "id": "q2",
+          "text": "What gave the bow away?",
+          "choices": [
+            {
+              "text": "A glowing patch on paper",
+              "right": true
+            },
+            {
+              "text": "A plain sleeve",
+              "right": false
+            },
+            {
+              "text": "A crooked seat",
+              "right": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Relay",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p5",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p5"
+        }
+      ],
+      "type": "mirrors",
+      "light": "lamp",
+      "cols": 7,
+      "rows": 5,
+      "source": {
+        "col": 0,
+        "row": 3,
+        "dir": "right"
+      },
+      "target": {
+        "col": 6,
+        "row": 3,
+        "label": "Silk"
+      },
+      "walls": [
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "mirrors": [
+        {
+          "id": "m0",
+          "col": 1,
+          "row": 3,
+          "turned": true
+        },
+        {
+          "id": "m1",
+          "col": 1,
+          "row": 1,
+          "turned": true
+        },
+        {
+          "id": "m2",
+          "col": 5,
+          "row": 1,
+          "turned": false
+        },
+        {
+          "id": "m3",
+          "col": 5,
+          "row": 3,
+          "turned": false
+        },
+        {
+          "id": "m4",
+          "col": 3,
+          "row": 2,
+          "turned": false
+        }
+      ],
+      "prompt": "Route the wings lamp over the post and back down to the silk.",
+      "litText": "A second shadow bows on the silk."
+    },
+    {
+      "id": "p6",
+      "title": "Cue wheel",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p6",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p6"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "act3"
+        }
+      ],
+      "type": "dial",
+      "solution": [
+        "Star",
+        "Leaf",
+        "Fish"
+      ],
+      "rings": [
+        [
+          "Leaf",
+          "Fish",
+          "Star",
+          "Moon"
+        ],
+        [
+          "Leaf",
+          "Fish",
+          "Star",
+          "Moon"
+        ],
+        [
+          "Leaf",
+          "Fish",
+          "Star",
+          "Moon"
+        ]
+      ],
+      "prompt": "Read the three carbon marks in time order."
+    },
+    {
+      "id": "note4",
+      "type": "note",
+      "title": "Fly loft",
+      "pages": [
+        {
+          "heading": "Uma’s four beats",
+          "body": "I left my drum at the end of Bird. The recording covered for me. I fed the yard cats, then returned to seat 5 just before the bow. At the start of Kite I saw Mira follow a crescent badge into the cage here in the fly loft. She was looking for a missing pay envelope. The lift stopped on the upper landing. I heard the release cable rattle at the bow."
+        },
+        {
+          "heading": "Time trials",
+          "body": "The map has two rows. Number the rooms from left to right across the top, then across the bottom, starting at one. From the loft to the booth the short catwalk takes five minutes. The public stairs take nine. The operator must arrive two minutes before the bow. The crossing lock accepts the LAST possible departure time, four digits."
+        },
+        {
+          "heading": "Packing list",
+          "body": "The loft clerk sorts four seals. In the journal, check who did which job. Only the usher and lamp tender carry the two pointed badges, Leaf and Star. The one who sold the wick did not wear Leaf. The paper cutter refused the badge shaped like a sliver of moon. The drummer has no key. These are staff badges, separate from the cue symbols."
+        }
+      ]
+    },
+    {
+      "id": "note5",
+      "type": "note",
+      "title": "Pay office",
+      "pages": [
+        {
+          "heading": "Accounts for the final town",
+          "body": "Five artists earned 36 crowns each. The company handed the treasurer 240 crowns. The lamps cost 18, the cart 12, and the inn 10. The rest was meant for the emergency fund. A fresh receipt claims the inn took 30. The corner of that receipt is missing. The balance lock wants the genuine reserve, three digits."
+        },
+        {
+          "heading": "A torn corner",
+          "body": "Jin’s cuff patch still reads “Inn, paid ten. Received by Sol.” Mira wrote in the margin that she would show it at the curtain call. Each key has a unique seal, listed in the loft. To free the cage, identify the path on the map in order of use. Start where Uma saw Mira enter, cross to the room with two lamps and finish where the accounts are kept."
+        },
+        {
+          "heading": "Safety release",
+          "body": "The brake has two pairs of rings. On the first pair put the pictures showing when the cage closed and when the lamp went out. If those are the SAME, put that picture then its successor. On the second pair put the remaining pictures in reverse show order. At a change of cue count the new picture. The emergency stop is mechanical. Once the rope has slack, pull it from the loft. The release cannot be operated from inside the cage."
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Crossing",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p7",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p7"
+        }
+      ],
+      "type": "keypad",
+      "solution": "0809",
+      "mode": "numeric",
+      "prompt": "Latest departure for the booth by the short route? Enter HHMM."
+    },
+    {
+      "id": "p8",
+      "title": "Staff seals",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p8",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p8"
+        }
+      ],
+      "type": "place",
+      "prompt": "Use the packing list and journal roles to match each person with a badge.",
+      "pieces": [
+        {
+          "id": "k0",
+          "label": "Fish"
+        },
+        {
+          "id": "k1",
+          "label": "Crescent"
+        },
+        {
+          "id": "k2",
+          "label": "Leaf"
+        },
+        {
+          "id": "k3",
+          "label": "Star"
+        }
+      ],
+      "places": [
+        {
+          "id": "s0",
+          "label": "Ila",
+          "x": 25,
+          "y": 27,
+          "answer": "k2"
+        },
+        {
+          "id": "s1",
+          "label": "Ben",
+          "x": 75,
+          "y": 27,
+          "answer": "k3"
+        },
+        {
+          "id": "s2",
+          "label": "Jin",
+          "x": 25,
+          "y": 72,
+          "answer": "k0"
+        },
+        {
+          "id": "s3",
+          "label": "Sol",
+          "x": 75,
+          "y": 72,
+          "answer": "k1"
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "title": "Balance",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p9",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p9"
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "act4"
+        }
+      ],
+      "type": "keypad",
+      "solution": "020",
+      "mode": "numeric",
+      "prompt": "Enter the true emergency reserve in three digits."
+    },
+    {
+      "id": "p10",
+      "title": "Route",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p10",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p10"
+        }
+      ],
+      "type": "keypad",
+      "solution": "426",
+      "mode": "numeric",
+      "prompt": "Use the two rows of the map. Enter the three room numbers in travel order."
+    },
+    {
+      "id": "p11",
+      "title": "Release",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p11",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p11"
+        }
+      ],
+      "type": "dial",
+      "solution": [
+        "Kite",
+        "Star",
+        "Bird",
+        "Moon"
+      ],
+      "rings": [
+        [
+          "Moon",
+          "Kite",
+          "Star",
+          "Bird"
+        ],
+        [
+          "Moon",
+          "Kite",
+          "Star",
+          "Bird"
+        ],
+        [
+          "Moon",
+          "Kite",
+          "Star",
+          "Bird"
+        ],
+        [
+          "Moon",
+          "Kite",
+          "Star",
+          "Bird"
+        ]
+      ],
+      "prompt": "Free the cage using the safety release instructions from the pay office."
+    },
+    {
+      "id": "p12",
+      "title": "Accusation",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p12",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "p12"
+        },
+        {
+          "type": "winGame"
+        }
+      ],
+      "type": "tell",
+      "steps": [
+        {
+          "id": "q0",
+          "text": "Who had both the badge at the cage and the seal at the final cue?",
+          "choices": [
+            {
+              "text": "Ila",
+              "right": false
+            },
+            {
+              "text": "Ben",
+              "right": false
+            },
+            {
+              "text": "Jin",
+              "right": false
+            },
+            {
+              "text": "Uma",
+              "right": false
+            },
+            {
+              "text": "Sol",
+              "right": true
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "What physical record connects them?",
+          "choices": [
+            {
+              "text": "The seating plan",
+              "right": false
+            },
+            {
+              "text": "Crescent imprint on the cue wheel",
+              "right": true
+            },
+            {
+              "text": "An empty lamp",
+              "right": false
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "How did the bow go ahead?",
+          "choices": [
+            {
+              "text": "A paper double projected from the wings",
+              "right": true
+            },
+            {
+              "text": "A hidden performer on the stairs",
+              "right": false
+            },
+            {
+              "text": "A recording of the audience",
+              "right": false
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Which observation rules out Mira on the main screen?",
+          "choices": [
+            {
+              "text": "The audience stood up",
+              "right": false
+            },
+            {
+              "text": "A drum kept playing",
+              "right": false
+            },
+            {
+              "text": "The glowing notch changed sides",
+              "right": true
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "Why keep her away until after the curtain call?",
+          "choices": [
+            {
+              "text": "To hide a free ticket",
+              "right": false
+            },
+            {
+              "text": "To stop her showing the inflated inn bill",
+              "right": true
+            },
+            {
+              "text": "To hide the missing wick",
+              "right": false
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "text": "Which evidence proves the shortfall?",
+          "choices": [
+            {
+              "text": "Two lamp positions",
+              "right": false
+            },
+            {
+              "text": "The ten-crown scrap and the thirty-crown receipt",
+              "right": true
+            },
+            {
+              "text": "A torn ticket",
+              "right": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "p1",
+      "requiredFlagNotSet": "p1",
+      "viewIds": [
+        "v0"
+      ],
+      "when": [],
+      "nudgeText": "Read Ila’s pocket book. Count back from eight.",
+      "explicitSolutionText": "At the box office dial enter 0745."
+    },
+    {
+      "id": "p2",
+      "requiredFlagNotSet": "p2",
+      "viewIds": [
+        "v1"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p1",
+          "value": true
+        }
+      ],
+      "nudgeText": "Check both sets of notes and inspect the ticket. Who sat on the aisle?",
+      "explicitSolutionText": "Hold the ticket in Stalls. Choose Ila, then His seat faced silk."
+    },
+    {
+      "id": "p3",
+      "requiredFlagNotSet": "p3",
+      "viewIds": [
+        "v1"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p2",
+          "value": true
+        }
+      ],
+      "nudgeText": "In the stalls notes, anchor the opening and the adjacent pair.",
+      "explicitSolutionText": "Select Moon, Bird, Kite, Star."
+    },
+    {
+      "id": "p4",
+      "requiredFlagNotSet": "p4",
+      "viewIds": [
+        "v2"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p3",
+          "value": true
+        }
+      ],
+      "nudgeText": "Turn the silk stage notes to the last page. The sketches show a glowing patch in both views.",
+      "explicitSolutionText": "Choose the main screen, then the reverse screen, then the glowing patch."
+    },
+    {
+      "id": "p5",
+      "requiredFlagNotSet": "p5",
+      "viewIds": [
+        "v3"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p4",
+          "value": true
+        }
+      ],
+      "nudgeText": "Use the four outside mirrors. The middle one is a spare.",
+      "explicitSolutionText": "Set the left pair to / and the right pair to backslashes. Leave the centre alone."
+    },
+    {
+      "id": "p6",
+      "requiredFlagNotSet": "p6",
+      "viewIds": [
+        "v3"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p5",
+          "value": true
+        }
+      ],
+      "nudgeText": "Read the carbon from oldest to newest and translate the marks using the silk stage margin.",
+      "explicitSolutionText": "Turn the rings to Star, Leaf, Fish."
+    },
+    {
+      "id": "p7",
+      "requiredFlagNotSet": "p7",
+      "viewIds": [
+        "v4"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p6",
+          "value": true
+        }
+      ],
+      "nudgeText": "Subtract both the preparation and crossing time from the bow.",
+      "explicitSolutionText": "Enter 0809 at Crossing."
+    },
+    {
+      "id": "p8",
+      "requiredFlagNotSet": "p8",
+      "viewIds": [
+        "v4"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p7",
+          "value": true
+        }
+      ],
+      "nudgeText": "Pair Leaf and Star with the front of house jobs. Which person sold the wick? Separate Fish from Crescent by the cutter’s refusal.",
+      "explicitSolutionText": "Ila takes Leaf, Ben Star, Jin Fish and Sol Crescent."
+    },
+    {
+      "id": "p9",
+      "requiredFlagNotSet": "p9",
+      "viewIds": [
+        "v5"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p8",
+          "value": true
+        }
+      ],
+      "nudgeText": "Start with 240 and deduct five wages and all three genuine expenses.",
+      "explicitSolutionText": "Enter 020."
+    },
+    {
+      "id": "p10",
+      "requiredFlagNotSet": "p10",
+      "viewIds": [
+        "v5"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p9",
+          "value": true
+        }
+      ],
+      "nudgeText": "Read the fly loft numbering and pay office route. The first place is the left room of the second row.",
+      "explicitSolutionText": "On the pay office Route enter 426 for loft, booth and office."
+    },
+    {
+      "id": "p11",
+      "requiredFlagNotSet": "p11",
+      "viewIds": [
+        "v4"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p10",
+          "value": true
+        }
+      ],
+      "nudgeText": "Use the journal times of the cage and lamp, then check the pay office rule for simultaneous pictures.",
+      "explicitSolutionText": "Both events were during Kite. In the fly loft set Release to Kite, Star, Bird, Moon."
+    },
+    {
+      "id": "p12",
+      "requiredFlagNotSet": "p12",
+      "viewIds": [
+        "v2"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p11",
+          "value": true
+        }
+      ],
+      "nudgeText": "Return to the stage. Pair each claim with a journal entry. Check the cue wheel, sleeve and balance.",
+      "explicitSolutionText": "Select Sol, crescent imprint, paper double, changed notch, inflated bill and mismatched receipts."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "p1",
+      "text": "Roll call",
+      "viewIds": [
+        "v0"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p1",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": "Witnesses",
+      "viewIds": [
+        "v1"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p1",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p2",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": "Bell card",
+      "viewIds": [
+        "v1"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p2",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p3",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": "Sleeve",
+      "viewIds": [
+        "v2"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p3",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p4",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "text": "Relay",
+      "viewIds": [
+        "v3"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p4",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p5",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "text": "Cue wheel",
+      "viewIds": [
+        "v3"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p5",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p6",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "text": "Crossing",
+      "viewIds": [
+        "v4"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p6",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p7",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "text": "Staff seals",
+      "viewIds": [
+        "v4"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p7",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p8",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "text": "Balance",
+      "viewIds": [
+        "v5"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p8",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p9",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "text": "Route",
+      "viewIds": [
+        "v5"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p9",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p10",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "text": "Release",
+      "viewIds": [
+        "v4"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p10",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p11",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "text": "Accusation",
+      "viewIds": [
+        "v2"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p11",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p12",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "look": "casefile",
+    "people": [
+      {
+        "id": "ila",
+        "name": "Ila",
+        "role": "Usher",
+        "about": "Swears she checked every seat. Her brother got in free."
+      },
+      {
+        "id": "ben",
+        "name": "Ben",
+        "role": "Lamp tender",
+        "about": "Sold a spare wick and left a lamp unattended."
+      },
+      {
+        "id": "jin",
+        "name": "Jin",
+        "role": "Paper cutter",
+        "about": "Patched a torn sleeve with a page from the books."
+      },
+      {
+        "id": "uma",
+        "name": "Uma",
+        "role": "Drummer",
+        "about": "Slipped out between cues to feed the yard cats."
+      },
+      {
+        "id": "sol",
+        "name": "Sol",
+        "role": "Treasurer",
+        "about": "Handles the touring fund and calls the final bow."
+      }
+    ],
+    "clues": [
+      {
+        "id": "p1",
+        "title": "Roll call",
+        "text": "Ila took ticket 6 from Mira at 7:45. The ticket is punched through both layers.",
+        "personId": "ila"
+      },
+      {
+        "id": "p2",
+        "title": "Witnesses",
+        "text": "Ben in 3 and Uma in 5 only saw silk. Ila in 6 saw Mira at the signing. By the first bell even the aisle seats had lost sight of her.",
+        "personId": "ben"
+      },
+      {
+        "id": "p3",
+        "title": "Bell card",
+        "text": "Moon at 8:00, Bird at 8:04, Kite at 8:08, Star at 8:12. The bow came at 8:16. That was 31 minutes after the last confirmed sighting."
+      },
+      {
+        "id": "p4",
+        "title": "Sleeve",
+        "text": "The bright triangle belongs to Jin’s paper understudy. The 8:16 sketch puts it on the reverse screen.",
+        "personId": "jin"
+      },
+      {
+        "id": "p5",
+        "title": "Relay",
+        "text": "The wings lamp can project a bow with no performer. Ben left at 8:10 and the house lamp was dark.",
+        "personId": "ben"
+      },
+      {
+        "id": "p6",
+        "title": "Cue wheel",
+        "text": "A crescent seal lies under the final stamp. The bow cord runs through a second pulley to the freight cage."
+      },
+      {
+        "id": "p7",
+        "title": "Crossing",
+        "text": "Uma saw a crescent badge at the cage when it closed at 8:08. The short route reached the booth at 8:13. The stairs would arrive after the bow.",
+        "personId": "uma"
+      },
+      {
+        "id": "p8",
+        "title": "Staff seals",
+        "text": "Sol alone held the crescent seal stamped at the bow. Uma saw it at the cage. Sol denies ever leaving the pay office.",
+        "personId": "sol"
+      },
+      {
+        "id": "p9",
+        "title": "Balance",
+        "text": "The inn charge was raised from 10 to 30 to hide a missing 20. Mira had the original receipt and meant to expose the theft.",
+        "personId": "sol"
+      },
+      {
+        "id": "p10",
+        "title": "Route",
+        "text": "The short catwalk is clear. The brake wheel requires the two times in your journal and the safety instructions in the pay office."
+      },
+      {
+        "id": "p11",
+        "title": "Release",
+        "text": "The cage slides down to the stage with Mira inside. Take her statement to the silk stage."
+      },
+      {
+        "id": "p12",
+        "title": "Accusation",
+        "text": "Sol trapped Mira and staged the bow to keep her from exposing the missing reserve."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "act1",
+      "title": "The Last Bow",
+      "text": "At 8:16 the audience rose for Mira. Her stool was empty. Start at the box office. Read the notes on the left before working the brass dial."
+    },
+    {
+      "id": "act2",
+      "title": "Two Lamps",
+      "text": "Only Ila saw Mira in person. The front row saw a shadow. Take the right aisle to the stage and find out what a second lamp could do."
+    },
+    {
+      "id": "act3",
+      "title": "The Quiet Passage",
+      "text": "A paper double took the bow. Follow the ropes to the fly loft. Who could get to the booth before the last bell?"
+    },
+    {
+      "id": "act4",
+      "title": "The Encore",
+      "text": "Every piece of proof is in the journal now. Reconstruct the route, open the release and make your accusation."
+    }
+  ],
+  "map": {
+    "title": "The touring theatre",
+    "travel": true,
+    "rooms": [
+      {
+        "id": "v0",
+        "name": "Box office",
+        "polygon": [
+          {
+            "x": 67,
+            "y": 13
+          },
+          {
+            "x": 96,
+            "y": 13
+          },
+          {
+            "x": 96,
+            "y": 47
+          },
+          {
+            "x": 67,
+            "y": 47
+          }
+        ],
+        "viewIds": [
+          "v0"
+        ]
+      },
+      {
+        "id": "v1",
+        "name": "Stalls",
+        "polygon": [
+          {
+            "x": 3,
+            "y": 13
+          },
+          {
+            "x": 32,
+            "y": 13
+          },
+          {
+            "x": 32,
+            "y": 47
+          },
+          {
+            "x": 3,
+            "y": 47
+          }
+        ],
+        "viewIds": [
+          "v1"
+        ]
+      },
+      {
+        "id": "v2",
+        "name": "Silk stage",
+        "polygon": [
+          {
+            "x": 35,
+            "y": 55
+          },
+          {
+            "x": 64,
+            "y": 55
+          },
+          {
+            "x": 64,
+            "y": 89
+          },
+          {
+            "x": 35,
+            "y": 89
+          }
+        ],
+        "viewIds": [
+          "v2"
+        ]
+      },
+      {
+        "id": "v3",
+        "name": "Lamp booth",
+        "polygon": [
+          {
+            "x": 35,
+            "y": 13
+          },
+          {
+            "x": 64,
+            "y": 13
+          },
+          {
+            "x": 64,
+            "y": 47
+          },
+          {
+            "x": 35,
+            "y": 47
+          }
+        ],
+        "viewIds": [
+          "v3"
+        ]
+      },
+      {
+        "id": "v4",
+        "name": "Fly loft",
+        "polygon": [
+          {
+            "x": 3,
+            "y": 55
+          },
+          {
+            "x": 32,
+            "y": 55
+          },
+          {
+            "x": 32,
+            "y": 89
+          },
+          {
+            "x": 3,
+            "y": 89
+          }
+        ],
+        "viewIds": [
+          "v4"
+        ]
+      },
+      {
+        "id": "v5",
+        "name": "Pay office",
+        "polygon": [
+          {
+            "x": 67,
+            "y": 55
+          },
+          {
+            "x": 96,
+            "y": 55
+          },
+          {
+            "x": 96,
+            "y": 89
+          },
+          {
+            "x": 67,
+            "y": 89
+          }
+        ],
+        "viewIds": [
+          "v5"
+        ]
+      }
+    ]
+  },
+  "victory": {
+    "title": "A bow of her own",
+    "text": "Mira steps from the freight cage into the light. Sol’s accounts go to the company. Tonight the names of the people who make the shadows are printed larger than the name of the show."
+  }
+}
