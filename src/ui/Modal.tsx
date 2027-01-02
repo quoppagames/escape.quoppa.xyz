@@ -3,6 +3,9 @@ import { X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { usePhone } from './phone';
 
+/** Open dialogs, newest last. Only the top one holds the keyboard. */
+const stack: HTMLElement[] = [];
+
 /** Centered dialog: traps focus, closes on Escape or a click outside, restores focus afterwards. */
 export function Modal({ label, onClose, children, className = '', bare, fit, closeOnBackdrop = true }: { label: string; onClose?: () => void; children: ReactNode; className?: string; bare?: boolean; fit?: boolean; closeOnBackdrop?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,17 +23,20 @@ export function Modal({ label, onClose, children, className = '', bare, fit, clo
   }, [phone]);
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
-    ref.current?.focus();
+    const dialog = ref.current!;
+    stack.push(dialog);
+    dialog.focus();
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.stopPropagation(); close.current?.(); }
-      if (e.key !== 'Tab' || !ref.current) return;
-      const f = [...ref.current.querySelectorAll<HTMLElement>('button:not(:disabled),input,textarea,select,a[href],[tabindex="0"]')];
+      if (e.key !== 'Tab' || stack.at(-1) !== dialog) return;
+      const f = [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href],[tabindex="0"]')];
       if (!f.length) return;
-      const edge = e.shiftKey ? f[0] : f[f.length - 1];
-      if (document.activeElement === edge || document.activeElement === ref.current && e.shiftKey) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+      const at = document.activeElement, edge = e.shiftKey ? f[0] : f[f.length - 1];
+      // A focused button that is disabled or removed drops focus onto the page, so bring it back from there too.
+      if (!dialog.contains(at) || at!.matches(':disabled') || at === edge || at === dialog && e.shiftKey) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
     };
     window.addEventListener('keydown', key, true);
-    return () => { window.removeEventListener('keydown', key, true); before?.focus?.(); };
+    return () => { window.removeEventListener('keydown', key, true); stack.splice(stack.indexOf(dialog), 1); before?.focus?.(); };
   }, []);
   return (
     <motion.div className="fixed inset-0 z-50 grid place-items-center bg-black/65 p-6 backdrop-blur-[6px] phone:p-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
