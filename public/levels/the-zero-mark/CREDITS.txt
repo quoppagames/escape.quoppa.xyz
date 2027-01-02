@@ -1,0 +1,34 @@
+The Zero Mark — Utkarsh Dwivedi / utkdwivedi
+
+Original four-chapter room, constructed with OpenAI Codex assistance for narrative, puzzle design, implementation, and original SVG artwork; no third-party media, photographs, characters, logos, embedded font files, music, audio recordings, or externally downloaded assets were used. The SVGs use ordinary system font declarations.
+
+The 25 original, AI-assisted SVG artworks and icons listed below are released by Utkarsh Dwivedi under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), with his explicit permission. This CC0 declaration applies only to the 25 listed SVGs, not to any unrelated file or project.
+
+Draft playtest status: 45 minutes is an unmeasured design estimate, not a human timed result. Contributor and independent unaided human timed playtests remain pending.
+
+Original SVG artwork and icons (OpenAI Codex-assisted), CC0:
+  assets/images/archive-return.svg
+  assets/images/archive.svg
+  assets/images/balance-return.svg
+  assets/images/balance.svg
+  assets/images/cover.svg
+  assets/images/dispatch-return.svg
+  assets/images/dispatch-tray.svg
+  assets/images/dispatch.svg
+  assets/images/docket-clean.svg
+  assets/images/docket-dust.svg
+  assets/images/floor-plan.svg
+  assets/images/intake-final.svg
+  assets/images/intake-return.svg
+  assets/images/intake.svg
+  assets/images/inventory-tray.svg
+  assets/images/item-display-handle.svg
+  assets/images/item-index-card.svg
+  assets/images/item-model-stem.svg
+  assets/images/item-triangle-seal.svg
+  assets/images/length.svg
+  assets/images/optical-return.svg
+  assets/images/optical.svg
+  assets/images/vault-return.svg
+  assets/images/vault.svg
+  assets/images/workshop.svg

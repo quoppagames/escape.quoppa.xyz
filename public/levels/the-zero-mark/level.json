@@ -1,0 +1,4692 @@
+{
+  "schemaVersion": 1,
+  "id": "the-zero-mark",
+  "title": "The Zero Mark",
+  "subtitle": "A mystery of the missing reference",
+  "author": "Utkarsh Dwivedi",
+  "description": "Catalogue a shuttered fictional weights-and-measures bureau before dawn. The teaching exhibits shift while you are out of the room. Follow the missing correction through eight spaces and reconstruct the record.",
+  "difficulty": "hard",
+  "estimatedMinutes": 45,
+  "cover": "assets/images/cover.svg",
+  "startView": "intake",
+  "intro": "Morning collection is due at the shuttered Municipal Bureau. You are the apprentice conservator asked to catalogue its exhibits. A sealed archive case contains a record nobody wants to misplace again. Start at the intake desk; the old teaching replay still works. If something changes while you are out of the room, write it down. The building is quiet. There is no clock to race.",
+  "contentNote": "An empty building, an archival mystery and professional blame. No sudden scares, flashing or sound-dependent puzzles.",
+  "flags": {},
+  "items": [
+    {
+      "id": "index-card",
+      "name": "Index card",
+      "description": "A numbered key to the teaching exhibit.",
+      "lore": "Left to right: II, V, I. Equip this index card to use the balance gallery replay cylinder.",
+      "icon": "assets/images/item-index-card.svg"
+    },
+    {
+      "id": "triangle-seal",
+      "name": "Triangular seal",
+      "description": "A marked exhibit tag, with the triangle stamped into it.",
+      "lore": "The inventory tray held this seal next to a pinned wheel and the index card. Compare it to the balance's teaching mark.",
+      "icon": "assets/images/item-triangle-seal.svg"
+    },
+    {
+      "id": "model-stem",
+      "name": "Model stem",
+      "description": "A fictional exhibit handle stem.",
+      "lore": "Hold one part, then select the other to make the display handle. If the index card is already held, select the stem directly.",
+      "icon": "assets/images/item-model-stem.svg"
+    },
+    {
+      "id": "display-handle",
+      "name": "Display handle",
+      "description": "Combined index card and stem.",
+      "lore": "Equip it on the dispatch model display latch. The code comes from the changed board.",
+      "icon": "assets/images/item-display-handle.svg"
+    }
+  ],
+  "views": [
+    {
+      "id": "intake",
+      "name": "Intake office",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "intake",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/intake.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p12",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/intake-final.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-a",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/intake-return.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "intake-tray",
+          "label": "Examine inventory tray",
+          "polygon": [
+            {
+              "x": 16.125,
+              "y": 46.888888888888886
+            },
+            {
+              "x": 36.125,
+              "y": 46.888888888888886
+            },
+            {
+              "x": 36.125,
+              "y": 70.88888888888889
+            },
+            {
+              "x": 16.125,
+              "y": 70.88888888888889
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-already",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p01",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The tray is catalogued. Your index card and seal are in the inventory."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tray-search"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p12",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "intake-shelf",
+          "label": "Accession shelf",
+          "polygon": [
+            {
+              "x": 40.75,
+              "y": 49.666666666666664
+            },
+            {
+              "x": 65.75,
+              "y": 49.666666666666664
+            },
+            {
+              "x": 65.75,
+              "y": 72.44444444444444
+            },
+            {
+              "x": 40.75,
+              "y": 72.44444444444444
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p02",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "L, M, R, T. The receipt identifies the training tag as a separate class of object."
+                }
+              ]
+            },
+            {
+              "id": "r-ready",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p01",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "accession-order"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The loose inventory pieces need cataloguing before you sort the accessions. Start with the tray."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "intake-receipt",
+          "label": "Arrival docket",
+          "polygon": [
+            {
+              "x": 22.375,
+              "y": 22.555555555555557
+            },
+            {
+              "x": 67.6875,
+              "y": 22.555555555555557
+            },
+            {
+              "x": 67.6875,
+              "y": 41.44444444444444
+            },
+            {
+              "x": 22.375,
+              "y": 41.44444444444444
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-marked",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-a",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "docket17",
+                  "quiet": true
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "read-a",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The blank slip has turned over. Docket 17. It was stamped only when the replay was enabled."
+                }
+              ]
+            },
+            {
+              "id": "r-normal",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The arrival docket is blank. It says the teaching replay stamps it as part of the return circuit."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "intake-door",
+          "label": "Balance gallery",
+          "polygon": [
+            {
+              "x": 73.75,
+              "y": 13.555555555555555
+            },
+            {
+              "x": 88.4375,
+              "y": 13.555555555555555
+            },
+            {
+              "x": 88.4375,
+              "y": 63.888888888888886
+            },
+            {
+              "x": 73.75,
+              "y": 63.888888888888886
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p02",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-intake-balance"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "balance"
+                }
+              ]
+            },
+            {
+              "id": "r-locked",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The register must be sorted before the balance gallery opens."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "BALANCE →"
+        },
+        {
+          "id": "intake-museum",
+          "label": "File corrected museum label",
+          "polygon": [
+            {
+              "x": 15.6875,
+              "y": 48.0
+            },
+            {
+              "x": 36.75,
+              "y": 48.0
+            },
+            {
+              "x": 36.75,
+              "y": 70.44444444444444
+            },
+            {
+              "x": 15.6875,
+              "y": 70.44444444444444
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-win",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p01",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p02",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p03",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p04",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p05",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p06",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p07",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p08",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p09",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p10",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p11",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "p12",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-a",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-b",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-d",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-e",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-g",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-h",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "filed",
+                  "value": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "p12",
+              "value": true
+            }
+          ],
+          "signpost": "FILE CORRECTION"
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "return-shift",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "p03",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "change-a",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "change-a",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "You stop at the desk. The blank receipt is now face-up and stamped. Inspect the arrival docket."
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "balance",
+      "name": "Balance gallery",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "balance",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/balance.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-b",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balance-return.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "balance-back",
+          "label": "Intake office",
+          "polygon": [
+            {
+              "x": 11.375,
+              "y": 18.444444444444443
+            },
+            {
+              "x": 25.75,
+              "y": 18.444444444444443
+            },
+            {
+              "x": 25.75,
+              "y": 64.77777777777777
+            },
+            {
+              "x": 11.375,
+              "y": 64.77777777777777
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-intake-balance"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "intake"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← INTAKE"
+        },
+        {
+          "id": "balance-instrument",
+          "label": "Inspect reference balance",
+          "polygon": [
+            {
+              "x": 31.875,
+              "y": 19.666666666666668
+            },
+            {
+              "x": 68.125,
+              "y": 19.666666666666668
+            },
+            {
+              "x": 68.125,
+              "y": 52.77777777777778
+            },
+            {
+              "x": 31.875,
+              "y": 52.77777777777778
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-changed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-b",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-b",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "triangle",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The pointer has shifted to a triangle. The exhibit label says TEACHING MARK. The seal in your tray matches it."
+                }
+              ]
+            },
+            {
+              "id": "r-original",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The pointer reads ZERO / NEUTRAL MARK. The three-ring cylinder enables a teaching replay."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "balance-cylinder",
+          "label": "Replay cylinder",
+          "polygon": [
+            {
+              "x": 33.25,
+              "y": 56.77777777777778
+            },
+            {
+              "x": 67.625,
+              "y": 56.77777777777778
+            },
+            {
+              "x": 67.625,
+              "y": 74.0
+            },
+            {
+              "x": 33.25,
+              "y": 74.0
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p03",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The replay is engaged. Return to intake, read its changed receipt, then re-enter this room."
+                }
+              ]
+            },
+            {
+              "id": "r-equip",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "index-card"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "reference-dial"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The cylinder takes an index card. Select it in your inventory to equip it, then click the cylinder. Its inspection text gives the three Roman numerals."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "balance-next",
+          "label": "Length bench",
+          "polygon": [
+            {
+              "x": 75.1875,
+              "y": 18.11111111111111
+            },
+            {
+              "x": 89.6875,
+              "y": 18.11111111111111
+            },
+            {
+              "x": 89.6875,
+              "y": 64.77777777777777
+            },
+            {
+              "x": 75.1875,
+              "y": 64.77777777777777
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p03",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-a",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-b",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-balance-length"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "length"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The route is closed until you use the replay and record both changed exhibits. Return to intake first."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "LENGTH →"
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "return-shift",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "p03",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "change-b",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "change-b",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The reference pointer has moved while you were out of the gallery. Look closely at its mark."
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "length",
+      "name": "Length bench",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "length",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/length.svg",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "length-back",
+          "label": "Balance gallery",
+          "polygon": [
+            {
+              "x": 11.875,
+              "y": 15.222222222222221
+            },
+            {
+              "x": 26.25,
+              "y": 15.222222222222221
+            },
+            {
+              "x": 26.25,
+              "y": 65.22222222222223
+            },
+            {
+              "x": 11.875,
+              "y": 65.22222222222223
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-balance-length"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "balance"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← BALANCE"
+        },
+        {
+          "id": "length-strip",
+          "label": "Read exhibit strip",
+          "polygon": [
+            {
+              "x": 28.0,
+              "y": 22.666666666666668
+            },
+            {
+              "x": 59.5,
+              "y": 22.666666666666668
+            },
+            {
+              "x": 59.5,
+              "y": 46.111111111111114
+            },
+            {
+              "x": 28.0,
+              "y": 46.111111111111114
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-c",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "exhibit24",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Exhibit: 24. Docket: from the intake stamp. Write exhibit digits first, docket digits second."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "length-case",
+          "label": "Enter archive case code",
+          "polygon": [
+            {
+              "x": 61.0,
+              "y": 24.555555555555557
+            },
+            {
+              "x": 73.6875,
+              "y": 24.555555555555557
+            },
+            {
+              "x": 73.6875,
+              "y": 54.44444444444444
+            },
+            {
+              "x": 61.0,
+              "y": 54.44444444444444
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "read-c",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-a",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-b",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "archive-keypad"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Read the exhibit strip. You will need the new arrival stamp and the changed balance mark in your journal."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "length-archive",
+          "label": "Records archive",
+          "polygon": [
+            {
+              "x": 75.75,
+              "y": 25.11111111111111
+            },
+            {
+              "x": 89.25,
+              "y": 25.11111111111111
+            },
+            {
+              "x": 89.25,
+              "y": 71.11111111111111
+            },
+            {
+              "x": 75.75,
+              "y": 71.11111111111111
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p04",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-length-archive"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "archive"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The archive cabinet is sealed, but its access record is here. Open the archive case first."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "archive",
+      "name": "Records archive",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "archive",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/archive.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-d",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/archive-return.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "archive-back",
+          "label": "Length bench",
+          "polygon": [
+            {
+              "x": 11.5,
+              "y": 18.444444444444443
+            },
+            {
+              "x": 24.3125,
+              "y": 18.444444444444443
+            },
+            {
+              "x": 24.3125,
+              "y": 67.11111111111111
+            },
+            {
+              "x": 11.5,
+              "y": 67.11111111111111
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-length-archive"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "length"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← LENGTH"
+        },
+        {
+          "id": "archive-docket",
+          "label": "Restore teaching docket",
+          "polygon": [
+            {
+              "x": 29.6875,
+              "y": 57.44444444444444
+            },
+            {
+              "x": 43.8125,
+              "y": 57.44444444444444
+            },
+            {
+              "x": 43.8125,
+              "y": 71.33333333333333
+            },
+            {
+              "x": 29.6875,
+              "y": 71.33333333333333
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-read",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p05",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The restored docket shows M17, triangle teaching mark and correction 19:20."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "rub-docket"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "archive-plan",
+          "label": "Reassemble floor plan",
+          "polygon": [
+            {
+              "x": 44.25,
+              "y": 56.666666666666664
+            },
+            {
+              "x": 57.5625,
+              "y": 56.666666666666664
+            },
+            {
+              "x": 57.5625,
+              "y": 74.88888888888889
+            },
+            {
+              "x": 44.25,
+              "y": 74.88888888888889
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p06",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The reassembled plan reveals a concealed vault beyond dispatch."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p05",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "restore-plan"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Restore the docket first; the marked record tells you which plan to assemble."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "archive-ledger",
+          "label": "Inspect bound ledger",
+          "polygon": [
+            {
+              "x": 44.125,
+              "y": 21.666666666666668
+            },
+            {
+              "x": 56.125,
+              "y": 21.666666666666668
+            },
+            {
+              "x": 56.125,
+              "y": 53.888888888888886
+            },
+            {
+              "x": 44.125,
+              "y": 53.888888888888886
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-d",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-d",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "unfiled-correction",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Inside the sleeve is Eda's correction: M17 was the teaching replica. R42 was transferred to the reference vault. Recorded 19:20, not included in the final printed summary."
+                }
+              ]
+            },
+            {
+              "id": "r-closed",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The ledger is sealed. Its spine says it opens only when the teaching routine reaches STORE."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "archive-next",
+          "label": "Optical display",
+          "polygon": [
+            {
+              "x": 75.5,
+              "y": 18.0
+            },
+            {
+              "x": 88.5,
+              "y": 18.0
+            },
+            {
+              "x": 88.5,
+              "y": 67.33333333333333
+            },
+            {
+              "x": 75.5,
+              "y": 67.33333333333333
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-pass",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p06",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-archive-optical"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "optical"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Reassemble the plan first."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "OPTICAL →"
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r-change",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "p08",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "change-d",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "change-d",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The bound ledger has opened to a correction sleeve. Inspect the page."
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "optical",
+      "name": "Optical display",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "optical",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/optical.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-e",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/optical-return.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "optical-back",
+          "label": "Records archive",
+          "polygon": [
+            {
+              "x": 11.25,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 24.125,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 24.125,
+              "y": 67.44444444444444
+            },
+            {
+              "x": 11.25,
+              "y": 67.44444444444444
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-archive-optical"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "archive"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← RECORDS"
+        },
+        {
+          "id": "optical-cabinet",
+          "label": "Inspect exhibit labels",
+          "polygon": [
+            {
+              "x": 26.1875,
+              "y": 20.333333333333332
+            },
+            {
+              "x": 74.125,
+              "y": 20.333333333333332
+            },
+            {
+              "x": 74.125,
+              "y": 56.111111111111114
+            },
+            {
+              "x": 26.1875,
+              "y": 56.111111111111114
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-changed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-e",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-e",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "real-serial",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The display has shifted to show R42. Its slip reads ORIGINAL REFERENCE / TRANSFER TO VAULT."
+                }
+              ]
+            },
+            {
+              "id": "r-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Read from the left: A1 triangle, C2 semicircle, B4 square, D3 star. The reference card is hidden behind the glass."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "optical-match",
+          "label": "Match catalogue cards",
+          "polygon": [
+            {
+              "x": 30.875,
+              "y": 60.0
+            },
+            {
+              "x": 69.3125,
+              "y": 60.0
+            },
+            {
+              "x": 69.3125,
+              "y": 72.88888888888889
+            },
+            {
+              "x": 30.875,
+              "y": 72.88888888888889
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p07",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "All four cards fit. Leave the room and return to see what the cabinet reveals."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "display-cards"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "optical-next",
+          "label": "Instrument workshop",
+          "polygon": [
+            {
+              "x": 75.5625,
+              "y": 18.0
+            },
+            {
+              "x": 89.125,
+              "y": 18.0
+            },
+            {
+              "x": 89.125,
+              "y": 67.44444444444444
+            },
+            {
+              "x": 75.5625,
+              "y": 67.44444444444444
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p07",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-e",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-optical-workshop"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "workshop"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Match the cards, then leave and return to read the newly revealed reference card."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "WORKSHOP →"
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r-change",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "p07",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "change-e",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "change-e",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The glass cabinet has shifted; a card stamped R42 is now visible. Inspect the labels."
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "workshop",
+      "name": "Instrument workshop",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "workshop",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/workshop.svg",
+          "parallax": 0,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "workshop-back",
+          "label": "Optical display",
+          "polygon": [
+            {
+              "x": 11.25,
+              "y": 18.11111111111111
+            },
+            {
+              "x": 24.6875,
+              "y": 18.11111111111111
+            },
+            {
+              "x": 24.6875,
+              "y": 67.11111111111111
+            },
+            {
+              "x": 11.25,
+              "y": 67.11111111111111
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-optical-workshop"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "optical"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← OPTICAL"
+        },
+        {
+          "id": "workshop-card",
+          "label": "Read the teaching routine",
+          "polygon": [
+            {
+              "x": 29.9375,
+              "y": 20.333333333333332
+            },
+            {
+              "x": 70.375,
+              "y": 20.333333333333332
+            },
+            {
+              "x": 70.375,
+              "y": 53.22222222222222
+            },
+            {
+              "x": 29.9375,
+              "y": 53.22222222222222
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-read",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-f",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "routine-card",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "R means RECORD. C means COMPARE. S means STORE. Operate in that order; the record is written before comparison, then the genuine object is stored."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "workshop-dial",
+          "label": "Set the teaching controller",
+          "polygon": [
+            {
+              "x": 29.75,
+              "y": 57.44444444444444
+            },
+            {
+              "x": 70.25,
+              "y": 57.44444444444444
+            },
+            {
+              "x": 70.25,
+              "y": 71.0
+            },
+            {
+              "x": 29.75,
+              "y": 71.0
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p08",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "R, C, S. The correction sleeve should now be accessible in the records archive."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "read-f",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "routine-dial"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Read the instruction card on the wall first."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "workshop-next",
+          "label": "Dispatch bay",
+          "polygon": [
+            {
+              "x": 75.5,
+              "y": 17.77777777777778
+            },
+            {
+              "x": 89.0625,
+              "y": 17.77777777777778
+            },
+            {
+              "x": 89.0625,
+              "y": 67.66666666666667
+            },
+            {
+              "x": 75.5,
+              "y": 67.66666666666667
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p08",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-d",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-workshop-dispatch"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "dispatch"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Set the controller and revisit the records archive to read the opened correction sleeve."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "DISPATCH →"
+        }
+      ],
+      "onEnter": [],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "dispatch",
+      "name": "Dispatch bay",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "dispatch",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/dispatch.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-g",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/dispatch-return.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "dispatch-back",
+          "label": "Instrument workshop",
+          "polygon": [
+            {
+              "x": 11.1875,
+              "y": 18.11111111111111
+            },
+            {
+              "x": 24.375,
+              "y": 18.11111111111111
+            },
+            {
+              "x": 24.375,
+              "y": 67.22222222222223
+            },
+            {
+              "x": 11.1875,
+              "y": 67.22222222222223
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-workshop-dispatch"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "workshop"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← WORKSHOP"
+        },
+        {
+          "id": "dispatch-board",
+          "label": "Read dispatch order",
+          "polygon": [
+            {
+              "x": 28.375,
+              "y": 21.22222222222222
+            },
+            {
+              "x": 71.625,
+              "y": 21.22222222222222
+            },
+            {
+              "x": 71.625,
+              "y": 45.0
+            },
+            {
+              "x": 28.375,
+              "y": 45.0
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-changed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-g",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-g",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "dispatch-order",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The board has turned. It now says M17 before R42; enter 17 then 42 in the accession keypad."
+                }
+              ]
+            },
+            {
+              "id": "r-before",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The transfer order will appear once you inspect the sorting cabinet and return."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "dispatch-cabinet",
+          "label": "Search sorting cabinet",
+          "polygon": [
+            {
+              "x": 29.4375,
+              "y": 55.77777777777778
+            },
+            {
+              "x": 50.3125,
+              "y": 55.77777777777778
+            },
+            {
+              "x": 50.3125,
+              "y": 72.11111111111111
+            },
+            {
+              "x": 29.4375,
+              "y": 72.11111111111111
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p09",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You found the M17 receipt, triangle tag and model stem. Hold one part, then select the other; if you are already holding the index card, just select the stem."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "dispatch-search"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "dispatch-keypad",
+          "label": "Model display latch",
+          "polygon": [
+            {
+              "x": 51.5625,
+              "y": 55.888888888888886
+            },
+            {
+              "x": 70.4375,
+              "y": 55.888888888888886
+            },
+            {
+              "x": 70.4375,
+              "y": 72.33333333333333
+            },
+            {
+              "x": 51.5625,
+              "y": 72.33333333333333
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p10",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The reference vault is open."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "read-g",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-d",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-e",
+                  "value": true
+                },
+                {
+                  "type": "itemEquipped",
+                  "itemId": "display-handle"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "vault-keypad"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Inspect the changed board, read both serials in the journal, and equip the combined display handle to use the model latch."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "dispatch-vault",
+          "label": "Reference vault",
+          "polygon": [
+            {
+              "x": 75.5,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 89.125,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 89.125,
+              "y": 67.33333333333333
+            },
+            {
+              "x": 75.5,
+              "y": 67.33333333333333
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p10",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-dispatch-vault"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "vault"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The secret vault display is sealed. The model latch controls its release."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "VAULT →"
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r-change",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "p09",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "change-g",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "change-g",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The dispatch board has flipped to reveal the serial order. Read the new board."
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    },
+    {
+      "id": "vault",
+      "name": "Reference vault",
+      "kind": "room",
+      "layers": [
+        {
+          "id": "vault",
+          "name": "Room illustration",
+          "depth": "background",
+          "src": "assets/images/vault.svg",
+          "parallax": 0,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-h",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/vault-return.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "vault-back",
+          "label": "Dispatch bay",
+          "polygon": [
+            {
+              "x": 11.25,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 24.0,
+              "y": 17.88888888888889
+            },
+            {
+              "x": 24.0,
+              "y": 67.11111111111111
+            },
+            {
+              "x": 11.25,
+              "y": 67.11111111111111
+            }
+          ],
+          "cursor": "navigate",
+          "rules": [
+            {
+              "id": "r-enter",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "door-dispatch-vault"
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "dispatch"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": [],
+          "signpost": "← DISPATCH"
+        },
+        {
+          "id": "vault-display",
+          "label": "Inspect paired exhibits",
+          "polygon": [
+            {
+              "x": 27.1875,
+              "y": 20.22222222222222
+            },
+            {
+              "x": 72.875,
+              "y": 20.22222222222222
+            },
+            {
+              "x": 72.875,
+              "y": 53.111111111111114
+            },
+            {
+              "x": 27.1875,
+              "y": 53.111111111111114
+            }
+          ],
+          "cursor": "inspect",
+          "rules": [
+            {
+              "id": "r-changed",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "change-h",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "read-h",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "final-exhibits",
+                  "quiet": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Both panels illuminate. M17 is marked TEACHING. R42 is marked REFERENCE. The original report omitted Eda's correction; the genuine reference was safely stored here."
+                }
+              ]
+            },
+            {
+              "id": "r-before",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two panels are covered until the custody chain is restored. Sort the slips, leave, and return."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "vault-slips",
+          "label": "Reconstruct custody slips",
+          "polygon": [
+            {
+              "x": 29.375,
+              "y": 57.22222222222222
+            },
+            {
+              "x": 50.3125,
+              "y": 57.22222222222222
+            },
+            {
+              "x": 50.3125,
+              "y": 72.88888888888889
+            },
+            {
+              "x": 29.375,
+              "y": 72.88888888888889
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p11",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Arrival, replica marked, genuine R42 stored, correction entered. This is the full sequence."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "custody-order"
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        },
+        {
+          "id": "vault-correction",
+          "label": "Complete the correction",
+          "polygon": [
+            {
+              "x": 50.875,
+              "y": 56.666666666666664
+            },
+            {
+              "x": 71.625,
+              "y": 56.666666666666664
+            },
+            {
+              "x": 71.625,
+              "y": 73.0
+            },
+            {
+              "x": 50.875,
+              "y": 73.0
+            }
+          ],
+          "cursor": "gear",
+          "rules": [
+            {
+              "id": "r-done",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p12",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The truth is in your journal. Return to intake and submit the corrected museum label."
+                }
+              ]
+            },
+            {
+              "id": "r-open",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "p11",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "read-h",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "final-case"
+                }
+              ]
+            },
+            {
+              "id": "r-wait",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Restore custody and inspect the illuminated exhibits after returning."
+                }
+              ]
+            }
+          ],
+          "visibleWhen": []
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "r-change",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "p11",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "change-h",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "change-h",
+              "value": true
+            },
+            {
+              "type": "showDialogue",
+              "text": "The two covered labels have lit up. Inspect the paired exhibits to complete the explanation."
+            }
+          ]
+        }
+      ],
+      "lighting": {
+        "vignette": 0.12,
+        "warmth": 0.1,
+        "dust": 0
+      },
+      "nav": {}
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "tray-search",
+      "type": "clutter",
+      "title": "Inventory tray",
+      "image": "assets/images/inventory-tray.svg",
+      "prompt": "Find the three marked inventory pieces.",
+      "targets": [
+        {
+          "id": "triangle",
+          "label": "Triangular seal",
+          "polygon": [
+            {
+              "x": 13.25,
+              "y": 33.333333333333336
+            },
+            {
+              "x": 33.5625,
+              "y": 33.333333333333336
+            },
+            {
+              "x": 33.5625,
+              "y": 65.55555555555556
+            },
+            {
+              "x": 13.25,
+              "y": 65.55555555555556
+            }
+          ]
+        },
+        {
+          "id": "wheel",
+          "label": "Dotted wheel",
+          "polygon": [
+            {
+              "x": 39.375,
+              "y": 34.0
+            },
+            {
+              "x": 60.625,
+              "y": 34.0
+            },
+            {
+              "x": 60.625,
+              "y": 68.44444444444444
+            },
+            {
+              "x": 39.375,
+              "y": 68.44444444444444
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "label": "Index card",
+          "polygon": [
+            {
+              "x": 65.8125,
+              "y": 34.22222222222222
+            },
+            {
+              "x": 87.875,
+              "y": 34.22222222222222
+            },
+            {
+              "x": 87.875,
+              "y": 66.0
+            },
+            {
+              "x": 65.8125,
+              "y": 66.0
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p01",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "index-card"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "triangle-seal"
+        },
+        {
+          "type": "addClue",
+          "clueId": "index",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "An index card and an exhibit seal. The wheel is pinned to the tray; the other two may be useful."
+        }
+      ]
+    },
+    {
+      "id": "accession-order",
+      "type": "place",
+      "title": "Accession shelf",
+      "prompt": "Select a tag, then select its numbered slot. Read rows left to right.",
+      "paper": "spiral",
+      "notes": [
+        "Read the shelf in numerical order.",
+        "L belongs in slot 1.",
+        "The training tag T belongs at the end.",
+        "M must sit directly before R."
+      ],
+      "pieces": [
+        {
+          "id": "tag-r",
+          "label": "R • record"
+        },
+        {
+          "id": "tag-t",
+          "label": "T • training"
+        },
+        {
+          "id": "tag-l",
+          "label": "L • ledger"
+        },
+        {
+          "id": "tag-m",
+          "label": "M • marked"
+        }
+      ],
+      "places": [
+        {
+          "id": "slot1",
+          "label": "1",
+          "x": 29,
+          "y": 30,
+          "answer": "tag-l"
+        },
+        {
+          "id": "slot2",
+          "label": "2",
+          "x": 71,
+          "y": 30,
+          "answer": "tag-m"
+        },
+        {
+          "id": "slot3",
+          "label": "3",
+          "x": 29,
+          "y": 73,
+          "answer": "tag-r"
+        },
+        {
+          "id": "slot4",
+          "label": "4",
+          "x": 71,
+          "y": 73,
+          "answer": "tag-t"
+        }
+      ],
+      "showScore": true,
+      "wrongText": "Read the accession rules again.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p02",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "accessions",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "L, M, R, T. The accession register is restored. The door to the balance gallery clicks open."
+        }
+      ]
+    },
+    {
+      "id": "reference-dial",
+      "type": "dial",
+      "title": "Replay cylinder",
+      "prompt": "Use the index card's three engraved symbols, left to right.",
+      "rings": [
+        [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V"
+        ],
+        [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V"
+        ],
+        [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V"
+        ]
+      ],
+      "solution": [
+        "II",
+        "V",
+        "I"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p03",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "replay",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The mechanism sets itself to replay the disputed inspection. Instructions on its base: make a complete return circuit, then read the changed cards."
+        }
+      ]
+    },
+    {
+      "id": "archive-keypad",
+      "type": "keypad",
+      "title": "Archive case",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "2417",
+      "prompt": "Exhibit number, then the newly stamped docket number.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p04",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "first-record",
+          "quiet": true
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "discrepancy"
+        },
+        {
+          "type": "markDoor",
+          "doorId": "door-length-archive"
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "archive"
+        }
+      ]
+    },
+    {
+      "id": "rub-docket",
+      "type": "rub",
+      "title": "Restore the inspection docket",
+      "prompt": "Rub the three marked smudges. Keyboard: use the 'Rub the next part away' button.",
+      "image": "assets/images/docket-dust.svg",
+      "under": "assets/images/docket-clean.svg",
+      "brush": 12,
+      "spots": [
+        {
+          "id": "mark",
+          "x": 22.5,
+          "y": 37.7778,
+          "rx": 9,
+          "ry": 9,
+          "text": "Triangle — teaching mark"
+        },
+        {
+          "id": "serial",
+          "x": 50,
+          "y": 52.2222,
+          "rx": 9,
+          "ry": 9,
+          "text": "M17 — the replica serial"
+        },
+        {
+          "id": "date",
+          "x": 77.5,
+          "y": 66.6667,
+          "rx": 9,
+          "ry": 9,
+          "text": "19:20 — correction entered"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p05",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "teaching-docket",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The three marks survived: a triangle, M17, and a correction stamped 19:20. It was not the reference object."
+        }
+      ]
+    },
+    {
+      "id": "restore-plan",
+      "type": "turn",
+      "title": "Restore the exhibit plan",
+      "prompt": "Rotate the square pieces until the title, border and corridors connect.",
+      "image": "assets/images/floor-plan.svg",
+      "crop": {
+        "x": 21.875,
+        "y": 0,
+        "w": 56.25
+      },
+      "cut": "squares",
+      "cols": 3,
+      "rows": 3,
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p06",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "vault-plan",
+          "quiet": true
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "routine"
+        }
+      ]
+    },
+    {
+      "id": "display-cards",
+      "type": "place",
+      "title": "Match display cards",
+      "prompt": "Select a tag, then select its numbered slot. Read rows left to right.",
+      "paper": "spiral",
+      "notes": [
+        "The labels on the four brackets give the order.",
+        "Read from the left: triangle, semicircle, square, star.",
+        "The etched codes are A1, C2, B4, D3 in that order."
+      ],
+      "pieces": [
+        {
+          "id": "card-d3",
+          "label": "D3 • star"
+        },
+        {
+          "id": "card-b4",
+          "label": "B4 • square"
+        },
+        {
+          "id": "card-a1",
+          "label": "A1 • triangle"
+        },
+        {
+          "id": "card-c2",
+          "label": "C2 • semicircle"
+        }
+      ],
+      "places": [
+        {
+          "id": "slot1",
+          "label": "1",
+          "x": 29,
+          "y": 30,
+          "answer": "card-a1"
+        },
+        {
+          "id": "slot2",
+          "label": "2",
+          "x": 71,
+          "y": 30,
+          "answer": "card-c2"
+        },
+        {
+          "id": "slot3",
+          "label": "3",
+          "x": 29,
+          "y": 73,
+          "answer": "card-b4"
+        },
+        {
+          "id": "slot4",
+          "label": "4",
+          "x": 71,
+          "y": 73,
+          "answer": "card-d3"
+        }
+      ],
+      "showScore": true,
+      "wrongText": "Read the accession rules again.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p07",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "display-catalogue",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The cards have been restored. The glass cabinet will change when you leave and come back."
+        }
+      ]
+    },
+    {
+      "id": "routine-dial",
+      "type": "dial",
+      "title": "Teaching routine controller",
+      "prompt": "The three order letters are written on the wall's instruction card.",
+      "rings": [
+        [
+          "R",
+          "C",
+          "S",
+          "X"
+        ],
+        [
+          "C",
+          "S",
+          "R",
+          "X"
+        ],
+        [
+          "X",
+          "R",
+          "C",
+          "S"
+        ]
+      ],
+      "solution": [
+        "R",
+        "C",
+        "S"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p08",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "routine-order",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The routine is now aligned: record, compare, store. Return to the records archive. Its bound ledger should have opened."
+        }
+      ]
+    },
+    {
+      "id": "dispatch-search",
+      "type": "clutter",
+      "title": "Dispatch sorting cabinet",
+      "prompt": "Find the triangular teaching tag, M17 receipt and model stem.",
+      "image": "assets/images/dispatch-tray.svg",
+      "targets": [
+        {
+          "id": "dispatch-tag",
+          "label": "Triangle tag",
+          "polygon": [
+            {
+              "x": 13.5,
+              "y": 33.888888888888886
+            },
+            {
+              "x": 33.8125,
+              "y": 33.888888888888886
+            },
+            {
+              "x": 33.8125,
+              "y": 64.33333333333333
+            },
+            {
+              "x": 13.5,
+              "y": 64.33333333333333
+            }
+          ]
+        },
+        {
+          "id": "dispatch-receipt",
+          "label": "M17 receipt",
+          "polygon": [
+            {
+              "x": 39.625,
+              "y": 33.111111111111114
+            },
+            {
+              "x": 60.5625,
+              "y": 33.111111111111114
+            },
+            {
+              "x": 60.5625,
+              "y": 64.22222222222223
+            },
+            {
+              "x": 39.625,
+              "y": 64.22222222222223
+            }
+          ]
+        },
+        {
+          "id": "dispatch-stem",
+          "label": "Model stem",
+          "polygon": [
+            {
+              "x": 66.875,
+              "y": 35.111111111111114
+            },
+            {
+              "x": 86.25,
+              "y": 35.111111111111114
+            },
+            {
+              "x": 86.25,
+              "y": 64.55555555555556
+            },
+            {
+              "x": 66.875,
+              "y": 64.55555555555556
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p09",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "model-stem"
+        },
+        {
+          "type": "addClue",
+          "clueId": "dispatch-record",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The model stem attaches to the index card to make a demonstration handle. Hold either piece and select the other. If the index card is already held, just select the stem. On a computer you can also drag one onto the other. Then return to read the changed dispatch board."
+        }
+      ]
+    },
+    {
+      "id": "vault-keypad",
+      "type": "keypad",
+      "title": "Reference vault accession",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "1742",
+      "prompt": "Enter the two serials in the corrected dispatch order.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p10",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "vault-access",
+          "quiet": true
+        },
+        {
+          "type": "startChapter",
+          "chapterId": "correction"
+        },
+        {
+          "type": "markDoor",
+          "doorId": "door-dispatch-vault"
+        },
+        {
+          "type": "navigateToView",
+          "viewId": "vault"
+        }
+      ]
+    },
+    {
+      "id": "custody-order",
+      "type": "place",
+      "title": "Reconstruct custody",
+      "prompt": "Select a tag, then select its numbered slot. Read rows left to right.",
+      "paper": "spiral",
+      "notes": [
+        "The arrival register is the first record.",
+        "The marked training slip follows arrival but precedes storage.",
+        "R42 goes to the vault before the correction is entered.",
+        "The clerk's correction is the last record, at 19:20."
+      ],
+      "pieces": [
+        {
+          "id": "correction-slip",
+          "label": "Correction"
+        },
+        {
+          "id": "vault-slip",
+          "label": "R42 to vault"
+        },
+        {
+          "id": "arrival-slip",
+          "label": "Arrival"
+        },
+        {
+          "id": "replica-slip",
+          "label": "M17 marked"
+        }
+      ],
+      "places": [
+        {
+          "id": "slot1",
+          "label": "1",
+          "x": 29,
+          "y": 30,
+          "answer": "arrival-slip"
+        },
+        {
+          "id": "slot2",
+          "label": "2",
+          "x": 71,
+          "y": 30,
+          "answer": "replica-slip"
+        },
+        {
+          "id": "slot3",
+          "label": "3",
+          "x": 29,
+          "y": 73,
+          "answer": "vault-slip"
+        },
+        {
+          "id": "slot4",
+          "label": "4",
+          "x": 71,
+          "y": 73,
+          "answer": "correction-slip"
+        }
+      ],
+      "showScore": true,
+      "wrongText": "Read the accession rules again.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p11",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "custody",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The sequence is consistent. Leave the vault and re-enter it; the paired exhibits will illuminate once the custody chain is complete."
+        }
+      ]
+    },
+    {
+      "id": "final-case",
+      "type": "tell",
+      "title": "The missing correction",
+      "prompt": "Use the journal and both illuminated exhibit labels. Each answer can be explained from records, not guesses.",
+      "steps": [
+        {
+          "id": "q1",
+          "label": "Docket 17",
+          "text": "Which object was the marked teaching replica?",
+          "image": "assets/images/docket-clean.svg",
+          "choices": [
+            {
+              "text": "M17, marked with a triangle",
+              "right": true,
+              "reply": "The restored docket explicitly calls M17 the teaching replica."
+            },
+            {
+              "text": "R42, the reference",
+              "reply": "R42 appears in the corrected transfer record, not as the teaching serial."
+            },
+            {
+              "text": "The dotted wheel",
+              "reply": "The wheel was a label in the intake tray, not a numbered exhibit."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Custody",
+          "text": "Where did the genuine reference go?",
+          "image": "assets/images/vault-return.svg",
+          "choices": [
+            {
+              "text": "It remained in the balance gallery",
+              "reply": "The dispatch transfer points elsewhere."
+            },
+            {
+              "text": "It was sent to the reference vault",
+              "right": true,
+              "reply": "R42's transfer card and the ordered custody slips agree."
+            },
+            {
+              "text": "It was destroyed",
+              "reply": "The vault display proves the genuine object survived."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "The replay",
+          "text": "Why did the displays change between visits?",
+          "image": "assets/images/workshop.svg",
+          "choices": [
+            {
+              "text": "A hidden person was replacing them",
+              "reply": "No person was needed. The workshop controller documents a replay."
+            },
+            {
+              "text": "The building was unsafe",
+              "reply": "The exhibits are fictional teaching displays, not live instruments."
+            },
+            {
+              "text": "The teaching routine replayed the disputed sequence",
+              "right": true,
+              "reply": "Record, compare, store. The replay reconstructs the inspection."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "label": "19:20",
+          "text": "Why does the printed report disagree with the exhibits?",
+          "image": "assets/images/archive-return.svg",
+          "choices": [
+            {
+              "text": "The correction was entered but never included in the printed record",
+              "right": true,
+              "reply": "The opened ledger preserves the clerk's unfiled correction."
+            },
+            {
+              "text": "The genuine standard was the triangle-marked object",
+              "reply": "The teaching mark belongs to M17, not R42."
+            },
+            {
+              "text": "The accession order was reversed",
+              "reply": "The custody slips verify the order; the final correction was omitted."
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "p12",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "truth",
+          "quiet": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The record is complete. Return through the bureau to the intake desk; file the corrected museum label, preserving both exhibits and the clerk's explanation."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h1",
+      "requiredFlagNotSet": "p01",
+      "when": [],
+      "viewIds": [
+        "intake"
+      ],
+      "nudgeText": "The tray holds three marked pieces, all named on its label.",
+      "explicitSolutionText": "Examine the inventory tray. Click the triangle seal on the left, the wheel in the centre and the square index card on the right."
+    },
+    {
+      "id": "h2",
+      "requiredFlagNotSet": "p02",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p01",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "intake"
+      ],
+      "nudgeText": "The shelf reads left to right, then the next numbered row.",
+      "explicitSolutionText": "Click the accession shelf; put L in 1, M in 2, R in 3 and T in 4. Press Check."
+    },
+    {
+      "id": "h3",
+      "requiredFlagNotSet": "p03",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p02",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "balance"
+      ],
+      "nudgeText": "The card you collected fits the replay cylinder.",
+      "explicitSolutionText": "Enter the balance gallery; equip the index card from your inventory. Click the replay cylinder and set II, V, I from left to right. Pull the cylinder."
+    },
+    {
+      "id": "h4a",
+      "requiredFlagNotSet": "read-a",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p03",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "intake"
+      ],
+      "nudgeText": "The instructions asked you to walk a return circuit.",
+      "explicitSolutionText": "Go back to the intake office, then click the now-stamped arrival docket. It says 17."
+    },
+    {
+      "id": "h4b",
+      "requiredFlagNotSet": "read-b",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p03",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-a",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "balance"
+      ],
+      "nudgeText": "The balance looks different on the return visit.",
+      "explicitSolutionText": "Enter the balance gallery again. Inspect the reference balance; record the triangle teaching mark."
+    },
+    {
+      "id": "h4c",
+      "requiredFlagNotSet": "read-c",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p03",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-a",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-b",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "length"
+      ],
+      "nudgeText": "There is a numbered strip beside the archive case.",
+      "explicitSolutionText": "Enter the length bench, then read the exhibit strip. It says 24, exhibit first and docket second."
+    },
+    {
+      "id": "h4d",
+      "requiredFlagNotSet": "p04",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-c",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-a",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-b",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "length"
+      ],
+      "nudgeText": "The strip and docket make a four-digit record number.",
+      "explicitSolutionText": "At the length bench, use the archive keypad and enter 2417, exhibit 24 followed by arrival docket 17."
+    },
+    {
+      "id": "h5",
+      "requiredFlagNotSet": "p05",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p04",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "archive"
+      ],
+      "nudgeText": "The teaching docket contains three obscured boxes.",
+      "explicitSolutionText": "Open the dusted docket. Rub the three clearly marked smudges; triangle, M17, and 19:20 appear. Keyboard: use Rub the next part away."
+    },
+    {
+      "id": "h6",
+      "requiredFlagNotSet": "p06",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p05",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "archive"
+      ],
+      "nudgeText": "The plan's title and corridor lines reveal the right orientation.",
+      "explicitSolutionText": "Open the floor plan. Rotate each of the nine squares until the title reads upright, the coloured rooms align and the connecting corridors meet."
+    },
+    {
+      "id": "h7",
+      "requiredFlagNotSet": "p07",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p06",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "optical"
+      ],
+      "nudgeText": "The brackets are marked with both shapes and alphanumeric codes.",
+      "explicitSolutionText": "At optical display, read A1 triangle, C2 semicircle, B4 square, D3 star. Place them in slots 1–4 in that exact order and Check."
+    },
+    {
+      "id": "h7b",
+      "requiredFlagNotSet": "read-e",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p07",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "optical"
+      ],
+      "nudgeText": "The glass panel changes on arrival after matching the cards.",
+      "explicitSolutionText": "Leave optical for the records archive and return. Inspect the shifted exhibit labels: R42 is the original reference."
+    },
+    {
+      "id": "h8a",
+      "requiredFlagNotSet": "read-f",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-e",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "workshop"
+      ],
+      "nudgeText": "Read the workshop's printed instruction card.",
+      "explicitSolutionText": "Enter the workshop and read the teaching routine: RECORD, COMPARE, STORE."
+    },
+    {
+      "id": "h8",
+      "requiredFlagNotSet": "p08",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-f",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "workshop"
+      ],
+      "nudgeText": "The controller takes the initials of the three steps.",
+      "explicitSolutionText": "Set the workshop controller to R, C, S from left to right, and pull the cylinder."
+    },
+    {
+      "id": "h8b",
+      "requiredFlagNotSet": "read-d",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p08",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "archive"
+      ],
+      "nudgeText": "The bound ledger opens at the end of the teaching routine.",
+      "explicitSolutionText": "Return to optical, then records archive. Inspect the opened ledger. M17 was the teaching replica, R42 transferred to the vault, correction 19:20 was omitted."
+    },
+    {
+      "id": "h9",
+      "requiredFlagNotSet": "p09",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p08",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-d",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "dispatch"
+      ],
+      "nudgeText": "The sorting cabinet holds the three transfer artefacts.",
+      "explicitSolutionText": "Enter dispatch via workshop. Search the sorting cabinet for triangle tag (left), M17 receipt (centre), and model stem (right)."
+    },
+    {
+      "id": "h9b",
+      "requiredFlagNotSet": "handle-made",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p09",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "dispatch"
+      ],
+      "nudgeText": "The stem and the index card join into a model handle.",
+      "explicitSolutionText": "On a phone, hold the index card and then tap the stem. If the index card is already held, tap only the stem. You may also hold the stem and tap the card. On a computer drag one onto the other, then equip the display handle."
+    },
+    {
+      "id": "h10a",
+      "requiredFlagNotSet": "read-g",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p09",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "dispatch"
+      ],
+      "nudgeText": "The dispatch board changes when you leave and return.",
+      "explicitSolutionText": "Leave dispatch for workshop and return. Inspect the changed board: 17 then 42."
+    },
+    {
+      "id": "h10",
+      "requiredFlagNotSet": "p10",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-g",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "handle-made",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "dispatch"
+      ],
+      "nudgeText": "Use the corrected transfer order, and equip the display handle.",
+      "explicitSolutionText": "Equip the combined display handle, click the model display latch, enter 1742 and press Enter."
+    },
+    {
+      "id": "h11",
+      "requiredFlagNotSet": "p11",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p10",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "vault"
+      ],
+      "nudgeText": "Sequence the four custody records; the correction came last.",
+      "explicitSolutionText": "Open custody slips. Place Arrival, M17 marked, R42 to vault, Correction in slots 1–4. Press Check."
+    },
+    {
+      "id": "h11b",
+      "requiredFlagNotSet": "read-h",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p11",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "vault"
+      ],
+      "nudgeText": "The paired display illuminates after a return.",
+      "explicitSolutionText": "Leave the vault for dispatch, then re-enter. Inspect both illuminated panels: M17 teaching and R42 reference."
+    },
+    {
+      "id": "h12",
+      "requiredFlagNotSet": "p12",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-h",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "vault"
+      ],
+      "nudgeText": "Use the complete journal to answer what actually happened.",
+      "explicitSolutionText": "Open the correction. Choose M17 marked triangle; genuine R42 went to the vault; teaching routine replayed the disputed sequence; correction entered but omitted from printed report."
+    },
+    {
+      "id": "hwin",
+      "requiredFlagNotSet": "filed",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p12",
+          "value": true
+        }
+      ],
+      "viewIds": [
+        "intake"
+      ],
+      "nudgeText": "The completed museum record belongs at the first desk.",
+      "explicitSolutionText": "Return through every open door to intake. Click File corrected museum label to finish."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Catalogue the three inventory pieces.",
+      "viewIds": [
+        "intake"
+      ],
+      "when": [],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p01",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "text": "Restore the accession shelf order.",
+      "viewIds": [
+        "intake"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p01",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p02",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "text": "Enable the teaching replay cylinder.",
+      "viewIds": [
+        "balance"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p02",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t4a",
+      "text": "Return to intake and inspect the turned docket.",
+      "viewIds": [
+        "intake"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p03",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-a",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t4b",
+      "text": "Revisit the balance and identify the marked reference.",
+      "viewIds": [
+        "balance"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p03",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-a",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-b",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t4c",
+      "text": "Read the exhibit strip.",
+      "viewIds": [
+        "length"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-a",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "read-b",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-c",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t4d",
+      "text": "Open the archive case.",
+      "viewIds": [
+        "length"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-c",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "text": "Restore the teaching docket.",
+      "viewIds": [
+        "archive"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p04",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p05",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "text": "Reassemble the exhibit plan.",
+      "viewIds": [
+        "archive"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p05",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p06",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t7",
+      "text": "Match the display catalogue cards.",
+      "viewIds": [
+        "optical"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p06",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p07",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t7b",
+      "text": "Revisit the optical cabinet and read the reference card.",
+      "viewIds": [
+        "optical"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p07",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-e",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t8a",
+      "text": "Read the teaching routine.",
+      "viewIds": [
+        "workshop"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-e",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-f",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t8",
+      "text": "Set the routine controller.",
+      "viewIds": [
+        "workshop"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-f",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p08",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t8b",
+      "text": "Return to the archive and read the correction sleeve.",
+      "viewIds": [
+        "archive"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p08",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-d",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t9",
+      "text": "Search the dispatch cabinet.",
+      "viewIds": [
+        "dispatch"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-d",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p09",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t9b",
+      "text": "Combine index card and model stem.",
+      "viewIds": [
+        "dispatch"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p09",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "handle-made",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t10a",
+      "text": "Revisit dispatch and read the order.",
+      "viewIds": [
+        "dispatch"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p09",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-g",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "text": "Equip the display handle and open the vault.",
+      "viewIds": [
+        "dispatch"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-g",
+          "value": true
+        },
+        {
+          "type": "flagEquals",
+          "flag": "handle-made",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p10",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "text": "Reconstruct custody.",
+      "viewIds": [
+        "vault"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p10",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p11",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t11b",
+      "text": "Return to the vault and inspect the paired displays.",
+      "viewIds": [
+        "vault"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p11",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "read-h",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "text": "Complete the missing correction.",
+      "viewIds": [
+        "vault"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "read-h",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "p12",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "twin",
+      "text": "File the corrected museum label.",
+      "viewIds": [
+        "intake"
+      ],
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "p12",
+          "value": true
+        }
+      ],
+      "done": [
+        {
+          "type": "flagEquals",
+          "flag": "filed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "look": "notebook",
+    "people": [],
+    "clues": [
+      {
+        "id": "index",
+        "title": "The exhibit index",
+        "text": "The old index card shows the Roman numerals II • V • I beside the triangular seal, dotted wheel and square card, respectively."
+      },
+      {
+        "id": "accessions",
+        "title": "Accession order",
+        "text": "L – M – R – T; the training tag is separate. An intake sign says tags should be confirmed before opening the gallery."
+      },
+      {
+        "id": "replay",
+        "title": "The return circuit",
+        "text": "The replay cylinder re-enacts the night of a disputed inspection. Return to the intake receipt, then read the balance mark."
+      },
+      {
+        "id": "docket17",
+        "title": "Arrival docket 17",
+        "text": "The receipt flipped over after enabling the replay. Its stamp is 17."
+      },
+      {
+        "id": "triangle",
+        "title": "The shifted balance",
+        "text": "The indicator now points at the TRIANGLE / TEACHING MARK, not the neutral zero. The marked seal is a clue, not a new reference."
+      },
+      {
+        "id": "exhibit24",
+        "title": "The exhibit strip",
+        "text": "Exhibit number 24; docket from intake stamp 17. Enter exhibit first, then docket."
+      },
+      {
+        "id": "first-record",
+        "title": "The first discrepancy",
+        "text": "The archive record accepts 2417. The teaching mark and the reference are not the same thing; the next chapter follows the correction docket."
+      },
+      {
+        "id": "teaching-docket",
+        "title": "M17 • teaching mark",
+        "text": "The cleared docket records triangle teaching mark, M17 replica serial and correction entered 19:20."
+      },
+      {
+        "id": "vault-plan",
+        "title": "The omitted vault",
+        "text": "A reassembled floor plan shows a concealed reference vault reached from dispatch."
+      },
+      {
+        "id": "display-catalogue",
+        "title": "Original bracket data",
+        "text": "A1 triangle, C2 semicircle, B4 square, D3 star. The optical cabinet moves after the card order is matched."
+      },
+      {
+        "id": "real-serial",
+        "title": "R42 • original reference",
+        "text": "The return to optical reveals a card stamped R42: ORIGINAL REFERENCE / TRANSFER TO VAULT."
+      },
+      {
+        "id": "routine-card",
+        "title": "Three steps",
+        "text": "RECORD (R), COMPARE (C), STORE (S). The controller replays the sequence, it is not a live instrument."
+      },
+      {
+        "id": "routine-order",
+        "title": "Teaching routine aligned",
+        "text": "The R-C-S controller reproduces the disputed inspection, revealing the bound ledger's correction."
+      },
+      {
+        "id": "unfiled-correction",
+        "title": "Eda's correction",
+        "text": "The open sleeve says M17 was the teaching replica. R42 transferred to the reference vault. Correction entered 19:20 but was not included in the final printed summary."
+      },
+      {
+        "id": "dispatch-record",
+        "title": "M17 dispatch receipt",
+        "text": "The triangular tag and M17 receipt identify the teaching display. The model stem combines with the index card."
+      },
+      {
+        "id": "dispatch-order",
+        "title": "Corrected transfer order",
+        "text": "The dispatch board flipped to reveal M17 before R42, serial digits 17 then 42."
+      },
+      {
+        "id": "vault-access",
+        "title": "The hidden vault",
+        "text": "The corrected serial order opened the display vault. R42 was stored inside, not discarded."
+      },
+      {
+        "id": "custody",
+        "title": "The custody sequence",
+        "text": "Arrival recorded; M17 teaching mark; R42 moved to vault; clerk's correction entered at 19:20 and omitted from print."
+      },
+      {
+        "id": "final-exhibits",
+        "title": "Paired exhibit panels",
+        "text": "The vault displays both objects with explicit lettering: M17 TEACHING and R42 REFERENCE. No colour-dependent clue."
+      },
+      {
+        "id": "truth",
+        "title": "The full correction",
+        "text": "The replay restored the records; M17 was a teaching replica, R42 the original reference held in the vault. The report omitted the clerk Eda's correction, unfairly blaming her. Preserve the actual chain and both objects."
+      }
+    ],
+    "story": [
+      {
+        "id": "s1",
+        "when": [],
+        "text": "Catalogue the intake exhibits before entering the gallery."
+      },
+      {
+        "id": "s2",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "p03",
+            "value": true
+          }
+        ],
+        "text": "The teaching replay is engaged. Return to intake and compare what changed in the balance gallery."
+      },
+      {
+        "id": "s3",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "read-a",
+            "value": true
+          },
+          {
+            "type": "flagEquals",
+            "flag": "read-b",
+            "value": true
+          }
+        ],
+        "text": "The intake stamp and teaching mark reveal a discrepancy. Use the length bench's exhibit strip to open the archive."
+      },
+      {
+        "id": "s4",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "p05",
+            "value": true
+          }
+        ],
+        "text": "The restored docket identifies M17 as a teaching replica. Reassemble the floor plan to find the missing vault."
+      },
+      {
+        "id": "s5",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "p08",
+            "value": true
+          }
+        ],
+        "text": "The display card and workshop routine connect R42 to the disputed correction. Return to the archive; the ledger has opened."
+      },
+      {
+        "id": "s6",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "p10",
+            "value": true
+          }
+        ],
+        "text": "The vault contains the two exhibits and the custody slips. Restore their sequence and inspect the panels."
+      },
+      {
+        "id": "s7",
+        "when": [
+          {
+            "type": "flagEquals",
+            "flag": "p12",
+            "value": true
+          }
+        ],
+        "text": "The clerk's correction was omitted. Return to intake and file an accurate museum record."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "inventory",
+      "title": "The inventory",
+      "above": "CHAPTER I",
+      "text": "The collection is due at dawn. The teaching display has not been touched since the last disputed inspection."
+    },
+    {
+      "id": "discrepancy",
+      "title": "The discrepancy",
+      "above": "CHAPTER II",
+      "text": "The archive gives the first correction. Which object carried the triangle, and where was its genuine counterpart kept?"
+    },
+    {
+      "id": "routine",
+      "title": "The routine",
+      "above": "CHAPTER III",
+      "text": "The floor plan identifies a concealed reference vault. The teaching routine will replay the record sequence."
+    },
+    {
+      "id": "correction",
+      "title": "The unfiled correction",
+      "above": "CHAPTER IV",
+      "text": "The last cabinet is open. Establish the chain of custody before you file the museum's corrected record."
+    }
+  ],
+  "map": {
+    "title": "Municipal bureau · visitor route",
+    "paper": "spiral",
+    "travel": false,
+    "rooms": [
+      {
+        "id": "intake-plan",
+        "name": "Intake",
+        "polygon": [
+          {
+            "x": 6,
+            "y": 19
+          },
+          {
+            "x": 28,
+            "y": 19
+          },
+          {
+            "x": 28,
+            "y": 51
+          },
+          {
+            "x": 6,
+            "y": 51
+          }
+        ],
+        "viewIds": [
+          "intake"
+        ],
+        "secret": false
+      },
+      {
+        "id": "balance-plan",
+        "name": "Balance",
+        "polygon": [
+          {
+            "x": 28,
+            "y": 19
+          },
+          {
+            "x": 50,
+            "y": 19
+          },
+          {
+            "x": 50,
+            "y": 51
+          },
+          {
+            "x": 28,
+            "y": 51
+          }
+        ],
+        "viewIds": [
+          "balance"
+        ],
+        "secret": false
+      },
+      {
+        "id": "length-plan",
+        "name": "Length",
+        "polygon": [
+          {
+            "x": 50,
+            "y": 19
+          },
+          {
+            "x": 72,
+            "y": 19
+          },
+          {
+            "x": 72,
+            "y": 51
+          },
+          {
+            "x": 50,
+            "y": 51
+          }
+        ],
+        "viewIds": [
+          "length"
+        ],
+        "secret": false
+      },
+      {
+        "id": "archive-plan",
+        "name": "Archive",
+        "polygon": [
+          {
+            "x": 72,
+            "y": 19
+          },
+          {
+            "x": 94,
+            "y": 19
+          },
+          {
+            "x": 94,
+            "y": 51
+          },
+          {
+            "x": 72,
+            "y": 51
+          }
+        ],
+        "viewIds": [
+          "archive"
+        ],
+        "secret": false
+      },
+      {
+        "id": "optical-plan",
+        "name": "Optical",
+        "polygon": [
+          {
+            "x": 72,
+            "y": 51
+          },
+          {
+            "x": 94,
+            "y": 51
+          },
+          {
+            "x": 94,
+            "y": 83
+          },
+          {
+            "x": 72,
+            "y": 83
+          }
+        ],
+        "viewIds": [
+          "optical"
+        ],
+        "secret": false
+      },
+      {
+        "id": "workshop-plan",
+        "name": "Workshop",
+        "polygon": [
+          {
+            "x": 50,
+            "y": 51
+          },
+          {
+            "x": 72,
+            "y": 51
+          },
+          {
+            "x": 72,
+            "y": 83
+          },
+          {
+            "x": 50,
+            "y": 83
+          }
+        ],
+        "viewIds": [
+          "workshop"
+        ],
+        "secret": false
+      },
+      {
+        "id": "dispatch-plan",
+        "name": "Dispatch",
+        "polygon": [
+          {
+            "x": 28,
+            "y": 51
+          },
+          {
+            "x": 50,
+            "y": 51
+          },
+          {
+            "x": 50,
+            "y": 83
+          },
+          {
+            "x": 28,
+            "y": 83
+          }
+        ],
+        "viewIds": [
+          "dispatch"
+        ],
+        "secret": false
+      },
+      {
+        "id": "vault-plan",
+        "name": "Reference vault",
+        "polygon": [
+          {
+            "x": 6,
+            "y": 51
+          },
+          {
+            "x": 28,
+            "y": 51
+          },
+          {
+            "x": 28,
+            "y": 83
+          },
+          {
+            "x": 6,
+            "y": 83
+          }
+        ],
+        "viewIds": [
+          "vault"
+        ],
+        "secret": true
+      }
+    ],
+    "doors": [
+      {
+        "id": "door-intake-balance",
+        "name": "Intake to balance",
+        "x": 28,
+        "y": 35
+      },
+      {
+        "id": "door-balance-length",
+        "name": "Balance to length",
+        "x": 50,
+        "y": 35
+      },
+      {
+        "id": "door-length-archive",
+        "name": "Length to archive",
+        "x": 72,
+        "y": 35
+      },
+      {
+        "id": "door-archive-optical",
+        "name": "Archive to optical",
+        "x": 83,
+        "y": 51
+      },
+      {
+        "id": "door-optical-workshop",
+        "name": "Optical to workshop",
+        "x": 72,
+        "y": 67
+      },
+      {
+        "id": "door-workshop-dispatch",
+        "name": "Workshop to dispatch",
+        "x": 50,
+        "y": 67
+      },
+      {
+        "id": "door-dispatch-vault",
+        "name": "Dispatch to reference vault",
+        "x": 28,
+        "y": 67
+      }
+    ]
+  },
+  "victory": {
+    "title": "The reference has a name",
+    "text": "The museum now holds two correctly labelled exhibits and the complete correction. Eda's careful work survives alongside the error it explained. The building is quiet for the first time in years. You have restored the reference and the record.",
+    "toBeContinued": false,
+    "endings": [],
+    "report": {
+      "title": "The disputed inspection",
+      "pages": [
+        {
+          "id": "page1",
+          "heading": "Teaching mark",
+          "text": "M17 was the marked teaching replica. The old routine changed the arrival register and balance label so the distinction became visible."
+        },
+        {
+          "id": "page2",
+          "heading": "Original reference",
+          "text": "The optical cabinet revealed R42. The workshop routine reopened Eda's correction in the archive, and the dispatch board exposed the transfer order."
+        },
+        {
+          "id": "page3",
+          "heading": "The proper record",
+          "text": "The vault's custody slips explain the last two exhibits. The genuine reference was stored safely and the 19:20 correction was never included in the printed record. The museum label preserves the whole chain."
+        }
+      ]
+    }
+  },
+  "combinations": [
+    {
+      "id": "join-handle",
+      "ingredients": [
+        "index-card",
+        "model-stem"
+      ],
+      "result": "display-handle",
+      "text": "The index card slides onto the stem to make the exhibit's model handle.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "handle-made",
+          "value": true
+        }
+      ]
+    }
+  ]
+}
