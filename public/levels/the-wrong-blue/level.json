@@ -1,0 +1,4194 @@
+{
+  "schemaVersion": 1,
+  "id": "the-wrong-blue",
+  "title": "The Wrong Blue",
+  "subtitle": "Three people, one spoiled cloth, and a colour that gives somebody away.",
+  "description": "Forty wedding cloths are on the cart. The forty-first has been ruined, and the master of the dye yard has locked the gate until she knows who did it. You are the only person who cannot have done it, so you are the one who has to find out.",
+  "author": "chinmayvaghela96-hub",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "cover": "assets/images/cover.svg",
+  "startView": "vatshed",
+  "intro": "You came at nine to collect forty-one cloths, dyed with indigo for a wedding. The cart has to leave at first light.\n\nForty are loaded. The last one was hung out to dry at eight, and half an hour later it was gone. They found it pushed down in a tub, blotched and half green.\n\nRukhi-ben, who runs the yard, has locked the gate. \"Nobody leaves,\" she says, \"until I know which of them did it.\"",
+  "flags": {
+    "rukhi_met": false,
+    "book_read": false,
+    "devji_met": false,
+    "meera_met": false,
+    "kanu_met": false,
+    "strip_wet": false,
+    "strip_done": false,
+    "card_done": false,
+    "time_known": false,
+    "devji_ok": false,
+    "drawer_open": false,
+    "meera_ok": false,
+    "alibi_done": false,
+    "store_open": false,
+    "ledger_read": false,
+    "crate_done": false,
+    "trough_full": false,
+    "old_tried": false,
+    "new_tried": false,
+    "rubbed": false,
+    "solved": false,
+    "cloth_dipped": false,
+    "gate_open": false
+  },
+  "items": [
+    {
+      "id": "white-strip",
+      "name": "White Strip",
+      "description": "Plain cotton, for trying the vat.",
+      "lore": "It has never been near anything blue. Somebody has hemmed it, which is more care than most test strips get.",
+      "icon": "assets/images/items/white-strip.svg"
+    },
+    {
+      "id": "wet-strip",
+      "name": "Wet Green Strip",
+      "description": "Straight from the vat, and green.",
+      "lore": "It is dripping on your shoes. The book says that the air does the rest.",
+      "icon": "assets/images/items/wet-strip.svg"
+    },
+    {
+      "id": "jaggery",
+      "name": "Lump of Jaggery",
+      "description": "Raw brown sugar, with tooth marks.",
+      "lore": "It feeds the vats, and it keeps them alive in winter. This lump was feeding somebody else.",
+      "icon": "assets/images/items/jaggery.svg"
+    },
+    {
+      "id": "old-cake",
+      "name": "Old Indigo Cake",
+      "description": "Dark, light in the hand, marked with a leaf.",
+      "lore": "A whole field goes into a few of these. It weighs so little that you look twice to see whether you are holding it.",
+      "icon": "assets/images/items/old-cake.svg"
+    },
+    {
+      "id": "new-cake",
+      "name": "New Indigo Cake",
+      "description": "Very smooth, very blue, rather heavy.",
+      "lore": "From the crate that came upriver. There is no mark on it. The corners are as square as a brick.",
+      "icon": "assets/images/items/new-cake.svg"
+    },
+    {
+      "id": "last-cloth",
+      "name": "The Spoiled Cloth",
+      "description": "The forty-first wedding cloth, half turned.",
+      "lore": "Rukhi-ben has rinsed the sour water out of it. It can go back into the vat.",
+      "icon": "assets/images/items/last-cloth.svg"
+    },
+    {
+      "id": "dipped-cloth",
+      "name": "The Last Cloth",
+      "description": "Wet and green, with every mark white.",
+      "lore": "Green now. It will not be green for long.",
+      "icon": "assets/images/items/dipped-cloth.svg"
+    },
+    {
+      "id": "gate-key",
+      "name": "Gate Key",
+      "description": "The only one, from Rukhi-ben's belt.",
+      "lore": "Worn smooth on one side by her thumb. She has been turning it over all evening.",
+      "icon": "assets/images/items/gate-key.svg"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "book",
+      "type": "note",
+      "title": "The yard book",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "book_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "sour"
+        },
+        {
+          "type": "addClue",
+          "clueId": "cakes"
+        },
+        {
+          "type": "addClue",
+          "clueId": "lockrule"
+        }
+      ],
+      "pages": [
+        {
+          "heading": "For whoever comes after me",
+          "body": "The vat does not make cloth blue. The vat gets it ready, and the air does the rest.\n\nThe blue comes up in flecks. The flecks grow until they touch. In twenty minutes it is done.\n\nDo not take my word for it. Take a white strip from the peg, put it in the vat, and hang it on the line. Everybody who works here does that on the first day, and nobody forgets it."
+        },
+        {
+          "heading": "Sour water",
+          "body": "Tamarind water stops the turning. Put a cloth in it and it stays exactly as it was at that moment, for good.\n\nThat is how I made the turning card on the wall: five strips, and a different number of minutes for each."
+        },
+        {
+          "heading": "Buying indigo",
+          "body": "Good indigo is light. Drop a cake in water and it floats.\n\nA cheat mixes in clay, and clay sinks. Fill the trough in the court to the long mark first, or you will learn nothing.\n\nIf it sinks, rub it. Paint comes off. Indigo does not."
+        },
+        {
+          "heading": "The store",
+          "body": "The indigo in there is worth more than the roof over it, so I lock it.\n\nI set the lock by the cloth of the season. Look at one square of the pattern and count each kind of mark. The lock has four marks on its plate. Give it the numbers in that order.\n\nRukhi"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "type": "place",
+      "title": "The turning card",
+      "prompt": "Somebody knocked the strips off. Put them back in order, from no time in the air to the longest.",
+      "image": "assets/images/card.svg",
+      "bigPictures": true,
+      "showScore": true,
+      "wrongText": "Look at the flecks: how big are they, and do they touch?",
+      "notes": [
+        "The blue comes up in flecks.",
+        "The flecks grow until they touch.",
+        "In twenty minutes it is done.",
+        "Sour water stopped each strip after a different number of minutes. More time in the air, more blue."
+      ],
+      "pieces": [
+        {
+          "id": "strip-a",
+          "label": "Strip A",
+          "image": "assets/images/strips/a.svg"
+        },
+        {
+          "id": "strip-b",
+          "label": "Strip B",
+          "image": "assets/images/strips/b.svg"
+        },
+        {
+          "id": "strip-c",
+          "label": "Strip C",
+          "image": "assets/images/strips/c.svg"
+        },
+        {
+          "id": "strip-d",
+          "label": "Strip D",
+          "image": "assets/images/strips/d.svg"
+        },
+        {
+          "id": "strip-e",
+          "label": "Strip E",
+          "image": "assets/images/strips/e.svg"
+        }
+      ],
+      "places": [
+        {
+          "id": "m0",
+          "label": "From the vat",
+          "x": 11,
+          "y": 50,
+          "answer": "strip-b"
+        },
+        {
+          "id": "m1",
+          "label": "2 minutes",
+          "x": 30,
+          "y": 50,
+          "answer": "strip-d"
+        },
+        {
+          "id": "m2",
+          "label": "5 minutes",
+          "x": 49,
+          "y": 50,
+          "answer": "strip-e"
+        },
+        {
+          "id": "m3",
+          "label": "10 minutes",
+          "x": 68,
+          "y": 50,
+          "answer": "strip-a"
+        },
+        {
+          "id": "m4",
+          "label": "20 minutes",
+          "x": 87,
+          "y": 50,
+          "answer": "strip-c"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "card_done",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "card"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Five strips, five moments. Now you can tell how long any cloth hung in the air."
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "type": "keypad",
+      "title": "The store lock",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "7352",
+      "prompt": "In order: drop, star, leaf, wheel.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "store_open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The bar slides back. Inside it is dry and dark, and smells of earth."
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "note",
+      "title": "The store ledger",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ledger_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "bought"
+        },
+        {
+          "type": "addClue",
+          "clueId": "short"
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Indigo",
+          "body": "Old stock, leaf mark: eleven cakes left.\n\nNew crate, bought upriver by Kanu: forty cakes, paid in full from the yard's money. He asked for a good price and says he got one.\n\nFirst cakes from the new crate went into the vat yesterday."
+        },
+        {
+          "heading": "Other things",
+          "body": "Jaggery for the vats: short again. That is five nights. Mice do not take it in whole lumps.\n\nPrinting blocks: eight. Meera says that the wheel is wearing thin. I said that it would last the winter.\n\nWhite cotton: enough."
+        }
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "clutter",
+      "title": "The newest crate",
+      "image": "assets/images/crate.svg",
+      "prompt": "Straw, blue cakes, and things that fell in.",
+      "targets": [
+        {
+          "id": "new",
+          "label": "Scratched new cake",
+          "polygon": [
+            {
+              "x": 42.6,
+              "y": 39.63
+            },
+            {
+              "x": 53.75,
+              "y": 39.63
+            },
+            {
+              "x": 53.75,
+              "y": 53.15
+            },
+            {
+              "x": 42.6,
+              "y": 53.15
+            }
+          ]
+        },
+        {
+          "id": "old",
+          "label": "Old cake in a leaf",
+          "polygon": [
+            {
+              "x": 76.46,
+              "y": 58.15
+            },
+            {
+              "x": 87.6,
+              "y": 58.15
+            },
+            {
+              "x": 87.6,
+              "y": 74.26
+            },
+            {
+              "x": 76.46,
+              "y": 74.26
+            }
+          ]
+        },
+        {
+          "id": "receipt",
+          "label": "Stamped receipt",
+          "polygon": [
+            {
+              "x": 21.25,
+              "y": 37.78
+            },
+            {
+              "x": 33.44,
+              "y": 37.78
+            },
+            {
+              "x": 33.44,
+              "y": 53.89
+            },
+            {
+              "x": 21.25,
+              "y": 53.89
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "label": "Brass weight",
+          "polygon": [
+            {
+              "x": 63.44,
+              "y": 37.78
+            },
+            {
+              "x": 69.38,
+              "y": 37.78
+            },
+            {
+              "x": 69.38,
+              "y": 51.11
+            },
+            {
+              "x": 63.44,
+              "y": 51.11
+            }
+          ]
+        },
+        {
+          "id": "scoop",
+          "label": "Stone scoop",
+          "polygon": [
+            {
+              "x": 59.27,
+              "y": 62.78
+            },
+            {
+              "x": 73.54,
+              "y": 62.78
+            },
+            {
+              "x": 73.54,
+              "y": 75.19
+            },
+            {
+              "x": 59.27,
+              "y": 75.19
+            }
+          ]
+        },
+        {
+          "id": "bead",
+          "label": "String of beads",
+          "polygon": [
+            {
+              "x": 90.0,
+              "y": 37.78
+            },
+            {
+              "x": 95.42,
+              "y": 37.78
+            },
+            {
+              "x": 95.42,
+              "y": 47.41
+            },
+            {
+              "x": 90.0,
+              "y": 47.41
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "crate_done",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "old-cake"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "new-cake"
+        },
+        {
+          "type": "addClue",
+          "clueId": "receipt"
+        },
+        {
+          "type": "showDialogue",
+          "text": "You keep one old cake and one new one. They look nearly the same. The new one is heavier."
+        },
+        {
+          "type": "showDialogue",
+          "text": "The receipt is for forty small blocks, dried but not fired. It has no name on it, only a red stamp: a little house with an arch."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "type": "sluice",
+      "title": "Filling the trough",
+      "prompt": "The water stands at the first mark. Bring it to the long mark, the seventh. A wheel moves the same number of steps every time, and you can turn it more than once.",
+      "start": 1,
+      "max": 10,
+      "goal": 7,
+      "gates": [
+        {
+          "id": "well",
+          "label": "Well wheel",
+          "change": 5
+        },
+        {
+          "id": "rain",
+          "label": "Rain wheel",
+          "change": 3
+        },
+        {
+          "id": "drain",
+          "label": "Drain wheel",
+          "change": -4
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "trough_full",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The water settles at the long mark, clear to the bottom."
+        }
+      ]
+    },
+    {
+      "id": "rub",
+      "type": "rub",
+      "title": "The wet lump",
+      "prompt": "Press and rub. Paint comes off. Indigo does not.",
+      "image": "assets/images/lump-blue.svg",
+      "under": "assets/images/lump-clay.svg",
+      "brush": 7,
+      "spots": [
+        {
+          "id": "left",
+          "x": 33,
+          "y": 44,
+          "rx": 9,
+          "ry": 13,
+          "text": "The blue comes off in one wipe. Under it is brown."
+        },
+        {
+          "id": "stamp",
+          "x": 48,
+          "y": 61,
+          "rx": 9,
+          "ry": 15,
+          "text": "Something is pressed into it: a little house with an arch."
+        },
+        {
+          "id": "right",
+          "x": 67,
+          "y": 70,
+          "rx": 7,
+          "ry": 9,
+          "text": "Clay, all the way through."
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "rubbed",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "brick"
+        },
+        {
+          "type": "showDialogue",
+          "text": "A brick. A small, unfired brick painted blue, with the kiln's own stamp on it. It is the same stamp as on the receipt."
+        }
+      ]
+    },
+    {
+      "id": "slate",
+      "type": "place",
+      "title": "Ten past eight",
+      "prompt": "Where was everybody when the cloth came down? Trust what one person saw of another before what people say about themselves.",
+      "image": "assets/images/plan.svg",
+      "showScore": false,
+      "wrongText": "Somebody is in a place where another person would have seen them, or would have missed them. Start with the two who saw each other.",
+      "notes": [
+        "Rukhi-ben: \"I see the gate and nothing else. Nobody came near it until you did.\"",
+        "Devji: \"I hung it on the line. I went out.\"",
+        "Meera, at ten past: \"Devji was on the back step, telling the dog about his knees.\"",
+        "Devji: \"Meera was at her table. Her shadow did not get up once.\"",
+        "Kanu: \"Then I walked round to the gate.\""
+      ],
+      "pieces": [
+        {
+          "id": "kanu",
+          "label": "Kanu",
+          "image": "assets/images/people/kanu.svg"
+        },
+        {
+          "id": "rukhi",
+          "label": "Rukhi-ben",
+          "image": "assets/images/people/rukhi.svg"
+        },
+        {
+          "id": "meera",
+          "label": "Meera",
+          "image": "assets/images/people/meera.svg"
+        },
+        {
+          "id": "devji",
+          "label": "Devji",
+          "image": "assets/images/people/devji.svg"
+        }
+      ],
+      "places": [
+        {
+          "id": "step",
+          "label": "The back step",
+          "x": 16,
+          "y": 75,
+          "answer": "devji"
+        },
+        {
+          "id": "line",
+          "label": "The drying line",
+          "x": 50,
+          "y": 42,
+          "answer": "kanu"
+        },
+        {
+          "id": "window",
+          "label": "The window by the gate",
+          "x": 50,
+          "y": 68,
+          "answer": "rukhi"
+        },
+        {
+          "id": "table",
+          "label": "The print table",
+          "x": 83,
+          "y": 75,
+          "answer": "meera"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "alibi_done",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "places"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Devji and Meera each speak for the other, and neither of them wanted to. Rukhi-ben saw the gate, and nobody was there. That leaves one person, and one place."
+        }
+      ]
+    },
+    {
+      "id": "accuse",
+      "type": "tell",
+      "title": "At Rukhi-ben's window",
+      "prompt": "Tell her what happened, and show her how you know.",
+      "steps": [
+        {
+          "id": "when",
+          "label": "When",
+          "image": "assets/images/cloth.svg",
+          "text": "When did the cloth come down from the line?",
+          "choices": [
+            {
+              "text": "At eight, before it could turn at all",
+              "reply": "Then there would be no flecks on it. Look at the card again."
+            },
+            {
+              "text": "At ten past eight",
+              "right": true,
+              "reply": "Ten minutes in the air, and then my sour water. Yes. I see it."
+            },
+            {
+              "text": "At half past eight, just before Devji came back",
+              "reply": "By then it would have been blue from edge to edge."
+            }
+          ]
+        },
+        {
+          "id": "who",
+          "label": "Who",
+          "image": "assets/images/scene-court.svg",
+          "text": "Who has told you something that is not true?",
+          "choices": [
+            {
+              "text": "Devji",
+              "reply": "He would not say where he went. Keeping quiet is not lying, and Meera heard him on the back step."
+            },
+            {
+              "text": "Meera",
+              "reply": "She hid a broken block from me, but every time she gave you was right. Devji saw her shadow at the table."
+            },
+            {
+              "text": "Kanu",
+              "right": true,
+              "reply": "Kanu talks a great deal. Which part of it is false?"
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "label": "The lie",
+          "image": "assets/images/people/kanu.svg",
+          "text": "Which of his words cannot be true?",
+          "choices": [
+            {
+              "text": "\"I buy the indigo.\"",
+              "reply": "That is true. It is in my ledger."
+            },
+            {
+              "text": "\"I saw him lift that cloth out of the vat, blue as midnight.\"",
+              "right": true,
+              "reply": "Go on. Why can it not be true?"
+            },
+            {
+              "text": "\"I keep the orders here.\"",
+              "reply": "He does, and he keeps them well."
+            }
+          ]
+        },
+        {
+          "id": "proof",
+          "label": "The proof",
+          "image": "assets/images/scene-strip.svg",
+          "text": "What can you show me that proves it?",
+          "choices": [
+            {
+              "text": "The glued block from the drawer",
+              "reply": "That tells me about Meera and her glue. It says nothing about the vat."
+            },
+            {
+              "text": "The jaggery from the dish",
+              "reply": "That tells me why the dog is fat. Kanu said something about a colour."
+            },
+            {
+              "text": "My test strip. It came out green, and only turned blue on the line",
+              "right": true,
+              "reply": "Everything comes out green. Whoever had stood beside Devji at eight would know it. Kanu was not there. He only knows the cloth as customers see it."
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "label": "Why",
+          "image": "assets/images/lump-clay.svg",
+          "text": "And why would he spoil it?",
+          "choices": [
+            {
+              "text": "To make trouble for Meera",
+              "reply": "He used her tub, and he let you hear about her wages. But that was to hide something, and you have not told me what."
+            },
+            {
+              "text": "To keep the cart waiting",
+              "reply": "It is his own order. Waiting costs him money."
+            },
+            {
+              "text": "His new cakes are painted brick. The last cloth would have come out pale, and you would have asked why",
+              "right": true,
+              "reply": "Forty cakes of clay, and my money in his pocket. A spoiled cloth is bad luck. A pale one is a question."
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "solved",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "itemId": "last-cloth"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "gate-key"
+        },
+        {
+          "type": "addClue",
+          "clueId": "truth"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Rukhi-ben does not raise her voice. \"Kanu. Is it so?\" For once he has nothing to say. Then he nods."
+        },
+        {
+          "type": "showDialogue",
+          "text": "He will pay it back, and he will do it here, at the vat, where he can learn what colour it is.",
+          "speaker": "Rukhi-ben"
+        },
+        {
+          "type": "showDialogue",
+          "text": "Here is the key. And here is the cloth. It is only half turned, so it can be dipped again. Take it to Devji, and then open the gate.",
+          "speaker": "Rukhi-ben"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "vatshed",
+      "name": "The vat shed",
+      "kind": "room",
+      "nav": {
+        "right": "court"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.3,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Vat shed",
+          "depth": "background",
+          "src": "assets/images/vatshed.svg",
+          "parallax": 7,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Vats, card and Devji",
+          "depth": "midground",
+          "src": "assets/images/vatshed-things.svg",
+          "parallax": 15,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "card_done",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/vatshed-things-card.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Cloth in the doorway",
+          "depth": "foreground",
+          "src": "assets/images/near-shed.svg",
+          "parallax": 40,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "dog",
+          "label": "Sleeping dog",
+          "polygon": [
+            {
+              "x": 5.83,
+              "y": 54.17
+            },
+            {
+              "x": 18.85,
+              "y": 54.17
+            },
+            {
+              "x": 18.85,
+              "y": 63.89
+            },
+            {
+              "x": 5.83,
+              "y": 63.89
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A yard dog, fast asleep and rather round for a stray. Somebody has been kind to him every night this week."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "dish",
+          "label": "The dog's dish",
+          "polygon": [
+            {
+              "x": 16.98,
+              "y": 62.96
+            },
+            {
+              "x": 23.75,
+              "y": 62.96
+            },
+            {
+              "x": 23.75,
+              "y": 69.07
+            },
+            {
+              "x": 16.98,
+              "y": 69.07
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "devji_ok",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Licked clean, apart from the crumbs."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "jaggery"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The dog opens one eye to see whether you mean to put that back."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "jaggery"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "dish"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Among the crumbs is a lump of jaggery, the raw brown sugar that goes into the vats. It is far too good for a dog."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "strips",
+          "label": "White test strips",
+          "polygon": [
+            {
+              "x": 36.15,
+              "y": 37.04
+            },
+            {
+              "x": 42.6,
+              "y": 37.04
+            },
+            {
+              "x": 42.6,
+              "y": 50.46
+            },
+            {
+              "x": 36.15,
+              "y": 50.46
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "strip_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You have tried one. That was enough."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "white-strip"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One is enough."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "wet-strip"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The one you dipped is still dripping."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "white-strip"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Strips of plain white cotton, for trying the vat. You take one."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "book",
+          "label": "The yard book",
+          "polygon": [
+            {
+              "x": 23.33,
+              "y": 50.37
+            },
+            {
+              "x": 35.0,
+              "y": 50.37
+            },
+            {
+              "x": 35.0,
+              "y": 65.19
+            },
+            {
+              "x": 23.33,
+              "y": 65.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "book"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "card",
+          "label": "The turning card",
+          "polygon": [
+            {
+              "x": 45.83,
+              "y": 33.33
+            },
+            {
+              "x": 65.83,
+              "y": 33.33
+            },
+            {
+              "x": 65.83,
+              "y": 52.78
+            },
+            {
+              "x": 45.83,
+              "y": 52.78
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "card_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "card"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Straight from the vat, no flecks. Two minutes, a few. Five, many, but apart. Ten, so many that they have run together. Twenty, nothing but blue."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "card"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "fallen",
+          "label": "Fallen strips",
+          "polygon": [
+            {
+              "x": 43.85,
+              "y": 62.59
+            },
+            {
+              "x": 53.75,
+              "y": 62.59
+            },
+            {
+              "x": 53.75,
+              "y": 72.22
+            },
+            {
+              "x": 43.85,
+              "y": 72.22
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "card_done",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "card"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "vat",
+          "label": "The open vat",
+          "polygon": [
+            {
+              "x": 35.16,
+              "y": 78.7
+            },
+            {
+              "x": 33.73,
+              "y": 82.04
+            },
+            {
+              "x": 29.82,
+              "y": 84.48
+            },
+            {
+              "x": 24.48,
+              "y": 85.37
+            },
+            {
+              "x": 19.14,
+              "y": 84.48
+            },
+            {
+              "x": 15.23,
+              "y": 82.04
+            },
+            {
+              "x": 13.8,
+              "y": 78.7
+            },
+            {
+              "x": 15.23,
+              "y": 75.37
+            },
+            {
+              "x": 19.14,
+              "y": 72.93
+            },
+            {
+              "x": 24.48,
+              "y": 72.04
+            },
+            {
+              "x": 29.82,
+              "y": 72.93
+            },
+            {
+              "x": 33.73,
+              "y": 75.37
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "white-strip"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "white-strip"
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "wet-strip"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "strip_wet",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You push the strip under, count to sixty and lift it out. It is not blue at all. It is green, like a young leaf."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Well? Do not hold it there dripping. Hang it on the line, in the air.",
+                  "speaker": "Devji"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "last-cloth"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "last-cloth"
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "dipped-cloth"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "cloth_dipped",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Devji feeds the vat with the last of the good indigo. You lower the cloth together, and lift it out together. It comes up green from edge to edge, with every white mark still clean."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Good. Take it green. The road will finish it.",
+                  "speaker": "Devji"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "last-cloth"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The vat is ready. Click the spoiled cloth in your things, then the vat."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "white-strip"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Warm, and it smells like a wet field. Click the white strip in your things, then the vat, to try it."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A pit as deep as you are tall. The top is dark blue with a coppery skin. Devji watches your sleeves."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "lid",
+          "label": "The covered vat",
+          "polygon": [
+            {
+              "x": 62.5,
+              "y": 85.37
+            },
+            {
+              "x": 61.17,
+              "y": 88.43
+            },
+            {
+              "x": 57.55,
+              "y": 90.66
+            },
+            {
+              "x": 52.6,
+              "y": 91.48
+            },
+            {
+              "x": 47.66,
+              "y": 90.66
+            },
+            {
+              "x": 44.03,
+              "y": 88.43
+            },
+            {
+              "x": 42.71,
+              "y": 85.37
+            },
+            {
+              "x": 44.03,
+              "y": 82.31
+            },
+            {
+              "x": 47.66,
+              "y": 80.08
+            },
+            {
+              "x": 52.6,
+              "y": 79.26
+            },
+            {
+              "x": 57.55,
+              "y": 80.08
+            },
+            {
+              "x": 61.17,
+              "y": 82.31
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Asleep until spring, says the chalk on the lid."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "devji",
+          "label": "Devji",
+          "polygon": [
+            {
+              "x": 69.53,
+              "y": 37.04
+            },
+            {
+              "x": 85.16,
+              "y": 37.04
+            },
+            {
+              "x": 85.16,
+              "y": 82.41
+            },
+            {
+              "x": 69.53,
+              "y": 82.41
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nine hundred cloths I have lifted. Never one that I wanted to see go out of that gate so much.",
+                  "speaker": "Devji"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "devji_ok",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "I have told you. The dog. The lamp. Her shadow.",
+                  "speaker": "Devji"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "devji_met",
+                  "value": true
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "jaggery"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "jaggery"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "devji_ok",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "devji2"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "... Yes. I give him the sugar. Rukhi-ben counts it, so I said nothing.",
+                  "speaker": "Devji"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "I was on the back step until half past eight. You can see the print room from there. Meera was at her table with the lamp lit, and her shadow on the shutter. It did not get up once.",
+                  "speaker": "Devji"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "devji_met",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "I went out. I came back. What I did is my business.",
+                  "speaker": "Devji"
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "devji_met",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "devji1"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The mill bell rang eight. I lifted the last cloth. I hung it on the line. I went out.",
+                  "speaker": "Devji"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Half past eight I came back. No cloth. Where I went is my business.",
+                  "speaker": "Devji"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "name": "The drying court",
+      "kind": "room",
+      "nav": {
+        "left": "vatshed",
+        "right": "print"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.15,
+        "dust": 0.2
+      },
+      "layers": [
+        {
+          "id": "sky",
+          "name": "Night and yard",
+          "depth": "background",
+          "src": "assets/images/court.svg",
+          "parallax": 6,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "gate",
+          "name": "Gate",
+          "depth": "background",
+          "src": "assets/images/court-gate.svg",
+          "parallax": 6,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/court-gate-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "store",
+          "name": "Store door",
+          "depth": "background",
+          "src": "assets/images/court-store.svg",
+          "parallax": 6,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "store_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/court-store-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "things",
+          "name": "Trough, table and people",
+          "depth": "midground",
+          "src": "assets/images/court-things.svg",
+          "parallax": 13,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trough_full",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/court-things-full.svg"
+            }
+          ]
+        },
+        {
+          "id": "cloth",
+          "name": "The spoiled cloth",
+          "depth": "midground",
+          "src": "assets/images/court-cloth.svg",
+          "parallax": 13,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "strip",
+          "name": "Your strip on the line",
+          "depth": "midground",
+          "src": "assets/images/court-strip.svg",
+          "parallax": 13,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "strip_done",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Hanging cloth",
+          "depth": "foreground",
+          "src": "assets/images/near-court.svg",
+          "parallax": 36,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "line",
+          "label": "The empty end of the line",
+          "polygon": [
+            {
+              "x": 19.38,
+              "y": 23.7
+            },
+            {
+              "x": 33.02,
+              "y": 23.7
+            },
+            {
+              "x": 33.02,
+              "y": 46.85
+            },
+            {
+              "x": 19.38,
+              "y": 46.85
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "wet-strip"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "wet-strip"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "strip_done",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "strip"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You peg the green strip up. For a moment nothing happens. Then blue flecks come up all over it. They grow, and touch, and close. You wait by the clock: after twenty minutes there is no green left."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "So nothing comes out of the vat blue. The air does that."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "strip_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Your strip, blue all through. But it is a thin, weak blue, much paler than the cloths beside it."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "wet-strip"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A good place for it. Click the wet strip in your things, then the line."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three pegs and nothing on them. This is where the last cloth hung."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "gate",
+          "label": "The gate",
+          "polygon": [
+            {
+              "x": 36.46,
+              "y": 29.63
+            },
+            {
+              "x": 51.04,
+              "y": 29.63
+            },
+            {
+              "x": 51.04,
+              "y": 64.81
+            },
+            {
+              "x": 36.46,
+              "y": 64.81
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                },
+                {
+                  "type": "itemEquipped",
+                  "itemId": "gate-key"
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "dipped-cloth"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "gate-key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "gate_open",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The lock turns. The sky over the road has begun to go grey."
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "dipped-cloth"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You have the cloth, and you have the key. Click the key in your things, then the gate."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Not without the last cloth. Devji is waiting at the vat."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A lock as big as your hand. Your cart is on the other side, with forty cloths on it and a place for one more."
+                }
+              ]
+            }
+          ],
+          "layerId": "gate"
+        },
+        {
+          "id": "window",
+          "label": "Rukhi-ben's window",
+          "polygon": [
+            {
+              "x": 55.21,
+              "y": 38.89
+            },
+            {
+              "x": 68.85,
+              "y": 38.89
+            },
+            {
+              "x": 68.85,
+              "y": 60.19
+            },
+            {
+              "x": 55.21,
+              "y": 60.19
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Devji has the vat warm. Dip it again, and let the road do the rest.",
+                  "speaker": "Rukhi-ben"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "alibi_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "strip_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "rubbed",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "kanu_met",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "accuse"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "alibi_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "kanu_met",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "strip_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "So nobody will speak for Kanu. That is a gap, not a reason. Why would a man spoil cloth that he had helped to sell? Look in my store. He bought the last crate.",
+                  "speaker": "Rukhi-ben"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "alibi_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You know where they all were. Now bring me one sentence that is false, and the thing that proves it. Try the vat yourself, as every apprentice does.",
+                  "speaker": "Rukhi-ben"
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rukhi_met",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "I want three things. When it was done, who was where, and why. Mark the places on the slate by the store when you know them.",
+                  "speaker": "Rukhi-ben"
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "rukhi_met",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "rukhi1"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You came at nine, so you are the only one here who cannot have done it. That is why I am asking you.",
+                  "speaker": "Rukhi-ben"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "I sat at this window from sunset, doing the accounts. I see the gate and nothing else. Nobody came near it until you did.",
+                  "speaker": "Rukhi-ben"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Ask the three of them. Ask the cloth, too. The store is locked, but you may open it. The yard book tells you how.",
+                  "speaker": "Rukhi-ben"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "slate",
+          "label": "The slate",
+          "polygon": [
+            {
+              "x": 73.85,
+              "y": 28.33
+            },
+            {
+              "x": 82.4,
+              "y": 28.33
+            },
+            {
+              "x": 82.4,
+              "y": 46.67
+            },
+            {
+              "x": 73.85,
+              "y": 46.67
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "alibi_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "places"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Everybody in the yard, at ten past eight. One of them is standing at the line."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "devji_ok",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "meera_ok",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "time_known",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "kanu_met",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "rukhi_met",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "slate"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "time_known",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plan of the yard in chalk. You know the minute now: ten past eight. But you have not yet heard everybody out, and two of them are still keeping something back."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plan of the yard in chalk, for marking who works where. It would be useful if you knew what time to ask about."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "store",
+          "label": "The store",
+          "polygon": [
+            {
+              "x": 84.38,
+              "y": 35.19
+            },
+            {
+              "x": 94.27,
+              "y": 35.19
+            },
+            {
+              "x": 94.27,
+              "y": 69.63
+            },
+            {
+              "x": 84.38,
+              "y": 69.63
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "store_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "store"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "lock"
+                }
+              ]
+            }
+          ],
+          "layerId": "store"
+        },
+        {
+          "id": "table",
+          "label": "The spoiled cloth",
+          "polygon": [
+            {
+              "x": 30.73,
+              "y": 68.7
+            },
+            {
+              "x": 52.92,
+              "y": 68.7
+            },
+            {
+              "x": 52.92,
+              "y": 82.41
+            },
+            {
+              "x": 30.73,
+              "y": 82.41
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Only a wet patch and a smell of tamarind."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "cloth"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "tub",
+          "label": "Tub of tamarind water",
+          "polygon": [
+            {
+              "x": 53.65,
+              "y": 70.74
+            },
+            {
+              "x": 63.02,
+              "y": 70.74
+            },
+            {
+              "x": 63.02,
+              "y": 84.63
+            },
+            {
+              "x": 53.65,
+              "y": 84.63
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "tub"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Sour brown water, for keeping samples and for thinning Meera's paste. Anybody can reach it. This is where the cloth was found, pushed right under."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "trough",
+          "label": "Stone trough",
+          "polygon": [
+            {
+              "x": 5.21,
+              "y": 62.04
+            },
+            {
+              "x": 29.17,
+              "y": 62.04
+            },
+            {
+              "x": 29.17,
+              "y": 89.26
+            },
+            {
+              "x": 5.21,
+              "y": 89.26
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "trough"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "kanu",
+          "label": "Kanu",
+          "polygon": [
+            {
+              "x": 69.53,
+              "y": 54.63
+            },
+            {
+              "x": 82.03,
+              "y": 54.63
+            },
+            {
+              "x": 82.03,
+              "y": 91.67
+            },
+            {
+              "x": 69.53,
+              "y": 91.67
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "I owed the money by the new moon. I was going to put it right. I know how that sounds.",
+                  "speaker": "Kanu"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "kanu_met",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "kanu2"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Clay? My cakes? Then I was cheated, my friend, the same as you! Who can tell, from the outside?",
+                  "speaker": "Kanu"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "kanu_met",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Ask me anything! But if I were you I would ask Meera what she was quarrelling about on Tuesday. Her wages, they say. And it is her tub.",
+                  "speaker": "Kanu"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "kanu_met",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "kanu1"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "My friend! What a night. I keep the orders here, I buy the indigo, I carry, I smile. Ask me anything.",
+                  "speaker": "Kanu"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "At eight I was standing right beside Devji. I saw him lift that cloth out of the vat, blue as midnight, every inch of it. I told him so! Then I walked round to the gate, to see whether your cart had come.",
+                  "speaker": "Kanu"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "cloths",
+          "label": "Finished cloths",
+          "polygon": [
+            {
+              "x": 4.38,
+              "y": 25.93
+            },
+            {
+              "x": 18.65,
+              "y": 25.93
+            },
+            {
+              "x": 18.65,
+              "y": 58.33
+            },
+            {
+              "x": 4.38,
+              "y": 58.33
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two spare cloths from the same order. Deep blue, white marks, not a fleck out of place."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "name": "The print room",
+      "kind": "room",
+      "nav": {
+        "left": "court"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.35,
+        "dust": 0.45
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Print room",
+          "depth": "background",
+          "src": "assets/images/print.svg",
+          "parallax": 7,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Table and Meera",
+          "depth": "midground",
+          "src": "assets/images/print-things.svg",
+          "parallax": 14,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drawer_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/print-things-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Cloth",
+          "depth": "foreground",
+          "src": "assets/images/near-print.svg",
+          "parallax": 38,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "pattern",
+          "label": "The wedding pattern",
+          "polygon": [
+            {
+              "x": 7.81,
+              "y": 15.56
+            },
+            {
+              "x": 30.73,
+              "y": 15.56
+            },
+            {
+              "x": 30.73,
+              "y": 43.89
+            },
+            {
+              "x": 7.81,
+              "y": 43.89
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "pattern"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "blocks",
+          "label": "Printing blocks",
+          "polygon": [
+            {
+              "x": 58.23,
+              "y": 21.67
+            },
+            {
+              "x": 74.17,
+              "y": 21.67
+            },
+            {
+              "x": 74.17,
+              "y": 42.04
+            },
+            {
+              "x": 58.23,
+              "y": 42.04
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Leaf, drop, wheel, star, and again. One wheel on the lower shelf is newer than the rest. Its partner is missing."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "shutter",
+          "label": "The window",
+          "polygon": [
+            {
+              "x": 76.56,
+              "y": 17.59
+            },
+            {
+              "x": 91.15,
+              "y": 17.59
+            },
+            {
+              "x": 91.15,
+              "y": 45.37
+            },
+            {
+              "x": 76.56,
+              "y": 45.37
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It looks onto the lane behind the vat shed. With the shutter half closed you can hear everything from the back step, and the dog snoring."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "glass",
+          "label": "Sand glass",
+          "polygon": [
+            {
+              "x": 74.48,
+              "y": 64.81
+            },
+            {
+              "x": 79.79,
+              "y": 64.81
+            },
+            {
+              "x": 79.79,
+              "y": 75.56
+            },
+            {
+              "x": 74.48,
+              "y": 75.56
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Ten minutes, top to bottom. Meera turns it when the mill bell rings and every time it runs out."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "paste",
+          "label": "Pot of paste",
+          "polygon": [
+            {
+              "x": 69.27,
+              "y": 62.96
+            },
+            {
+              "x": 74.27,
+              "y": 62.96
+            },
+            {
+              "x": 74.27,
+              "y": 75.37
+            },
+            {
+              "x": 69.27,
+              "y": 75.37
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Gum, lime and clay. Where it is printed, the blue cannot get in. This pot has wood glue round the rim as well."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "drawer",
+          "label": "Table drawer",
+          "polygon": [
+            {
+              "x": 64.06,
+              "y": 81.94
+            },
+            {
+              "x": 82.4,
+              "y": 81.94
+            },
+            {
+              "x": 82.4,
+              "y": 93.98
+            },
+            {
+              "x": 64.06,
+              "y": 93.98
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "drawer_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The wheel block, cracked right through and glued. The glue is still soft."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "drawer_open",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "block"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "It sticks, then jumps open. Inside is a printing block with a wheel on it. It has cracked right through, and somebody has just glued it. The glue is still soft."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "meera",
+          "label": "Meera",
+          "polygon": [
+            {
+              "x": 32.29,
+              "y": 31.02
+            },
+            {
+              "x": 47.92,
+              "y": 31.02
+            },
+            {
+              "x": 47.92,
+              "y": 66.2
+            },
+            {
+              "x": 32.29,
+              "y": 66.2
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "solved",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Rukhi-ben says the block was forty years old, and that she cracked the last one herself. I could have saved my glue.",
+                  "speaker": "Meera"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "meera_ok",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Ten past eight. I had just turned the glass. I am never wrong about the glass.",
+                  "speaker": "Meera"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "meera_met",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "drawer_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "meera_ok",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "meera2"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You opened the drawer. Yes, I cracked it. Forty rupees, and I am paid six a day. I sat here and glued it from a quarter to eight until half past.",
+                  "speaker": "Meera"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "I did hear something. When the bell had rung I turned the glass, and when it ran out I turned it again, so it was ten past. Devji was on the back step, telling the dog about his knees.",
+                  "speaker": "Meera"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "meera_met",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "I have given you the times. What I was doing is not a time.",
+                  "speaker": "Meera"
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "meera_met",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "meera1"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Forty-one cloths. Seventeen marks to a square. I printed all of them and I counted all of them.",
+                  "speaker": "Meera"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "I sat at this table from a quarter to eight until half past. I did not leave it. What I was doing is my affair.",
+                  "speaker": "Meera"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "print",
+          "label": "Cloth on the table",
+          "polygon": [
+            {
+              "x": 17.19,
+              "y": 67.59
+            },
+            {
+              "x": 30.73,
+              "y": 67.59
+            },
+            {
+              "x": 30.73,
+              "y": 75.93
+            },
+            {
+              "x": 17.19,
+              "y": 75.93
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Paste marks on white cotton, waiting for the vat. They will stay white when all the rest turns."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "name": "The store",
+      "kind": "room",
+      "nav": {
+        "back": "court"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.35,
+        "dust": 0.55
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Shelves",
+          "depth": "background",
+          "src": "assets/images/store.svg",
+          "parallax": 7,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Table and crate",
+          "depth": "midground",
+          "src": "assets/images/store-things.svg",
+          "parallax": 14,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Door frame",
+          "depth": "foreground",
+          "src": "assets/images/near-store.svg",
+          "parallax": 30,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "ledger",
+          "label": "The store ledger",
+          "polygon": [
+            {
+              "x": 9.17,
+              "y": 56.67
+            },
+            {
+              "x": 25.31,
+              "y": 56.67
+            },
+            {
+              "x": 25.31,
+              "y": 65.56
+            },
+            {
+              "x": 9.17,
+              "y": 65.56
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ledger"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "scales",
+          "label": "Scales",
+          "polygon": [
+            {
+              "x": 25.83,
+              "y": 48.61
+            },
+            {
+              "x": 42.08,
+              "y": 48.61
+            },
+            {
+              "x": 42.08,
+              "y": 66.2
+            },
+            {
+              "x": 25.83,
+              "y": 66.2
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One pan hangs lower than the other, with nothing in either. A thumb could do a lot of good business here."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "crate",
+          "label": "The newest crate",
+          "polygon": [
+            {
+              "x": 54.69,
+              "y": 68.52
+            },
+            {
+              "x": 84.9,
+              "y": 68.52
+            },
+            {
+              "x": 84.9,
+              "y": 93.33
+            },
+            {
+              "x": 54.69,
+              "y": 93.33
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "crate_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Straw, and a great many very smooth blue cakes."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "crate"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "oldcakes",
+          "label": "Cakes on the shelf",
+          "polygon": [
+            {
+              "x": 53.12,
+              "y": 21.85
+            },
+            {
+              "x": 75.52,
+              "y": 21.85
+            },
+            {
+              "x": 75.52,
+              "y": 45.0
+            },
+            {
+              "x": 53.12,
+              "y": 45.0
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The last of the old stock. Each cake has a leaf pressed into it. Rukhi-ben has counted them, and would know."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "jars",
+          "label": "Empty shelf",
+          "polygon": [
+            {
+              "x": 7.29,
+              "y": 18.52
+            },
+            {
+              "x": 36.46,
+              "y": 18.52
+            },
+            {
+              "x": 36.46,
+              "y": 27.78
+            },
+            {
+              "x": 7.29,
+              "y": 27.78
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Clean rings in the dust, where a lot of cakes stood until not long ago."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        }
+      ]
+    },
+    {
+      "id": "cloth",
+      "name": "The spoiled cloth",
+      "kind": "closeup",
+      "parentId": "court",
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.2
+      },
+      "layers": [
+        {
+          "id": "cloth",
+          "name": "The cloth",
+          "depth": "background",
+          "src": "assets/images/cloth.svg",
+          "parallax": 8,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "middle",
+          "label": "The flecks",
+          "polygon": [
+            {
+              "x": 29.17,
+              "y": 27.78
+            },
+            {
+              "x": 70.83,
+              "y": 27.78
+            },
+            {
+              "x": 70.83,
+              "y": 66.67
+            },
+            {
+              "x": 29.17,
+              "y": 66.67
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "time_known",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Flecks that have run together, with small gaps between them. Ten minutes in the air. It went up at eight, so it came down at ten past."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "card_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "time_known",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "time"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You hold the card in your mind against the cloth. Not apart, like five minutes. Not solid, like twenty. The flecks have run together and left small gaps. Ten minutes."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The sour water stopped it there. The bell rang eight when it went up, so somebody took it down at ten past."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "flecks"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Dark flecks on light cloth. They have run together, but there are small gaps between them. It stopped turning halfway. If only you had something to compare it with."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "folds",
+          "label": "Fold marks",
+          "polygon": [
+            {
+              "x": 72.92,
+              "y": 24.07
+            },
+            {
+              "x": 84.38,
+              "y": 24.07
+            },
+            {
+              "x": 84.38,
+              "y": 67.59
+            },
+            {
+              "x": 72.92,
+              "y": 67.59
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Four folds one way and two the other, neat and quick. Whoever did this has folded cloth for customers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pot",
+          "label": "Pot of tamarind water",
+          "polygon": [
+            {
+              "x": 88.54,
+              "y": 73.15
+            },
+            {
+              "x": 96.35,
+              "y": 73.15
+            },
+            {
+              "x": 96.35,
+              "y": 85.19
+            },
+            {
+              "x": 88.54,
+              "y": 85.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Sour enough to make your teeth ache. It stops the turning at once, whatever colour the cloth has got to."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "name": "The wedding pattern",
+      "kind": "closeup",
+      "parentId": "print",
+      "lighting": {
+        "vignette": 0.3,
+        "warmth": 0.2,
+        "dust": 0.2
+      },
+      "layers": [
+        {
+          "id": "pattern",
+          "name": "One square of the pattern",
+          "depth": "background",
+          "src": "assets/images/pattern.svg",
+          "parallax": 6,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "square",
+          "label": "One square of the pattern",
+          "polygon": [
+            {
+              "x": 15.1,
+              "y": 11.11
+            },
+            {
+              "x": 84.9,
+              "y": 11.11
+            },
+            {
+              "x": 84.9,
+              "y": 85.19
+            },
+            {
+              "x": 15.1,
+              "y": 85.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "pattern"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "One square of the wedding cloth, as Meera printed it. Four kinds of mark: drops, stars, leaves and wheels, and not the same number of each."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trough",
+      "name": "The stone trough",
+      "kind": "closeup",
+      "parentId": "court",
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.25,
+        "dust": 0.2
+      },
+      "layers": [
+        {
+          "id": "stone",
+          "name": "Trough",
+          "depth": "background",
+          "src": "assets/images/trough.svg",
+          "parallax": 6,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trough_full",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/trough-full.svg"
+            }
+          ]
+        },
+        {
+          "id": "old",
+          "name": "The old cake",
+          "depth": "midground",
+          "src": "assets/images/trough-old.svg",
+          "parallax": 6,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "old_tried",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "name": "The new cake",
+          "depth": "midground",
+          "src": "assets/images/trough-new.svg",
+          "parallax": 6,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "new_tried",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        },
+        {
+          "id": "lump",
+          "name": "The wet lump",
+          "depth": "midground",
+          "src": "assets/images/trough-lump.svg",
+          "parallax": 6,
+          "visible": false,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "new_tried",
+                  "value": true
+                }
+              ],
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "wheels",
+          "label": "The three wheels",
+          "polygon": [
+            {
+              "x": 12.08,
+              "y": 11.3
+            },
+            {
+              "x": 55.83,
+              "y": 11.3
+            },
+            {
+              "x": 55.83,
+              "y": 24.26
+            },
+            {
+              "x": 12.08,
+              "y": 24.26
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trough_full",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The water is at the long mark. Leave it there."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "water"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lump",
+          "label": "The wet lump",
+          "polygon": [
+            {
+              "x": 62.5,
+              "y": 26.85
+            },
+            {
+              "x": 76.04,
+              "y": 26.85
+            },
+            {
+              "x": 76.04,
+              "y": 41.67
+            },
+            {
+              "x": 62.5,
+              "y": 41.67
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "new_tried",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rubbed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "brick"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Brick clay, with a kiln's stamp on it, under a skin of blue."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "rub"
+                }
+              ]
+            }
+          ],
+          "layerId": "lump"
+        },
+        {
+          "id": "water",
+          "label": "The trough",
+          "polygon": [
+            {
+              "x": 13.54,
+              "y": 48.15
+            },
+            {
+              "x": 85.42,
+              "y": 48.15
+            },
+            {
+              "x": 85.42,
+              "y": 82.41
+            },
+            {
+              "x": 13.54,
+              "y": 82.41
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trough_full",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A hand of old water at the bottom. Nothing could float in that. Three brass wheels on the pipe above would fill it."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "old-cake"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "old-cake"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "old_tried",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "floats"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You let go of the cake with the leaf on it. It bobs up like a cork and turns round slowly."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "new-cake"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "new-cake"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "new_tried",
+                  "value": true
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "sinks"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You let go of the new cake. It goes straight down and knocks on the stone. A grey cloud comes up. You roll up your sleeve and fish it out, and the blue comes off on your fingers."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "old-cake"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Clear water, deep enough to float something. Click a cake in your things, then the water."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "new-cake"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Clear water, deep enough to float something. Click the new cake in your things, then the water."
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "new_tried",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "old_tried",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One floats and one sank."
+                }
+              ]
+            },
+            {
+              "id": "rule-7",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Clear water up to the long mark. Deep enough to float something, if you had something to float."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "h-rukhi",
+      "requiredFlagNotSet": "rukhi_met",
+      "when": [],
+      "nudgeText": "Somebody locked that gate. Ask her what she wants.",
+      "explicitSolutionText": "Go right to the drying court and click the lit window beside the gate."
+    },
+    {
+      "id": "h-book",
+      "requiredFlagNotSet": "book_read",
+      "when": [],
+      "nudgeText": "There is a book in the vat shed for whoever comes next. Tonight that is you.",
+      "explicitSolutionText": "In the vat shed, click the open book on its stand and read all four pages."
+    },
+    {
+      "id": "h-devji",
+      "requiredFlagNotSet": "devji_met",
+      "when": [],
+      "nudgeText": "Three people were in the yard. Hear each of them out.",
+      "explicitSolutionText": "In the vat shed, click Devji, who sits on the right."
+    },
+    {
+      "id": "h-kanu",
+      "requiredFlagNotSet": "kanu_met",
+      "when": [],
+      "nudgeText": "Somebody in the court is very willing to talk.",
+      "explicitSolutionText": "In the drying court, click Kanu, who sits in front of the store."
+    },
+    {
+      "id": "h-meera",
+      "requiredFlagNotSet": "meera_met",
+      "when": [],
+      "nudgeText": "You have not heard from the printer yet.",
+      "explicitSolutionText": "Go right from the drying court to the print room and click Meera."
+    },
+    {
+      "id": "h-strip1",
+      "requiredFlagNotSet": "strip_wet",
+      "when": [],
+      "nudgeText": "Everybody who works here tries the vat on the first day.",
+      "explicitSolutionText": "In the vat shed, click the white strips under the shelf. Click the strip in your things at the bottom of the screen, then click the open vat."
+    },
+    {
+      "id": "h-strip2",
+      "requiredFlagNotSet": "strip_done",
+      "when": [],
+      "nudgeText": "The vat is only half of it. Cloth needs air.",
+      "explicitSolutionText": "Click the wet strip in your things. Go to the drying court and click the empty end of the line, on the left."
+    },
+    {
+      "id": "h-card",
+      "requiredFlagNotSet": "card_done",
+      "when": [],
+      "nudgeText": "The flecks grow until they touch. Start with the strip that has none, and end with the one that is blue all over.",
+      "explicitSolutionText": "In the vat shed, click the card on the wall. From the vat: B. 2 minutes: D. 5 minutes: E. 10 minutes: A. 20 minutes: C. Then click Check."
+    },
+    {
+      "id": "h-time",
+      "requiredFlagNotSet": "time_known",
+      "when": [],
+      "nudgeText": "Now you can read how long a cloth hung in the air. One cloth matters more than the rest.",
+      "explicitSolutionText": "In the drying court, click the spoiled cloth on the table, then click the flecks in the middle of it. It hung for ten minutes, so it came down at ten past eight."
+    },
+    {
+      "id": "h-dish",
+      "requiredFlagNotSet": "devji_ok",
+      "when": [],
+      "nudgeText": "Devji is hiding something small. Look at what the dog has been eating.",
+      "explicitSolutionText": "In the vat shed, click the dog's dish by the door on the left to take the jaggery. Then talk to Devji."
+    },
+    {
+      "id": "h-block",
+      "requiredFlagNotSet": "meera_ok",
+      "when": [],
+      "nudgeText": "Meera told you when, but not what. Her table has a drawer.",
+      "explicitSolutionText": "In the print room, click the drawer at the front of the table. Then talk to Meera again."
+    },
+    {
+      "id": "h-slate",
+      "requiredFlagNotSet": "alibi_done",
+      "when": [],
+      "nudgeText": "There is a plan of the yard by the store. Two people can each say where the other one was. Put them on it first.",
+      "explicitSolutionText": "In the drying court, click the slate. Devji is on the back step, Meera at the print table, Rukhi-ben at the window by the gate, and Kanu at the drying line. Then click Check."
+    },
+    {
+      "id": "h-lock",
+      "requiredFlagNotSet": "store_open",
+      "when": [],
+      "nudgeText": "The book says how the lock is set. The pattern hangs in the print room, and the order is on the lock.",
+      "explicitSolutionText": "One square of the pattern has 7 drops, 3 stars, 5 leaves and 2 wheels. In the drying court, click the store door, enter 7352 and click Enter."
+    },
+    {
+      "id": "h-crate",
+      "requiredFlagNotSet": "crate_done",
+      "when": [],
+      "nudgeText": "The yard bought a new crate not long ago. See what is in it.",
+      "explicitSolutionText": "In the store, click the crate on the right and find all six things on the list. The old cake is wrapped in a green leaf at the lower right. The beads are at the right-hand edge."
+    },
+    {
+      "id": "h-water",
+      "requiredFlagNotSet": "trough_full",
+      "when": [],
+      "nudgeText": "The book has a test for indigo, and it needs deep water. Each wheel always moves the water by the same steps. One of them gets there in two turns.",
+      "explicitSolutionText": "In the drying court, click the stone trough, then the three wheels. Turn the rain wheel twice. The water goes from 1 to 4, to 7."
+    },
+    {
+      "id": "h-sink",
+      "requiredFlagNotSet": "new_tried",
+      "when": [],
+      "nudgeText": "Two cakes that look the same. Water can tell them apart.",
+      "explicitSolutionText": "Click the new cake in your things, then click the water in the stone trough. Do the same with the old cake to compare them."
+    },
+    {
+      "id": "h-rub",
+      "requiredFlagNotSet": "rubbed",
+      "when": [],
+      "nudgeText": "If it sinks, rub it. That is what the book says.",
+      "explicitSolutionText": "At the stone trough, click the wet lump on the edge. Press and rub the left side, the middle and the right side until the blue is gone."
+    },
+    {
+      "id": "h-accuse",
+      "requiredFlagNotSet": "solved",
+      "when": [],
+      "nudgeText": "You know when, who and why. Somebody at a window is waiting to hear it.",
+      "explicitSolutionText": "Click Rukhi-ben's window. Answer: at ten past eight; Kanu; that he saw the cloth come out of the vat blue; your test strip; and that his new cakes are painted brick."
+    },
+    {
+      "id": "h-dip",
+      "requiredFlagNotSet": "cloth_dipped",
+      "when": [],
+      "nudgeText": "A half-turned cloth is not lost. It can go round again.",
+      "explicitSolutionText": "Click the spoiled cloth in your things. Go to the vat shed and click the open vat."
+    },
+    {
+      "id": "h-gate",
+      "requiredFlagNotSet": "gate_open",
+      "when": [],
+      "nudgeText": "You have a wet green cloth, a key, and a cart waiting.",
+      "explicitSolutionText": "Click the key in your things, then click the gate in the drying court."
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "rukhi",
+        "name": "Rukhi-ben",
+        "role": "Master of the dye yard",
+        "about": "Her name is Rukhi. People add \"ben\", which means sister, out of respect. She has locked the gate until she knows who spoiled the last cloth.",
+        "portrait": "assets/images/people/rukhi.svg"
+      },
+      {
+        "id": "devji",
+        "name": "Devji",
+        "role": "Keeper of the vats",
+        "about": "Has lifted cloth here for thirty years. Uses as few words as he can. He was the last person to touch the cloth.",
+        "portrait": "assets/images/people/devji.svg",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "devji_ok",
+                "value": true
+              }
+            ],
+            "about": "Feeds a stray dog with sugar meant for the vats, and would rather be suspected than admit it. He was on the back step from eight until half past."
+          }
+        ]
+      },
+      {
+        "id": "meera",
+        "name": "Meera",
+        "role": "Block printer",
+        "about": "Counts everything. She had a quarrel about her wages this week, and the tamarind water is hers.",
+        "portrait": "assets/images/people/meera.svg",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "meera_ok",
+                "value": true
+              }
+            ],
+            "about": "Cracked a printing block that she cannot afford to replace, and spent the evening gluing it. She was at her table from a quarter to eight until half past."
+          }
+        ]
+      },
+      {
+        "id": "kanu",
+        "name": "Kanu",
+        "role": "Buyer and clerk",
+        "about": "Keeps the orders, buys the indigo and talks to the customers. The most helpful person in the yard tonight.",
+        "portrait": "assets/images/people/kanu.svg",
+        "later": [
+          {
+            "when": [
+              {
+                "type": "flagEquals",
+                "flag": "solved",
+                "value": true
+              }
+            ],
+            "about": "Bought painted brick for a few coins and kept the rest of the yard's money for a debt. He spoiled the last cloth so that nobody would ask why it was pale."
+          }
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "id": "rukhi1",
+        "title": "Nobody at the gate",
+        "text": "I sat at this window from sunset. I see the gate and nothing else. Nobody came near it until you did.",
+        "personId": "rukhi",
+        "said": true
+      },
+      {
+        "id": "devji1",
+        "title": "Eight, by the mill bell",
+        "text": "The mill bell rang eight. I lifted the last cloth. I hung it on the line. I went out. Half past eight I came back. No cloth.",
+        "personId": "devji",
+        "said": true
+      },
+      {
+        "id": "meera1",
+        "title": "At the table",
+        "text": "I sat at this table from a quarter to eight until half past. I did not leave it. What I was doing is my affair.",
+        "personId": "meera",
+        "said": true
+      },
+      {
+        "id": "kanu1",
+        "title": "Beside Devji at eight",
+        "text": "At eight I was standing right beside Devji. I saw him lift that cloth out of the vat, blue as midnight, every inch of it. Then I walked round to the gate, to see whether your cart had come.",
+        "personId": "kanu",
+        "said": true
+      },
+      {
+        "id": "devji2",
+        "title": "Meera's shadow",
+        "text": "I was on the back step until half past eight. Meera was at her table with the lamp lit, and her shadow on the shutter. It did not get up once.",
+        "personId": "devji",
+        "said": true
+      },
+      {
+        "id": "meera2",
+        "title": "Devji and the dog",
+        "text": "It was ten past. I had just turned the glass. Devji was on the back step, telling the dog about his knees.",
+        "personId": "meera",
+        "said": true
+      },
+      {
+        "id": "kanu2",
+        "title": "Cheated, he says",
+        "text": "Clay? My cakes? Then I was cheated, the same as you! Who can tell, from the outside?",
+        "personId": "kanu",
+        "said": true
+      },
+      {
+        "id": "dish",
+        "title": "Jaggery in the dog's dish",
+        "text": "A lump of the raw sugar that is meant for the vats. Somebody has been giving it to the dog."
+      },
+      {
+        "id": "block",
+        "title": "A cracked block",
+        "text": "A wheel block, cracked through and freshly glued, hidden in the drawer of the print table."
+      },
+      {
+        "id": "tub",
+        "title": "Where the cloth was found",
+        "text": "Pushed right under in the tub of tamarind water. Meera uses it, but anybody can reach it."
+      },
+      {
+        "id": "sour",
+        "title": "Sour water stops the turning",
+        "text": "A cloth put in tamarind water stays exactly as it was at that moment."
+      },
+      {
+        "id": "card",
+        "title": "The turning card",
+        "text": "Straight from the vat: no flecks. Two minutes: a few small ones. Five: many, but apart. Ten: run together, with small gaps. Twenty: solid blue.",
+        "image": "assets/images/scene-card.svg"
+      },
+      {
+        "id": "flecks",
+        "title": "Flecks on the spoiled cloth",
+        "text": "Dark flecks that have run together, with small gaps between them. It stopped turning partway.",
+        "image": "assets/images/cloth.svg"
+      },
+      {
+        "id": "time",
+        "title": "Ten past eight",
+        "text": "The spoiled cloth matches the ten-minute strip. It went up at eight, so somebody took it down at ten past.",
+        "image": "assets/images/cloth.svg"
+      },
+      {
+        "id": "strip",
+        "title": "Green, then blue",
+        "text": "The strip I dipped came out of the vat green. It only turned blue on the line, and it took twenty minutes. The blue is a weak one.",
+        "image": "assets/images/scene-strip.svg"
+      },
+      {
+        "id": "lockrule",
+        "title": "The store lock",
+        "text": "Count each kind of mark in one square of the wedding pattern. Enter the numbers in the order on the lock plate."
+      },
+      {
+        "id": "pattern",
+        "title": "The wedding pattern",
+        "text": "Drops, stars, leaves and wheels. It hangs in the print room.",
+        "image": "assets/images/pattern.svg"
+      },
+      {
+        "id": "cakes",
+        "title": "How to test indigo",
+        "text": "Good indigo floats. Clay sinks. Fill the trough to the long mark first. If a cake sinks, rub it."
+      },
+      {
+        "id": "bought",
+        "title": "The new crate",
+        "text": "Kanu bought it with the yard's money: forty cakes, paid in full. The first of them went into the vat yesterday.",
+        "personId": "kanu"
+      },
+      {
+        "id": "short",
+        "title": "Jaggery is short",
+        "text": "Five nights running, and in whole lumps."
+      },
+      {
+        "id": "receipt",
+        "title": "A stamped receipt",
+        "text": "For forty small blocks, dried but not fired. No name. The stamp is a little house with an arch."
+      },
+      {
+        "id": "floats",
+        "title": "The old cake floats",
+        "text": "The cake with the leaf on it bobbed up like a cork. Good indigo."
+      },
+      {
+        "id": "sinks",
+        "title": "The new cake sinks",
+        "text": "It went straight to the bottom, and the blue came off on my fingers."
+      },
+      {
+        "id": "brick",
+        "title": "Painted brick",
+        "text": "Under the paint, the new cake is clay. It has the same stamp as the receipt: a little house with an arch.",
+        "image": "assets/images/lump-clay.svg"
+      },
+      {
+        "id": "places",
+        "title": "Who was where",
+        "text": "At ten past eight Devji was on the back step, Meera was at her table and Rukhi-ben was at her window. Kanu was not at the gate, whatever he says. That leaves the line."
+      },
+      {
+        "id": "truth",
+        "title": "The wrong blue",
+        "text": "Kanu said that the cloth came out of the vat blue. Nothing does. He was never there.",
+        "personId": "kanu"
+      }
+    ]
+  },
+  "victory": {
+    "title": "The right blue",
+    "text": "You hang the last cloth across the back of the cart. At the first bend in the road it is still green. By the second there are flecks. By the time the sun is up it is deep blue from edge to edge, with every mark white, and it is dry before you can see the wedding tents.\n\nYou know now what somebody sees who was really there."
+  }
+}
