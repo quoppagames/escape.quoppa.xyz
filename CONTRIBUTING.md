@@ -193,6 +193,16 @@ Stuck, or not sure about an idea? Ask in a comment on the brief. We would rather
 
 For anything larger than a small fix, open an issue first so we can agree on the approach. The [README](README.md) explains how the code is organised.
 
+### Before you ask for a bug or an improvement
+
+- Check that the issue is still open, and that nobody is assigned or has a pull request open for it. Room briefs are different: several people can take the same one.
+- Tell us briefly, in your own words, how you plan to fix it.
+- You are welcome to use AI, but understand and test your work, and be ready to explain it.
+
+Requests on closed issues, or without a plan, may not get a reply.
+
+### Before you open a pull request
+
 - No component may know about a particular room. If a room needs something new, add it to the schema so every room can use it.
 - Run `npm test` and `npm run build` before you open the pull request.
 - If you changed the interface, also run `npm run test:e2e`. It needs Google Chrome and a dev server on port 5199.
