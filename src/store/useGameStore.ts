@@ -115,8 +115,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory, equipped, journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
   },
   setMode: (mode) => {
+    const { mode: from, finished, won } = get();
     if (mode !== 'play') clearTimeout(winTimer);
-    set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false });
+    // Opening Edit right after a win cancels the waiting scorecard, so show it on the way back.
+    set({ mode, won: won || (from === 'edit' && mode === 'play' && finished), activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false });
   },
   exitToHub: () => {
     get().saveProgress();

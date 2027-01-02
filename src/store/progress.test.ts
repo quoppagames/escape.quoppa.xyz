@@ -89,6 +89,29 @@ describe('winning a room', () => {
     expect(store.getState().won).toBe(false);
   });
 
+  it('shows the scorecard on the way back from Edit, when Edit was opened before it appeared', async () => {
+    await enter(room(false));
+    win();
+    store.getState().setMode('edit');
+    vi.advanceTimersByTime(5000);
+    expect(store.getState().won).toBe(false);
+    store.getState().setMode('play');
+    expect(store.getState()).toMatchObject({ won: true, elapsed: 5000 });
+    expect(saved()).toBeNull();
+    store.getState().reset();
+    vi.advanceTimersByTime(5000);
+    expect(store.getState()).toMatchObject({ finished: false, won: false });
+  });
+
+  it('shows no scorecard on the way back from Edit in a room that is not finished', async () => {
+    await enter(room(false));
+    store.getState().clickHotspot('hook', at);
+    store.getState().setMode('edit');
+    store.getState().setMode('play');
+    vi.advanceTimersByTime(5000);
+    expect(store.getState().won).toBe(false);
+  });
+
   it('saves again after playing again', async () => {
     await enter(room(false));
     win();

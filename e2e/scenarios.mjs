@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
+import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy, onPhone } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -666,6 +666,14 @@ export async function leaveOnWin({ page, shot, expect }) {
     expect(!(await card.count()), `${name}: left before the scorecard`);
     await leave(); await play.waitFor(); await shot(name, 900);
     expect(!(await page.getByRole('button', { name: 'Continue', exact: true }).count()), `${name}: a finished room is not offered again`);
+  }
+  // A phone has no Edit tab.
+  if (!onPhone(page)) {
+    await atTheDoor(); await hot(page, 'door');
+    await page.getByRole('tab', { name: 'Edit' }).click(); await page.waitForTimeout(2500);
+    expect(!(await card.count()), 'edit: the scorecard does not cover the editor');
+    await page.getByRole('tab', { name: 'Play' }).click();
+    await card.waitFor(); await shot('edit-and-back', 1500);
   }
   await atTheDoor(); await hot(page, 'door');
   await card.waitFor(); await shot('stayed', 1500);
