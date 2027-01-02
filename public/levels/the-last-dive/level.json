@@ -962,11 +962,27 @@
   "hints": [
     {
       "id": "hint-1",
-      "requiredFlagNotSet": "door_open",
+      "requiredFlagNotSet": "sonar_done",
       "when": [],
       "viewIds": [],
-      "nudgeText": "It is not locked yet.",
-      "explicitSolutionText": "Click the door."
+      "nudgeText": "Compare the sonar screen with the console's sizes.",
+      "explicitSolutionText": "Strike stone 2, then 1, then 3."
+    },
+    {
+      "id": "hint",
+      "requiredFlagNotSet": "engine_done",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Take the key in hand. The log gives the restart order.",
+      "explicitSolutionText": "Hold the Control Key, open the Engine Panel and enter 472."
+    },
+    {
+      "id": "hint-2",
+      "requiredFlagNotSet": "ballast_done",
+      "when": [],
+      "viewIds": [],
+      "nudgeText": "Find the ballast card, then power the valves.",
+      "explicitSolutionText": "Hold the Power Cell, open Valves and set 3, 5, 8."
     }
   ],
   "tasks": [],
