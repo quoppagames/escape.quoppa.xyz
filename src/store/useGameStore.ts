@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { Action, LevelDefinition } from '../types/level.schema';
 import { applyActions, currentHint, findCombination, placePiece, initialPlay, matchRule, type Effects, type PlayState } from '../engine/logic';
 import { AssetStore } from '../engine/assets';
-import { clearProgress, hasStarted, writeProgress, type Progress } from '../engine/progress';
+import { hasStarted, openProgress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 
 type Toast = { id: number; kind: 'item' | 'clue' | 'door'; of: string };
@@ -15,7 +15,8 @@ interface GameStore {
   /** Where this room is saved in the browser. Null until a built-in or blank room is first edited. */
   roomId: string | null;
   /** Where the player's place in this room is remembered. Null while trying out a room in the editor. */
-  progressKey: string | null;
+  progress: ReturnType<typeof openProgress> | null;
+  saveConflict: boolean;
   // Active session
   play: PlayState;
   mode: 'hub' | 'play' | 'edit';
@@ -47,7 +48,7 @@ interface GameStore {
   calm: boolean;
   zoom: { x: number; y: number; dir: 'in' | 'out' | 'pan-left' | 'pan-right' | 'turn' };
 
-  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit', roomId?: string | null, resume?: { key: string; from: Progress | null }) => void;
+  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit', roomId?: string | null, progressKey?: string) => void;
   replaceLevel: (level: LevelDefinition) => void;
   setMode: (m: 'play' | 'edit') => void;
   exitToHub: () => void;
@@ -93,13 +94,14 @@ let toastId = 0;
 let winTimer = 0;
 
 export const useGameStore = create<GameStore>((set, get) => ({
-  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, tasksOpen: false, lantern: false, calm: readCalm(), introOpen: false, ...session,
+  level: null, assets: new AssetStore(), roomId: null, progress: null, saveConflict: false, play: emptyPlay, mode: 'hub', showTimer: true, tasksOpen: false, lantern: false, calm: readCalm(), introOpen: false, ...session,
 
-  loadLevel: (level, assets, mode = 'play', roomId = null, resume) => {
+  loadLevel: (level, assets, mode = 'play', roomId = null, progressKey) => {
     clearTimeout(winTimer);
     if (get().assets !== assets) get().assets.dispose();
-    const from = resume?.from;
-    set({ level, assets, roomId, progressKey: resume?.key ?? null, play: initialPlay(level), mode, ...session, ...from, introOpen: mode === 'play' && !from && !!level.intro });
+    const progress = progressKey ? openProgress(progressKey, level) : null;
+    const from = progress?.from;
+    set({ level, assets, roomId, progress, saveConflict: false, play: initialPlay(level), mode, ...session, ...from, introOpen: mode === 'play' && !from && !!level.intro });
   },
   replaceLevel: (level) => {
     const { play } = get();
@@ -113,14 +115,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
     clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });
   },
   saveProgress: () => {
-    const { mode, level, progressKey, play, elapsed, hintsUsed, unread, won } = get();
-    if (mode === 'play' && level && progressKey && !won && hasStarted(play, level)) writeProgress(progressKey, { play, elapsed, hintsUsed, unread });
+    const { mode, level, progress, play, elapsed, hintsUsed, unread, won, saveConflict } = get();
+    if (mode !== 'play' || !level || !progress || won || saveConflict || !hasStarted(play, level)) return;
+    if (!progress.commit({ play, elapsed, hintsUsed, unread })) set({ saveConflict: true });
   },
   reset: () => {
-    const { level, progressKey } = get();
+    const { level, progress } = get();
     clearTimeout(winTimer);
-    if (progressKey) clearProgress(progressKey);
-    if (level) set({ play: initialPlay(level), ...session });
+    if (progress && !progress.commit(null)) return set({ saveConflict: true });
+    if (level) set({ play: initialPlay(level), saveConflict: false, ...session });
   },
   beginPlay: () => set({ introOpen: false }),
 
